@@ -2,11 +2,9 @@
 /// trace au doigt (validation tolérante, aide automatique après 3 essais).
 library;
 
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/pedagogy/exercise.dart';
-import '../../features/tracing/letter_strokes.dart';
 import '../../features/tracing/tracing_board.dart';
 import '../../ui/widgets/common.dart';
 import '../bridge.dart';

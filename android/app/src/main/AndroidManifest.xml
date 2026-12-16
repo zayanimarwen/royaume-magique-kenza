@@ -1,8 +1,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Seule permission de l'application : le micro, utilisé par speech_to_text
+         (lecture à voix haute). Elle est demandée à l'exécution, au premier
+         usage du micro. Aucune permission INTERNET en release : l'application
+         est 100 % locale (voir src/release/AndroidManifest.xml). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
     <application
-        android:label="royaume_kenza"
+        android:label="Royaume de Kenza"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round">
+        <!-- Pas d'android:screenOrientation : portrait et paysage autorisés. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -31,15 +39,22 @@
             android:name="flutterEmbedding"
             android:value="2" />
     </application>
-    <!-- Required to query activities that can process text, see:
-         https://developer.android.com/training/package-visibility and
-         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
-
-         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <!-- Visibilité des paquets (Android 11+, API 30) :
+         - PROCESS_TEXT : utilisé par le moteur Flutter (ProcessTextPlugin) ;
+         - RecognitionService : requis par speech_to_text pour trouver le
+           service de reconnaissance vocale du système ;
+         - TTS_SERVICE : requis par flutter_tts pour trouver le moteur de
+           synthèse vocale du système. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
         </intent>
     </queries>
 </manifest>

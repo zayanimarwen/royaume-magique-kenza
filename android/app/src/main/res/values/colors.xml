@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Violet pastel du Royaume (identique au thème web). -->
+    <color name="royaume_violet">#D6C4FF</color>
+</resources>

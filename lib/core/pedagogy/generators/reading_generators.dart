@@ -522,12 +522,16 @@ Exercise soundSort(GenContext ctx, String skill, int difficulty) {
   final ipa = ctx.curriculum.skill(skill).ipa;
   final dis = ctx.distractorSkills(skill, 1, difficulty: difficulty, onlyKnown: false);
   final yes = ctx.shuffled(ctx.anyWords(needPicture: true, containing: skill)).take(3).toList();
-  final noPool = dis.isNotEmpty
-      ? ctx.anyWords(needPicture: true, containing: dis.first)
-      : ctx.anyWords(needPicture: true, excluding: skill);
-  final no = ctx.shuffled(noPool.where((w) => !w.decomposition.requiredSkills.any((s) => ctx.curriculum.skills[s]?.ipa == ipa)))
-      .take(3)
-      .toList();
+  bool soundsDifferent(ReadingItem w) => !w.decomposition.requiredSkills.any((s) => ctx.curriculum.skills[s]?.ipa == ipa);
+  var useDistractor = dis.isNotEmpty;
+  var no = useDistractor
+      ? ctx.shuffled(ctx.anyWords(needPicture: true, containing: dis.first).where(soundsDifferent)).take(3).toList()
+      : <ReadingItem>[];
+  if (no.length < 2) {
+    // Trop peu de mots illustrés avec le son proche : n'importe quel autre son.
+    useDistractor = false;
+    no = ctx.shuffled(ctx.anyWords(needPicture: true, excluding: skill).where(soundsDifferent)).take(3).toList();
+  }
   if (yes.length < 2 || no.length < 2) throw GenerationException('Pas assez de mots à trier');
   return SortExercise(
     prompt: 'Le dragon ne mange que les mots où l’on entend ${ctx.soundPhrase(skill)}. Donne-lui les bons mots, et mets les autres dans le panier.',
@@ -535,7 +539,7 @@ Exercise soundSort(GenContext ctx, String skill, int difficulty) {
     bins: [Face(text: ctx.graphemeOf(skill), prop: 'dragon'), const Face(text: 'autre son', prop: 'basket')],
     items: ctx.shuffled([
       for (final w in yes) (Face(picture: w.picture, speak: emphasisSpeak(skill, w.text), text: w.text), 0),
-      for (final w in no) (Face(picture: w.picture, speak: dis.isNotEmpty ? emphasisSpeak(dis.first, w.text) : w.text, text: w.text), 1),
+      for (final w in no) (Face(picture: w.picture, speak: useDistractor ? emphasisSpeak(dis.first, w.text) : w.text, text: w.text), 1),
     ]),
     mode: ReadingMode.listening,
     stimulusSpeak: phonemeSpeak(skill),

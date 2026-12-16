@@ -8,7 +8,6 @@ library;
 
 import 'dart:math' as math;
 
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/pedagogy/exercise.dart';
@@ -126,7 +125,7 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
           child: Center(
             child: AnimatedBuilder(
               animation: _anim,
-              builder: (_, __) => Wrap(
+              builder: (_, _) => Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 16,
                 runSpacing: 16,

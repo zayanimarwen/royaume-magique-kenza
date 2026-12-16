@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: "3.50.3"
+
+jobs:
+  test:
+    name: Analyse, tests, contenu, build web
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true # SDK Flutter + pub cache
+
+      - name: Version de Flutter
+        run: flutter --version
+
+      - name: Dépendances
+        run: flutter pub get
+
+      - name: Analyse statique
+        run: flutter analyze
+
+      - name: Tests
+        run: flutter test --reporter expanded
+
+      - name: Vérification du contenu pédagogique
+        run: python3 tools/check_content.py
+
+      - name: Build web (release)
+        run: flutter build web --release --no-wasm-dry-run
+
+      - name: Taille du build web
+        run: du -sh build/web build/web/assets build/web/canvaskit
+
+      # ~190 Mo (dont ~140 Mo d'audio). Rétention courte : sur un dépôt privé,
+      # le quota de stockage des artefacts est limité (500 Mo en offre Free).
+      - name: Artefact web-build
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: build/web
+          retention-days: 3
+          compression-level: 1

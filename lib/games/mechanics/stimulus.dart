@@ -2,7 +2,6 @@
 /// image, suite logique, bouton d'écoute (jamais en lecture autonome).
 library;
 
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/pedagogy/exercise.dart';
@@ -96,7 +95,7 @@ class StimulusArea extends StatelessWidget {
     } else {
       content = ValueListenableBuilder<int>(
         valueListenable: bridge.hintLevel,
-        builder: (_, hint, __) {
+        builder: (_, hint, _) {
           final syl = bridge.syllablesOf(ex.itemId);
           final showSyl = st.text != null && syl != null && syl.length > 1 && (hint > 0 || bridge.coloredSyllables) &&
               syl.join() == st.text!.replaceAll(' ', '');

@@ -38,11 +38,11 @@ class AudioManager {
   AudioSettings _settings;
   AudioSettings get settings => _settings;
 
-  final AudioPlayer _voice = AudioPlayer(playerId: 'voice');
-  final AudioPlayer _music = AudioPlayer(playerId: 'music');
-  final List<AudioPlayer> _sfx = List.generate(3, (i) => AudioPlayer(playerId: 'sfx$i'));
+  late final AudioPlayer _voice = AudioPlayer(playerId: 'voice');
+  late final AudioPlayer _music = AudioPlayer(playerId: 'music');
+  late final List<AudioPlayer> _sfx = List.generate(3, (i) => AudioPlayer(playerId: 'sfx$i'));
   int _sfxNext = 0;
-  final FlutterTts _tts = FlutterTts();
+  late final FlutterTts _tts = FlutterTts();
 
   /// Vrai quand Luna parle (pour l'animation de la bouche).
   final ValueNotifier<bool> speaking = ValueNotifier(false);
@@ -66,7 +66,10 @@ class AudioManager {
   bool _ttsReady = false;
   List<Map<String, String>> systemVoices = [];
 
-  AudioManager(this._settings);
+  AudioManager(this._settings, {this.silent = false});
+
+  /// Mode muet (tests, plateformes sans audio) : aucun appel aux greffons.
+  final bool silent;
 
   Future<void> init() async {
     try {
@@ -143,6 +146,11 @@ class AudioManager {
   double _sfxVol() => _settings.masterOn && _settings.sfxOn ? (_settings.masterVolume * _settings.sfxVolume).clamp(0.0, 1.0) : 0;
 
   Future<void> applySettings(AudioSettings s) async {
+    if (silent) {
+      _settings = s;
+      return;
+    }
+
     final wasVoice = _settings.voiceOn && _settings.masterOn;
     _settings = s;
     if (!s.masterOn || !s.voiceOn) {
@@ -219,6 +227,11 @@ class AudioManager {
   /// Parle une suite de segments, en interrompant toute parole en cours.
   /// [instruction] : mémorisée pour « réécouter ».
   Future<void> say(List<String> segments, {bool instruction = false}) async {
+    if (silent) {
+      if (instruction) lastInstruction = segments;
+      return;
+    }
+
     if (instruction) lastInstruction = segments;
     final gen = ++_generation;
     await _voice.stop();
@@ -292,6 +305,8 @@ class AudioManager {
 
   /// Arrêt immédiat de la parole (changement d'écran, son coupé).
   Future<void> stopVoice() async {
+    if (silent) return;
+
     _generation++;
     _setSpeaking(false);
     try {
@@ -301,6 +316,8 @@ class AudioManager {
   }
 
   Future<void> playMusic(String track) async {
+    if (silent) return;
+
     if (_musicTrack == track && _music.state == PlayerState.playing) return;
     _musicTrack = track;
     await _playMusic(track);
@@ -318,11 +335,15 @@ class AudioManager {
   }
 
   Future<void> stopMusic() async {
+    if (silent) return;
+
     _musicTrack = null;
     await _music.stop();
   }
 
   Future<void> sfx(String name) async {
+    if (silent) return;
+
     if (!_settings.masterOn || !_settings.sfxOn) return;
     final p = _sfx[_sfxNext];
     _sfxNext = (_sfxNext + 1) % _sfx.length;
@@ -335,11 +356,15 @@ class AudioManager {
 
   /// Arrête tout (mise en pause de l'application, porte parents…).
   Future<void> stopAll() async {
+    if (silent) return;
+
     await stopVoice();
     await _music.pause();
   }
 
   Future<void> resume() async {
+    if (silent) return;
+
     if (_musicTrack != null) await _playMusic(_musicTrack!);
   }
 }

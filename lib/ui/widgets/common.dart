@@ -1,7 +1,6 @@
 /// Composants réutilisables (cibles tactiles ≥ 64 px, couleurs du thème).
 library;
 
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/themes.dart';

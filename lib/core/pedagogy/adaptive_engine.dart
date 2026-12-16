@@ -126,10 +126,15 @@ class AdaptiveEngine {
   }
 
   /// Correspondances introduites mais pas encore suffisamment entraînées.
+  /// Les voyelles du démarrage ([startupCount]) sont supposées connues en
+  /// grande section : elles restent entraînées mais ne bloquent pas l'arrivée
+  /// des premières consonnes (sinon aucune syllabe CV n'est lisible au départ).
   List<String> activeAcquisitions() => [
-        for (final id in readingOrder.take(math.max(model.introducedReadingCount, 1)))
-          if (!model.state(id).practiced(rules)) id,
+        for (final (i, id) in readingOrder.take(math.max(model.introducedReadingCount, 1)).indexed)
+          if (i >= startupCount && !model.state(id).practiced(rules)) id,
       ];
+
+  static const int startupCount = 6;
 
   /// Introduit de nouvelles correspondances quand les précédentes sont entraînées.
   /// Retourne les compétences nouvellement introduites.
@@ -139,8 +144,8 @@ class AdaptiveEngine {
     if (model.introducedReadingCount < 1) model.introducedReadingCount = 1;
     // Démarrage : les 6 premières (voyelles) sont introduites d'emblée car
     // l'enfant lit déjà des syllabes simples ; le parent peut affiner.
-    if (model.introducedReadingCount < 6 && model.history.isEmpty) {
-      model.introducedReadingCount = math.min(6, order.length);
+    if (model.introducedReadingCount < startupCount && model.history.isEmpty) {
+      model.introducedReadingCount = math.min(startupCount, order.length);
     }
     var guard = 0;
     while (model.introducedReadingCount < order.length && guard++ < order.length) {

@@ -1,58 +1,92 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
   <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
+    Remplacé par la valeur de `--base-href` lors de `flutter build web`
+    (ex. "/royaume-magique-kenza/" pour GitHub Pages). Doit commencer et
+    finir par "/".
   -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Le Royaume Magique de Kenza : jeux éducatifs pour apprendre à lire, écrire, compter et comprendre avec Luna la licorne. Sans publicité, sans achat, sans suivi : tout reste sur l'appareil.">
+  <meta name="theme-color" content="#B092F0">
+  <meta name="color-scheme" content="light">
 
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
-
-  <!-- iOS meta tags & icons -->
+  <!-- iOS / installation en tant qu'application -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="royaume_kenza">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Royaume de Kenza">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>royaume_kenza</title>
+  <title>Le Royaume Magique de Kenza</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #D6C4FF; }
+    #royaume-splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 45% 35%, #E9DDFF 0%, #D6C4FF 45%, #B092F0 100%);
+      font-family: "Andika", "Comic Sans MS", "Trebuchet MS", sans-serif;
+      color: #5B3A9E; transition: opacity .4s ease;
+    }
+    #royaume-splash.fini { opacity: 0; pointer-events: none; }
+    #royaume-splash img {
+      width: 160px; height: 160px; border-radius: 36px;
+      box-shadow: 0 10px 30px rgba(91, 58, 158, .25);
+      animation: flotte 2.4s ease-in-out infinite;
+    }
+    #royaume-splash p { margin: 28px 0 14px; font-size: 26px; font-weight: 700; letter-spacing: .5px; }
+    .points { display: flex; gap: 12px; }
+    .points span {
+      width: 16px; height: 16px; border-radius: 50%; background: #FFD248;
+      animation: saute 1.2s ease-in-out infinite;
+    }
+    .points span:nth-child(2) { animation-delay: .2s; background: #EC68A8; }
+    .points span:nth-child(3) { animation-delay: .4s; background: #FFFFFF; }
+    @keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @keyframes saute { 0%, 100% { transform: scale(.6); opacity: .6; } 50% { transform: scale(1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      #royaume-splash img, .points span { animation: none; }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="royaume-splash" role="status" aria-live="polite">
+    <img src="icons/Icon-192.png" alt="">
+    <p>Chargement du royaume…</p>
+    <div class="points"><span></span><span></span><span></span></div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <script>
+    // Retire l'écran de chargement dès la première image dessinée par Flutter.
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('royaume-splash');
+      if (!s) return;
+      s.classList.add('fini');
+      setTimeout(function () { s.remove(); }, 450);
+    });
+
+    // Stockage persistant : demande au navigateur de ne pas effacer la
+    // progression (shared_preferences = localStorage). Non bloquant ;
+    // une seule demande, au premier chargement.
+    (function () {
+      try {
+        if (!navigator.storage || !navigator.storage.persist) return;
+        if (localStorage.getItem('royaume.persistAsked') === '1') return;
+        localStorage.setItem('royaume.persistAsked', '1');
+        navigator.storage.persisted().then(function (deja) {
+          return deja ? true : navigator.storage.persist();
+        }).catch(function () {});
+      } catch (e) { /* stockage indisponible (navigation privée) : on ignore */ }
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

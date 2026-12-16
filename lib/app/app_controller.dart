@@ -105,8 +105,8 @@ class AppController extends ChangeNotifier {
   Future<void> init() async {
     final s = store.readDoc('settings');
     if (s != null) {
-      audioSettings = AudioSettings.fromJson((s['audio'] ?? const {}) as Map<String, dynamic>);
-      parent = ParentSettings.fromJson((s['parent'] ?? const {}) as Map<String, dynamic>);
+      audioSettings = AudioSettings.fromJson((s['audio'] ?? const <String, dynamic>{}) as Map<String, dynamic>);
+      parent = ParentSettings.fromJson((s['parent'] ?? const <String, dynamic>{}) as Map<String, dynamic>);
     }
     final p = store.readDoc('profile');
     if (p != null) profile = Profile.fromJson(p);
@@ -127,7 +127,7 @@ class AppController extends ChangeNotifier {
     engine.updateIntroductions();
     dialogue = DialogueEngine(bank.dialogues, childName: profile.childName, companionName: profile.companionName);
 
-    audio = AudioManager(audioSettings);
+    audio = AudioManager(audioSettings, silent: !enableAudio);
     audio.ipaOfSkill = (id) => curriculum.skills[id]?.ipa;
     audio.exampleOfSkill = (id) => curriculum.skills[id]?.examples.firstOrNull;
     audio.customAudioFor = _customAudioForText;
@@ -239,6 +239,7 @@ class AppController extends ChangeNotifier {
   void endSession() {
     if (_session != null) _session!.end = DateTime.now();
     _session = null;
+    _sessionStart = null;
     scheduleSave();
   }
 
@@ -248,9 +249,42 @@ class AppController extends ChangeNotifier {
         for (final a in activities)
           if (!parent.disabledActivities.contains(a.id) &&
               parent.enabledDomains.contains(a.domain.name) &&
-              a.candidates(engine, parentReadAloud: parent.parentReadAloud).isNotEmpty)
+              candidatesFor(a).isNotEmpty)
             a,
       ];
+
+  /// Compétences candidates d'une activité pour lesquelles un exercice peut
+  /// réellement être généré avec les contenus actuels (sondage mis en cache).
+  /// Évite de proposer, par exemple, « trouve le mot qui commence par [gn] »
+  /// alors qu'aucun mot illustré ne commence ainsi.
+  List<String> candidatesFor(ActivityDef a) {
+    final cands = a.candidates(engine, parentReadAloud: parent.parentReadAloud);
+    final stamp = '${engine.knownForDecoding().length}|${bank.hashCode}|${parent.parentReadAloud}';
+    if (_genProbeStamp != stamp) {
+      _genProbe.clear();
+      _genProbeStamp = stamp;
+    }
+    return [
+      for (final c in cands)
+        if (_genProbe.putIfAbsent('${a.id}|$c', () => _probe(a, c))) c,
+    ];
+  }
+
+  final Map<String, bool> _genProbe = {};
+  String? _genProbeStamp;
+
+  bool _probe(ActivityDef a, String skill) {
+    for (var d = 1; d <= 3; d++) {
+      for (var k = 0; k < 3; k++) {
+        try {
+          final ctx = GenContext(bank: bank, engine: engine, rng: math.Random(d * 97 + k), recentItems: {});
+          a.generate(ctx, skill, d, parentReadAloud: parent.parentReadAloud);
+          return true;
+        } catch (_) {}
+      }
+    }
+    return false;
+  }
 
   /// Activité suggérée par Luna : varie les mécaniques, cible les besoins.
   ActivityDef? suggestActivity() {
@@ -265,7 +299,7 @@ class AppController extends ChangeNotifier {
       var score = rng.nextDouble();
       if (lastActs.contains(a.id)) score -= 3;
       if (lastMech.contains(a.mechanic)) score -= 1;
-      final cands = a.candidates(engine, parentReadAloud: parent.parentReadAloud);
+      final cands = candidatesFor(a);
       for (final c in cands) {
         final b = engine.bucketOf(c);
         if (b == Bucket.revision && model.state(c).reviewDue(model.currentSession)) score += 0.8;
@@ -283,7 +317,7 @@ class AppController extends ChangeNotifier {
   /// Prépare une activité : compétence choisie par le moteur + exercices.
   ActivityRun? startActivity(ActivityDef def) {
     ensureSession();
-    final cands = def.candidates(engine, parentReadAloud: parent.parentReadAloud);
+    final cands = candidatesFor(def);
     if (cands.isEmpty) return null;
     final tried = <String>{};
     for (var attempt = 0; attempt < 6; attempt++) {
@@ -293,12 +327,18 @@ class AppController extends ChangeNotifier {
       tried.add(pick.skillId);
       final ctx = GenContext(bank: bank, engine: engine, rng: engine.rngFor('${def.id}$attempt'), recentItems: recentItems);
       final exs = <Exercise>[];
-      for (var i = 0; i < def.rounds * 2 && exs.length < def.rounds; i++) {
-        try {
-          exs.add(def.generate(ctx, pick.skillId, pick.difficulty, parentReadAloud: parent.parentReadAloud));
-        } catch (e) {
-          debugPrint('Génération ${def.id}/${pick.skillId}: $e');
+      // Difficulté choisie par le moteur d'abord, puis les voisines si les
+      // contenus ne suffisent pas à ce niveau.
+      final diffs = [pick.difficulty, for (final d in [2, 1, 3]) if (d != pick.difficulty) d];
+      for (final d in diffs) {
+        for (var i = 0; i < def.rounds * 2 && exs.length < def.rounds; i++) {
+          try {
+            exs.add(def.generate(ctx, pick.skillId, d, parentReadAloud: parent.parentReadAloud));
+          } catch (e) {
+            debugPrint('Génération ${def.id}/${pick.skillId}/d$d: $e');
+          }
         }
+        if (exs.length >= def.rounds) break;
       }
       if (exs.isNotEmpty) {
         if (recentItems.length > 300) recentItems.clear();
@@ -532,11 +572,18 @@ class AppController extends ChangeNotifier {
     reports.add({
       'at': DateTime.now().toIso8601String(),
       'activity': activityId,
-      if (itemId != null) 'item': itemId,
+      'item': ?itemId,
       'prompt': prompt,
-      if (note != null) 'note': note,
+      'note': ?note,
     });
     if (itemId != null) setContentStatus([itemId], ContentStatus.aCorriger, comment: note ?? 'Signalé depuis le jeu');
+    scheduleSave();
+    notifyListeners();
+  }
+
+  /// Marque un signalement comme traité (le retire de la liste).
+  void resolveReport(Map<String, dynamic> report) {
+    reports.remove(report);
     scheduleSave();
     notifyListeners();
   }
@@ -586,8 +633,8 @@ class AppController extends ChangeNotifier {
     reports = [];
     final s = store.readDoc('settings');
     if (s != null) {
-      audioSettings = AudioSettings.fromJson((s['audio'] ?? const {}) as Map<String, dynamic>);
-      parent = ParentSettings.fromJson((s['parent'] ?? const {}) as Map<String, dynamic>);
+      audioSettings = AudioSettings.fromJson((s['audio'] ?? const <String, dynamic>{}) as Map<String, dynamic>);
+      parent = ParentSettings.fromJson((s['parent'] ?? const <String, dynamic>{}) as Map<String, dynamic>);
     }
     final p = store.readDoc('profile');
     if (p != null) profile = Profile.fromJson(p);

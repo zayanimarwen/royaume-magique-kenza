@@ -1,0 +1,140 @@
+name: Android
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # nécessaire pour créer la Release sur les tags v*
+
+env:
+  FLUTTER_VERSION: "3.50.3"
+
+jobs:
+  build:
+    name: APK + AAB
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true # SDK Flutter + pub cache
+
+      - name: Dépendances
+        run: flutter pub get
+
+      # Signature release : seulement si les 4 secrets existent. Sinon
+      # android/app/build.gradle.kts se replie sur la clé de debug
+      # (APK installable en sideload, refusé par le Play Store).
+      - name: Keystore (optionnel)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] \
+             && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            KS="$RUNNER_TEMP/release.jks"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KS"
+            {
+              echo "KEYSTORE_PATH=$KS"
+              echo "KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD"
+              echo "KEY_ALIAS=$ANDROID_KEY_ALIAS"
+              echo "KEY_PASSWORD=$ANDROID_KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "Signature : clé release (secrets)."
+          else
+            echo "::warning::Secrets de signature absents : APK signé avec la clé de debug (sideload uniquement, pas de Play Store)."
+          fi
+
+      - name: Nom des fichiers
+        id: files
+        run: |
+          V=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*//')
+          echo "name=royaume-kenza-${V%%+*}" >> "$GITHUB_OUTPUT"
+          mkdir -p dist
+
+      # Sur main : seulement l'APK universel (l'audio domine la taille, les
+      # APK par architecture ne sont guère plus petits) pour ménager le quota
+      # de stockage. Sur un tag v* : jeu complet + Release.
+      - name: APK par architecture (split-per-abi)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          flutter build apk --release --split-per-abi
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "dist/${{ steps.files.outputs.name }}-$abi.apk"
+          done
+
+      - name: APK universel
+        run: flutter build apk --release
+
+      - name: App Bundle (AAB)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: flutter build appbundle --release
+
+      - name: Copier APK universel et AAB
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/${{ steps.files.outputs.name }}-universel.apk"
+          if [ -f build/app/outputs/bundle/release/app-release.aab ]; then
+            cp build/app/outputs/bundle/release/app-release.aab "dist/${{ steps.files.outputs.name }}.aab"
+          fi
+          ls -lh dist
+
+      # Chaque APK pèse ~150-200 Mo (audio embarqué). Limites GitHub : pas de
+      # limite de taille par artefact, mais quota de stockage sur dépôt privé
+      # (500 Mo en offre Free) -> rétention courte, fichiers déjà compressés.
+      - name: Artefact APK universel
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-universel
+          path: dist/*-universel.apk
+          retention-days: 7
+          compression-level: 0
+
+      - name: Artefact APK par architecture
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-split
+          path: |
+            dist/*-arm64-v8a.apk
+            dist/*-armeabi-v7a.apk
+            dist/*-x86_64.apk
+          retention-days: 7
+          compression-level: 0
+
+      - name: Artefact AAB
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: aab
+          path: dist/*.aab
+          retention-days: 7
+          compression-level: 0
+
+      # Limite d'un fichier de Release : 2 Go -> largement suffisant.
+      - name: Release GitHub (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Royaume de Kenza ${{ github.ref_name }}
+          generate_release_notes: true
+          files: dist/*

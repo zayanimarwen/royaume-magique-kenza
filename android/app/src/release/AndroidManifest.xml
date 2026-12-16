@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Garantie « zéro réseau » de la version release.
+         Aucun plugin utilisé ne déclare INTERNET (vérifié : audioplayers_android,
+         flutter_tts, speech_to_text, android_file_picker, share_plus,
+         shared_preferences_android, path_provider_android). Ce nœud retire
+         néanmoins la permission si une future dépendance l'ajoutait.
+         - audioplayers lit uniquement des assets locaux ;
+         - flutter_tts utilise le moteur TTS du système (processus séparé) ;
+         - speech_to_text utilise le service de reconnaissance du système
+           (processus séparé, qui a ses propres permissions).
+         Les variantes debug/profile gardent INTERNET (requis par l'outil
+         Flutter pour le hot reload et le débogage). -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+</manifest>

@@ -6,7 +6,6 @@ library;
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -150,7 +149,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     busy = true;
     setState(() => mood = LunaMood.encouraging);
     final line = app.lunaLine('show_correction');
-    final segs = <String>[if (line != null) line];
+    final segs = <String>[?line];
     if (ex.mode != ReadingMode.autonomous && ex.correction != null) segs.add(ex.correction!);
     if (ex.mode == ReadingMode.autonomous) segs.add('Regarde bien les lettres, on le relira ensemble plus tard.');
     unawaited(app.audio.say(segs));
@@ -185,7 +184,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
       _next(delay: 300);
       return;
     }
-    final total = errors + _mistakes;
+    final total = errors > _mistakes ? errors : _mistakes;
     app.recordAnswer(
         run: run!, ex: ex, correct: true, attemptNumber: total == 0 ? 1 : 2, hints: hints, assisted: assisted || hints > 0);
     sfx('great_success');
@@ -214,7 +213,11 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     await _present();
   }
 
+  /// Vrai une fois l'introduction terminée (une histoire ne démarre qu'après).
+  bool _introDone = false;
+
   Future<void> _present() async {
+    _introDone = true;
     attemptNo = 1;
     hints = 0;
     _mistakes = 0;
@@ -298,7 +301,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     sfx('magic_wand');
     final ex = current;
     final line = app.lunaLine('hint_given');
-    final segs = <String>[if (line != null) line];
+    final segs = <String>[?line];
     if (ex.mode == ReadingMode.autonomous) {
       segs.add('Lis une syllabe à la fois, en suivant les couleurs.');
     } else if (ex.hint != null) {
@@ -427,7 +430,9 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
                           key: ValueKey('ex$_exerciseKey'),
                           child: Padding(
                             padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
-                            child: buildMechanic(this),
+                            child: (current is StoryExercise && !_introDone)
+                                ? const SizedBox.expand()
+                                : buildMechanic(this),
                           ),
                         ),
                 ),
@@ -438,7 +443,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
                 child: IgnorePointer(
                   child: ValueListenableBuilder<bool>(
                     valueListenable: app.audio.speaking,
-                    builder: (_, talking, __) => LunaWidget(
+                    builder: (_, talking, _) => LunaWidget(
                       mood: talking ? LunaMood.talking : mood,
                       talking: talking,
                       look: app.profile.lunaLook,

@@ -1,0 +1,54 @@
+# Déploiement manuel (optionnel) de la version web sur GitHub Pages.
+# Attention : Pages sur un dépôt PRIVÉ nécessite une offre payante
+# (Pro / Team / Enterprise). Le site publié est PUBLIC.
+# Activer d'abord : Settings > Pages > Source = « GitHub Actions ».
+name: Pages (manuel)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.50.3"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true # SDK Flutter + pub cache
+
+      - run: flutter pub get
+
+      - name: Build web
+        run: flutter build web --release --no-wasm-dry-run --base-href "/royaume-magique-kenza/"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

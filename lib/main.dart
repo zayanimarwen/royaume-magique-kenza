@@ -1,7 +1,7 @@
 /// Le Royaume Magique de Kenza — point d'entrée.
 library;
 
-import 'package:flutter/widgets.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;
 import 'package:material_ui/material_ui.dart';
@@ -73,6 +73,7 @@ class _KingdomAppState extends State<KingdomApp> with WidgetsBindingObserver {
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
+        // ignore: deprecated_member_use
         GlobalCupertinoLocalizations.delegate,
       ],
       builder: (context, child) => MediaQuery(

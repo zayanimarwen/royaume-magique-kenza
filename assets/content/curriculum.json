@@ -1,0 +1,2327 @@
+{
+ "version": 1,
+ "units": [
+  {
+   "token": "a",
+   "letters": "a",
+   "skill": "gpc.a",
+   "type": "vowel"
+  },
+  {
+   "token": "à",
+   "letters": "à",
+   "skill": "gpc.a",
+   "type": "vowel"
+  },
+  {
+   "token": "â",
+   "letters": "â",
+   "skill": "gpc.a",
+   "type": "vowel"
+  },
+  {
+   "token": "i",
+   "letters": "i",
+   "skill": "gpc.i",
+   "type": "vowel"
+  },
+  {
+   "token": "î",
+   "letters": "î",
+   "skill": "gpc.i",
+   "type": "vowel"
+  },
+  {
+   "token": "ï",
+   "letters": "ï",
+   "skill": "gpc.i",
+   "type": "vowel"
+  },
+  {
+   "token": "o",
+   "letters": "o",
+   "skill": "gpc.o",
+   "type": "vowel"
+  },
+  {
+   "token": "ô",
+   "letters": "ô",
+   "skill": "gpc.o",
+   "type": "vowel"
+  },
+  {
+   "token": "u",
+   "letters": "u",
+   "skill": "gpc.u",
+   "type": "vowel"
+  },
+  {
+   "token": "û",
+   "letters": "û",
+   "skill": "gpc.u",
+   "type": "vowel"
+  },
+  {
+   "token": "é",
+   "letters": "é",
+   "skill": "gpc.e_acute",
+   "type": "vowel"
+  },
+  {
+   "token": "ou",
+   "letters": "ou",
+   "skill": "gpc.ou",
+   "type": "vowel"
+  },
+  {
+   "token": "où",
+   "letters": "où",
+   "skill": "gpc.ou",
+   "type": "vowel"
+  },
+  {
+   "token": "oû",
+   "letters": "oû",
+   "skill": "gpc.ou",
+   "type": "vowel"
+  },
+  {
+   "token": "l",
+   "letters": "l",
+   "skill": "gpc.l",
+   "type": "consonant"
+  },
+  {
+   "token": "ll",
+   "letters": "ll",
+   "skill": "gpc.l",
+   "type": "consonant"
+  },
+  {
+   "token": "r",
+   "letters": "r",
+   "skill": "gpc.r",
+   "type": "consonant"
+  },
+  {
+   "token": "rr",
+   "letters": "rr",
+   "skill": "gpc.r",
+   "type": "consonant"
+  },
+  {
+   "token": "f",
+   "letters": "f",
+   "skill": "gpc.f",
+   "type": "consonant"
+  },
+  {
+   "token": "ff",
+   "letters": "ff",
+   "skill": "gpc.f",
+   "type": "consonant"
+  },
+  {
+   "token": "s",
+   "letters": "s",
+   "skill": "gpc.s",
+   "type": "consonant"
+  },
+  {
+   "token": "ss",
+   "letters": "ss",
+   "skill": "gpc.s",
+   "type": "consonant"
+  },
+  {
+   "token": "ch",
+   "letters": "ch",
+   "skill": "gpc.ch",
+   "type": "consonant"
+  },
+  {
+   "token": "v",
+   "letters": "v",
+   "skill": "gpc.v",
+   "type": "consonant"
+  },
+  {
+   "token": "j",
+   "letters": "j",
+   "skill": "gpc.j",
+   "type": "consonant"
+  },
+  {
+   "token": "e",
+   "letters": "e",
+   "skill": "gpc.e_schwa",
+   "type": "vowel"
+  },
+  {
+   "token": "m",
+   "letters": "m",
+   "skill": "gpc.m",
+   "type": "consonant"
+  },
+  {
+   "token": "mm",
+   "letters": "mm",
+   "skill": "gpc.m",
+   "type": "consonant"
+  },
+  {
+   "token": "n",
+   "letters": "n",
+   "skill": "gpc.n",
+   "type": "consonant"
+  },
+  {
+   "token": "nn",
+   "letters": "nn",
+   "skill": "gpc.n",
+   "type": "consonant"
+  },
+  {
+   "token": "p",
+   "letters": "p",
+   "skill": "gpc.p",
+   "type": "consonant"
+  },
+  {
+   "token": "pp",
+   "letters": "pp",
+   "skill": "gpc.p",
+   "type": "consonant"
+  },
+  {
+   "token": "t",
+   "letters": "t",
+   "skill": "gpc.t",
+   "type": "consonant"
+  },
+  {
+   "token": "tt",
+   "letters": "tt",
+   "skill": "gpc.t",
+   "type": "consonant"
+  },
+  {
+   "token": "b",
+   "letters": "b",
+   "skill": "gpc.b",
+   "type": "consonant"
+  },
+  {
+   "token": "d",
+   "letters": "d",
+   "skill": "gpc.d",
+   "type": "consonant"
+  },
+  {
+   "token": "dd",
+   "letters": "dd",
+   "skill": "gpc.d",
+   "type": "consonant"
+  },
+  {
+   "token": "on",
+   "letters": "on",
+   "skill": "gpc.on",
+   "type": "vowel"
+  },
+  {
+   "token": "om",
+   "letters": "om",
+   "skill": "gpc.on",
+   "type": "vowel"
+  },
+  {
+   "token": "an",
+   "letters": "an",
+   "skill": "gpc.an",
+   "type": "vowel"
+  },
+  {
+   "token": "am",
+   "letters": "am",
+   "skill": "gpc.an",
+   "type": "vowel"
+  },
+  {
+   "token": "e#",
+   "letters": "e",
+   "skill": "rule.e_muet",
+   "type": "silent"
+  },
+  {
+   "token": "es#",
+   "letters": "es",
+   "skill": "rule.e_muet",
+   "type": "silent"
+  },
+  {
+   "token": "t#",
+   "letters": "t",
+   "skill": "rule.lettre_muette",
+   "type": "silent"
+  },
+  {
+   "token": "s#",
+   "letters": "s",
+   "skill": "rule.lettre_muette",
+   "type": "silent"
+  },
+  {
+   "token": "d#",
+   "letters": "d",
+   "skill": "rule.lettre_muette",
+   "type": "silent"
+  },
+  {
+   "token": "x#",
+   "letters": "x",
+   "skill": "rule.lettre_muette",
+   "type": "silent"
+  },
+  {
+   "token": "p#",
+   "letters": "p",
+   "skill": "rule.lettre_muette",
+   "type": "silent"
+  },
+  {
+   "token": "z#",
+   "letters": "z",
+   "skill": "rule.lettre_muette",
+   "type": "silent"
+  },
+  {
+   "token": "c#",
+   "letters": "c",
+   "skill": "rule.lettre_muette",
+   "type": "silent"
+  },
+  {
+   "token": "g#",
+   "letters": "g",
+   "skill": "rule.lettre_muette",
+   "type": "silent"
+  },
+  {
+   "token": "ts#",
+   "letters": "ts",
+   "skill": "rule.lettre_muette",
+   "type": "silent"
+  },
+  {
+   "token": "ds#",
+   "letters": "ds",
+   "skill": "rule.lettre_muette",
+   "type": "silent"
+  },
+  {
+   "token": "eu",
+   "letters": "eu",
+   "skill": "gpc.eu",
+   "type": "vowel"
+  },
+  {
+   "token": "œu",
+   "letters": "œu",
+   "skill": "gpc.eu",
+   "type": "vowel"
+  },
+  {
+   "token": "è",
+   "letters": "è",
+   "skill": "gpc.e_grave",
+   "type": "vowel"
+  },
+  {
+   "token": "ê",
+   "letters": "ê",
+   "skill": "gpc.e_grave",
+   "type": "vowel"
+  },
+  {
+   "token": "e=è",
+   "letters": "e",
+   "skill": "gpc.e_grave",
+   "type": "vowel"
+  },
+  {
+   "token": "et#",
+   "letters": "et",
+   "skill": "gpc.e_grave",
+   "type": "vowel"
+  },
+  {
+   "token": "in",
+   "letters": "in",
+   "skill": "gpc.in",
+   "type": "vowel"
+  },
+  {
+   "token": "im",
+   "letters": "im",
+   "skill": "gpc.in",
+   "type": "vowel"
+  },
+  {
+   "token": "yn",
+   "letters": "yn",
+   "skill": "gpc.in",
+   "type": "vowel"
+  },
+  {
+   "token": "oi",
+   "letters": "oi",
+   "skill": "gpc.oi",
+   "type": "vowel"
+  },
+  {
+   "token": "oî",
+   "letters": "oî",
+   "skill": "gpc.oi",
+   "type": "vowel"
+  },
+  {
+   "token": "c",
+   "letters": "c",
+   "skill": "gpc.c",
+   "type": "consonant"
+  },
+  {
+   "token": "cc",
+   "letters": "cc",
+   "skill": "gpc.c",
+   "type": "consonant"
+  },
+  {
+   "token": "k",
+   "letters": "k",
+   "skill": "gpc.c",
+   "type": "consonant"
+  },
+  {
+   "token": "ck",
+   "letters": "ck",
+   "skill": "gpc.c",
+   "type": "consonant"
+  },
+  {
+   "token": "g",
+   "letters": "g",
+   "skill": "gpc.g",
+   "type": "consonant"
+  },
+  {
+   "token": "gg",
+   "letters": "gg",
+   "skill": "gpc.g",
+   "type": "consonant"
+  },
+  {
+   "token": "au",
+   "letters": "au",
+   "skill": "gpc.au",
+   "type": "vowel"
+  },
+  {
+   "token": "eau",
+   "letters": "eau",
+   "skill": "gpc.eau",
+   "type": "vowel"
+  },
+  {
+   "token": "ai",
+   "letters": "ai",
+   "skill": "gpc.ai",
+   "type": "vowel"
+  },
+  {
+   "token": "aî",
+   "letters": "aî",
+   "skill": "gpc.ai",
+   "type": "vowel"
+  },
+  {
+   "token": "ei",
+   "letters": "ei",
+   "skill": "gpc.ei",
+   "type": "vowel"
+  },
+  {
+   "token": "z",
+   "letters": "z",
+   "skill": "gpc.z",
+   "type": "consonant"
+  },
+  {
+   "token": "s=z",
+   "letters": "s",
+   "skill": "rule.s_z",
+   "type": "consonant"
+  },
+  {
+   "token": "qu",
+   "letters": "qu",
+   "skill": "gpc.qu",
+   "type": "consonant"
+  },
+  {
+   "token": "q",
+   "letters": "q",
+   "skill": "gpc.qu",
+   "type": "consonant"
+  },
+  {
+   "token": "en",
+   "letters": "en",
+   "skill": "gpc.en",
+   "type": "vowel"
+  },
+  {
+   "token": "em",
+   "letters": "em",
+   "skill": "gpc.en",
+   "type": "vowel"
+  },
+  {
+   "token": "un",
+   "letters": "un",
+   "skill": "gpc.un",
+   "type": "vowel"
+  },
+  {
+   "token": "um",
+   "letters": "um",
+   "skill": "gpc.un",
+   "type": "vowel"
+  },
+  {
+   "token": "gn",
+   "letters": "gn",
+   "skill": "gpc.gn",
+   "type": "consonant"
+  },
+  {
+   "token": "er",
+   "letters": "er",
+   "skill": "gpc.er",
+   "type": "vowel"
+  },
+  {
+   "token": "ez",
+   "letters": "ez",
+   "skill": "gpc.er",
+   "type": "vowel"
+  },
+  {
+   "token": "ed#",
+   "letters": "ed",
+   "skill": "gpc.er",
+   "type": "vowel"
+  },
+  {
+   "token": "c=s",
+   "letters": "c",
+   "skill": "rule.c_doux",
+   "type": "consonant"
+  },
+  {
+   "token": "ç",
+   "letters": "ç",
+   "skill": "rule.c_doux",
+   "type": "consonant"
+  },
+  {
+   "token": "g=j",
+   "letters": "g",
+   "skill": "rule.g_doux",
+   "type": "consonant"
+  },
+  {
+   "token": "ge=j",
+   "letters": "ge",
+   "skill": "rule.g_doux",
+   "type": "consonant"
+  },
+  {
+   "token": "gu",
+   "letters": "gu",
+   "skill": "gpc.gu",
+   "type": "consonant"
+  },
+  {
+   "token": "x",
+   "letters": "x",
+   "skill": "gpc.x",
+   "type": "consonant"
+  },
+  {
+   "token": "ph",
+   "letters": "ph",
+   "skill": "gpc.ph",
+   "type": "consonant"
+  },
+  {
+   "token": "ain",
+   "letters": "ain",
+   "skill": "gpc.ain",
+   "type": "vowel"
+  },
+  {
+   "token": "ein",
+   "letters": "ein",
+   "skill": "gpc.ain",
+   "type": "vowel"
+  },
+  {
+   "token": "aim",
+   "letters": "aim",
+   "skill": "gpc.ain",
+   "type": "vowel"
+  },
+  {
+   "token": "ill",
+   "letters": "ill",
+   "skill": "gpc.ill",
+   "type": "consonant"
+  },
+  {
+   "token": "il",
+   "letters": "il",
+   "skill": "gpc.ill",
+   "type": "consonant"
+  },
+  {
+   "token": "y=j",
+   "letters": "y",
+   "skill": "gpc.ill",
+   "type": "consonant"
+  },
+  {
+   "token": "y",
+   "letters": "y",
+   "skill": "gpc.y",
+   "type": "vowel"
+  },
+  {
+   "token": "h",
+   "letters": "h",
+   "skill": "gpc.h",
+   "type": "silent"
+  },
+  {
+   "token": "oin",
+   "letters": "oin",
+   "skill": "gpc.oin",
+   "type": "vowel"
+  },
+  {
+   "token": "en=in",
+   "letters": "en",
+   "skill": "gpc.ien",
+   "type": "vowel"
+  },
+  {
+   "token": "w",
+   "letters": "w",
+   "skill": "gpc.w",
+   "type": "consonant"
+  },
+  {
+   "token": "ent#",
+   "letters": "ent",
+   "skill": "rule.ent_verbal",
+   "type": "silent"
+  }
+ ],
+ "skills": [
+  {
+   "id": "gpc.a",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "a",
+   "ipa": "a",
+   "level": "GS",
+   "order": 1,
+   "confusables": [
+    "gpc.o"
+   ],
+   "examples": [
+    "ami",
+    "papa"
+   ],
+   "prerequisites": []
+  },
+  {
+   "id": "gpc.i",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "i",
+   "ipa": "i",
+   "level": "GS",
+   "order": 2,
+   "confusables": [
+    "gpc.u",
+    "gpc.e_acute"
+   ],
+   "examples": [
+    "lit",
+    "riz"
+   ],
+   "prerequisites": []
+  },
+  {
+   "id": "gpc.o",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "o",
+   "ipa": "o",
+   "level": "GS",
+   "order": 3,
+   "confusables": [
+    "gpc.ou",
+    "gpc.a",
+    "gpc.on"
+   ],
+   "examples": [
+    "moto",
+    "vélo"
+   ],
+   "prerequisites": []
+  },
+  {
+   "id": "gpc.u",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "u",
+   "ipa": "y",
+   "level": "GS",
+   "order": 4,
+   "confusables": [
+    "gpc.ou",
+    "gpc.i"
+   ],
+   "examples": [
+    "lune",
+    "tutu"
+   ],
+   "prerequisites": []
+  },
+  {
+   "id": "gpc.e_acute",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "é",
+   "ipa": "e",
+   "level": "GS",
+   "order": 5,
+   "confusables": [
+    "gpc.e_grave",
+    "gpc.i"
+   ],
+   "examples": [
+    "vélo",
+    "été"
+   ],
+   "prerequisites": []
+  },
+  {
+   "id": "gpc.ou",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "ou",
+   "ipa": "u",
+   "level": "GS",
+   "order": 6,
+   "confusables": [
+    "gpc.o",
+    "gpc.u"
+   ],
+   "examples": [
+    "loup",
+    "poule"
+   ],
+   "prerequisites": []
+  },
+  {
+   "id": "gpc.l",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "l",
+   "ipa": "l",
+   "level": "GS",
+   "order": 7,
+   "confusables": [
+    "gpc.r"
+   ],
+   "examples": [
+    "lit",
+    "lune"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.r",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "r",
+   "ipa": "ʁ",
+   "level": "GS",
+   "order": 8,
+   "confusables": [
+    "gpc.l"
+   ],
+   "examples": [
+    "rat",
+    "riz"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.f",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "f",
+   "ipa": "f",
+   "level": "GS",
+   "order": 9,
+   "confusables": [
+    "gpc.v"
+   ],
+   "examples": [
+    "fée",
+    "feu"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.s",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "s",
+   "ipa": "s",
+   "level": "GS",
+   "order": 10,
+   "confusables": [
+    "gpc.ch",
+    "gpc.z"
+   ],
+   "examples": [
+    "sac",
+    "salade"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.ch",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "ch",
+   "ipa": "ʃ",
+   "level": "GS",
+   "order": 11,
+   "confusables": [
+    "gpc.s",
+    "gpc.j"
+   ],
+   "examples": [
+    "chat",
+    "cheval"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.v",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "v",
+   "ipa": "v",
+   "level": "GS",
+   "order": 12,
+   "confusables": [
+    "gpc.f"
+   ],
+   "examples": [
+    "vélo",
+    "vache"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.j",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "j",
+   "ipa": "ʒ",
+   "level": "GS",
+   "order": 13,
+   "confusables": [
+    "gpc.ch",
+    "gpc.z"
+   ],
+   "examples": [
+    "joue",
+    "judo"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.e_schwa",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "e (comme dans le)",
+   "ipa": "ə",
+   "level": "GS",
+   "order": 14,
+   "confusables": [
+    "gpc.e_acute",
+    "gpc.eu"
+   ],
+   "examples": [
+    "le",
+    "cheval"
+   ],
+   "prerequisites": [
+    "gpc.l"
+   ]
+  },
+  {
+   "id": "gpc.m",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "m",
+   "ipa": "m",
+   "level": "GS",
+   "order": 15,
+   "confusables": [
+    "gpc.n"
+   ],
+   "examples": [
+    "maman",
+    "moto"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.n",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "n",
+   "ipa": "n",
+   "level": "GS",
+   "order": 16,
+   "confusables": [
+    "gpc.m",
+    "gpc.gn"
+   ],
+   "examples": [
+    "nid",
+    "lune"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.p",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "p",
+   "ipa": "p",
+   "level": "CP",
+   "order": 17,
+   "confusables": [
+    "gpc.b",
+    "gpc.t"
+   ],
+   "examples": [
+    "papa",
+    "pomme"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.t",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "t",
+   "ipa": "t",
+   "level": "CP",
+   "order": 18,
+   "confusables": [
+    "gpc.d",
+    "gpc.p"
+   ],
+   "examples": [
+    "tomate",
+    "tortue"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.b",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "b",
+   "ipa": "b",
+   "level": "CP",
+   "order": 19,
+   "confusables": [
+    "gpc.d",
+    "gpc.p"
+   ],
+   "examples": [
+    "bébé",
+    "bulle"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.d",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "d",
+   "ipa": "d",
+   "level": "CP",
+   "order": 20,
+   "confusables": [
+    "gpc.b",
+    "gpc.t"
+   ],
+   "examples": [
+    "dé",
+    "domino"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.on",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "on",
+   "ipa": "ɔ̃",
+   "level": "CP",
+   "order": 21,
+   "confusables": [
+    "gpc.an",
+    "gpc.o",
+    "gpc.ou"
+   ],
+   "examples": [
+    "ballon",
+    "mouton"
+   ],
+   "prerequisites": [
+    "gpc.o",
+    "gpc.n"
+   ]
+  },
+  {
+   "id": "gpc.an",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "an",
+   "ipa": "ɑ̃",
+   "level": "CP",
+   "order": 22,
+   "confusables": [
+    "gpc.on",
+    "gpc.in"
+   ],
+   "examples": [
+    "maman",
+    "banane"
+   ],
+   "prerequisites": [
+    "gpc.a",
+    "gpc.n"
+   ]
+  },
+  {
+   "id": "rule.e_muet",
+   "kind": "rule",
+   "domain": "lecture",
+   "label": "e muet en fin de mot",
+   "ipa": "",
+   "level": "CP",
+   "order": 23,
+   "confusables": [],
+   "examples": [
+    "lune",
+    "salade"
+   ],
+   "prerequisites": [
+    "gpc.e_schwa"
+   ]
+  },
+  {
+   "id": "rule.lettre_muette",
+   "kind": "rule",
+   "domain": "lecture",
+   "label": "lettre muette finale",
+   "ipa": "",
+   "level": "CP",
+   "order": 24,
+   "confusables": [],
+   "examples": [
+    "chat",
+    "riz"
+   ],
+   "prerequisites": [
+    "gpc.t"
+   ]
+  },
+  {
+   "id": "gpc.eu",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "eu",
+   "ipa": "ø",
+   "level": "CP",
+   "order": 25,
+   "confusables": [
+    "gpc.e_schwa",
+    "gpc.ou",
+    "gpc.u"
+   ],
+   "examples": [
+    "feu",
+    "fleur"
+   ],
+   "prerequisites": [
+    "gpc.e_schwa"
+   ]
+  },
+  {
+   "id": "gpc.e_grave",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "è / ê",
+   "ipa": "ɛ",
+   "level": "CP",
+   "order": 26,
+   "confusables": [
+    "gpc.e_acute"
+   ],
+   "examples": [
+    "père",
+    "fête"
+   ],
+   "prerequisites": [
+    "gpc.e_acute"
+   ]
+  },
+  {
+   "id": "gpc.in",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "in",
+   "ipa": "ɛ̃",
+   "level": "CP",
+   "order": 27,
+   "confusables": [
+    "gpc.an",
+    "gpc.on",
+    "gpc.un"
+   ],
+   "examples": [
+    "lapin",
+    "sapin"
+   ],
+   "prerequisites": [
+    "gpc.i",
+    "gpc.n"
+   ]
+  },
+  {
+   "id": "gpc.oi",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "oi",
+   "ipa": "wa",
+   "level": "CP",
+   "order": 28,
+   "confusables": [
+    "gpc.ou",
+    "gpc.o"
+   ],
+   "examples": [
+    "roi",
+    "étoile"
+   ],
+   "prerequisites": [
+    "gpc.o",
+    "gpc.i"
+   ]
+  },
+  {
+   "id": "gpc.c",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "c (comme dans car)",
+   "ipa": "k",
+   "level": "CP",
+   "order": 29,
+   "confusables": [
+    "gpc.g",
+    "gpc.qu"
+   ],
+   "examples": [
+    "canard",
+    "cube"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.g",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "g (comme dans gare)",
+   "ipa": "g",
+   "level": "CP",
+   "order": 30,
+   "confusables": [
+    "gpc.c",
+    "rule.g_doux"
+   ],
+   "examples": [
+    "gare",
+    "légume"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.au",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "au",
+   "ipa": "o",
+   "level": "CP",
+   "order": 31,
+   "confusables": [
+    "gpc.o",
+    "gpc.eau",
+    "gpc.ou"
+   ],
+   "examples": [
+    "jaune",
+    "auto"
+   ],
+   "prerequisites": [
+    "gpc.o"
+   ]
+  },
+  {
+   "id": "gpc.eau",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "eau",
+   "ipa": "o",
+   "level": "CP",
+   "order": 32,
+   "confusables": [
+    "gpc.o",
+    "gpc.au"
+   ],
+   "examples": [
+    "bateau",
+    "château"
+   ],
+   "prerequisites": [
+    "gpc.au"
+   ]
+  },
+  {
+   "id": "gpc.ai",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "ai",
+   "ipa": "ɛ",
+   "level": "CP",
+   "order": 33,
+   "confusables": [
+    "gpc.e_grave",
+    "gpc.ei"
+   ],
+   "examples": [
+    "lait",
+    "maison"
+   ],
+   "prerequisites": [
+    "gpc.e_grave"
+   ]
+  },
+  {
+   "id": "gpc.ei",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "ei",
+   "ipa": "ɛ",
+   "level": "CP",
+   "order": 34,
+   "confusables": [
+    "gpc.ai",
+    "gpc.e_grave"
+   ],
+   "examples": [
+    "neige",
+    "baleine"
+   ],
+   "prerequisites": [
+    "gpc.ai"
+   ]
+  },
+  {
+   "id": "gpc.z",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "z",
+   "ipa": "z",
+   "level": "CP",
+   "order": 35,
+   "confusables": [
+    "gpc.s",
+    "gpc.j"
+   ],
+   "examples": [
+    "zéro",
+    "zoo"
+   ],
+   "prerequisites": [
+    "gpc.s"
+   ]
+  },
+  {
+   "id": "rule.s_z",
+   "kind": "rule",
+   "domain": "lecture",
+   "label": "s entre deux voyelles fait z",
+   "ipa": "z",
+   "level": "CP",
+   "order": 36,
+   "confusables": [
+    "gpc.s",
+    "gpc.z"
+   ],
+   "examples": [
+    "rose",
+    "maison"
+   ],
+   "prerequisites": [
+    "gpc.z"
+   ]
+  },
+  {
+   "id": "gpc.qu",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "qu",
+   "ipa": "k",
+   "level": "CP",
+   "order": 37,
+   "confusables": [
+    "gpc.c",
+    "gpc.g"
+   ],
+   "examples": [
+    "quatre",
+    "coquille"
+   ],
+   "prerequisites": [
+    "gpc.c"
+   ]
+  },
+  {
+   "id": "gpc.en",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "en / em (comme an)",
+   "ipa": "ɑ̃",
+   "level": "CP",
+   "order": 38,
+   "confusables": [
+    "gpc.an",
+    "gpc.in"
+   ],
+   "examples": [
+    "enfant",
+    "dent"
+   ],
+   "prerequisites": [
+    "gpc.an"
+   ]
+  },
+  {
+   "id": "gpc.un",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "un",
+   "ipa": "œ̃",
+   "level": "CP",
+   "order": 39,
+   "confusables": [
+    "gpc.in"
+   ],
+   "examples": [
+    "lundi",
+    "brun"
+   ],
+   "prerequisites": [
+    "gpc.in"
+   ]
+  },
+  {
+   "id": "gpc.gn",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "gn",
+   "ipa": "ɲ",
+   "level": "CP",
+   "order": 40,
+   "confusables": [
+    "gpc.n"
+   ],
+   "examples": [
+    "montagne",
+    "ligne"
+   ],
+   "prerequisites": [
+    "gpc.g",
+    "gpc.n"
+   ]
+  },
+  {
+   "id": "gpc.er",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "er / ez en fin de mot",
+   "ipa": "e",
+   "level": "CP",
+   "order": 41,
+   "confusables": [
+    "gpc.e_acute"
+   ],
+   "examples": [
+    "panier",
+    "nez"
+   ],
+   "prerequisites": [
+    "gpc.e_acute"
+   ]
+  },
+  {
+   "id": "rule.c_doux",
+   "kind": "rule",
+   "domain": "lecture",
+   "label": "c devant e, i, y et ç font s",
+   "ipa": "s",
+   "level": "CP",
+   "order": 42,
+   "confusables": [
+    "gpc.c",
+    "gpc.s"
+   ],
+   "examples": [
+    "citron",
+    "garçon"
+   ],
+   "prerequisites": [
+    "gpc.c"
+   ]
+  },
+  {
+   "id": "rule.g_doux",
+   "kind": "rule",
+   "domain": "lecture",
+   "label": "g devant e, i, y fait j",
+   "ipa": "ʒ",
+   "level": "CP",
+   "order": 43,
+   "confusables": [
+    "gpc.g",
+    "gpc.j"
+   ],
+   "examples": [
+    "girafe",
+    "orange"
+   ],
+   "prerequisites": [
+    "gpc.g"
+   ]
+  },
+  {
+   "id": "gpc.gu",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "gu devant e, i",
+   "ipa": "g",
+   "level": "CP",
+   "order": 44,
+   "confusables": [
+    "gpc.g"
+   ],
+   "examples": [
+    "guitare",
+    "bague"
+   ],
+   "prerequisites": [
+    "rule.g_doux"
+   ]
+  },
+  {
+   "id": "gpc.x",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "x",
+   "ipa": "ks",
+   "level": "CP",
+   "order": 45,
+   "confusables": [
+    "gpc.s"
+   ],
+   "examples": [
+    "taxi",
+    "boxe"
+   ],
+   "prerequisites": [
+    "gpc.c"
+   ]
+  },
+  {
+   "id": "gpc.ph",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "ph",
+   "ipa": "f",
+   "level": "CP",
+   "order": 46,
+   "confusables": [
+    "gpc.f"
+   ],
+   "examples": [
+    "photo",
+    "dauphin"
+   ],
+   "prerequisites": [
+    "gpc.f"
+   ]
+  },
+  {
+   "id": "gpc.ain",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "ain / ein (comme in)",
+   "ipa": "ɛ̃",
+   "level": "CP",
+   "order": 47,
+   "confusables": [
+    "gpc.in",
+    "gpc.ai"
+   ],
+   "examples": [
+    "pain",
+    "peinture"
+   ],
+   "prerequisites": [
+    "gpc.in",
+    "gpc.ai"
+   ]
+  },
+  {
+   "id": "gpc.ill",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "ill / il (comme dans fille, soleil)",
+   "ipa": "j",
+   "level": "CE1",
+   "order": 48,
+   "confusables": [
+    "gpc.l",
+    "gpc.i"
+   ],
+   "examples": [
+    "fille",
+    "soleil"
+   ],
+   "prerequisites": [
+    "gpc.l",
+    "gpc.i"
+   ]
+  },
+  {
+   "id": "gpc.y",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "y (comme i)",
+   "ipa": "i",
+   "level": "CP",
+   "order": 49,
+   "confusables": [
+    "gpc.i"
+   ],
+   "examples": [
+    "vélo",
+    "pyjama"
+   ],
+   "prerequisites": [
+    "gpc.i"
+   ]
+  },
+  {
+   "id": "gpc.h",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "h muet",
+   "ipa": "",
+   "level": "CP",
+   "order": 50,
+   "confusables": [],
+   "examples": [
+    "hibou",
+    "homme"
+   ],
+   "prerequisites": [
+    "gpc.a"
+   ]
+  },
+  {
+   "id": "gpc.oin",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "oin",
+   "ipa": "wɛ̃",
+   "level": "CE1",
+   "order": 51,
+   "confusables": [
+    "gpc.oi",
+    "gpc.in"
+   ],
+   "examples": [
+    "coin",
+    "loin"
+   ],
+   "prerequisites": [
+    "gpc.oi",
+    "gpc.in"
+   ]
+  },
+  {
+   "id": "gpc.ien",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "ien (en fait in)",
+   "ipa": "jɛ̃",
+   "level": "CE1",
+   "order": 52,
+   "confusables": [
+    "gpc.en",
+    "gpc.in"
+   ],
+   "examples": [
+    "chien",
+    "bien"
+   ],
+   "prerequisites": [
+    "gpc.in",
+    "gpc.en"
+   ]
+  },
+  {
+   "id": "gpc.w",
+   "kind": "gpc",
+   "domain": "lecture",
+   "label": "w",
+   "ipa": "w",
+   "level": "CE1",
+   "order": 53,
+   "confusables": [
+    "gpc.v"
+   ],
+   "examples": [
+    "kiwi",
+    "wagon"
+   ],
+   "prerequisites": [
+    "gpc.ou"
+   ]
+  },
+  {
+   "id": "rule.ent_verbal",
+   "kind": "rule",
+   "domain": "lecture",
+   "label": "-ent muet des verbes",
+   "ipa": "",
+   "level": "CE1",
+   "order": 54,
+   "confusables": [
+    "gpc.en"
+   ],
+   "examples": [
+    "ils chantent"
+   ],
+   "prerequisites": [
+    "gpc.en"
+   ]
+  },
+  {
+   "id": "struct.cv",
+   "kind": "struct",
+   "domain": "lecture",
+   "label": "Syllabes simples (consonne-voyelle)",
+   "level": "GS",
+   "order": 100,
+   "prerequisites": [],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "struct.vc",
+   "kind": "struct",
+   "domain": "lecture",
+   "label": "Syllabes inversées (al, or, ip)",
+   "level": "GS",
+   "order": 101,
+   "prerequisites": [
+    "struct.cv"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "struct.cvc",
+   "kind": "struct",
+   "domain": "lecture",
+   "label": "Syllabes fermées (sac, bol)",
+   "level": "CP",
+   "order": 102,
+   "prerequisites": [
+    "struct.cv",
+    "struct.vc"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "struct.ccv",
+   "kind": "struct",
+   "domain": "lecture",
+   "label": "Groupes de consonnes (bra, fla, tri)",
+   "level": "CP",
+   "order": 103,
+   "prerequisites": [
+    "struct.cv",
+    "gpc.r",
+    "gpc.l"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "struct.ccvc",
+   "kind": "struct",
+   "domain": "lecture",
+   "label": "Syllabes complexes (fleur, brun)",
+   "level": "CP",
+   "order": 104,
+   "prerequisites": [
+    "struct.ccv",
+    "struct.cvc"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "phono.syllabes",
+   "kind": "phono",
+   "domain": "phonologie",
+   "label": "Compter les syllabes à l'oral",
+   "level": "GS",
+   "order": 200,
+   "prerequisites": [],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "phono.rimes",
+   "kind": "phono",
+   "domain": "phonologie",
+   "label": "Reconnaître les rimes",
+   "level": "GS",
+   "order": 201,
+   "prerequisites": [],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "phono.attaque",
+   "kind": "phono",
+   "domain": "phonologie",
+   "label": "Trouver le premier son d'un mot",
+   "level": "GS",
+   "order": 202,
+   "prerequisites": [
+    "phono.syllabes"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "phono.son_dans_mot",
+   "kind": "phono",
+   "domain": "phonologie",
+   "label": "Entendre un son dans un mot",
+   "level": "GS",
+   "order": 203,
+   "prerequisites": [
+    "phono.attaque"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "phono.discrimination",
+   "kind": "phono",
+   "domain": "phonologie",
+   "label": "Distinguer deux sons proches",
+   "level": "GS",
+   "order": 204,
+   "prerequisites": [
+    "phono.son_dans_mot"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "phono.fusion",
+   "kind": "phono",
+   "domain": "phonologie",
+   "label": "Fusionner des sons et des syllabes",
+   "level": "GS",
+   "order": 205,
+   "prerequisites": [
+    "phono.syllabes"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "write.trace_capitales",
+   "kind": "write",
+   "domain": "ecriture",
+   "label": "Tracer les lettres capitales",
+   "level": "GS",
+   "order": 300,
+   "prerequisites": [],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "write.trace_script",
+   "kind": "write",
+   "domain": "ecriture",
+   "label": "Tracer les lettres minuscules script",
+   "level": "GS",
+   "order": 301,
+   "prerequisites": [
+    "write.trace_capitales"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "write.trace_cursive",
+   "kind": "write",
+   "domain": "ecriture",
+   "label": "Tracer les lettres cursives",
+   "level": "GS",
+   "order": 302,
+   "prerequisites": [
+    "write.trace_script"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "write.encode_syllabe",
+   "kind": "write",
+   "domain": "ecriture",
+   "label": "Écrire des syllabes entendues",
+   "level": "GS",
+   "order": 303,
+   "prerequisites": [
+    "struct.cv"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "write.encode_mot",
+   "kind": "write",
+   "domain": "ecriture",
+   "label": "Écrire des mots entendus",
+   "level": "CP",
+   "order": 304,
+   "prerequisites": [
+    "write.encode_syllabe"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "write.syllabe_manquante",
+   "kind": "write",
+   "domain": "ecriture",
+   "label": "Compléter un mot avec sa syllabe",
+   "level": "CP",
+   "order": 305,
+   "prerequisites": [
+    "struct.cv"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "write.phrase",
+   "kind": "write",
+   "domain": "ecriture",
+   "label": "Reconstituer une phrase",
+   "level": "CP",
+   "order": 306,
+   "prerequisites": [
+    "write.encode_mot"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "comp.orale",
+   "kind": "comp",
+   "domain": "comprehension",
+   "label": "Comprendre une histoire écoutée",
+   "level": "GS",
+   "order": 400,
+   "prerequisites": [],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "comp.consignes",
+   "kind": "comp",
+   "domain": "comprehension",
+   "label": "Suivre des consignes en plusieurs étapes",
+   "level": "GS",
+   "order": 401,
+   "prerequisites": [],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "comp.phrase",
+   "kind": "comp",
+   "domain": "comprehension",
+   "label": "Comprendre une phrase lue",
+   "level": "CP",
+   "order": 402,
+   "prerequisites": [
+    "struct.cv"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "comp.histoire_lue",
+   "kind": "comp",
+   "domain": "comprehension",
+   "label": "Comprendre une histoire lue",
+   "level": "CP",
+   "order": 403,
+   "prerequisites": [
+    "comp.phrase"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "comp.chronologie",
+   "kind": "comp",
+   "domain": "comprehension",
+   "label": "Remettre une histoire dans l'ordre",
+   "level": "GS",
+   "order": 404,
+   "prerequisites": [
+    "comp.orale"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "comp.personnages",
+   "kind": "comp",
+   "domain": "comprehension",
+   "label": "Identifier les personnages et les actions",
+   "level": "GS",
+   "order": 405,
+   "prerequisites": [
+    "comp.orale"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.nombres_10",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Reconnaître les nombres jusqu'à 10",
+   "level": "GS",
+   "order": 500,
+   "prerequisites": [],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.denombrer_10",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Compter des objets jusqu'à 10",
+   "level": "GS",
+   "order": 501,
+   "prerequisites": [],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.quantite_10",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Associer nombre et quantité jusqu'à 10",
+   "level": "GS",
+   "order": 502,
+   "prerequisites": [
+    "math.nombres_10",
+    "math.denombrer_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.comparer_10",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Comparer des quantités jusqu'à 10",
+   "level": "GS",
+   "order": 503,
+   "prerequisites": [
+    "math.denombrer_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.suite_10",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Suite des nombres jusqu'à 10",
+   "level": "GS",
+   "order": 504,
+   "prerequisites": [
+    "math.nombres_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.decomposer_10",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Décomposer les nombres jusqu'à 10",
+   "level": "GS",
+   "order": 505,
+   "prerequisites": [
+    "math.quantite_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.formes",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Reconnaître les formes géométriques",
+   "level": "GS",
+   "order": 506,
+   "prerequisites": [],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.motifs",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Compléter des suites logiques",
+   "level": "GS",
+   "order": 507,
+   "prerequisites": [],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.addition_10",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Additions jusqu'à 10",
+   "level": "GS",
+   "order": 508,
+   "prerequisites": [
+    "math.decomposer_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.soustraction_10",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Soustractions jusqu'à 10",
+   "level": "GS",
+   "order": 509,
+   "prerequisites": [
+    "math.addition_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.probleme_10",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Petits problèmes jusqu'à 10",
+   "level": "GS",
+   "order": 510,
+   "prerequisites": [
+    "math.addition_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.nombres_20",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Nombres jusqu'à 20",
+   "level": "CP",
+   "order": 511,
+   "prerequisites": [
+    "math.suite_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.comparer_20",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Comparer les nombres jusqu'à 20",
+   "level": "CP",
+   "order": 512,
+   "prerequisites": [
+    "math.nombres_20",
+    "math.comparer_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.complements_10",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Compléments à 10",
+   "level": "CP",
+   "order": 513,
+   "prerequisites": [
+    "math.addition_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.addition_20",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Additions jusqu'à 20",
+   "level": "CP",
+   "order": 514,
+   "prerequisites": [
+    "math.addition_10",
+    "math.nombres_20"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.soustraction_20",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Soustractions jusqu'à 20",
+   "level": "CP",
+   "order": 515,
+   "prerequisites": [
+    "math.soustraction_10",
+    "math.nombres_20"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.doubles",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Doubles et moitiés",
+   "level": "CP",
+   "order": 516,
+   "prerequisites": [
+    "math.addition_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.monnaie",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Payer avec des pièces",
+   "level": "CP",
+   "order": 517,
+   "prerequisites": [
+    "math.addition_10"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.nombres_100",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Nombres jusqu'à 100 (dizaines et unités)",
+   "level": "CP",
+   "order": 518,
+   "prerequisites": [
+    "math.nombres_20"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.comparer_100",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Comparer les nombres jusqu'à 100",
+   "level": "CP",
+   "order": 519,
+   "prerequisites": [
+    "math.nombres_100"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.addition_100",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Additions jusqu'à 100",
+   "level": "CE1",
+   "order": 520,
+   "prerequisites": [
+    "math.addition_20",
+    "math.nombres_100"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.soustraction_100",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Soustractions jusqu'à 100",
+   "level": "CE1",
+   "order": 521,
+   "prerequisites": [
+    "math.soustraction_20",
+    "math.nombres_100"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.probleme_20",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Problèmes jusqu'à 20",
+   "level": "CP",
+   "order": 522,
+   "prerequisites": [
+    "math.probleme_10",
+    "math.addition_20"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.multiplication",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Groupements et multiplication",
+   "level": "CE1",
+   "order": 523,
+   "prerequisites": [
+    "math.addition_100"
+   ],
+   "confusables": [],
+   "examples": []
+  },
+  {
+   "id": "math.nombres_1000",
+   "kind": "math",
+   "domain": "maths",
+   "label": "Nombres jusqu'à 1000",
+   "level": "CE1",
+   "order": 524,
+   "prerequisites": [
+    "math.nombres_100"
+   ],
+   "confusables": [],
+   "examples": []
+  }
+ ]
+}

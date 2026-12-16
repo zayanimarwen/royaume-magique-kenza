@@ -1,0 +1,4216 @@
+[
+  {
+    "id": "s_001",
+    "text": "Luna a vu Lili.",
+    "words": [
+      "luna",
+      "a",
+      "vu",
+      "lili"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui a vu Lili ?",
+      "choices": [
+        "Luna",
+        "la fée",
+        "Malo"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_002",
+    "text": "Le chat salue Lili.",
+    "words": [
+      "le",
+      "chat",
+      "salue",
+      "lili"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui salue Lili ?",
+      "choices": [
+        "le loup",
+        "la vache",
+        "le chat"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_003",
+    "text": "La fée vole.",
+    "words": [
+      "la",
+      "fée",
+      "vole"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que fait la fée ?",
+      "choices": [
+        "elle lit",
+        "elle vole",
+        "elle rame"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_004",
+    "text": "Lili lave le vélo.",
+    "words": [
+      "lili",
+      "lave",
+      "le",
+      "vélo"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que lave Lili ?",
+      "choices": [
+        "le vélo",
+        "la moto",
+        "le mur"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_005",
+    "text": "Malo lave sa mule.",
+    "words": [
+      "malo",
+      "lave",
+      "sa",
+      "mule"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que lave Malo ?",
+      "choices": [
+        "sa moto",
+        "son vélo",
+        "sa mule"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_006",
+    "text": "La souris lit.",
+    "words": [
+      "la",
+      "souris",
+      "lit"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que fait la souris ?",
+      "choices": [
+        "elle vole",
+        "elle lit",
+        "elle rame"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_007",
+    "text": "Le loup joue.",
+    "words": [
+      "le",
+      "loup",
+      "joue"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui joue ?",
+      "choices": [
+        "le loup",
+        "la fée",
+        "le chat"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_008",
+    "text": "Rémi lit le journal.",
+    "words": [
+      "rémi",
+      "lit",
+      "le",
+      "journal"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que lit Rémi ?",
+      "choices": [
+        "le menu",
+        "la lune",
+        "le journal"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_009",
+    "text": "La vache mâche.",
+    "words": [
+      "la",
+      "vache",
+      "mâche"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui mâche ?",
+      "choices": [
+        "la fée",
+        "la vache",
+        "la souris"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_010",
+    "text": "Le lama salue Luna.",
+    "words": [
+      "le",
+      "lama",
+      "salue",
+      "luna"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui salue Luna ?",
+      "choices": [
+        "le lama",
+        "le loup",
+        "le chat"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_011",
+    "text": "Sami a une ruche.",
+    "words": [
+      "sami",
+      "a",
+      "une",
+      "ruche"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qu'est-ce que Sami a ?",
+      "choices": [
+        "une niche",
+        "une moto",
+        "une ruche"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_012",
+    "text": "La mouche vole.",
+    "words": [
+      "la",
+      "mouche",
+      "vole"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui vole ?",
+      "choices": [
+        "la vache",
+        "la mouche",
+        "le loup"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_013",
+    "text": "Lou roule à vélo.",
+    "words": [
+      "lou",
+      "roule",
+      "à",
+      "vélo"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui roule à vélo ?",
+      "choices": [
+        "Lou",
+        "Mila",
+        "Rémi"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_014",
+    "text": "Mamie salue le loup.",
+    "words": [
+      "mamie",
+      "salue",
+      "le",
+      "loup"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui salue le loup ?",
+      "choices": [
+        "la fée",
+        "Lili",
+        "Mamie"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_015",
+    "text": "La fée a ramé.",
+    "words": [
+      "la",
+      "fée",
+      "a",
+      "ramé"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui a ramé ?",
+      "choices": [
+        "Malo",
+        "la fée",
+        "la souris"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_016",
+    "text": "La lune luit.",
+    "words": [
+      "la",
+      "lune",
+      "luit"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qu'est-ce qui luit ?",
+      "choices": [
+        "la lune",
+        "le mur",
+        "le vélo"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_017",
+    "text": "Le chat se lave.",
+    "words": [
+      "le",
+      "chat",
+      "se",
+      "lave"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que fait le chat ?",
+      "choices": [
+        "il vole",
+        "il lit",
+        "il se lave"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_018",
+    "text": "Rémi a vu Mila.",
+    "words": [
+      "rémi",
+      "a",
+      "vu",
+      "mila"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui a vu Mila ?",
+      "choices": [
+        "Lou",
+        "Rémi",
+        "Sami"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_019",
+    "text": "Mila mime la fée.",
+    "words": [
+      "mila",
+      "mime",
+      "la",
+      "fée"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que mime Mila ?",
+      "choices": [
+        "la fée",
+        "le loup",
+        "la vache"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_020",
+    "text": "Sami salue la vache.",
+    "words": [
+      "sami",
+      "salue",
+      "la",
+      "vache"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui salue la vache ?",
+      "choices": [
+        "la fée",
+        "Malo",
+        "Sami"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_021",
+    "text": "Le vélo roule.",
+    "words": [
+      "le",
+      "vélo",
+      "roule"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qu'est-ce qui roule ?",
+      "choices": [
+        "la lune",
+        "le vélo",
+        "la moto"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_022",
+    "text": "Lou lit à Mamie.",
+    "words": [
+      "lou",
+      "lit",
+      "à",
+      "mamie"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui lit à Mamie ?",
+      "choices": [
+        "Lou",
+        "la fée",
+        "Mila"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_023",
+    "text": "Mamie lave la vache.",
+    "words": [
+      "mamie",
+      "lave",
+      "la",
+      "vache"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui lave la vache ?",
+      "choices": [
+        "Malo",
+        "la fée",
+        "Mamie"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_024",
+    "text": "La jolie fée vole.",
+    "words": [
+      "la",
+      "jolie",
+      "fée",
+      "vole"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Comment est la fée ?",
+      "choices": [
+        "lourde",
+        "jolie",
+        "mouillée"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_025",
+    "text": "Le loup se roule.",
+    "words": [
+      "le",
+      "loup",
+      "se",
+      "roule"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que fait le loup ?",
+      "choices": [
+        "il se roule",
+        "il lit",
+        "il rame"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_026",
+    "text": "Luna salue la fée.",
+    "words": [
+      "luna",
+      "salue",
+      "la",
+      "fée"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui salue la fée ?",
+      "choices": [
+        "le loup",
+        "Mila",
+        "Luna"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_027",
+    "text": "Le chou a mûri.",
+    "words": [
+      "le",
+      "chou",
+      "a",
+      "mûri"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qu'est-ce qui a mûri ?",
+      "choices": [
+        "la mûre",
+        "le chou",
+        "le riz"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_028",
+    "text": "Mila lave sa joue.",
+    "words": [
+      "mila",
+      "lave",
+      "sa",
+      "joue"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que lave Mila ?",
+      "choices": [
+        "sa joue",
+        "sa moto",
+        "le vélo"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_029",
+    "text": "La vache rumine.",
+    "words": [
+      "la",
+      "vache",
+      "rumine"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que fait la vache ?",
+      "choices": [
+        "elle vole",
+        "elle lit",
+        "elle rumine"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_030",
+    "text": "La souris a ri.",
+    "words": [
+      "la",
+      "souris",
+      "a",
+      "ri"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui a ri ?",
+      "choices": [
+        "Luna",
+        "la souris",
+        "la vache"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_031",
+    "text": "Lou salue le lama.",
+    "words": [
+      "lou",
+      "salue",
+      "le",
+      "lama"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui salue le lama ?",
+      "choices": [
+        "Lou",
+        "Luna",
+        "Malo"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_032",
+    "text": "La fée lit.",
+    "words": [
+      "la",
+      "fée",
+      "lit"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui lit ?",
+      "choices": [
+        "le chat",
+        "la vache",
+        "la fée"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_033",
+    "text": "Luna survole la mare.",
+    "words": [
+      "luna",
+      "survole",
+      "la",
+      "mare"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Que survole Luna ?",
+      "choices": [
+        "la rue",
+        "la mare",
+        "le mur"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_034",
+    "text": "Une mouche rousse vole.",
+    "words": [
+      "une",
+      "mouche",
+      "rousse",
+      "vole"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Comment est la mouche ?",
+      "choices": [
+        "rousse",
+        "mouillée",
+        "jolie"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_035",
+    "text": "Lili a une mûre.",
+    "words": [
+      "lili",
+      "a",
+      "une",
+      "mûre"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qu'est-ce que Lili a ?",
+      "choices": [
+        "une moto",
+        "une ruche",
+        "une mûre"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_036",
+    "text": "Rémi file à vélo.",
+    "words": [
+      "rémi",
+      "file",
+      "à",
+      "vélo"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Comment Rémi file-t-il ?",
+      "choices": [
+        "à moto",
+        "à vélo",
+        "sur la vache"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_037",
+    "text": "Le lama rumine.",
+    "words": [
+      "le",
+      "lama",
+      "rumine"
+    ],
+    "level": 1,
+    "question": {
+      "prompt": "Qui rumine ?",
+      "choices": [
+        "le lama",
+        "le chat",
+        "la souris"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_038",
+    "text": "Papa monte sur le pont.",
+    "words": [
+      "papa",
+      "monte",
+      "sur",
+      "le",
+      "pont"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Où monte Papa ?",
+      "choices": [
+        "sur le pont",
+        "sur le mur",
+        "sur le banc"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_039",
+    "text": "Maman danse dans le salon.",
+    "words": [
+      "maman",
+      "danse",
+      "dans",
+      "le",
+      "salon"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Où danse Maman ?",
+      "choices": [
+        "sur le pont",
+        "dans la tour",
+        "dans le salon"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_040",
+    "text": "Tom dort sur le tapis.",
+    "words": [
+      "tom",
+      "dort",
+      "sur",
+      "le",
+      "tapis"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Où dort Tom ?",
+      "choices": [
+        "dans le lit",
+        "sur le tapis",
+        "sous la table"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_041",
+    "text": "La dame porte une robe.",
+    "words": [
+      "la",
+      "dame",
+      "porte",
+      "une",
+      "robe"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que porte la dame ?",
+      "choices": [
+        "une robe",
+        "une tarte",
+        "une pomme"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_042",
+    "text": "Tom donne une pomme.",
+    "words": [
+      "tom",
+      "donne",
+      "une",
+      "pomme"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que donne Tom ?",
+      "choices": [
+        "une tomate",
+        "une tarte",
+        "une pomme"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_043",
+    "text": "Le panda adore le bambou.",
+    "words": [
+      "le",
+      "panda",
+      "adore",
+      "le",
+      "bambou"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'adore le panda ?",
+      "choices": [
+        "le riz",
+        "le bambou",
+        "la salade"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_044",
+    "text": "Lina pédale dans la rue.",
+    "words": [
+      "lina",
+      "pédale",
+      "dans",
+      "la",
+      "rue"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que fait Lina ?",
+      "choices": [
+        "elle pédale",
+        "elle dort",
+        "elle danse"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_045",
+    "text": "Le petit robot danse.",
+    "words": [
+      "le",
+      "petit",
+      "robot",
+      "danse"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qui danse ?",
+      "choices": [
+        "la dame",
+        "le mouton",
+        "le petit robot"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_046",
+    "text": "La tortue monte la dune.",
+    "words": [
+      "la",
+      "tortue",
+      "monte",
+      "la",
+      "dune"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qui monte la dune ?",
+      "choices": [
+        "le panda",
+        "la tortue",
+        "la poule"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_047",
+    "text": "Malo ouvre le donjon.",
+    "words": [
+      "malo",
+      "ouvre",
+      "le",
+      "donjon"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'ouvre Malo ?",
+      "choices": [
+        "le donjon",
+        "le salon",
+        "la tour"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_048",
+    "text": "La poule a pondu.",
+    "words": [
+      "la",
+      "poule",
+      "a",
+      "pondu"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'a fait la poule ?",
+      "choices": [
+        "elle a dansé",
+        "elle a chanté",
+        "elle a pondu"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_049",
+    "text": "Tom tape sur le tambour.",
+    "words": [
+      "tom",
+      "tape",
+      "sur",
+      "le",
+      "tambour"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Sur quoi tape Tom ?",
+      "choices": [
+        "sur la table",
+        "sur le tambour",
+        "sur le banc"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_050",
+    "text": "La fée apporte une tarte.",
+    "words": [
+      "la",
+      "fée",
+      "apporte",
+      "une",
+      "tarte"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'apporte la fée ?",
+      "choices": [
+        "une tarte",
+        "une robe",
+        "une pomme"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_051",
+    "text": "Le robot ramasse du bambou.",
+    "words": [
+      "le",
+      "robot",
+      "ramasse",
+      "du",
+      "bambou"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que ramasse le robot ?",
+      "choices": [
+        "des pommes",
+        "des tomates",
+        "du bambou"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_052",
+    "text": "Lina monte dans la tour.",
+    "words": [
+      "lina",
+      "monte",
+      "dans",
+      "la",
+      "tour"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Où monte Lina ?",
+      "choices": [
+        "dans le bus",
+        "dans la tour",
+        "sur le pont"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_053",
+    "text": "Maman a une jolie lampe.",
+    "words": [
+      "maman",
+      "a",
+      "une",
+      "jolie",
+      "lampe"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'est-ce que Maman a ?",
+      "choices": [
+        "une jolie lampe",
+        "une jolie robe",
+        "une jolie tarte"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_054",
+    "text": "Le mouton bondit partout.",
+    "words": [
+      "le",
+      "mouton",
+      "bondit",
+      "partout"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qui bondit partout ?",
+      "choices": [
+        "le panda",
+        "la tortue",
+        "le mouton"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_055",
+    "text": "Papa plante une tomate.",
+    "words": [
+      "papa",
+      "plante",
+      "une",
+      "tomate"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que plante Papa ?",
+      "choices": [
+        "un radis",
+        "une tomate",
+        "une pomme"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_056",
+    "text": "Luna attrape le ballon.",
+    "words": [
+      "luna",
+      "attrape",
+      "le",
+      "ballon"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'attrape Luna ?",
+      "choices": [
+        "le ballon",
+        "le bouton",
+        "le bonbon"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_057",
+    "text": "Tonton ronfle sur le sofa.",
+    "words": [
+      "tonton",
+      "ronfle",
+      "sur",
+      "le",
+      "sofa"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Où ronfle Tonton ?",
+      "choices": [
+        "sur le pont",
+        "dans le pré",
+        "sur le sofa"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_058",
+    "text": "Tom a mis son pull.",
+    "words": [
+      "tom",
+      "a",
+      "mis",
+      "son",
+      "pull"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'a mis Tom ?",
+      "choices": [
+        "son ruban",
+        "son pull",
+        "son pantalon"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_059",
+    "text": "Lina porte la tarte.",
+    "words": [
+      "lina",
+      "porte",
+      "la",
+      "tarte"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que porte Lina ?",
+      "choices": [
+        "la tarte",
+        "la lampe",
+        "la tomate"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_060",
+    "text": "La dame chante une ronde.",
+    "words": [
+      "la",
+      "dame",
+      "chante",
+      "une",
+      "ronde"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que fait la dame ?",
+      "choices": [
+        "elle pédale",
+        "elle dort",
+        "elle chante"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_061",
+    "text": "Papa allume la lampe.",
+    "words": [
+      "papa",
+      "allume",
+      "la",
+      "lampe"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'allume Papa ?",
+      "choices": [
+        "la radio",
+        "la lampe",
+        "le four"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_062",
+    "text": "La tortue mâche une salade.",
+    "words": [
+      "la",
+      "tortue",
+      "mâche",
+      "une",
+      "salade"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que mâche la tortue ?",
+      "choices": [
+        "une salade",
+        "du bambou",
+        "une tomate"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_063",
+    "text": "Tom a son ruban doré.",
+    "words": [
+      "tom",
+      "a",
+      "son",
+      "ruban",
+      "doré"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'est-ce que Tom a ?",
+      "choices": [
+        "son bonbon doré",
+        "son ballon doré",
+        "son ruban doré"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_064",
+    "text": "Le petit mouton tourne.",
+    "words": [
+      "le",
+      "petit",
+      "mouton",
+      "tourne"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que fait le petit mouton ?",
+      "choices": [
+        "il danse",
+        "il tourne",
+        "il dort"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_065",
+    "text": "Maman lit dans le salon.",
+    "words": [
+      "maman",
+      "lit",
+      "dans",
+      "le",
+      "salon"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que fait Maman dans le salon ?",
+      "choices": [
+        "elle lit",
+        "elle danse",
+        "elle chante"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_066",
+    "text": "Le robot lave le donjon.",
+    "words": [
+      "le",
+      "robot",
+      "lave",
+      "le",
+      "donjon"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que lave le robot ?",
+      "choices": [
+        "la tour",
+        "le pont",
+        "le donjon"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_067",
+    "text": "Luna dort sous la lune.",
+    "words": [
+      "luna",
+      "dort",
+      "sous",
+      "la",
+      "lune"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Où dort Luna ?",
+      "choices": [
+        "sous la table",
+        "sous la lune",
+        "sous le pont"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_068",
+    "text": "Tom monte dans le bus.",
+    "words": [
+      "tom",
+      "monte",
+      "dans",
+      "le",
+      "bus"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Où monte Tom ?",
+      "choices": [
+        "dans le bus",
+        "sur le pont",
+        "dans la tour"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_069",
+    "text": "Lina a lavé le tapis.",
+    "words": [
+      "lina",
+      "a",
+      "lavé",
+      "le",
+      "tapis"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'a lavé Lina ?",
+      "choices": [
+        "la table",
+        "la robe",
+        "le tapis"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_070",
+    "text": "La dame admire la tulipe.",
+    "words": [
+      "la",
+      "dame",
+      "admire",
+      "la",
+      "tulipe"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'admire la dame ?",
+      "choices": [
+        "la tomate",
+        "la tulipe",
+        "la tortue"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_071",
+    "text": "Tom ramasse du sable doré.",
+    "words": [
+      "tom",
+      "ramasse",
+      "du",
+      "sable",
+      "doré"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que ramasse Tom ?",
+      "choices": [
+        "du sable doré",
+        "du riz",
+        "du bambou"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_072",
+    "text": "Le mouton porte son pompon.",
+    "words": [
+      "le",
+      "mouton",
+      "porte",
+      "son",
+      "pompon"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que porte le mouton ?",
+      "choices": [
+        "son ruban",
+        "son pull",
+        "son pompon"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_073",
+    "text": "Le bébé tapote la table.",
+    "words": [
+      "le",
+      "bébé",
+      "tapote",
+      "la",
+      "table"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qui tapote la table ?",
+      "choices": [
+        "le robot",
+        "le bébé",
+        "la dame"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_074",
+    "text": "Bruno salue la dame.",
+    "words": [
+      "bruno",
+      "salue",
+      "la",
+      "dame"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qui salue la dame ?",
+      "choices": [
+        "Bruno",
+        "Tom",
+        "Lina"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_075",
+    "text": "Le bébé adore la purée.",
+    "words": [
+      "le",
+      "bébé",
+      "adore",
+      "la",
+      "purée"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'adore le bébé ?",
+      "choices": [
+        "la tarte",
+        "la tomate",
+        "la purée"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_076",
+    "text": "Le ballon monte vite.",
+    "words": [
+      "le",
+      "ballon",
+      "monte",
+      "vite"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Qu'est-ce qui monte vite ?",
+      "choices": [
+        "le bonbon",
+        "le ballon",
+        "le robot"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_077",
+    "text": "Lili répare son vélo.",
+    "words": [
+      "lili",
+      "répare",
+      "son",
+      "vélo"
+    ],
+    "level": 2,
+    "question": {
+      "prompt": "Que répare Lili ?",
+      "choices": [
+        "son vélo",
+        "sa lampe",
+        "sa moto"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_078",
+    "text": "Kenza trouve une clé au jardin.",
+    "words": [
+      "kenza",
+      "trouve",
+      "une",
+      "clé",
+      "au",
+      "jardin"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que trouve Kenza ?",
+      "choices": [
+        "une clé",
+        "une étoile",
+        "une fleur"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_079",
+    "text": "Le dragon souffle la bougie.",
+    "words": [
+      "le",
+      "dragon",
+      "souffle",
+      "la",
+      "bougie"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que souffle le dragon ?",
+      "choices": [
+        "la fleur",
+        "le nuage",
+        "la bougie"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_080",
+    "text": "La sirène nage avec un poisson.",
+    "words": [
+      "la",
+      "sirène",
+      "nage",
+      "avec",
+      "un",
+      "poisson"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Avec qui nage la sirène ?",
+      "choices": [
+        "avec un dauphin",
+        "avec un poisson",
+        "avec un crabe"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_081",
+    "text": "La reine cherche sa couronne.",
+    "words": [
+      "la",
+      "reine",
+      "cherche",
+      "sa",
+      "couronne"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que cherche la reine ?",
+      "choices": [
+        "sa couronne",
+        "sa robe",
+        "son miroir"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_082",
+    "text": "Le roi boit du lait.",
+    "words": [
+      "le",
+      "roi",
+      "boit",
+      "du",
+      "lait"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que boit le roi ?",
+      "choices": [
+        "de la soupe",
+        "du jus",
+        "du lait"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_083",
+    "text": "Luna galope dans la forêt.",
+    "words": [
+      "luna",
+      "galope",
+      "dans",
+      "la",
+      "forêt"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Où galope Luna ?",
+      "choices": [
+        "dans la neige",
+        "dans la forêt",
+        "dans le jardin"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_084",
+    "text": "Kenza peint une étoile dorée.",
+    "words": [
+      "kenza",
+      "peint",
+      "une",
+      "étoile",
+      "dorée"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que peint Kenza ?",
+      "choices": [
+        "une étoile dorée",
+        "une lune bleue",
+        "une fleur rose"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_085",
+    "text": "Le chaton joue avec une pelote.",
+    "words": [
+      "le",
+      "chaton",
+      "joue",
+      "avec",
+      "une",
+      "pelote"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Avec quoi joue le chaton ?",
+      "choices": [
+        "avec une balle",
+        "avec une plume",
+        "avec une pelote"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_086",
+    "text": "La fée verse du sucre.",
+    "words": [
+      "la",
+      "fée",
+      "verse",
+      "du",
+      "sucre"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que verse la fée ?",
+      "choices": [
+        "du sel",
+        "du sucre",
+        "du lait"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_087",
+    "text": "Le petit dragon fait une sieste.",
+    "words": [
+      "le",
+      "petit",
+      "dragon",
+      "fait",
+      "une",
+      "sieste"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que fait le petit dragon ?",
+      "choices": [
+        "une sieste",
+        "une ronde",
+        "un gâteau"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_088",
+    "text": "Kenza monte sur la licorne.",
+    "words": [
+      "kenza",
+      "monte",
+      "sur",
+      "la",
+      "licorne"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Sur qui monte Kenza ?",
+      "choices": [
+        "sur le dragon",
+        "sur le cheval",
+        "sur la licorne"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_089",
+    "text": "Le lutin cache un cadeau.",
+    "words": [
+      "le",
+      "lutin",
+      "cache",
+      "un",
+      "cadeau"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que cache le lutin ?",
+      "choices": [
+        "une clé",
+        "un cadeau",
+        "un bonbon"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_090",
+    "text": "Il neige sur le royaume.",
+    "words": [
+      "il",
+      "neige",
+      "sur",
+      "le",
+      "royaume"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Quel temps fait-il sur le royaume ?",
+      "choices": [
+        "il neige",
+        "il pleut",
+        "il fait chaud"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_091",
+    "text": "La sirène chante sur un rocher.",
+    "words": [
+      "la",
+      "sirène",
+      "chante",
+      "sur",
+      "un",
+      "rocher"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Où chante la sirène ?",
+      "choices": [
+        "sur un bateau",
+        "sur le sable",
+        "sur un rocher"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_092",
+    "text": "Le roi a perdu sa pantoufle.",
+    "words": [
+      "le",
+      "roi",
+      "a",
+      "perdu",
+      "sa",
+      "pantoufle"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Qu'a perdu le roi ?",
+      "choices": [
+        "sa couronne",
+        "sa pantoufle",
+        "son manteau"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_093",
+    "text": "Kenza ramasse des coquillages roses.",
+    "words": [
+      "kenza",
+      "ramasse",
+      "des",
+      "coquillages",
+      "roses"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que ramasse Kenza ?",
+      "choices": [
+        "des coquillages",
+        "des cailloux",
+        "des fleurs"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_094",
+    "text": "Le lapin mange une carotte.",
+    "words": [
+      "le",
+      "lapin",
+      "mange",
+      "une",
+      "carotte"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que mange le lapin ?",
+      "choices": [
+        "une pomme",
+        "une salade",
+        "une carotte"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_095",
+    "text": "Mélodie joue de la flûte.",
+    "words": [
+      "mélodie",
+      "joue",
+      "de",
+      "la",
+      "flûte"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "De quoi joue Mélodie ?",
+      "choices": [
+        "du tambour",
+        "de la flûte",
+        "du piano"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_096",
+    "text": "Un petit oiseau bleu chante.",
+    "words": [
+      "un",
+      "petit",
+      "oiseau",
+      "bleu",
+      "chante"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "De quelle couleur est l'oiseau ?",
+      "choices": [
+        "bleu",
+        "rouge",
+        "vert"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_097",
+    "text": "Le dragon vole près du lac.",
+    "words": [
+      "le",
+      "dragon",
+      "vole",
+      "près",
+      "du",
+      "lac"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Près de quoi vole le dragon ?",
+      "choices": [
+        "près de la forêt",
+        "près du château",
+        "près du lac"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_098",
+    "text": "Kenza offre une rose rouge.",
+    "words": [
+      "kenza",
+      "offre",
+      "une",
+      "rose",
+      "rouge"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Qu'offre Kenza ?",
+      "choices": [
+        "une rose blanche",
+        "une rose rouge",
+        "une pomme rouge"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_099",
+    "text": "La petite souris mange du gruyère.",
+    "words": [
+      "la",
+      "petite",
+      "souris",
+      "mange",
+      "du",
+      "gruyère"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que mange la petite souris ?",
+      "choices": [
+        "du gruyère",
+        "du pain",
+        "du gâteau"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_100",
+    "text": "Le pingouin porte un chapeau.",
+    "words": [
+      "le",
+      "pingouin",
+      "porte",
+      "un",
+      "chapeau"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que porte le pingouin ?",
+      "choices": [
+        "un bonnet",
+        "une écharpe",
+        "un chapeau"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_101",
+    "text": "Luna boit à la fontaine.",
+    "words": [
+      "luna",
+      "boit",
+      "à",
+      "la",
+      "fontaine"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Où boit Luna ?",
+      "choices": [
+        "à la rivière",
+        "à la fontaine",
+        "au lac"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_102",
+    "text": "Le dragon allume la cheminée.",
+    "words": [
+      "le",
+      "dragon",
+      "allume",
+      "la",
+      "cheminée"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Qu'allume le dragon ?",
+      "choices": [
+        "la cheminée",
+        "la bougie",
+        "la lampe"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_103",
+    "text": "Kenza dessine sur le sable.",
+    "words": [
+      "kenza",
+      "dessine",
+      "sur",
+      "le",
+      "sable"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Où dessine Kenza ?",
+      "choices": [
+        "sur le mur",
+        "sur la table",
+        "sur le sable"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_104",
+    "text": "Le hibou dort dans un arbre.",
+    "words": [
+      "le",
+      "hibou",
+      "dort",
+      "dans",
+      "un",
+      "arbre"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Où dort le hibou ?",
+      "choices": [
+        "dans la tour",
+        "dans un arbre",
+        "dans une grotte"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_105",
+    "text": "La reine coupe le gâteau.",
+    "words": [
+      "la",
+      "reine",
+      "coupe",
+      "le",
+      "gâteau"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que coupe la reine ?",
+      "choices": [
+        "le gâteau",
+        "la pomme",
+        "le pain"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_106",
+    "text": "Le chat saute sur le coffre.",
+    "words": [
+      "le",
+      "chat",
+      "saute",
+      "sur",
+      "le",
+      "coffre"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Sur quoi saute le chat ?",
+      "choices": [
+        "sur le lit",
+        "sur la table",
+        "sur le coffre"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_107",
+    "text": "La fée range ses bonbons.",
+    "words": [
+      "la",
+      "fée",
+      "range",
+      "ses",
+      "bonbons"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que range la fée ?",
+      "choices": [
+        "ses livres",
+        "ses bonbons",
+        "ses robes"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_108",
+    "text": "Kenza aide la tortue à traverser.",
+    "words": [
+      "kenza",
+      "aide",
+      "la",
+      "tortue",
+      "à",
+      "traverser"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Qui Kenza aide-t-elle ?",
+      "choices": [
+        "la tortue",
+        "le hibou",
+        "le lapin"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_109",
+    "text": "Le cheval galope vers le moulin.",
+    "words": [
+      "le",
+      "cheval",
+      "galope",
+      "vers",
+      "le",
+      "moulin"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Vers où galope le cheval ?",
+      "choices": [
+        "vers le château",
+        "vers la forêt",
+        "vers le moulin"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_110",
+    "text": "Le papillon butine une fleur.",
+    "words": [
+      "le",
+      "papillon",
+      "butine",
+      "une",
+      "fleur"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que butine le papillon ?",
+      "choices": [
+        "une feuille",
+        "une fleur",
+        "une pomme"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_111",
+    "text": "La sirène coiffe ses cheveux.",
+    "words": [
+      "la",
+      "sirène",
+      "coiffe",
+      "ses",
+      "cheveux"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que fait la sirène ?",
+      "choices": [
+        "elle coiffe ses cheveux",
+        "elle chante",
+        "elle nage"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_112",
+    "text": "Le roi rit avec Luna.",
+    "words": [
+      "le",
+      "roi",
+      "rit",
+      "avec",
+      "luna"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Avec qui rit le roi ?",
+      "choices": [
+        "avec la reine",
+        "avec le dragon",
+        "avec Luna"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_113",
+    "text": "Kenza tricote une écharpe bleue.",
+    "words": [
+      "kenza",
+      "tricote",
+      "une",
+      "écharpe",
+      "bleue"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que tricote Kenza ?",
+      "choices": [
+        "un pull",
+        "une écharpe",
+        "un bonnet"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_114",
+    "text": "Le géant plante un arbre.",
+    "words": [
+      "le",
+      "géant",
+      "plante",
+      "un",
+      "arbre"
+    ],
+    "level": 3,
+    "question": {
+      "prompt": "Que plante le géant ?",
+      "choices": [
+        "un arbre",
+        "une fleur",
+        "une graine"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_115",
+    "text": "Kenza et Luna traversent le pont de cristal.",
+    "words": [
+      "kenza",
+      "et",
+      "luna",
+      "traversent",
+      "le",
+      "pont",
+      "de",
+      "cristal"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Que traversent Kenza et Luna ?",
+      "choices": [
+        "le pont de cristal",
+        "la rivière",
+        "le jardin"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_116",
+    "text": "Le petit dragon apprend à souffler des bulles.",
+    "words": [
+      "le",
+      "petit",
+      "dragon",
+      "apprend",
+      "à",
+      "souffler",
+      "des",
+      "bulles"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Qu'apprend le petit dragon ?",
+      "choices": [
+        "à nager",
+        "à chanter",
+        "à souffler des bulles"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_117",
+    "text": "La fée Flocon construit un palais de glace.",
+    "words": [
+      "la",
+      "fée",
+      "flocon",
+      "construit",
+      "un",
+      "palais",
+      "de",
+      "glace"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Que construit la fée Flocon ?",
+      "choices": [
+        "un pont de glace",
+        "un palais de glace",
+        "une tour de sable"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_118",
+    "text": "Les sirènes chantent sous la mer bleue.",
+    "words": [
+      "les",
+      "sirènes",
+      "chantent",
+      "sous",
+      "la",
+      "mer",
+      "bleue"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Où chantent les sirènes ?",
+      "choices": [
+        "sous la mer",
+        "dans la forêt",
+        "sur la plage"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_119",
+    "text": "Kenza ramasse trois étoiles dans le jardin.",
+    "words": [
+      "kenza",
+      "ramasse",
+      "trois",
+      "étoiles",
+      "dans",
+      "le",
+      "jardin"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Combien d'étoiles Kenza ramasse-t-elle ?",
+      "choices": [
+        "cinq",
+        "deux",
+        "trois"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_120",
+    "text": "Le lutin répare la porte du moulin.",
+    "words": [
+      "le",
+      "lutin",
+      "répare",
+      "la",
+      "porte",
+      "du",
+      "moulin"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Que répare le lutin ?",
+      "choices": [
+        "la porte du château",
+        "la porte du moulin",
+        "la roue du moulin"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_121",
+    "text": "Luna partage son gâteau avec un écureuil.",
+    "words": [
+      "luna",
+      "partage",
+      "son",
+      "gâteau",
+      "avec",
+      "un",
+      "écureuil"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Avec qui Luna partage-t-elle son gâteau ?",
+      "choices": [
+        "avec un écureuil",
+        "avec un hibou",
+        "avec un lapin"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_122",
+    "text": "Au royaume des bonbons, les arbres sont sucrés.",
+    "words": [
+      "au",
+      "royaume",
+      "des",
+      "bonbons",
+      "les",
+      "arbres",
+      "sont",
+      "sucrés"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Comment sont les arbres du royaume des bonbons ?",
+      "choices": [
+        "salés",
+        "glacés",
+        "sucrés"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_123",
+    "text": "Le chevalier offre une fleur au petit dragon.",
+    "words": [
+      "le",
+      "chevalier",
+      "offre",
+      "une",
+      "fleur",
+      "au",
+      "petit",
+      "dragon"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "À qui le chevalier offre-t-il une fleur ?",
+      "choices": [
+        "à la reine",
+        "au petit dragon",
+        "à Kenza"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_124",
+    "text": "Kenza range ses livres sur la grande étagère.",
+    "words": [
+      "kenza",
+      "range",
+      "ses",
+      "livres",
+      "sur",
+      "la",
+      "grande",
+      "étagère"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Où Kenza range-t-elle ses livres ?",
+      "choices": [
+        "sur la grande étagère",
+        "sous son lit",
+        "dans un coffre"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_125",
+    "text": "Une fée minuscule dort dans une fleur.",
+    "words": [
+      "une",
+      "fée",
+      "minuscule",
+      "dort",
+      "dans",
+      "une",
+      "fleur"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Où dort la fée ?",
+      "choices": [
+        "dans une tasse",
+        "dans un nid",
+        "dans une fleur"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_126",
+    "text": "Le dauphin saute très haut dans les vagues.",
+    "words": [
+      "le",
+      "dauphin",
+      "saute",
+      "très",
+      "haut",
+      "dans",
+      "les",
+      "vagues"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Qui saute dans les vagues ?",
+      "choices": [
+        "la sirène",
+        "le dauphin",
+        "le crabe"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_127",
+    "text": "Le boulanger prépare des croissants pour le roi.",
+    "words": [
+      "le",
+      "boulanger",
+      "prépare",
+      "des",
+      "croissants",
+      "pour",
+      "le",
+      "roi"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Pour qui le boulanger prépare-t-il des croissants ?",
+      "choices": [
+        "pour le roi",
+        "pour la reine",
+        "pour Kenza"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_128",
+    "text": "Kenza écrit une lettre à sa mamie.",
+    "words": [
+      "kenza",
+      "écrit",
+      "une",
+      "lettre",
+      "à",
+      "sa",
+      "mamie"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "À qui Kenza écrit-elle ?",
+      "choices": [
+        "à la reine",
+        "à Luna",
+        "à sa mamie"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_129",
+    "text": "Luna trouve une clé dorée sous la mousse.",
+    "words": [
+      "luna",
+      "trouve",
+      "une",
+      "clé",
+      "dorée",
+      "sous",
+      "la",
+      "mousse"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Où Luna trouve-t-elle la clé ?",
+      "choices": [
+        "sous une pierre",
+        "sous la mousse",
+        "dans un arbre"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_130",
+    "text": "Le petit nuage arrose les fleurs du jardin.",
+    "words": [
+      "le",
+      "petit",
+      "nuage",
+      "arrose",
+      "les",
+      "fleurs",
+      "du",
+      "jardin"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Qui arrose les fleurs ?",
+      "choices": [
+        "le petit nuage",
+        "le jardinier",
+        "Kenza"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_131",
+    "text": "Les fourmis transportent des miettes de gâteau.",
+    "words": [
+      "les",
+      "fourmis",
+      "transportent",
+      "des",
+      "miettes",
+      "de",
+      "gâteau"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Que transportent les fourmis ?",
+      "choices": [
+        "des graines",
+        "des feuilles",
+        "des miettes de gâteau"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_132",
+    "text": "Le château brille sous les étoiles ce soir.",
+    "words": [
+      "le",
+      "château",
+      "brille",
+      "sous",
+      "les",
+      "étoiles",
+      "ce",
+      "soir"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Quand le château brille-t-il ?",
+      "choices": [
+        "à midi",
+        "ce soir",
+        "ce matin"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_133",
+    "text": "Kenza construit une cabane avec des branches.",
+    "words": [
+      "kenza",
+      "construit",
+      "une",
+      "cabane",
+      "avec",
+      "des",
+      "branches"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Avec quoi Kenza construit-elle une cabane ?",
+      "choices": [
+        "avec des branches",
+        "avec des pierres",
+        "avec des bonbons"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_134",
+    "text": "Le roi cherche ses lunettes dans la cuisine.",
+    "words": [
+      "le",
+      "roi",
+      "cherche",
+      "ses",
+      "lunettes",
+      "dans",
+      "la",
+      "cuisine"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Que cherche le roi ?",
+      "choices": [
+        "ses chaussons",
+        "sa couronne",
+        "ses lunettes"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_135",
+    "text": "Le pingouin glisse sur la glace du lac.",
+    "words": [
+      "le",
+      "pingouin",
+      "glisse",
+      "sur",
+      "la",
+      "glace",
+      "du",
+      "lac"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Sur quoi glisse le pingouin ?",
+      "choices": [
+        "sur la neige",
+        "sur la glace du lac",
+        "sur la colline"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_136",
+    "text": "Une abeille dépose du miel dans un pot.",
+    "words": [
+      "une",
+      "abeille",
+      "dépose",
+      "du",
+      "miel",
+      "dans",
+      "un",
+      "pot"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Où l'abeille dépose-t-elle le miel ?",
+      "choices": [
+        "dans un pot",
+        "dans un panier",
+        "dans une fleur"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_137",
+    "text": "Kenza joue au ballon avec Luna.",
+    "words": [
+      "kenza",
+      "joue",
+      "au",
+      "ballon",
+      "avec",
+      "luna"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "À quoi joue Kenza ?",
+      "choices": [
+        "à la marelle",
+        "à la poupée",
+        "au ballon"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_138",
+    "text": "La fée peint des points sur les coccinelles.",
+    "words": [
+      "la",
+      "fée",
+      "peint",
+      "des",
+      "points",
+      "sur",
+      "les",
+      "coccinelles"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Que peint la fée ?",
+      "choices": [
+        "des fleurs",
+        "des points sur les coccinelles",
+        "des étoiles"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_139",
+    "text": "Le géant marche doucement près des nids.",
+    "words": [
+      "le",
+      "géant",
+      "marche",
+      "doucement",
+      "près",
+      "des",
+      "nids"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Comment marche le géant ?",
+      "choices": [
+        "doucement",
+        "en sautant",
+        "très vite"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_140",
+    "text": "La sirène Perle collectionne les coquillages brillants.",
+    "words": [
+      "la",
+      "sirène",
+      "perle",
+      "collectionne",
+      "les",
+      "coquillages",
+      "brillants"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Que collectionne Perle ?",
+      "choices": [
+        "les cailloux",
+        "les étoiles de mer",
+        "les coquillages brillants"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_141",
+    "text": "Le petit renard porte un bonnet rouge.",
+    "words": [
+      "le",
+      "petit",
+      "renard",
+      "porte",
+      "un",
+      "bonnet",
+      "rouge"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Que porte le petit renard ?",
+      "choices": [
+        "une écharpe rouge",
+        "un bonnet rouge",
+        "un bonnet vert"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_142",
+    "text": "Kenza souffle les bougies de son gâteau.",
+    "words": [
+      "kenza",
+      "souffle",
+      "les",
+      "bougies",
+      "de",
+      "son",
+      "gâteau"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Que souffle Kenza ?",
+      "choices": [
+        "les bougies",
+        "les nuages",
+        "les bulles"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_143",
+    "text": "Le jardinier plante des tulipes près du pont.",
+    "words": [
+      "le",
+      "jardinier",
+      "plante",
+      "des",
+      "tulipes",
+      "près",
+      "du",
+      "pont"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Où le jardinier plante-t-il des tulipes ?",
+      "choices": [
+        "près du moulin",
+        "près de la fontaine",
+        "près du pont"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_144",
+    "text": "Luna galope vers la colline aux fleurs.",
+    "words": [
+      "luna",
+      "galope",
+      "vers",
+      "la",
+      "colline",
+      "aux",
+      "fleurs"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Vers où galope Luna ?",
+      "choices": [
+        "vers la rivière",
+        "vers la colline",
+        "vers le château"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_145",
+    "text": "Une baleine chante une chanson très douce.",
+    "words": [
+      "une",
+      "baleine",
+      "chante",
+      "une",
+      "chanson",
+      "très",
+      "douce"
+    ],
+    "level": 4,
+    "question": {
+      "prompt": "Qui chante une chanson très douce ?",
+      "choices": [
+        "une baleine",
+        "un dauphin",
+        "une sirène"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_146",
+    "text": "Kenza ouvre le coffre et trouve une couronne brillante.",
+    "words": [
+      "kenza",
+      "ouvre",
+      "le",
+      "coffre",
+      "et",
+      "trouve",
+      "une",
+      "couronne",
+      "brillante"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que trouve Kenza dans le coffre ?",
+      "choices": [
+        "une couronne",
+        "une clé",
+        "une étoile"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_147",
+    "text": "Luna dit : « Viens, je connais un chemin secret. »",
+    "words": [
+      "luna",
+      "dit",
+      "viens",
+      "je",
+      "connais",
+      "un",
+      "chemin",
+      "secret"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que connaît Luna ?",
+      "choices": [
+        "une cachette",
+        "une chanson",
+        "un chemin secret"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_148",
+    "text": "Le dragon a froid, alors Kenza lui tricote une écharpe.",
+    "words": [
+      "le",
+      "dragon",
+      "a",
+      "froid",
+      "alors",
+      "kenza",
+      "lui",
+      "tricote",
+      "une",
+      "écharpe"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Pourquoi Kenza tricote-t-elle une écharpe ?",
+      "choices": [
+        "le dragon a faim",
+        "le dragon a froid",
+        "le dragon veut jouer"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_149",
+    "text": "« Bonjour, petite princesse ! » dit la sirène en souriant.",
+    "words": [
+      "bonjour",
+      "petite",
+      "princesse",
+      "dit",
+      "la",
+      "sirène",
+      "en",
+      "souriant"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Qui dit bonjour ?",
+      "choices": [
+        "la sirène",
+        "Luna",
+        "la reine"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_150",
+    "text": "Quand la nuit arrive, les lucioles éclairent le jardin.",
+    "words": [
+      "quand",
+      "la",
+      "nuit",
+      "arrive",
+      "les",
+      "lucioles",
+      "éclairent",
+      "le",
+      "jardin"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Qui éclaire le jardin ?",
+      "choices": [
+        "la lune",
+        "les étoiles",
+        "les lucioles"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_151",
+    "text": "Kenza plante une graine, puis elle arrose la terre.",
+    "words": [
+      "kenza",
+      "plante",
+      "une",
+      "graine",
+      "puis",
+      "elle",
+      "arrose",
+      "la",
+      "terre"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que fait Kenza après avoir planté la graine ?",
+      "choices": [
+        "elle mange une pomme",
+        "elle arrose la terre",
+        "elle cueille une fleur"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_152",
+    "text": "Le roi rit si fort que sa couronne tombe.",
+    "words": [
+      "le",
+      "roi",
+      "rit",
+      "si",
+      "fort",
+      "que",
+      "sa",
+      "couronne",
+      "tombe"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Pourquoi la couronne du roi tombe-t-elle ?",
+      "choices": [
+        "il rit très fort",
+        "il danse",
+        "il court vite"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_153",
+    "text": "« Merci pour ton aide », dit le lutin à Kenza.",
+    "words": [
+      "merci",
+      "pour",
+      "ton",
+      "aide",
+      "dit",
+      "le",
+      "lutin",
+      "à",
+      "kenza"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "À qui le lutin dit-il merci ?",
+      "choices": [
+        "au roi",
+        "à Luna",
+        "à Kenza"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_154",
+    "text": "La neige tombe doucement et les enfants font un bonhomme.",
+    "words": [
+      "la",
+      "neige",
+      "tombe",
+      "doucement",
+      "et",
+      "les",
+      "enfants",
+      "font",
+      "un",
+      "bonhomme"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que font les enfants ?",
+      "choices": [
+        "une cabane",
+        "un bonhomme",
+        "un château"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_155",
+    "text": "Kenza a perdu son ruban, mais un oiseau le rapporte.",
+    "words": [
+      "kenza",
+      "a",
+      "perdu",
+      "son",
+      "ruban",
+      "mais",
+      "un",
+      "oiseau",
+      "le",
+      "rapporte"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Qui rapporte le ruban ?",
+      "choices": [
+        "un oiseau",
+        "Luna",
+        "un écureuil"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_156",
+    "text": "Le petit dragon éternue et une pluie de paillettes tombe.",
+    "words": [
+      "le",
+      "petit",
+      "dragon",
+      "éternue",
+      "et",
+      "une",
+      "pluie",
+      "de",
+      "paillettes",
+      "tombe"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que se passe-t-il quand le dragon éternue ?",
+      "choices": [
+        "le soleil se lève",
+        "il neige",
+        "des paillettes tombent"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_157",
+    "text": "« Compte les pommes avec moi », dit Luna à Kenza.",
+    "words": [
+      "compte",
+      "les",
+      "pommes",
+      "avec",
+      "moi",
+      "dit",
+      "luna",
+      "à",
+      "kenza"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que doit compter Kenza ?",
+      "choices": [
+        "les étoiles",
+        "les pommes",
+        "les fleurs"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_158",
+    "text": "Mélodie joue de la harpe et les lapins dansent.",
+    "words": [
+      "mélodie",
+      "joue",
+      "de",
+      "la",
+      "harpe",
+      "et",
+      "les",
+      "lapins",
+      "dansent"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que font les lapins ?",
+      "choices": [
+        "ils dansent",
+        "ils dorment",
+        "ils chantent"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_159",
+    "text": "Kenza a construit un pont, alors la tortue peut traverser.",
+    "words": [
+      "kenza",
+      "a",
+      "construit",
+      "un",
+      "pont",
+      "alors",
+      "la",
+      "tortue",
+      "peut",
+      "traverser"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Pourquoi la tortue peut-elle traverser ?",
+      "choices": [
+        "Luna la porte",
+        "la rivière est gelée",
+        "Kenza a construit un pont"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_160",
+    "text": "« Regarde, le soleil se lève sur le château ! » dit Kenza.",
+    "words": [
+      "regarde",
+      "le",
+      "soleil",
+      "se",
+      "lève",
+      "sur",
+      "le",
+      "château",
+      "dit",
+      "kenza"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que montre Kenza ?",
+      "choices": [
+        "la lune",
+        "le soleil qui se lève",
+        "un arc-en-ciel"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_161",
+    "text": "Les poissons dorés nagent autour du bateau de la sirène.",
+    "words": [
+      "les",
+      "poissons",
+      "dorés",
+      "nagent",
+      "autour",
+      "du",
+      "bateau",
+      "de",
+      "la",
+      "sirène"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Autour de quoi nagent les poissons ?",
+      "choices": [
+        "du bateau de la sirène",
+        "du rocher",
+        "du château"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_162",
+    "text": "Le boulanger du village prépare une tarte aux fraises géante.",
+    "words": [
+      "le",
+      "boulanger",
+      "du",
+      "village",
+      "prépare",
+      "une",
+      "tarte",
+      "aux",
+      "fraises",
+      "géante"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Quelle tarte prépare le boulanger ?",
+      "choices": [
+        "une tarte aux pommes",
+        "une tarte au chocolat",
+        "une tarte aux fraises"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_163",
+    "text": "Quand Kenza chante, les fleurs du jardin ouvrent leurs pétales.",
+    "words": [
+      "quand",
+      "kenza",
+      "chante",
+      "les",
+      "fleurs",
+      "du",
+      "jardin",
+      "ouvrent",
+      "leurs",
+      "pétales"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que font les fleurs quand Kenza chante ?",
+      "choices": [
+        "elles s'envolent",
+        "elles ouvrent leurs pétales",
+        "elles se ferment"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_164",
+    "text": "Luna est fatiguée, alors elle se repose près du lac.",
+    "words": [
+      "luna",
+      "est",
+      "fatiguée",
+      "alors",
+      "elle",
+      "se",
+      "repose",
+      "près",
+      "du",
+      "lac"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Pourquoi Luna se repose-t-elle ?",
+      "choices": [
+        "elle est fatiguée",
+        "elle a froid",
+        "elle a faim"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_165",
+    "text": "« Nous avons retrouvé une lettre perdue ! » dit Kenza.",
+    "words": [
+      "nous",
+      "avons",
+      "retrouvé",
+      "une",
+      "lettre",
+      "perdue",
+      "dit",
+      "kenza"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Qu'est-ce qui a été retrouvé ?",
+      "choices": [
+        "un trésor",
+        "une étoile filante",
+        "une lettre perdue"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_166",
+    "text": "Le vieux hibou lit une histoire aux petits oiseaux.",
+    "words": [
+      "le",
+      "vieux",
+      "hibou",
+      "lit",
+      "une",
+      "histoire",
+      "aux",
+      "petits",
+      "oiseaux"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "À qui le hibou lit-il une histoire ?",
+      "choices": [
+        "aux écureuils",
+        "aux petits oiseaux",
+        "aux lapins"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_167",
+    "text": "La reine dit : « Ce soir, nous ferons une grande fête. »",
+    "words": [
+      "la",
+      "reine",
+      "dit",
+      "ce",
+      "soir",
+      "nous",
+      "ferons",
+      "une",
+      "grande",
+      "fête"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que se passera-t-il ce soir ?",
+      "choices": [
+        "une grande fête",
+        "une course",
+        "un grand voyage"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_168",
+    "text": "Kenza range sa chambre, puis elle joue avec Luna.",
+    "words": [
+      "kenza",
+      "range",
+      "sa",
+      "chambre",
+      "puis",
+      "elle",
+      "joue",
+      "avec",
+      "luna"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que fait Kenza en premier ?",
+      "choices": [
+        "elle dort",
+        "elle joue avec Luna",
+        "elle range sa chambre"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_169",
+    "text": "Les petits dragons soufflent des bulles de toutes les couleurs.",
+    "words": [
+      "les",
+      "petits",
+      "dragons",
+      "soufflent",
+      "des",
+      "bulles",
+      "de",
+      "toutes",
+      "les",
+      "couleurs"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que soufflent les petits dragons ?",
+      "choices": [
+        "de la neige",
+        "des bulles",
+        "du feu"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_170",
+    "text": "« Je vais porter ton panier », dit Kenza à la mamie.",
+    "words": [
+      "je",
+      "vais",
+      "porter",
+      "ton",
+      "panier",
+      "dit",
+      "kenza",
+      "à",
+      "la",
+      "mamie"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Que va porter Kenza ?",
+      "choices": [
+        "le panier",
+        "le parapluie",
+        "le chapeau"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_171",
+    "text": "Il pleut sur la forêt, mais les champignons sont contents.",
+    "words": [
+      "il",
+      "pleut",
+      "sur",
+      "la",
+      "forêt",
+      "mais",
+      "les",
+      "champignons",
+      "sont",
+      "contents"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Qui est content ?",
+      "choices": [
+        "les lapins",
+        "les oiseaux",
+        "les champignons"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_172",
+    "text": "Le petit chat noir dort sur le coussin du roi.",
+    "words": [
+      "le",
+      "petit",
+      "chat",
+      "noir",
+      "dort",
+      "sur",
+      "le",
+      "coussin",
+      "du",
+      "roi"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "À qui est le coussin où dort le chat ?",
+      "choices": [
+        "à la reine",
+        "au roi",
+        "à Kenza"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_173",
+    "text": "Luna montre la carte et Kenza trouve le trésor.",
+    "words": [
+      "luna",
+      "montre",
+      "la",
+      "carte",
+      "et",
+      "kenza",
+      "trouve",
+      "le",
+      "trésor"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Qui trouve le trésor ?",
+      "choices": [
+        "Kenza",
+        "Luna",
+        "le roi"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_174",
+    "text": "« Quel beau jardin ! » dit la fée au jardinier.",
+    "words": [
+      "quel",
+      "beau",
+      "jardin",
+      "dit",
+      "la",
+      "fée",
+      "au",
+      "jardinier"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "À qui la fée parle-t-elle ?",
+      "choices": [
+        "à Kenza",
+        "au roi",
+        "au jardinier"
+      ],
+      "answer": 2
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_175",
+    "text": "Le dauphin pousse doucement le petit bateau vers la plage.",
+    "words": [
+      "le",
+      "dauphin",
+      "pousse",
+      "doucement",
+      "le",
+      "petit",
+      "bateau",
+      "vers",
+      "la",
+      "plage"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "Vers où le dauphin pousse-t-il le bateau ?",
+      "choices": [
+        "vers le rocher",
+        "vers la plage",
+        "vers une île"
+      ],
+      "answer": 1
+    },
+    "picture_hint": null,
+    "status": "auto"
+  },
+  {
+    "id": "s_176",
+    "text": "Kenza dessine une étoile, puis elle la colorie en jaune.",
+    "words": [
+      "kenza",
+      "dessine",
+      "une",
+      "étoile",
+      "puis",
+      "elle",
+      "la",
+      "colorie",
+      "en",
+      "jaune"
+    ],
+    "level": 5,
+    "question": {
+      "prompt": "De quelle couleur Kenza colorie-t-elle l'étoile ?",
+      "choices": [
+        "en jaune",
+        "en bleu",
+        "en rose"
+      ],
+      "answer": 0
+    },
+    "picture_hint": null,
+    "status": "auto"
+  }
+]

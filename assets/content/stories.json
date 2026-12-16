@@ -1,0 +1,1850 @@
+[
+  {
+    "id": "h_01",
+    "title": "La mûre sur le mur",
+    "level": 1,
+    "mode": "read",
+    "scene": "garden",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Kenza salue Luna. Luna a vu une mûre.",
+        "scene": "garden"
+      },
+      {
+        "text": "La mûre a mûri sur le mur.",
+        "scene": "garden"
+      },
+      {
+        "text": "Kenza va sur le mur.",
+        "scene": "garden"
+      },
+      {
+        "text": "Kenza a la mûre !",
+        "scene": "garden"
+      },
+      {
+        "text": "Luna mâche la jolie mûre.",
+        "scene": "garden"
+      },
+      {
+        "text": "Luna rit. Kenza rit.",
+        "scene": "garden"
+      }
+    ],
+    "questions": [
+      {
+        "type": "explicite",
+        "prompt": "Où a mûri la mûre ?",
+        "choices": [
+          "sous la lune",
+          "sur le mur",
+          "sur le lit"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "personnage",
+        "prompt": "Qui a vu la mûre en premier ?",
+        "choices": [
+          "Luna",
+          "Kenza",
+          "la fée"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "action",
+        "prompt": "Que fait Kenza pour avoir la mûre ?",
+        "choices": [
+          "elle appelle la fée",
+          "elle attend",
+          "elle va sur le mur"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi Kenza va-t-elle sur le mur ?",
+        "choices": [
+          "pour voir la lune",
+          "pour aider Luna à avoir la mûre",
+          "pour faire une sieste"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "inference",
+        "prompt": "Comment se sentent Kenza et Luna à la fin ?",
+        "choices": [
+          "joyeuses",
+          "fatiguées",
+          "fâchées"
+        ],
+        "answer": 0
+      }
+    ],
+    "events": [
+      "Luna voit une mûre.",
+      "Kenza monte sur le mur.",
+      "Kenza attrape la mûre.",
+      "Luna mange la mûre."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche d'abord le cœur, puis la pomme.",
+        "steps": [
+          "coeur",
+          "pomme"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_02",
+    "title": "La fée sur la lune",
+    "level": 1,
+    "mode": "read",
+    "scene": "sky",
+    "characters": [
+      {
+        "id": "mila",
+        "name": "Mila",
+        "role": "fée"
+      },
+      {
+        "id": "lou",
+        "name": "Lou",
+        "role": "chat"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Mila la fée vole.",
+        "scene": "sky"
+      },
+      {
+        "text": "Mila vole sur la lune.",
+        "scene": "sky"
+      },
+      {
+        "text": "Sur la lune, Mila salue Lou le chat.",
+        "scene": "sky"
+      },
+      {
+        "text": "Mila lit à Lou.",
+        "scene": "sky"
+      },
+      {
+        "text": "Lou se roule sur la lune.",
+        "scene": "sky"
+      },
+      {
+        "text": "Mila rit. Lou rit. La lune luit.",
+        "scene": "sky"
+      }
+    ],
+    "questions": [
+      {
+        "type": "lieu",
+        "prompt": "Où vole Mila ?",
+        "choices": [
+          "sur la mare",
+          "sur le mur",
+          "sur la lune"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "personnage",
+        "prompt": "Qui est Lou ?",
+        "choices": [
+          "une souris",
+          "un chat",
+          "une fée"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "action",
+        "prompt": "Que fait Mila pour Lou ?",
+        "choices": [
+          "elle lit",
+          "elle rame",
+          "elle lave Lou"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "inference",
+        "prompt": "Comment se sent Lou à la fin ?",
+        "choices": [
+          "triste",
+          "fâché",
+          "content"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "explicite",
+        "prompt": "Qui salue Lou ?",
+        "choices": [
+          "la lune",
+          "Mila",
+          "Luna"
+        ],
+        "answer": 1
+      }
+    ],
+    "events": [
+      "Mila la fée s'envole.",
+      "Mila arrive sur la lune.",
+      "Mila lit une histoire à Lou.",
+      "Lou se roule sur la lune."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche la lune, puis l'étoile.",
+        "steps": [
+          "lune",
+          "etoile"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_03",
+    "title": "La porte du donjon",
+    "level": 2,
+    "mode": "read",
+    "scene": "castle",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "tortue",
+        "name": "Tortue",
+        "role": "tortue"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Kenza monte dans la tour du donjon.",
+        "scene": "castle"
+      },
+      {
+        "text": "Sur la porte, Kenza a vu le ruban doré. Kenza tire le ruban.",
+        "scene": "castle"
+      },
+      {
+        "text": "La porte pivote. Une tortue dort sur le tapis.",
+        "scene": "castle"
+      },
+      {
+        "text": "La tortue donne une malle à Kenza.",
+        "scene": "castle"
+      },
+      {
+        "text": "Dans la malle, Kenza trouve une lune dorée !",
+        "scene": "castle"
+      },
+      {
+        "text": "Kenza danse. La tortue danse.",
+        "scene": "castle"
+      }
+    ],
+    "questions": [
+      {
+        "type": "lieu",
+        "prompt": "Où monte Kenza ?",
+        "choices": [
+          "dans la tour du donjon",
+          "sur le pont",
+          "dans le bus"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "personnage",
+        "prompt": "Qui dort sur le tapis ?",
+        "choices": [
+          "un panda",
+          "un mouton",
+          "une tortue"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "action",
+        "prompt": "Que fait Kenza pour ouvrir la porte ?",
+        "choices": [
+          "elle chante",
+          "elle tire le ruban",
+          "elle tape sur la porte"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "explicite",
+        "prompt": "Que trouve Kenza dans la malle ?",
+        "choices": [
+          "une lune dorée",
+          "un tambour",
+          "une pomme"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi Kenza et la tortue dansent-elles ?",
+        "choices": [
+          "elles ont froid",
+          "elles sont fatiguées",
+          "elles sont contentes"
+        ],
+        "answer": 2
+      }
+    ],
+    "events": [
+      "Kenza monte dans la tour.",
+      "Kenza tire le ruban de la porte.",
+      "La tortue donne une malle à Kenza.",
+      "Kenza trouve une lune dorée."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche d'abord la clé, puis le coffre.",
+        "steps": [
+          "cle",
+          "coffre"
+        ]
+      },
+      {
+        "prompt": "Touche la lune, puis la couronne.",
+        "steps": [
+          "lune",
+          "couronne"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_04",
+    "title": "Le ballon de Lina",
+    "level": 2,
+    "mode": "read",
+    "scene": "village",
+    "characters": [
+      {
+        "id": "lina",
+        "name": "Lina",
+        "role": "petite fille"
+      },
+      {
+        "id": "toto",
+        "name": "Toto",
+        "role": "robot"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Lina a son ballon. Le ballon monte, monte !",
+        "scene": "village"
+      },
+      {
+        "text": "Le ballon file sur la tour.",
+        "scene": "village"
+      },
+      {
+        "text": "Toto le robot arrive. Toto monte sur la tour.",
+        "scene": "village"
+      },
+      {
+        "text": "Toto attrape le ballon.",
+        "scene": "village"
+      },
+      {
+        "text": "Toto donne le ballon à Lina.",
+        "scene": "village"
+      },
+      {
+        "text": "Lina danse. Toto danse. Le ballon danse !",
+        "scene": "village"
+      }
+    ],
+    "questions": [
+      {
+        "type": "explicite",
+        "prompt": "Où file le ballon ?",
+        "choices": [
+          "sur le pont",
+          "sur la tour",
+          "dans la rue"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "personnage",
+        "prompt": "Qui est Toto ?",
+        "choices": [
+          "un robot",
+          "un mouton",
+          "un panda"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "action",
+        "prompt": "Que fait Toto pour aider Lina ?",
+        "choices": [
+          "il dort",
+          "il chante une ronde",
+          "il monte sur la tour"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi Lina danse-t-elle à la fin ?",
+        "choices": [
+          "il pleut",
+          "elle a retrouvé son ballon",
+          "elle a faim"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "explicite",
+        "prompt": "À qui Toto donne-t-il le ballon ?",
+        "choices": [
+          "à Lina",
+          "à Papa",
+          "à la dame"
+        ],
+        "answer": 0
+      }
+    ],
+    "events": [
+      "Le ballon de Lina s'envole.",
+      "Le ballon arrive sur la tour.",
+      "Toto attrape le ballon.",
+      "Toto rend le ballon à Lina."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche le nuage, puis le soleil.",
+        "steps": [
+          "nuage",
+          "soleil"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_05",
+    "title": "La perle bleue",
+    "level": 3,
+    "mode": "read",
+    "scene": "sea",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      },
+      {
+        "id": "marina",
+        "name": "Marina",
+        "role": "sirène"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Kenza joue sur le sable avec Luna.",
+        "scene": "sea"
+      },
+      {
+        "text": "La mer apporte une perle bleue.",
+        "scene": "sea"
+      },
+      {
+        "text": "Mais la perle a une voix ! Elle dit : « Je suis la perle de Marina. »",
+        "scene": "sea"
+      },
+      {
+        "text": "Kenza monte sur Luna. Luna galope vers le rocher.",
+        "scene": "sea"
+      },
+      {
+        "text": "Sur le rocher, Marina la sirène attend.",
+        "scene": "sea"
+      },
+      {
+        "text": "Kenza donne la perle à Marina. Marina sourit. Elle fait un bisou à Kenza.",
+        "scene": "sea"
+      }
+    ],
+    "questions": [
+      {
+        "type": "explicite",
+        "prompt": "Qu'apporte la mer ?",
+        "choices": [
+          "une étoile de mer",
+          "un bateau",
+          "une perle bleue"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "personnage",
+        "prompt": "Qui est Marina ?",
+        "choices": [
+          "une reine",
+          "une sirène",
+          "une fée"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "action",
+        "prompt": "Comment Kenza va-t-elle jusqu'au rocher ?",
+        "choices": [
+          "sur le dos de Luna",
+          "en bateau",
+          "à la nage"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "lieu",
+        "prompt": "Où attend Marina ?",
+        "choices": [
+          "sur le sable",
+          "dans le château",
+          "sur le rocher"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi Marina sourit-elle ?",
+        "choices": [
+          "il fait nuit",
+          "elle a retrouvé sa perle",
+          "elle a sommeil"
+        ],
+        "answer": 1
+      }
+    ],
+    "events": [
+      "Kenza joue sur le sable avec Luna.",
+      "La mer apporte une perle qui parle.",
+      "Luna galope jusqu'au rocher.",
+      "Kenza rend la perle à Marina."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche le coquillage, puis le cœur.",
+        "steps": [
+          "coquillage",
+          "coeur"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_06",
+    "title": "L'ours de neige",
+    "level": 3,
+    "mode": "read",
+    "scene": "snow",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Il neige sur le château.",
+        "scene": "snow"
+      },
+      {
+        "text": "Kenza fait un ours de neige.",
+        "scene": "snow"
+      },
+      {
+        "text": "Le petit ours de neige a froid à la tête.",
+        "scene": "snow"
+      },
+      {
+        "text": "Kenza lui donne son bonnet rouge.",
+        "scene": "snow"
+      },
+      {
+        "text": "Luna lui donne une écharpe bleue.",
+        "scene": "snow"
+      },
+      {
+        "text": "Le petit ours sourit. Il a chaud !",
+        "scene": "snow"
+      }
+    ],
+    "questions": [
+      {
+        "type": "explicite",
+        "prompt": "Que fait Kenza avec la neige ?",
+        "choices": [
+          "un ours",
+          "un château",
+          "un lapin"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "explicite",
+        "prompt": "Où l'ours a-t-il froid ?",
+        "choices": [
+          "aux pattes",
+          "au ventre",
+          "à la tête"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "personnage",
+        "prompt": "Qui donne une écharpe à l'ours ?",
+        "choices": [
+          "la reine",
+          "Luna",
+          "Kenza"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "action",
+        "prompt": "Que donne Kenza à l'ours ?",
+        "choices": [
+          "son bonnet rouge",
+          "sa couronne",
+          "une pomme"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi l'ours sourit-il à la fin ?",
+        "choices": [
+          "il a faim",
+          "il va dormir",
+          "il n'a plus froid"
+        ],
+        "answer": 2
+      }
+    ],
+    "events": [
+      "Il neige sur le château.",
+      "Kenza fait un ours de neige.",
+      "Kenza donne son bonnet à l'ours.",
+      "Luna donne une écharpe à l'ours."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche d'abord le flocon, puis la couronne.",
+        "steps": [
+          "flocon",
+          "couronne"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_07",
+    "title": "Le pont de sucre",
+    "level": 4,
+    "mode": "read",
+    "scene": "candy",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      },
+      {
+        "id": "lutins",
+        "name": "les lutins",
+        "role": "lutins gourmands"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Kenza et Luna arrivent au pays des bonbons.",
+        "scene": "candy"
+      },
+      {
+        "text": "Une rivière de chocolat coule devant elles.",
+        "scene": "candy"
+      },
+      {
+        "text": "Le pont de sucre a trois trous. Luna ne peut pas passer.",
+        "scene": "candy"
+      },
+      {
+        "text": "Kenza a une idée. Elle pose trois bonbons carrés dans les trous.",
+        "scene": "candy"
+      },
+      {
+        "text": "Un, deux, trois ! Le pont est réparé.",
+        "scene": "candy"
+      },
+      {
+        "text": "Les lutins applaudissent. Ils offrent une sucette à Kenza.",
+        "scene": "candy"
+      }
+    ],
+    "questions": [
+      {
+        "type": "lieu",
+        "prompt": "Où arrivent Kenza et Luna ?",
+        "choices": [
+          "dans la forêt",
+          "au pays des bonbons",
+          "au bord de la mer"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "explicite",
+        "prompt": "Combien de trous a le pont ?",
+        "choices": [
+          "trois",
+          "deux",
+          "cinq"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "action",
+        "prompt": "Que pose Kenza dans les trous ?",
+        "choices": [
+          "des fleurs",
+          "des cailloux",
+          "des bonbons carrés"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "personnage",
+        "prompt": "Qui offre une sucette à Kenza ?",
+        "choices": [
+          "Luna",
+          "les lutins",
+          "la reine"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi les lutins applaudissent-ils ?",
+        "choices": [
+          "Kenza a réparé le pont",
+          "Luna chante",
+          "il neige"
+        ],
+        "answer": 0
+      }
+    ],
+    "events": [
+      "Kenza et Luna arrivent au pays des bonbons.",
+      "Elles voient le pont avec trois trous.",
+      "Kenza bouche les trous avec des bonbons.",
+      "Les lutins offrent une sucette à Kenza."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche le bonbon, puis l'étoile, puis le cœur.",
+        "steps": [
+          "bonbon",
+          "etoile",
+          "coeur"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_08",
+    "title": "L'étoile qui avait glissé",
+    "level": 1,
+    "mode": "listen",
+    "scene": "garden",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      },
+      {
+        "id": "etincelle",
+        "name": "Étincelle",
+        "role": "petite étoile"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Un soir, dans le jardin du château, Kenza entend un petit « ding ».",
+        "scene": "garden"
+      },
+      {
+        "text": "Sous un rosier, une minuscule étoile clignote. « Je m'appelle Étincelle. J'ai glissé du ciel ! »",
+        "scene": "garden"
+      },
+      {
+        "text": "Luna s'approche doucement. « Ne t'inquiète pas, nous allons t'aider à rentrer chez toi. »",
+        "scene": "garden"
+      },
+      {
+        "text": "Kenza a une idée : elle grimpe sur le dos de Luna, et Luna monte, monte jusqu'au grand nuage.",
+        "scene": "sky"
+      },
+      {
+        "text": "Le nuage, tout moelleux, tend ses bras de coton. Kenza y dépose Étincelle.",
+        "scene": "sky"
+      },
+      {
+        "text": "Le nuage souffle très fort, et hop ! Étincelle retrouve sa place parmi les étoiles.",
+        "scene": "sky"
+      },
+      {
+        "text": "Depuis, chaque soir, une petite étoile clignote trois fois au-dessus du jardin. C'est Étincelle qui dit merci.",
+        "scene": "garden"
+      }
+    ],
+    "questions": [
+      {
+        "type": "personnage",
+        "prompt": "Qui est Étincelle ?",
+        "choices": [
+          "une fée",
+          "une luciole",
+          "une petite étoile"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "lieu",
+        "prompt": "Où Kenza trouve-t-elle Étincelle ?",
+        "choices": [
+          "dans la mer",
+          "sous un rosier",
+          "dans la cuisine"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "action",
+        "prompt": "Qui aide Étincelle à remonter dans le ciel ?",
+        "choices": [
+          "le nuage",
+          "le hibou",
+          "le dragon"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi l'étoile clignote-t-elle trois fois chaque soir ?",
+        "choices": [
+          "parce qu'elle est fatiguée",
+          "pour appeler la pluie",
+          "pour dire merci"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "explicite",
+        "prompt": "Sur quel dos Kenza grimpe-t-elle ?",
+        "choices": [
+          "sur le dos du dragon",
+          "sur le dos de Luna",
+          "sur le dos du nuage"
+        ],
+        "answer": 1
+      }
+    ],
+    "events": [
+      "Kenza trouve une petite étoile dans le jardin.",
+      "Kenza monte sur le dos de Luna.",
+      "Kenza dépose l'étoile sur le nuage.",
+      "L'étoile retrouve sa place dans le ciel."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche d'abord l'étoile, puis le nuage.",
+        "steps": [
+          "etoile",
+          "nuage"
+        ]
+      },
+      {
+        "prompt": "Touche la fleur, puis la lune.",
+        "steps": [
+          "fleur",
+          "lune"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_09",
+    "title": "Le petit nuage qui voulait jouer",
+    "level": 1,
+    "mode": "listen",
+    "scene": "sky",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      },
+      {
+        "id": "pompon",
+        "name": "Pompon",
+        "role": "petit nuage"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Au-dessus du royaume flotte Pompon, un petit nuage tout blanc.",
+        "scene": "sky"
+      },
+      {
+        "text": "Pompon s'ennuie un peu. Tous les autres nuages sont partis arroser la forêt.",
+        "scene": "sky"
+      },
+      {
+        "text": "Il voit Kenza et Luna dans la prairie. « Vous voulez jouer avec moi ? »",
+        "scene": "garden"
+      },
+      {
+        "text": "« Oh oui ! » répond Kenza. « Peux-tu te transformer ? Fais un lapin ! »",
+        "scene": "garden"
+      },
+      {
+        "text": "Pompon se tortille, et voilà deux grandes oreilles toutes douces. Luna éclate de rire.",
+        "scene": "sky"
+      },
+      {
+        "text": "Ensuite, Pompon fait un poisson, puis un château, puis une énorme glace à la fraise.",
+        "scene": "sky"
+      },
+      {
+        "text": "Le soir, Pompon a sommeil. « Merci, mes amies. Demain, on rejoue ? »",
+        "scene": "sky"
+      }
+    ],
+    "questions": [
+      {
+        "type": "personnage",
+        "prompt": "Qui est Pompon ?",
+        "choices": [
+          "un petit nuage",
+          "un oiseau",
+          "un lapin"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "explicite",
+        "prompt": "Que fait Pompon en premier ?",
+        "choices": [
+          "un château",
+          "un poisson",
+          "un lapin"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi Pompon veut-il jouer avec Kenza et Luna ?",
+        "choices": [
+          "il a froid",
+          "les autres nuages sont partis",
+          "il est perdu"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "action",
+        "prompt": "Que fait Luna quand Pompon devient un lapin ?",
+        "choices": [
+          "elle éclate de rire",
+          "elle s'envole",
+          "elle s'endort"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "explicite",
+        "prompt": "Que demande Pompon à la fin ?",
+        "choices": [
+          "s'il va pleuvoir",
+          "où est la forêt",
+          "de rejouer demain"
+        ],
+        "answer": 2
+      }
+    ],
+    "events": [
+      "Pompon est tout seul dans le ciel.",
+      "Pompon demande à Kenza et Luna de jouer.",
+      "Pompon se transforme en lapin.",
+      "Le soir, Pompon a sommeil."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche le nuage, puis le cœur.",
+        "steps": [
+          "nuage",
+          "coeur"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_10",
+    "title": "Le hoquet de Pistache",
+    "level": 2,
+    "mode": "listen",
+    "scene": "cave",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      },
+      {
+        "id": "pistache",
+        "name": "Pistache",
+        "role": "petit dragon"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Dans une grotte pleine de cristaux vit Pistache, un petit dragon vert et très gentil.",
+        "scene": "cave"
+      },
+      {
+        "text": "Ce matin, Pistache a le hoquet. À chaque « hic », il souffle une grosse bulle rose au lieu d'une flamme !",
+        "scene": "cave"
+      },
+      {
+        "text": "Les bulles flottent partout dans la grotte. Pistache ne sait plus quoi faire.",
+        "scene": "cave"
+      },
+      {
+        "text": "Luna propose : « Bois un grand verre d'eau, tout doucement. » Pistache boit… mais hic ! Encore une bulle.",
+        "scene": "cave"
+      },
+      {
+        "text": "Kenza propose : « Respire très lentement avec moi : un, deux, trois. »",
+        "scene": "cave"
+      },
+      {
+        "text": "Pistache respire lentement, une fois, deux fois, trois fois. Puis il attend… Plus de hoquet !",
+        "scene": "cave"
+      },
+      {
+        "text": "Pour fêter ça, ils jouent à attraper les dernières bulles roses. Pistache rit si fort qu'il en a presque le hoquet !",
+        "scene": "cave"
+      }
+    ],
+    "questions": [
+      {
+        "type": "personnage",
+        "prompt": "Qui est Pistache ?",
+        "choices": [
+          "un lézard",
+          "un petit dragon",
+          "un lutin"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "explicite",
+        "prompt": "Que souffle Pistache quand il a le hoquet ?",
+        "choices": [
+          "des bulles roses",
+          "des flocons",
+          "des flammes"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "action",
+        "prompt": "Qu'est-ce qui arrête le hoquet de Pistache ?",
+        "choices": [
+          "manger un bonbon",
+          "boire de l'eau",
+          "respirer lentement"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "lieu",
+        "prompt": "Où vit Pistache ?",
+        "choices": [
+          "dans un arbre",
+          "dans une grotte",
+          "dans un château"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "inference",
+        "prompt": "Comment se sent Pistache à la fin ?",
+        "choices": [
+          "joyeux",
+          "grognon",
+          "fatigué"
+        ],
+        "answer": 0
+      }
+    ],
+    "events": [
+      "Pistache se réveille avec le hoquet.",
+      "Luna lui conseille de boire de l'eau.",
+      "Kenza respire lentement avec Pistache.",
+      "Le hoquet s'arrête et tout le monde joue."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche d'abord le cœur, puis le champignon.",
+        "steps": [
+          "coeur",
+          "champignon"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_11",
+    "title": "La graine de Kenza",
+    "level": 2,
+    "mode": "listen",
+    "scene": "garden",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      },
+      {
+        "id": "jardinier",
+        "name": "Monsieur Radis",
+        "role": "jardinier"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Monsieur Radis, le jardinier du château, offre une graine à Kenza.",
+        "scene": "garden"
+      },
+      {
+        "text": "« Plante-la, arrose-la, et surtout, sois patiente », dit-il avec un clin d'œil.",
+        "scene": "garden"
+      },
+      {
+        "text": "Kenza plante la graine. Le lendemain, elle regarde : rien. Le jour d'après : toujours rien.",
+        "scene": "garden"
+      },
+      {
+        "text": "Luna lui dit : « Sous la terre, la graine travaille. On ne la voit pas, mais elle grandit. »",
+        "scene": "garden"
+      },
+      {
+        "text": "Alors Kenza continue d'arroser, chaque matin, en chantant une petite chanson.",
+        "scene": "garden"
+      },
+      {
+        "text": "Un matin, une minuscule pousse verte sort de la terre. Kenza saute de joie !",
+        "scene": "garden"
+      },
+      {
+        "text": "Quelques semaines plus tard, une grande fleur jaune s'ouvre. Elle est aussi haute que Luna.",
+        "scene": "garden"
+      }
+    ],
+    "questions": [
+      {
+        "type": "personnage",
+        "prompt": "Qui donne la graine à Kenza ?",
+        "choices": [
+          "Luna",
+          "la reine",
+          "Monsieur Radis"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "explicite",
+        "prompt": "De quelle couleur est la fleur ?",
+        "choices": [
+          "bleue",
+          "jaune",
+          "rouge"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "action",
+        "prompt": "Que fait Kenza chaque matin ?",
+        "choices": [
+          "elle arrose en chantant",
+          "elle creuse la terre",
+          "elle cueille des fleurs"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi Kenza ne voit-elle rien les premiers jours ?",
+        "choices": [
+          "un oiseau l'a mangée",
+          "la graine est perdue",
+          "la graine grandit sous la terre"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "inference",
+        "prompt": "Quelle qualité Kenza a-t-elle montrée ?",
+        "choices": [
+          "la force",
+          "la patience",
+          "la vitesse"
+        ],
+        "answer": 1
+      }
+    ],
+    "events": [
+      "Monsieur Radis donne une graine à Kenza.",
+      "Kenza plante la graine.",
+      "Une petite pousse verte sort de la terre.",
+      "Une grande fleur jaune s'ouvre."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche le soleil, puis la fleur.",
+        "steps": [
+          "soleil",
+          "fleur"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_12",
+    "title": "Les lettres de la bibliothèque",
+    "level": 3,
+    "mode": "listen",
+    "scene": "library",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      },
+      {
+        "id": "plume",
+        "name": "Plume",
+        "role": "chouette bibliothécaire"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Dans la tour du château se cache une immense bibliothèque. Plume, la chouette, y range les livres depuis cent ans.",
+        "scene": "library"
+      },
+      {
+        "text": "Mais depuis la tempête, certains livres ont des pages bizarres : il leur manque des lettres !",
+        "scene": "library"
+      },
+      {
+        "text": "« Écoute, Kenza », chuchote Plume. « Le livre des chats dit maintenant : le …hat dort. »",
+        "scene": "library"
+      },
+      {
+        "text": "Kenza réfléchit. « Il manque le son ch ! » Elle cherche entre les étagères et trouve deux lettres qui jouent à cache-cache : C et H.",
+        "scene": "library"
+      },
+      {
+        "text": "Elle les remet dans le livre. Aussitôt, une image de chat ronronne sur la page.",
+        "scene": "library"
+      },
+      {
+        "text": "Toute la journée, Kenza et Luna retrouvent des lettres cachées : sous un tapis, dans un vase, derrière un rideau.",
+        "scene": "library"
+      },
+      {
+        "text": "Le soir, Plume ouvre ses grandes ailes. « Grâce à toi, les histoires peuvent de nouveau se raconter. »",
+        "scene": "library"
+      }
+    ],
+    "questions": [
+      {
+        "type": "personnage",
+        "prompt": "Qui est Plume ?",
+        "choices": [
+          "une chouette",
+          "un chat",
+          "une fée"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "lieu",
+        "prompt": "Où se trouve la bibliothèque ?",
+        "choices": [
+          "sous la mer",
+          "dans la forêt",
+          "dans la tour du château"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "explicite",
+        "prompt": "Quel son manque dans le livre des chats ?",
+        "choices": [
+          "on",
+          "ch",
+          "ou"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "action",
+        "prompt": "Que fait Kenza avec les lettres C et H ?",
+        "choices": [
+          "elle les remet dans le livre",
+          "elle les dessine",
+          "elle les cache"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi certains livres étaient-ils bizarres ?",
+        "choices": [
+          "Plume les avait mouillés",
+          "ils étaient trop vieux",
+          "la tempête avait dispersé des lettres"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "explicite",
+        "prompt": "Où Kenza retrouve-t-elle aussi des lettres ?",
+        "choices": [
+          "sur le toit",
+          "sous un tapis",
+          "dans une tasse de thé"
+        ],
+        "answer": 1
+      }
+    ],
+    "events": [
+      "Plume montre un livre où il manque des lettres.",
+      "Kenza trouve les lettres C et H.",
+      "Le chat apparaît sur la page.",
+      "Plume remercie Kenza le soir."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche la clé, puis le coffre, puis l'étoile.",
+        "steps": [
+          "cle",
+          "coffre",
+          "etoile"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_13",
+    "title": "Pinçon veut voir le ciel",
+    "level": 3,
+    "mode": "listen",
+    "scene": "sea",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "marina",
+        "name": "Marina",
+        "role": "sirène"
+      },
+      {
+        "id": "pincon",
+        "name": "Pinçon",
+        "role": "petit crabe"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Au fond de la mer vit Pinçon, un petit crabe très curieux.",
+        "scene": "sea"
+      },
+      {
+        "text": "Tous les jours, il regarde vers le haut. « Qu'est-ce qu'il y a, tout là-haut, après l'eau ? »",
+        "scene": "sea"
+      },
+      {
+        "text": "Un matin, il demande à Marina la sirène : « Tu veux bien m'emmener voir ? »",
+        "scene": "sea"
+      },
+      {
+        "text": "Marina pose Pinçon sur sa main et nage doucement vers la surface.",
+        "scene": "sea"
+      },
+      {
+        "text": "Sur un rocher, Kenza les attend. « Bienvenue, Pinçon ! Regarde : voici le ciel, les mouettes et le soleil. »",
+        "scene": "sea"
+      },
+      {
+        "text": "Pinçon ouvre de grands yeux. Le ciel est bleu comme la mer, mais il n'a pas de vagues !",
+        "scene": "sea"
+      },
+      {
+        "text": "Kenza lui offre un tout petit coquillage doré, en souvenir. Pinçon rentre chez lui, plein d'histoires à raconter.",
+        "scene": "sea"
+      }
+    ],
+    "questions": [
+      {
+        "type": "personnage",
+        "prompt": "Qui est Pinçon ?",
+        "choices": [
+          "un poisson",
+          "un petit crabe",
+          "un dauphin"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "explicite",
+        "prompt": "Qui emmène Pinçon vers la surface ?",
+        "choices": [
+          "Marina la sirène",
+          "Kenza",
+          "une baleine"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "lieu",
+        "prompt": "Où Kenza attend-elle Pinçon ?",
+        "choices": [
+          "sur un bateau",
+          "sur la plage",
+          "sur un rocher"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "action",
+        "prompt": "Que donne Kenza à Pinçon ?",
+        "choices": [
+          "une perle",
+          "un coquillage doré",
+          "un bonbon"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi Pinçon veut-il monter à la surface ?",
+        "choices": [
+          "il est curieux de voir le ciel",
+          "il a faim",
+          "il cherche sa maman"
+        ],
+        "answer": 0
+      }
+    ],
+    "events": [
+      "Pinçon se demande ce qu'il y a au-dessus de l'eau.",
+      "Pinçon demande de l'aide à Marina.",
+      "Pinçon découvre le ciel avec Kenza.",
+      "Pinçon rentre chez lui avec un coquillage."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche d'abord le coquillage, puis le soleil.",
+        "steps": [
+          "coquillage",
+          "soleil"
+        ]
+      },
+      {
+        "prompt": "Touche le nuage, puis le cœur.",
+        "steps": [
+          "nuage",
+          "coeur"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_14",
+    "title": "Les lanternes du palais de glace",
+    "level": 4,
+    "mode": "listen",
+    "scene": "snow",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      },
+      {
+        "id": "flocon",
+        "name": "Fée Flocon",
+        "role": "fée de l'hiver"
+      },
+      {
+        "id": "pistache",
+        "name": "Pistache",
+        "role": "petit dragon"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Au royaume des neiges, la fée Flocon prépare la grande fête de l'hiver.",
+        "scene": "snow"
+      },
+      {
+        "text": "Cent lanternes de glace attendent d'être allumées, mais leurs petites flammes bleues se sont envolées pendant la tempête.",
+        "scene": "snow"
+      },
+      {
+        "text": "Kenza propose d'appeler Pistache, le petit dragon. « Mais attention, dit Flocon, une flamme trop chaude ferait fondre le palais ! »",
+        "scene": "snow"
+      },
+      {
+        "text": "Pistache s'entraîne avec Kenza. Il souffle d'abord trop fort : une lanterne fond un peu. Il essaie encore, plus doucement.",
+        "scene": "snow"
+      },
+      {
+        "text": "À la dixième lanterne, il trouve le bon souffle : une flamme toute petite, toute douce, toute bleue.",
+        "scene": "snow"
+      },
+      {
+        "text": "Luna compte avec lui : dix, vingt, trente… jusqu'à cent ! Le palais scintille comme un ciel étoilé.",
+        "scene": "snow"
+      },
+      {
+        "text": "Pendant la fête, les pingouins dansent, et la fée Flocon offre à Pistache une médaille en forme de flocon.",
+        "scene": "snow"
+      }
+    ],
+    "questions": [
+      {
+        "type": "personnage",
+        "prompt": "Qui prépare la fête de l'hiver ?",
+        "choices": [
+          "Luna",
+          "la reine",
+          "la fée Flocon"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "explicite",
+        "prompt": "Combien de lanternes faut-il allumer ?",
+        "choices": [
+          "trente",
+          "cent",
+          "dix"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "action",
+        "prompt": "Que fait Pistache quand il souffle trop fort ?",
+        "choices": [
+          "il essaie encore plus doucement",
+          "il s'en va",
+          "il se cache"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi Pistache doit-il souffler doucement ?",
+        "choices": [
+          "parce qu'il est fatigué",
+          "pour ne pas réveiller les pingouins",
+          "pour ne pas faire fondre le palais"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "explicite",
+        "prompt": "Que reçoit Pistache à la fin ?",
+        "choices": [
+          "une couronne",
+          "une médaille en forme de flocon",
+          "un gâteau"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "lieu",
+        "prompt": "Où se passe la fête ?",
+        "choices": [
+          "au palais de glace",
+          "dans la forêt",
+          "au bord de la mer"
+        ],
+        "answer": 0
+      }
+    ],
+    "events": [
+      "Les flammes des lanternes se sont envolées.",
+      "Kenza appelle Pistache pour aider.",
+      "Pistache apprend à souffler doucement.",
+      "Le palais scintille et la fête commence."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche le flocon, puis l'étoile, puis la couronne.",
+        "steps": [
+          "flocon",
+          "etoile",
+          "couronne"
+        ]
+      }
+    ],
+    "status": "auto"
+  },
+  {
+    "id": "h_15",
+    "title": "Le pont qui chante",
+    "level": 4,
+    "mode": "listen",
+    "scene": "forest",
+    "characters": [
+      {
+        "id": "kenza",
+        "name": "Kenza",
+        "role": "princesse exploratrice"
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "role": "licorne"
+      },
+      {
+        "id": "noisette",
+        "name": "Noisette",
+        "role": "écureuil"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Au cœur de la forêt enchantée, une rivière chante entre les arbres. Pour la traverser, il y a un pont très spécial.",
+        "scene": "forest"
+      },
+      {
+        "text": "Chaque planche joue une note quand on marche dessus : do, ré, mi, fa, sol…",
+        "scene": "forest"
+      },
+      {
+        "text": "Noisette l'écureuil explique : « Si tu vas trop vite, les notes se mélangent et le pont rebondit comme un trampoline ! »",
+        "scene": "forest"
+      },
+      {
+        "text": "Kenza regarde le pont. Il est long, et il bouge un peu. Elle prend une grande inspiration.",
+        "scene": "forest"
+      },
+      {
+        "text": "Luna lui dit : « Tu peux y aller pas à pas. Je suis juste derrière toi. »",
+        "scene": "forest"
+      },
+      {
+        "text": "Kenza pose un pied, puis l'autre, lentement. Do, ré, mi… Le pont joue une jolie mélodie.",
+        "scene": "forest"
+      },
+      {
+        "text": "Au milieu, elle s'arrête, sourit, puis continue. Fa, sol, la, si, do !",
+        "scene": "forest"
+      },
+      {
+        "text": "De l'autre côté, Noisette applaudit. « Bravo ! Tu as joué la chanson de la forêt en entier ! »",
+        "scene": "forest"
+      }
+    ],
+    "questions": [
+      {
+        "type": "personnage",
+        "prompt": "Qui est Noisette ?",
+        "choices": [
+          "un écureuil",
+          "une fée",
+          "un hibou"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "explicite",
+        "prompt": "Que fait chaque planche du pont ?",
+        "choices": [
+          "elle change de couleur",
+          "elle s'allume",
+          "elle joue une note"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "action",
+        "prompt": "Comment Kenza traverse-t-elle le pont ?",
+        "choices": [
+          "en courant",
+          "lentement, pas à pas",
+          "sur le dos de Luna"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "inference",
+        "prompt": "Pourquoi Kenza prend-elle une grande inspiration ?",
+        "choices": [
+          "pour se donner du courage",
+          "parce qu'elle a chaud",
+          "pour chanter fort"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "explicite",
+        "prompt": "Que se passe-t-il si on va trop vite ?",
+        "choices": [
+          "la rivière s'arrête",
+          "le pont s'envole",
+          "le pont rebondit"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "lieu",
+        "prompt": "Où se trouve le pont qui chante ?",
+        "choices": [
+          "au château",
+          "dans la forêt enchantée",
+          "au pays des bonbons"
+        ],
+        "answer": 1
+      }
+    ],
+    "events": [
+      "Noisette explique comment marche le pont.",
+      "Kenza prend une grande inspiration.",
+      "Kenza traverse lentement en jouant les notes.",
+      "Noisette applaudit Kenza."
+    ],
+    "instructions": [
+      {
+        "prompt": "Touche d'abord le champignon, puis le papillon.",
+        "steps": [
+          "champignon",
+          "papillon"
+        ]
+      },
+      {
+        "prompt": "Touche l'étoile, puis la fleur, puis le cœur.",
+        "steps": [
+          "etoile",
+          "fleur",
+          "coeur"
+        ]
+      }
+    ],
+    "status": "auto"
+  }
+]

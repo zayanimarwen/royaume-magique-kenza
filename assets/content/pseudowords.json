@@ -1,0 +1,1318 @@
+[
+ {
+  "id": "p_lifo",
+  "text": "lifo",
+  "gpcs": "l.i/f.o",
+  "ipa": "lifo",
+  "status": "auto"
+ },
+ {
+  "id": "p_rufa",
+  "text": "rufa",
+  "gpcs": "r.u/f.a",
+  "ipa": "ʁyfa",
+  "status": "auto"
+ },
+ {
+  "id": "p_mivo",
+  "text": "mivo",
+  "gpcs": "m.i/v.o",
+  "ipa": "mivo",
+  "status": "auto"
+ },
+ {
+  "id": "p_nali",
+  "text": "nali",
+  "gpcs": "n.a/l.i",
+  "ipa": "nali",
+  "status": "auto"
+ },
+ {
+  "id": "p_vuro",
+  "text": "vuro",
+  "gpcs": "v.u/r.o",
+  "ipa": "vyʁo",
+  "status": "auto"
+ },
+ {
+  "id": "p_joufi",
+  "text": "joufi",
+  "gpcs": "j.ou/f.i",
+  "ipa": "ʒufi",
+  "status": "auto"
+ },
+ {
+  "id": "p_chimo",
+  "text": "chimo",
+  "gpcs": "ch.i/m.o",
+  "ipa": "ʃimo",
+  "status": "auto"
+ },
+ {
+  "id": "p_fela",
+  "text": "féla",
+  "gpcs": "f.é/l.a",
+  "ipa": "fela",
+  "status": "auto"
+ },
+ {
+  "id": "p_ranou",
+  "text": "ranou",
+  "gpcs": "r.a/n.ou",
+  "ipa": "ʁanu",
+  "status": "auto"
+ },
+ {
+  "id": "p_sulo",
+  "text": "sulo",
+  "gpcs": "s.u/l.o",
+  "ipa": "sylo",
+  "status": "auto"
+ },
+ {
+  "id": "p_viche",
+  "text": "viché",
+  "gpcs": "v.i/ch.é",
+  "ipa": "viʃe",
+  "status": "auto"
+ },
+ {
+  "id": "p_nofi",
+  "text": "nofi",
+  "gpcs": "n.o/f.i",
+  "ipa": "nofi",
+  "status": "auto"
+ },
+ {
+  "id": "p_rimu",
+  "text": "rimu",
+  "gpcs": "r.i/m.u",
+  "ipa": "ʁimy",
+  "status": "auto"
+ },
+ {
+  "id": "p_vonu",
+  "text": "vonu",
+  "gpcs": "v.o/n.u",
+  "ipa": "vony",
+  "status": "auto"
+ },
+ {
+  "id": "p_mefa",
+  "text": "méfa",
+  "gpcs": "m.é/f.a",
+  "ipa": "mefa",
+  "status": "auto"
+ },
+ {
+  "id": "p_sinou",
+  "text": "sinou",
+  "gpcs": "s.i/n.ou",
+  "ipa": "sinu",
+  "status": "auto"
+ },
+ {
+  "id": "p_joral",
+  "text": "joral",
+  "gpcs": "j.o/r.a.l",
+  "ipa": "ʒoʁal",
+  "status": "auto"
+ },
+ {
+  "id": "p_olif",
+  "text": "olif",
+  "gpcs": "o/l.i.f",
+  "ipa": "olif",
+  "status": "auto"
+ },
+ {
+  "id": "p_ilmo",
+  "text": "ilmo",
+  "gpcs": "i.l/m.o",
+  "ipa": "ilmo",
+  "status": "auto"
+ },
+ {
+  "id": "p_alfu",
+  "text": "alfu",
+  "gpcs": "a.l/f.u",
+  "ipa": "alfy",
+  "status": "auto"
+ },
+ {
+  "id": "p_ourmi",
+  "text": "ourmi",
+  "gpcs": "ou.r/m.i",
+  "ipa": "uʁmi",
+  "status": "auto"
+ },
+ {
+  "id": "p_efu",
+  "text": "éfu",
+  "gpcs": "é/f.u",
+  "ipa": "efy",
+  "status": "auto"
+ },
+ {
+  "id": "p_lumir",
+  "text": "lumir",
+  "gpcs": "l.u/m.i.r",
+  "ipa": "lymiʁ",
+  "status": "auto"
+ },
+ {
+  "id": "p_nerou",
+  "text": "nérou",
+  "gpcs": "n.é/r.ou",
+  "ipa": "neʁu",
+  "status": "auto"
+ },
+ {
+  "id": "p_ralouf",
+  "text": "ralouf",
+  "gpcs": "r.a/l.ou.f",
+  "ipa": "ʁaluf",
+  "status": "auto"
+ },
+ {
+  "id": "p_vifu",
+  "text": "vifu",
+  "gpcs": "v.i/f.u",
+  "ipa": "vify",
+  "status": "auto"
+ },
+ {
+  "id": "p_jolou",
+  "text": "jolou",
+  "gpcs": "j.o/l.ou",
+  "ipa": "ʒolu",
+  "status": "auto"
+ },
+ {
+  "id": "p_murafi",
+  "text": "murafi",
+  "gpcs": "m.u/r.a/f.i",
+  "ipa": "myʁafi",
+  "status": "auto"
+ },
+ {
+  "id": "p_lorvi",
+  "text": "lorvi",
+  "gpcs": "l.o.r/v.i",
+  "ipa": "lɔʁvi",
+  "status": "auto"
+ },
+ {
+  "id": "p_femou",
+  "text": "fémou",
+  "gpcs": "f.é/m.ou",
+  "ipa": "femu",
+  "status": "auto"
+ },
+ {
+  "id": "p_chouli",
+  "text": "chouli",
+  "gpcs": "ch.ou/l.i",
+  "ipa": "ʃuli",
+  "status": "auto"
+ },
+ {
+  "id": "p_nuve",
+  "text": "nuvé",
+  "gpcs": "n.u/v.é",
+  "ipa": "nyve",
+  "status": "auto"
+ },
+ {
+  "id": "p_limu",
+  "text": "limu",
+  "gpcs": "l.i/m.u",
+  "ipa": "limy",
+  "status": "auto"
+ },
+ {
+  "id": "p_runo",
+  "text": "runo",
+  "gpcs": "r.u/n.o",
+  "ipa": "ʁyno",
+  "status": "auto"
+ },
+ {
+  "id": "p_fajo",
+  "text": "fajo",
+  "gpcs": "f.a/j.o",
+  "ipa": "faʒo",
+  "status": "auto"
+ },
+ {
+  "id": "p_mevi",
+  "text": "mévi",
+  "gpcs": "m.é/v.i",
+  "ipa": "mevi",
+  "status": "auto"
+ },
+ {
+  "id": "p_jifa",
+  "text": "jifa",
+  "gpcs": "j.i/f.a",
+  "ipa": "ʒifa",
+  "status": "auto"
+ },
+ {
+  "id": "p_solif",
+  "text": "solif",
+  "gpcs": "s.o/l.i.f",
+  "ipa": "solif",
+  "status": "auto"
+ },
+ {
+  "id": "p_mafru",
+  "text": "mafru",
+  "gpcs": "m.a/f.r.u",
+  "ipa": "mafʁy",
+  "status": "auto"
+ },
+ {
+  "id": "p_vrilo",
+  "text": "vrilo",
+  "gpcs": "v.r.i/l.o",
+  "ipa": "vʁilo",
+  "status": "auto"
+ },
+ {
+  "id": "p_flimo",
+  "text": "flimo",
+  "gpcs": "f.l.i/m.o",
+  "ipa": "flimo",
+  "status": "auto"
+ },
+ {
+  "id": "p_fruje",
+  "text": "frujé",
+  "gpcs": "f.r.u/j.é",
+  "ipa": "fʁyʒe",
+  "status": "auto"
+ },
+ {
+  "id": "p_chamu",
+  "text": "chamu",
+  "gpcs": "ch.a/m.u",
+  "ipa": "ʃamy",
+  "status": "auto"
+ },
+ {
+  "id": "p_nirou",
+  "text": "nirou",
+  "gpcs": "n.i/r.ou",
+  "ipa": "niʁu",
+  "status": "auto"
+ },
+ {
+  "id": "p_jemol",
+  "text": "jémol",
+  "gpcs": "j.é/m.o.l",
+  "ipa": "ʒemɔl",
+  "status": "auto"
+ },
+ {
+  "id": "p_ouvali",
+  "text": "ouvali",
+  "gpcs": "ou/v.a/l.i",
+  "ipa": "uvali",
+  "status": "auto"
+ },
+ {
+  "id": "p_amelou",
+  "text": "amélou",
+  "gpcs": "a/m.é/l.ou",
+  "ipa": "amelu",
+  "status": "auto"
+ },
+ {
+  "id": "p_lirfa",
+  "text": "lirfa",
+  "gpcs": "l.i.r/f.a",
+  "ipa": "liʁfa",
+  "status": "auto"
+ },
+ {
+  "id": "p_marvi",
+  "text": "marvi",
+  "gpcs": "m.a.r/v.i",
+  "ipa": "maʁvi",
+  "status": "auto"
+ },
+ {
+  "id": "p_fourli",
+  "text": "fourli",
+  "gpcs": "f.ou.r/l.i",
+  "ipa": "fuʁli",
+  "status": "auto"
+ },
+ {
+  "id": "p_sorlu",
+  "text": "sorlu",
+  "gpcs": "s.o.r/l.u",
+  "ipa": "sɔʁly",
+  "status": "auto"
+ },
+ {
+  "id": "p_jumal",
+  "text": "jumal",
+  "gpcs": "j.u/m.a.l",
+  "ipa": "ʒymal",
+  "status": "auto"
+ },
+ {
+  "id": "p_nejou",
+  "text": "néjou",
+  "gpcs": "n.é/j.ou",
+  "ipa": "neʒu",
+  "status": "auto"
+ },
+ {
+  "id": "p_volire",
+  "text": "voliré",
+  "gpcs": "v.o/l.i/r.é",
+  "ipa": "voliʁe",
+  "status": "auto"
+ },
+ {
+  "id": "p_ramifo",
+  "text": "ramifo",
+  "gpcs": "r.a/m.i/f.o",
+  "ipa": "ʁamifo",
+  "status": "auto"
+ },
+ {
+  "id": "p_ol",
+  "text": "ol",
+  "gpcs": "o.l",
+  "ipa": "ɔl",
+  "status": "auto"
+ },
+ {
+  "id": "p_lirf",
+  "text": "lirf",
+  "gpcs": "l.i.r.f",
+  "ipa": "liʁf",
+  "status": "auto"
+ },
+ {
+  "id": "p_vourli",
+  "text": "vourli",
+  "gpcs": "v.ou.r/l.i",
+  "ipa": "vuʁli",
+  "status": "auto"
+ },
+ {
+  "id": "p_chural",
+  "text": "chural",
+  "gpcs": "ch.u/r.a.l",
+  "ipa": "ʃyʁal",
+  "status": "auto"
+ },
+ {
+  "id": "p_dapou",
+  "text": "dapou",
+  "gpcs": "d.a/p.ou",
+  "ipa": "dapu",
+  "status": "auto"
+ },
+ {
+  "id": "p_pidon",
+  "text": "pidon",
+  "gpcs": "p.i/d.on",
+  "ipa": "pidɔ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_bontu",
+  "text": "bontu",
+  "gpcs": "b.on/t.u",
+  "ipa": "bɔ̃ty",
+  "status": "auto"
+ },
+ {
+  "id": "p_tadu",
+  "text": "tadu",
+  "gpcs": "t.a/d.u",
+  "ipa": "tady",
+  "status": "auto"
+ },
+ {
+  "id": "p_pulon",
+  "text": "pulon",
+  "gpcs": "p.u/l.on",
+  "ipa": "pylɔ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_danfi",
+  "text": "danfi",
+  "gpcs": "d.an/f.i",
+  "ipa": "dɑ̃fi",
+  "status": "auto"
+ },
+ {
+  "id": "p_tobe",
+  "text": "tobé",
+  "gpcs": "t.o/b.é",
+  "ipa": "tobe",
+  "status": "auto"
+ },
+ {
+  "id": "p_butal",
+  "text": "butal",
+  "gpcs": "b.u/t.a.l",
+  "ipa": "bytal",
+  "status": "auto"
+ },
+ {
+  "id": "p_dorpi",
+  "text": "dorpi",
+  "gpcs": "d.o.r/p.i",
+  "ipa": "dɔʁpi",
+  "status": "auto"
+ },
+ {
+  "id": "p_pitol",
+  "text": "pitol",
+  "gpcs": "p.i/t.o.l",
+  "ipa": "pitɔl",
+  "status": "auto"
+ },
+ {
+  "id": "p_dupal",
+  "text": "dupal",
+  "gpcs": "d.u/p.a.l",
+  "ipa": "dypal",
+  "status": "auto"
+ },
+ {
+  "id": "p_pobi",
+  "text": "pobi",
+  "gpcs": "p.o/b.i",
+  "ipa": "pobi",
+  "status": "auto"
+ },
+ {
+  "id": "p_tidou",
+  "text": "tidou",
+  "gpcs": "t.i/d.ou",
+  "ipa": "tidu",
+  "status": "auto"
+ },
+ {
+  "id": "p_dompa",
+  "text": "dompa",
+  "gpcs": "d.om/p.a",
+  "ipa": "dɔ̃pa",
+  "status": "auto"
+ },
+ {
+  "id": "p_paltu",
+  "text": "paltu",
+  "gpcs": "p.a.l/t.u",
+  "ipa": "palty",
+  "status": "auto"
+ },
+ {
+  "id": "p_blado",
+  "text": "blado",
+  "gpcs": "b.l.a/d.o",
+  "ipa": "blado",
+  "status": "auto"
+ },
+ {
+  "id": "p_plotu",
+  "text": "plotu",
+  "gpcs": "p.l.o/t.u",
+  "ipa": "ploty",
+  "status": "auto"
+ },
+ {
+  "id": "p_drepa",
+  "text": "drépa",
+  "gpcs": "d.r.é/p.a",
+  "ipa": "dʁepa",
+  "status": "auto"
+ },
+ {
+  "id": "p_trapou",
+  "text": "trapou",
+  "gpcs": "t.r.a/p.ou",
+  "ipa": "tʁapu",
+  "status": "auto"
+ },
+ {
+  "id": "p_pruti",
+  "text": "pruti",
+  "gpcs": "p.r.u/t.i",
+  "ipa": "pʁyti",
+  "status": "auto"
+ },
+ {
+  "id": "p_biplo",
+  "text": "biplo",
+  "gpcs": "b.i/p.l.o",
+  "ipa": "biplo",
+  "status": "auto"
+ },
+ {
+  "id": "p_tadine",
+  "text": "tadine",
+  "gpcs": "t.a/d.i/n.e#",
+  "ipa": "tadin",
+  "status": "auto"
+ },
+ {
+  "id": "p_pabole",
+  "text": "pabole",
+  "gpcs": "p.a/b.o/l.e#",
+  "ipa": "pabol",
+  "status": "auto"
+ },
+ {
+  "id": "p_dutive",
+  "text": "dutive",
+  "gpcs": "d.u/t.i/v.e#",
+  "ipa": "dytiv",
+  "status": "auto"
+ },
+ {
+  "id": "p_bolute",
+  "text": "bolute",
+  "gpcs": "b.o/l.u/t.e#",
+  "ipa": "bolyt",
+  "status": "auto"
+ },
+ {
+  "id": "p_pirdon",
+  "text": "pirdon",
+  "gpcs": "p.i.r/d.on",
+  "ipa": "piʁdɔ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_tomblo",
+  "text": "tomblo",
+  "gpcs": "t.om/b.l.o",
+  "ipa": "tɔ̃blo",
+  "status": "auto"
+ },
+ {
+  "id": "p_drampi",
+  "text": "drampi",
+  "gpcs": "d.r.am/p.i",
+  "ipa": "dʁɑ̃pi",
+  "status": "auto"
+ },
+ {
+  "id": "p_bontar",
+  "text": "bontar",
+  "gpcs": "b.on/t.a.r",
+  "ipa": "bɔ̃taʁ",
+  "status": "auto"
+ },
+ {
+  "id": "p_pidat",
+  "text": "pidat",
+  "gpcs": "p.i/d.a.t#",
+  "ipa": "pida",
+  "status": "auto"
+ },
+ {
+  "id": "p_toulis",
+  "text": "toulis",
+  "gpcs": "t.ou/l.i.s#",
+  "ipa": "tuli",
+  "status": "auto"
+ },
+ {
+  "id": "p_banot",
+  "text": "banot",
+  "gpcs": "b.a/n.o.t#",
+  "ipa": "bano",
+  "status": "auto"
+ },
+ {
+  "id": "p_pulat",
+  "text": "pulat",
+  "gpcs": "p.u/l.a.t#",
+  "ipa": "pyla",
+  "status": "auto"
+ },
+ {
+  "id": "p_tabos",
+  "text": "tabos",
+  "gpcs": "t.a/b.o.s#",
+  "ipa": "tabo",
+  "status": "auto"
+ },
+ {
+  "id": "p_tepon",
+  "text": "tépon",
+  "gpcs": "t.é/p.on",
+  "ipa": "tepɔ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_bimou",
+  "text": "bimou",
+  "gpcs": "b.i/m.ou",
+  "ipa": "bimu",
+  "status": "auto"
+ },
+ {
+  "id": "p_dolpa",
+  "text": "dolpa",
+  "gpcs": "d.o.l/p.a",
+  "ipa": "dɔlpa",
+  "status": "auto"
+ },
+ {
+  "id": "p_tuban",
+  "text": "tuban",
+  "gpcs": "t.u/b.an",
+  "ipa": "tybɑ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_pouda",
+  "text": "pouda",
+  "gpcs": "p.ou/d.a",
+  "ipa": "puda",
+  "status": "auto"
+ },
+ {
+  "id": "p_dabil",
+  "text": "dabil",
+  "gpcs": "d.a/b.i.l",
+  "ipa": "dabil",
+  "status": "auto"
+ },
+ {
+  "id": "p_plovan",
+  "text": "plovan",
+  "gpcs": "p.l.o/v.an",
+  "ipa": "plovɑ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_trode",
+  "text": "trodé",
+  "gpcs": "t.r.o/d.é",
+  "ipa": "tʁode",
+  "status": "auto"
+ },
+ {
+  "id": "p_bladu",
+  "text": "bladu",
+  "gpcs": "b.l.a/d.u",
+  "ipa": "blady",
+  "status": "auto"
+ },
+ {
+  "id": "p_mudal",
+  "text": "mudal",
+  "gpcs": "m.u/d.a.l",
+  "ipa": "mydal",
+  "status": "auto"
+ },
+ {
+  "id": "p_tifor",
+  "text": "tifor",
+  "gpcs": "t.i/f.o.r",
+  "ipa": "tifɔʁ",
+  "status": "auto"
+ },
+ {
+  "id": "p_barnou",
+  "text": "barnou",
+  "gpcs": "b.a.r/n.ou",
+  "ipa": "baʁnu",
+  "status": "auto"
+ },
+ {
+  "id": "p_rantou",
+  "text": "rantou",
+  "gpcs": "r.an/t.ou",
+  "ipa": "ʁɑ̃tu",
+  "status": "auto"
+ },
+ {
+  "id": "p_bralu",
+  "text": "bralu",
+  "gpcs": "b.r.a/l.u",
+  "ipa": "bʁaly",
+  "status": "auto"
+ },
+ {
+  "id": "p_flodi",
+  "text": "flodi",
+  "gpcs": "f.l.o/d.i",
+  "ipa": "flodi",
+  "status": "auto"
+ },
+ {
+  "id": "p_trilu",
+  "text": "trilu",
+  "gpcs": "t.r.i/l.u",
+  "ipa": "tʁily",
+  "status": "auto"
+ },
+ {
+  "id": "p_plunar",
+  "text": "plunar",
+  "gpcs": "p.l.u/n.a.r",
+  "ipa": "plynaʁ",
+  "status": "auto"
+ },
+ {
+  "id": "p_blitou",
+  "text": "blitou",
+  "gpcs": "b.l.i/t.ou",
+  "ipa": "blitu",
+  "status": "auto"
+ },
+ {
+  "id": "p_drante",
+  "text": "dranté",
+  "gpcs": "d.r.an/t.é",
+  "ipa": "dʁɑ̃te",
+  "status": "auto"
+ },
+ {
+  "id": "p_loiva",
+  "text": "loiva",
+  "gpcs": "l.oi/v.a",
+  "ipa": "lwava",
+  "status": "auto"
+ },
+ {
+  "id": "p_poiru",
+  "text": "poiru",
+  "gpcs": "p.oi/r.u",
+  "ipa": "pwaʁy",
+  "status": "auto"
+ },
+ {
+  "id": "p_boidan",
+  "text": "boidan",
+  "gpcs": "b.oi/d.an",
+  "ipa": "bwadɑ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_moife",
+  "text": "moifé",
+  "gpcs": "m.oi/f.é",
+  "ipa": "mwafe",
+  "status": "auto"
+ },
+ {
+  "id": "p_toilu",
+  "text": "toilu",
+  "gpcs": "t.oi/l.u",
+  "ipa": "twaly",
+  "status": "auto"
+ },
+ {
+  "id": "p_rauvi",
+  "text": "rauvi",
+  "gpcs": "r.au/v.i",
+  "ipa": "ʁovi",
+  "status": "auto"
+ },
+ {
+  "id": "p_daulin",
+  "text": "daulin",
+  "gpcs": "d.au/l.in",
+  "ipa": "dolɛ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_jaubi",
+  "text": "jaubi",
+  "gpcs": "j.au/b.i",
+  "ipa": "ʒobi",
+  "status": "auto"
+ },
+ {
+  "id": "p_beaumi",
+  "text": "beaumi",
+  "gpcs": "b.eau/m.i",
+  "ipa": "bomi",
+  "status": "auto"
+ },
+ {
+  "id": "p_tideau",
+  "text": "tideau",
+  "gpcs": "t.i/d.eau",
+  "ipa": "tido",
+  "status": "auto"
+ },
+ {
+  "id": "p_fouleau",
+  "text": "fouleau",
+  "gpcs": "f.ou/l.eau",
+  "ipa": "fulo",
+  "status": "auto"
+ },
+ {
+  "id": "p_maifou",
+  "text": "maifou",
+  "gpcs": "m.ai/f.ou",
+  "ipa": "mɛfu",
+  "status": "auto"
+ },
+ {
+  "id": "p_moutein",
+  "text": "moutein",
+  "gpcs": "m.ou/t.ein",
+  "ipa": "mutɛ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_fapein",
+  "text": "fapein",
+  "gpcs": "f.a/p.ein",
+  "ipa": "fapɛ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_reindu",
+  "text": "reindu",
+  "gpcs": "r.ein/d.u",
+  "ipa": "ʁɛ̃dy",
+  "status": "auto"
+ },
+ {
+  "id": "p_dinfa",
+  "text": "dinfa",
+  "gpcs": "d.in/f.a",
+  "ipa": "dɛ̃fa",
+  "status": "auto"
+ },
+ {
+  "id": "p_simpo",
+  "text": "simpo",
+  "gpcs": "s.im/p.o",
+  "ipa": "sɛ̃po",
+  "status": "auto"
+ },
+ {
+  "id": "p_nufin",
+  "text": "nufin",
+  "gpcs": "n.u/f.in",
+  "ipa": "nyfɛ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_beulo",
+  "text": "beulo",
+  "gpcs": "b.eu/l.o",
+  "ipa": "bølo",
+  "status": "auto"
+ },
+ {
+  "id": "p_feurin",
+  "text": "feurin",
+  "gpcs": "f.eu/r.in",
+  "ipa": "føʁɛ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_leumi",
+  "text": "leumi",
+  "gpcs": "l.eu/m.i",
+  "ipa": "lømi",
+  "status": "auto"
+ },
+ {
+  "id": "p_neupa",
+  "text": "neupa",
+  "gpcs": "n.eu/p.a",
+  "ipa": "nøpa",
+  "status": "auto"
+ },
+ {
+  "id": "p_bagnou",
+  "text": "bagnou",
+  "gpcs": "b.a/gn.ou",
+  "ipa": "baɲu",
+  "status": "auto"
+ },
+ {
+  "id": "p_rugni",
+  "text": "rugni",
+  "gpcs": "r.u/gn.i",
+  "ipa": "ʁyɲi",
+  "status": "auto"
+ },
+ {
+  "id": "p_chibu",
+  "text": "chibu",
+  "gpcs": "ch.i/b.u",
+  "ipa": "ʃiby",
+  "status": "auto"
+ },
+ {
+  "id": "p_rochou",
+  "text": "rochou",
+  "gpcs": "r.o/ch.ou",
+  "ipa": "ʁoʃu",
+  "status": "auto"
+ },
+ {
+  "id": "p_quipo",
+  "text": "quipo",
+  "gpcs": "qu.i/p.o",
+  "ipa": "kipo",
+  "status": "auto"
+ },
+ {
+  "id": "p_quiron",
+  "text": "quiron",
+  "gpcs": "qu.i/r.on",
+  "ipa": "kiʁɔ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_quemi",
+  "text": "quémi",
+  "gpcs": "qu.é/m.i",
+  "ipa": "kemi",
+  "status": "auto"
+ },
+ {
+  "id": "p_cipo",
+  "text": "cipo",
+  "gpcs": "c=s.i/p.o",
+  "ipa": "sipo",
+  "status": "auto"
+ },
+ {
+  "id": "p_cebu",
+  "text": "cébu",
+  "gpcs": "c=s.é/b.u",
+  "ipa": "seby",
+  "status": "auto"
+ },
+ {
+  "id": "p_racil",
+  "text": "racil",
+  "gpcs": "r.a/c=s.i.l",
+  "ipa": "ʁasil",
+  "status": "auto"
+ },
+ {
+  "id": "p_gibo",
+  "text": "gibo",
+  "gpcs": "g=j.i/b.o",
+  "ipa": "ʒibo",
+  "status": "auto"
+ },
+ {
+  "id": "p_gipou",
+  "text": "gipou",
+  "gpcs": "g=j.i/p.ou",
+  "ipa": "ʒipu",
+  "status": "auto"
+ },
+ {
+  "id": "p_rogi",
+  "text": "rogi",
+  "gpcs": "r.o/g=j.i",
+  "ipa": "ʁoʒi",
+  "status": "auto"
+ },
+ {
+  "id": "p_colu",
+  "text": "colu",
+  "gpcs": "c.o/l.u",
+  "ipa": "koly",
+  "status": "auto"
+ },
+ {
+  "id": "p_galu",
+  "text": "galu",
+  "gpcs": "g.a/l.u",
+  "ipa": "galy",
+  "status": "auto"
+ },
+ {
+  "id": "p_goti",
+  "text": "goti",
+  "gpcs": "g.o/t.i",
+  "ipa": "goti",
+  "status": "auto"
+ },
+ {
+  "id": "p_gurmo",
+  "text": "gurmo",
+  "gpcs": "g.u.r/m.o",
+  "ipa": "gyʁmo",
+  "status": "auto"
+ },
+ {
+  "id": "p_rillou",
+  "text": "rillou",
+  "gpcs": "r.ill.ou",
+  "ipa": "ʁiju",
+  "status": "auto"
+ },
+ {
+  "id": "p_fibille",
+  "text": "fibille",
+  "gpcs": "f.i/b.ill.e#",
+  "ipa": "fibij",
+  "status": "auto"
+ },
+ {
+  "id": "p_dillou",
+  "text": "dillou",
+  "gpcs": "d.ill.ou",
+  "ipa": "diju",
+  "status": "auto"
+ },
+ {
+  "id": "p_glimo",
+  "text": "glimo",
+  "gpcs": "g.l.i/m.o",
+  "ipa": "glimo",
+  "status": "auto"
+ },
+ {
+  "id": "p_crepou",
+  "text": "crépou",
+  "gpcs": "c.r.é/p.ou",
+  "ipa": "kʁepu",
+  "status": "auto"
+ },
+ {
+  "id": "p_grifa",
+  "text": "grifa",
+  "gpcs": "g.r.i/f.a",
+  "ipa": "gʁifa",
+  "status": "auto"
+ },
+ {
+  "id": "p_frobi",
+  "text": "frobi",
+  "gpcs": "f.r.o/b.i",
+  "ipa": "fʁobi",
+  "status": "auto"
+ },
+ {
+  "id": "p_clabo",
+  "text": "clabo",
+  "gpcs": "c.l.a/b.o",
+  "ipa": "klabo",
+  "status": "auto"
+ },
+ {
+  "id": "p_zuba",
+  "text": "zuba",
+  "gpcs": "z.u/b.a",
+  "ipa": "zyba",
+  "status": "auto"
+ },
+ {
+  "id": "p_mazou",
+  "text": "mazou",
+  "gpcs": "m.a/z.ou",
+  "ipa": "mazu",
+  "status": "auto"
+ },
+ {
+  "id": "p_losi",
+  "text": "losi",
+  "gpcs": "l.o/s=z.i",
+  "ipa": "lozi",
+  "status": "auto"
+ },
+ {
+  "id": "p_taxu",
+  "text": "taxu",
+  "gpcs": "t.a/x.u",
+  "ipa": "taksy",
+  "status": "auto"
+ },
+ {
+  "id": "p_vimor",
+  "text": "vimor",
+  "gpcs": "v.i/m.o.r",
+  "ipa": "vimɔʁ",
+  "status": "auto"
+ },
+ {
+  "id": "p_pelur",
+  "text": "pélur",
+  "gpcs": "p.é/l.u.r",
+  "ipa": "pelyʁ",
+  "status": "auto"
+ },
+ {
+  "id": "p_noile",
+  "text": "noilé",
+  "gpcs": "n.oi/l.é",
+  "ipa": "nwale",
+  "status": "auto"
+ },
+ {
+  "id": "p_gloti",
+  "text": "gloti",
+  "gpcs": "g.l.o/t.i",
+  "ipa": "gloti",
+  "status": "auto"
+ },
+ {
+  "id": "p_cramu",
+  "text": "cramu",
+  "gpcs": "c.r.a/m.u",
+  "ipa": "kʁamy",
+  "status": "auto"
+ },
+ {
+  "id": "p_bupli",
+  "text": "bupli",
+  "gpcs": "b.u/p.l.i",
+  "ipa": "bypli",
+  "status": "auto"
+ },
+ {
+  "id": "p_tabru",
+  "text": "tabru",
+  "gpcs": "t.a/b.r.u",
+  "ipa": "tabʁy",
+  "status": "auto"
+ },
+ {
+  "id": "p_chaulo",
+  "text": "chaulo",
+  "gpcs": "ch.au/l.o",
+  "ipa": "ʃolo",
+  "status": "auto"
+ },
+ {
+  "id": "p_peigo",
+  "text": "peigo",
+  "gpcs": "p.ei/g.o",
+  "ipa": "pɛgo",
+  "status": "auto"
+ },
+ {
+  "id": "p_gerou",
+  "text": "gérou",
+  "gpcs": "g=j.é/r.ou",
+  "ipa": "ʒeʁu",
+  "status": "auto"
+ },
+ {
+  "id": "p_pouvil",
+  "text": "pouvil",
+  "gpcs": "p.ou/v.i.l",
+  "ipa": "puvil",
+  "status": "auto"
+ },
+ {
+  "id": "p_uf",
+  "text": "uf",
+  "gpcs": "u.f",
+  "ipa": "yf",
+  "status": "auto"
+ },
+ {
+  "id": "p_dagnu",
+  "text": "dagnu",
+  "gpcs": "d.a/gn.u",
+  "ipa": "daɲy",
+  "status": "auto"
+ },
+ {
+  "id": "p_phiro",
+  "text": "phiro",
+  "gpcs": "ph.i/r.o",
+  "ipa": "fiʁo",
+  "status": "auto"
+ },
+ {
+  "id": "p_boxi",
+  "text": "boxi",
+  "gpcs": "b.o/x.i",
+  "ipa": "bɔksi",
+  "status": "auto"
+ },
+ {
+  "id": "p_fimbo",
+  "text": "fimbo",
+  "gpcs": "f.im/b.o",
+  "ipa": "fɛ̃bo",
+  "status": "auto"
+ },
+ {
+  "id": "p_plaudi",
+  "text": "plaudi",
+  "gpcs": "p.l.au/d.i",
+  "ipa": "plodi",
+  "status": "auto"
+ },
+ {
+  "id": "p_crouma",
+  "text": "crouma",
+  "gpcs": "c.r.ou/m.a",
+  "ipa": "kʁuma",
+  "status": "auto"
+ },
+ {
+  "id": "p_ruchon",
+  "text": "ruchon",
+  "gpcs": "r.u/ch.on",
+  "ipa": "ʁyʃɔ̃",
+  "status": "auto"
+ },
+ {
+  "id": "p_toibu",
+  "text": "toibu",
+  "gpcs": "t.oi/b.u",
+  "ipa": "twaby",
+  "status": "auto"
+ },
+ {
+  "id": "p_ferlu",
+  "text": "ferlu",
+  "gpcs": "f.e=è.r/l.u",
+  "ipa": "fɛʁly",
+  "status": "auto"
+ },
+ {
+  "id": "p_venfo",
+  "text": "venfo",
+  "gpcs": "v.en/f.o",
+  "ipa": "vɑ̃fo",
+  "status": "auto"
+ },
+ {
+  "id": "p_melbu",
+  "text": "melbu",
+  "gpcs": "m.e=è.l/b.u",
+  "ipa": "mɛlby",
+  "status": "auto"
+ },
+ {
+  "id": "p_semul",
+  "text": "semul",
+  "gpcs": "s.e/m.u.l",
+  "ipa": "səmyl",
+  "status": "auto"
+ },
+ {
+  "id": "p_jebo",
+  "text": "jebo",
+  "gpcs": "j.e/b.o",
+  "ipa": "ʒəbo",
+  "status": "auto"
+ }
+]

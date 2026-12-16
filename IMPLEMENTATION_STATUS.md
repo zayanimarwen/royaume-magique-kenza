@@ -114,7 +114,7 @@ Les combler demande d'ajouter des mots illustrés commençant par ces sons.
 | `flutter analyze` | Aucun problème |
 | `flutter test` | 553 tests, tous réussis |
 | Web release (local) | Compilé (186 Mo, dont 137 Mo d'audio) |
-| APK Android | Voir la dernière exécution du workflow « Android » sur GitHub |
+| APK Android | Compilé par GitHub Actions le 16/12/2026 (APK universel, 182 Mo, signé avec la clé de debug). Jamais installé sur un téléphone à ce jour. |
 
 ## Reprendre le travail
 

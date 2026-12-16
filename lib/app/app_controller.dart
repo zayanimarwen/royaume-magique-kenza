@@ -366,19 +366,26 @@ class AppController extends ChangeNotifier {
     bool speechUncertain = false,
   }) {
     final session = ensureSession();
-    final evaluative = ex.itemId != null && bank.isEvaluative(ex.itemId!);
+    // Exercice tiré d'un contenu (mot, phrase, histoire) : compte pour la
+    // maîtrise seulement si ce contenu est validé manuellement. Exercice
+    // généré sans contenu (calcul, tracé, consigne) : compte, sauf s'il porte
+    // sur une compétence de lecture (celle-ci exige des contenus validés).
+    final skillIds = {...ex.skills, run.pick.skillId};
+    final evaluative = ex.itemId != null
+        ? bank.isEvaluative(ex.itemId!)
+        : !skillIds.any((id) => curriculum.skills[id]?.isReading ?? false);
     model.record(Attempt(
       at: DateTime.now(),
       session: session.index,
       activityId: run.def.id,
       mechanic: run.def.mechanic.name,
-      skills: {...ex.skills, run.pick.skillId}.toList(),
+      skills: skillIds.toList(),
       itemId: ex.itemId,
       correct: correct,
       firstTry: attemptNumber == 1,
       hints: hints,
       assisted: assisted,
-      evaluative: evaluative || parentValidated && ex.itemId != null && bank.isEvaluative(ex.itemId!),
+      evaluative: evaluative,
       pseudo: ex.pseudo,
       parentValidated: parentValidated,
       speechUncertain: speechUncertain,

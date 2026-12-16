@@ -26,7 +26,7 @@ HOW (piper-tts 1.9, fr_FR-siwis-medium):
     becomes a closure silence before a stop, or a vowel after v/z). The decoder then
     produces the sustained sound itself (the prior is repeated over more frames, like a
     long vowel in the training data): no signal-domain time stretching.
-    Targets: vowels 0.50 s, nasal vowels 0.55 s, consonants 0.45 s; "wa" / "wɛ̃" / "jɛ̃":
+    Targets (x STRENGTH, default 0.6): vowels 0.50 s, nasal vowels 0.55 s, consonants 0.45 s; "wa" / "wɛ̃" / "jɛ̃":
     the glide x1.6, the vowel the rest of 0.60 s. Stretched segments quieter than 45 %
     (consonant) / 70 % (vowel) of the rest of the word are raised (max +12 dB): f, final ʁ.
   * Stops (p b t d k g) and x (/ks/) are NOT stretched (a held stop is silence or a
@@ -307,11 +307,16 @@ def _find(units, seqs):
     return hits
 
 
+# Strength of the stretch (1.0 = first version: vowels 0.50 s, too strong for Marwen).
+# 0.6 -> vowels 0.30 s, nasal vowels 0.33 s, consonants 0.27 s (natural ~0.08-0.15 s).
+STRENGTH = float(os.environ.get("EMPH_STRENGTH", "0.6"))
+
+
 def _target_s(unit: str) -> float:
     base = unit[0]
     if base in VOWEL_BASES:
-        return 0.55 if len(unit) > 1 else 0.5
-    return 0.45
+        return (0.55 if len(unit) > 1 else 0.5) * STRENGTH
+    return 0.45 * STRENGTH
 
 
 def _synth_stretch(it, final_stop=False):
@@ -342,11 +347,11 @@ def _synth_stretch(it, final_stop=False):
             plan, used = [], 0.0
             for i, t in enumerate(toks):
                 if i not in vow:
-                    d = 1.6 * max(frames[t], 2) * hop / sr
+                    d = (1 + 0.6 * STRENGTH) * max(frames[t], 2) * hop / sr
                     plan.append((t, d))
                     used += d
             for i in vow:
-                plan.append((toks[i], max(total - used, 0.3) / len(vow)))
+                plan.append((toks[i], max(total - used, 0.3 * STRENGTH) / len(vow)))
         for t, tgt in plan:
             add[t] = max(round(tgt * sr / hop), 1)
         seg_ids.append((min(toks), max(toks)))
@@ -544,12 +549,15 @@ EXAMPLES = [("poule", "gpc.ou", "poule_son_ou"), ("chat", "gpc.ch", "chat_son_ch
 
 
 def main():
+    global STRENGTH
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--content-dir", type=Path, default=ROOT / "assets/content")
     ap.add_argument("--out-dir", type=Path, default=ROOT / "assets/audio/tts" / REFERENCE_VOICE)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--bitrate", default="32k")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--strength", type=float, default=STRENGTH,
+                    help="stretch strength (1.0 = vowels 0.50 s; default 0.6 = 0.30 s)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only", default="", help="comma-separated words (test; no stale removal)")
     ap.add_argument("--verify", type=int, default=30, metavar="N",
@@ -557,6 +565,8 @@ def main():
     ap.add_argument("--examples", type=Path, default=None,
                     help="also copy explicitly named example MP3s into this folder")
     args = ap.parse_args()
+    STRENGTH = args.strength
+    os.environ["EMPH_STRENGTH"] = str(args.strength)  # seen by the worker processes
     only = {normalize(w) for w in args.only.split(",") if w.strip()} or None
 
     items = collect(args.content_dir, only)

@@ -1,0 +1,242 @@
+/// Mécanique « choisir » avec ses habillages : poissons qui nagent, bulles qui
+/// montent, coffres qui s'ouvrent, cloches à écouter, planches du pont…
+///
+/// Règle d'interaction : si un choix se prononce (Face.speak), le premier
+/// toucher le fait entendre et le sélectionne, puis l'enfant confirme avec le
+/// bouton « C'est celui-là ». Sinon, un toucher répond directement.
+library;
+
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/pedagogy/exercise.dart';
+import '../../ui/art/props.dart';
+import '../../ui/widgets/common.dart';
+import '../../ui/widgets/face_view.dart';
+import '../activities.dart';
+import '../bridge.dart';
+import 'stimulus.dart';
+
+class ChoiceMechanic extends StatefulWidget {
+  final GameBridge bridge;
+  const ChoiceMechanic({super.key, required this.bridge});
+  @override
+  State<ChoiceMechanic> createState() => _ChoiceMechanicState();
+}
+
+class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProviderStateMixin {
+  late final AnimationController _anim;
+  final Set<int> _wrong = {};
+  final Set<int> _found = {};
+  int? _selected;
+  bool _revealed = false;
+  bool _done = false;
+
+  ChoiceExercise get ex => widget.bridge.exercise as ChoiceExercise;
+  Skin get skin => widget.bridge.activity.skin;
+
+  @override
+  void initState() {
+    super.initState();
+    _anim = AnimationController(vsync: this, duration: const Duration(seconds: 6));
+    if (!widget.bridge.reduceMotion) _anim.repeat();
+    widget.bridge.voiceSelection.addListener(_onVoice);
+  }
+
+  @override
+  void dispose() {
+    widget.bridge.voiceSelection.removeListener(_onVoice);
+    _anim.dispose();
+    super.dispose();
+  }
+
+  void _onVoice() {
+    final i = widget.bridge.voiceSelection.value;
+    if (i != null && i >= 0 && i < ex.choices.length) _answer(i);
+  }
+
+  bool get _needsConfirm => ex.choices.any((c) => c.face.speak != null && c.face.text == null);
+
+  Future<void> _tap(int i) async {
+    if (_done || _wrong.contains(i) || _found.contains(i)) return;
+    final c = ex.choices[i];
+    widget.bridge.sfx(skin == Skin.bubbles ? 'pop' : 'tap');
+    if (c.face.speak != null && (_needsConfirm || ex.mode == ReadingMode.listening && c.face.text == null)) {
+      setState(() => _selected = i);
+      await widget.bridge.speak(c.face.speak!);
+      return;
+    }
+    await _answer(i);
+  }
+
+  Future<void> _answer(int i) async {
+    if (_done) return;
+    final c = ex.choices[i];
+    if (ex.multiple) {
+      if (c.correct) {
+        setState(() => _found.add(i));
+        widget.bridge.sfx('star');
+        if (_found.length == ex.correctCount) {
+          _done = true;
+          widget.bridge.finish(errors: _wrong.length);
+        }
+      } else {
+        setState(() => _wrong.add(i));
+        widget.bridge.mistake(confusedWith: c.skill);
+      }
+      return;
+    }
+    final correctSkill = ex.choices.firstWhere((x) => x.correct, orElse: () => c).skill;
+    final v = await widget.bridge.submit(c.correct,
+        confusedWith: c.correct || c.skill == correctSkill ? null : c.skill, response: c.face.text ?? c.itemId);
+    if (!mounted) return;
+    setState(() {
+      _selected = null;
+      switch (v) {
+        case Verdict.correct:
+          _found.add(i);
+          _done = true;
+          if (skin == Skin.chests) widget.bridge.sfx('chest_open');
+          if (skin == Skin.fishing) widget.bridge.sfx('splash');
+        case Verdict.retry:
+          _wrong.add(i);
+        case Verdict.reveal:
+          _wrong.add(i);
+          _revealed = true;
+          _done = true;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.bridge.theme;
+    return LayoutBuilder(builder: (context, box) {
+      final n = ex.choices.length;
+      final stimH = math.min(200.0, box.maxHeight * 0.32);
+      final areaH = box.maxHeight - stimH - (_needsConfirm ? 90 : 20);
+      final perRow = n <= 3 ? n : (box.maxWidth > box.maxHeight * 1.2 ? n : 2);
+      final rows = (n / perRow).ceil();
+      final cardSide = math.min((box.maxWidth - 40) / perRow - 16, areaH / rows - 20).clamp(70.0, 220.0);
+      return Column(children: [
+        StimulusArea(bridge: widget.bridge, maxHeight: stimH),
+        Expanded(
+          child: Center(
+            child: AnimatedBuilder(
+              animation: _anim,
+              builder: (_, __) => Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 16,
+                runSpacing: 16,
+                children: [for (var i = 0; i < n; i++) _choice(i, cardSide, t)],
+              ),
+            ),
+          ),
+        ),
+        if (_needsConfirm)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: PillButton(
+              label: 'C’est celui-là !',
+              color: t.primary,
+              leading: const Icon(Icons.check_circle_rounded, color: Colors.white, size: 30),
+              onTap: _selected == null || _done ? null : () => _answer(_selected!),
+            ),
+          ),
+      ]);
+    });
+  }
+
+  Widget _choice(int i, double side, dynamic t) {
+    final c = ex.choices[i];
+    final phase = (_anim.value + i * 0.23) % 1.0;
+    final reduce = widget.bridge.reduceMotion;
+    final dy = reduce ? 0.0 : math.sin(phase * 2 * math.pi) * 6;
+    final isWrong = _wrong.contains(i);
+    final isFound = _found.contains(i) || (_revealed && c.correct);
+    final selected = _selected == i;
+    final content = FaceView(c.face, size: side * 0.78, textColor: t.ink as Color);
+    Widget card;
+    switch (skin) {
+      case Skin.fishing:
+        card = _decorated(i, side, content, PropKind.fish, t, isWrong, isFound, selected, propBehind: true);
+      case Skin.bubbles:
+        card = _bubble(side, content, isWrong, isFound, selected);
+      case Skin.chests:
+        card = _decorated(i, side, content, isFound ? PropKind.chestOpen : PropKind.chestClosed, t, isWrong, isFound, selected,
+            propBehind: false);
+      case Skin.bells:
+        card = _decorated(i, side, Column(mainAxisSize: MainAxisSize.min, children: [
+          Prop(kind: PropKind.bell, size: side * 0.5),
+          Text('${i + 1}', style: TextStyle(fontFamily: 'Andika', fontSize: side * 0.2, fontWeight: FontWeight.w700, color: t.ink as Color)),
+        ]), null, t, isWrong, isFound, selected);
+      case Skin.bridge:
+        card = _decorated(i, side, content, PropKind.bridgePlank, t, isWrong, isFound, selected, propBehind: true);
+      case Skin.forest:
+        card = _decorated(i, side, content, PropKind.tree, t, isWrong, isFound, selected, propBehind: true);
+      case Skin.treasure:
+        card = _decorated(i, side, content, PropKind.mapPin, t, isWrong, isFound, selected, propBehind: false);
+      case Skin.detective:
+        card = _decorated(i, side, content, PropKind.magnifier, t, isWrong, isFound, selected, propBehind: false);
+      case Skin.garden:
+        card = _decorated(i, side, content, PropKind.flower, t, isWrong, isFound, selected, propBehind: false);
+      default:
+        card = _decorated(i, side, content, null, t, isWrong, isFound, selected);
+    }
+    final rising = skin == Skin.bubbles && !reduce;
+    return Transform.translate(
+      offset: Offset(skin == Skin.fishing && !reduce ? math.sin(phase * 2 * math.pi) * 10 : 0, rising ? dy * 1.6 : dy),
+      child: GestureDetector(onTap: () => _tap(i), child: card),
+    );
+  }
+
+  Widget _decorated(int i, double side, Widget content, PropKind? prop, dynamic t, bool wrong, bool found, bool selected,
+      {bool propBehind = false}) {
+    final base = ChoiceCard(
+      onTap: null,
+      width: side,
+      height: side,
+      color: found ? const Color(0xFFFFF3C4) : Colors.white.withValues(alpha: 0.95),
+      border: selected ? t.primary as Color : t.secondary as Color,
+      highlighted: found || selected,
+      dimmed: wrong,
+      child: content,
+    );
+    if (prop == null) return base;
+    return Stack(clipBehavior: Clip.none, children: [
+      base,
+      Positioned(
+        right: propBehind ? -side * 0.08 : side * 0.02,
+        top: propBehind ? -side * 0.14 : -side * 0.18,
+        child: IgnorePointer(child: Prop(kind: prop, size: side * 0.34)),
+      ),
+    ]);
+  }
+
+  Widget _bubble(double side, Widget content, bool wrong, bool found, bool selected) => AnimatedOpacity(
+        duration: const Duration(milliseconds: 300),
+        opacity: wrong ? 0.3 : 1,
+        child: AnimatedScale(
+          duration: const Duration(milliseconds: 300),
+          scale: found ? 1.15 : (selected ? 1.06 : 1),
+          child: Container(
+            width: side,
+            height: side,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                center: const Alignment(-0.35, -0.4),
+                colors: found
+                    ? const [Color(0xFFFFFDE7), Color(0xFFFFE082)]
+                    : const [Color(0xFFFFFFFF), Color(0xCCB3E5FC), Color(0x998EC5FC)],
+              ),
+              border: Border.all(color: selected ? const Color(0xFFB45BC9) : Colors.white, width: 4),
+              boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 10)],
+            ),
+            child: Center(child: content),
+          ),
+        ),
+      );
+}

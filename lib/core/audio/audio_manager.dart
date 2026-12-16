@@ -1,0 +1,345 @@
+/// Gestionnaire audio centralisé : voix (clips pré-générés ou synthèse du
+/// système), musique et effets, avec file d'attente, priorité, baisse de la
+/// musique pendant la parole et arrêt immédiat.
+library;
+
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:audioplayers/audioplayers.dart';
+import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_tts/flutter_tts.dart';
+
+import '../settings/settings.dart';
+
+/// Voix embarquée décrite dans assets/audio/tts/voices.json.
+class VoiceInfo {
+  final String id;
+  final String label;
+  final String license;
+  final bool reference;
+  const VoiceInfo(this.id, this.label, this.license, this.reference);
+}
+
+/// Normalisation identique à tools/audio/render_tts.py (le texte des JSON est
+/// déjà en NFC) : espaces fusionnés et rognés.
+String normalizeSpeech(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
+
+String _sha16(String s) => sha1.convert(utf8.encode(s)).toString().substring(0, 16);
+
+String textKey(String text) => _sha16(normalizeSpeech(text));
+String ipaKey(String ipa, [String? example]) =>
+    'ph_${_sha16('ipa:${normalizeSpeech(ipa)}${example == null ? '' : '|ex:${normalizeSpeech(example)}'}')}';
+String emphasisKey(String skill, String spokenWord) => 'em_${_sha16('emph:$skill:${normalizeSpeech(spokenWord)}')}';
+
+class AudioManager {
+  AudioSettings _settings;
+  AudioSettings get settings => _settings;
+
+  final AudioPlayer _voice = AudioPlayer(playerId: 'voice');
+  final AudioPlayer _music = AudioPlayer(playerId: 'music');
+  final List<AudioPlayer> _sfx = List.generate(3, (i) => AudioPlayer(playerId: 'sfx$i'));
+  int _sfxNext = 0;
+  final FlutterTts _tts = FlutterTts();
+
+  /// Vrai quand Luna parle (pour l'animation de la bouche).
+  final ValueNotifier<bool> speaking = ValueNotifier(false);
+
+  /// Dernière consigne (bouton « réécouter »).
+  List<String> lastInstruction = const [];
+
+  final Map<String, Set<String>> _manifests = {};
+  final List<VoiceInfo> voices = [];
+  Map<String, String> pronunciations = {'Kenza': 'Kénza'};
+
+  /// Résout `§phoneme:skill` etc. (fourni par l'application : accès au référentiel).
+  String? Function(String skillId)? ipaOfSkill;
+  String? Function(String skillId)? exampleOfSkill;
+
+  /// Audio personnalisé par le parent (base64) pour un texte donné.
+  String? Function(String text)? customAudioFor;
+
+  int _generation = 0;
+  String? _musicTrack;
+  bool _ttsReady = false;
+  List<Map<String, String>> systemVoices = [];
+
+  AudioManager(this._settings);
+
+  Future<void> init() async {
+    try {
+      final idx = jsonDecode(await rootBundle.loadString('assets/audio/tts/voices.json')) as List;
+      for (final v in idx) {
+        final m = v as Map<String, dynamic>;
+        voices.add(VoiceInfo(m['id'] as String, m['label'] as String, (m['license'] ?? '') as String,
+            (m['reference'] ?? false) as bool));
+      }
+      for (final v in voices) {
+        try {
+          final man = jsonDecode(await rootBundle.loadString('assets/audio/tts/${v.id}/manifest.json'))
+              as Map<String, dynamic>;
+          _manifests[v.id] = (man['entries'] as Map<String, dynamic>).keys.toSet();
+        } catch (e) {
+          debugPrint('Manifeste audio absent pour ${v.id}: $e');
+        }
+      }
+    } catch (e) {
+      debugPrint('Index des voix absent: $e');
+    }
+    try {
+      await _music.setReleaseMode(ReleaseMode.loop);
+      await _voice.setReleaseMode(ReleaseMode.stop);
+      final ctx = AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers).build();
+      await AudioPlayer.global.setAudioContext(ctx);
+    } catch (_) {}
+    await _initTts();
+  }
+
+  Future<void> _initTts() async {
+    try {
+      await _tts.awaitSpeakCompletion(true);
+      await _tts.setLanguage('fr-FR');
+      final vs = await _tts.getVoices;
+      if (vs is List) {
+        systemVoices = [
+          for (final v in vs)
+            if (v is Map && '${v['locale']}'.toLowerCase().startsWith('fr'))
+              {'name': '${v['name']}', 'locale': '${v['locale']}'},
+        ];
+      }
+      _ttsReady = true;
+      await _applyTts();
+    } catch (e) {
+      debugPrint('Synthèse vocale du système indisponible: $e');
+    }
+  }
+
+  Future<void> _applyTts() async {
+    if (!_ttsReady) return;
+    try {
+      // Android : 0.5 = débit normal ; web : 1.0 = normal.
+      final base = kIsWeb ? 1.0 : 0.5;
+      await _tts.setSpeechRate(base * _settings.speechRate * 0.92);
+      await _tts.setVolume(_voiceVol());
+      await _tts.setPitch(1.08);
+      final name = _settings.systemVoiceName;
+      if (name != null) {
+        final v = systemVoices.where((v) => v['name'] == name).firstOrNull;
+        if (v != null) await _tts.setVoice(v);
+      }
+    } catch (_) {}
+  }
+
+  bool get hasSystemTts => _ttsReady;
+  bool hasClip(String key) => _manifests.values.any((m) => m.contains(key));
+  int clipCount(String voice) => _manifests[voice]?.length ?? 0;
+
+  double _voiceVol() => _settings.masterOn ? (_settings.masterVolume * _settings.voiceVolume).clamp(0.0, 1.0) : 0;
+  double _musicVol({bool ducked = false}) => _settings.masterOn && _settings.musicOn
+      ? (_settings.masterVolume * _settings.musicVolume * (ducked ? 0.35 : 1)).clamp(0.0, 1.0)
+      : 0;
+  double _sfxVol() => _settings.masterOn && _settings.sfxOn ? (_settings.masterVolume * _settings.sfxVolume).clamp(0.0, 1.0) : 0;
+
+  Future<void> applySettings(AudioSettings s) async {
+    final wasVoice = _settings.voiceOn && _settings.masterOn;
+    _settings = s;
+    if (!s.masterOn || !s.voiceOn) {
+      if (wasVoice) await stopVoice();
+    }
+    if (!s.masterOn || !s.musicOn) {
+      await _music.pause();
+    } else if (_musicTrack != null) {
+      await _music.setVolume(_musicVol(ducked: speaking.value));
+      if (_music.state != PlayerState.playing) await _playMusic(_musicTrack!);
+    }
+    await _voice.setVolume(_voiceVol());
+    await _voice.setPlaybackRate(s.speechRate);
+    await _applyTts();
+  }
+
+  String speakForm(String text) {
+    var out = text;
+    pronunciations.forEach((written, spoken) {
+      out = out.replaceAllMapped(RegExp('\\b${RegExp.escape(written)}\\b', caseSensitive: false),
+          (m) => m.group(0)![0] == m.group(0)![0].toUpperCase() ? spoken : spoken.toLowerCase());
+    });
+    return out;
+  }
+
+  /// Texte lisible pour un segment spécial (pour la synthèse du système).
+  String _fallbackText(String seg) {
+    if (seg.startsWith('§phoneme:') || seg.startsWith('§phonemeex:')) {
+      final skill = seg.substring(seg.indexOf(':') + 1);
+      final ex = exampleOfSkill?.call(skill);
+      return ex == null ? '' : 'comme dans $ex';
+    }
+    if (seg.startsWith('§ipa:')) return seg.substring(seg.indexOf('|') + 1);
+    if (seg.startsWith('§emph:')) return seg.split(':').skip(2).join(':');
+    return seg;
+  }
+
+  /// Fichier d'asset pour un segment, ou null.
+  String? resolveAsset(String seg) {
+    final voice = _settings.voiceId;
+    String? find(String key, {bool referenceOnly = false}) {
+      if (!referenceOnly && voice != 'system' && (_manifests[voice]?.contains(key) ?? false)) {
+        return 'audio/tts/$voice/$key.mp3';
+      }
+      for (final v in voices.where((v) => v.reference)) {
+        if (_manifests[v.id]?.contains(key) ?? false) return 'audio/tts/${v.id}/$key.mp3';
+      }
+      return null;
+    }
+
+    if (seg.startsWith('§phoneme:')) {
+      final ipa = ipaOfSkill?.call(seg.substring(9));
+      return ipa == null || ipa.isEmpty ? null : find(ipaKey(ipa), referenceOnly: true);
+    }
+    if (seg.startsWith('§phonemeex:')) {
+      final skill = seg.substring(11);
+      final ipa = ipaOfSkill?.call(skill);
+      final ex = exampleOfSkill?.call(skill);
+      return ipa == null || ex == null ? null : find(ipaKey(ipa, ex), referenceOnly: true);
+    }
+    if (seg.startsWith('§ipa:')) {
+      final ipa = seg.substring(5, seg.indexOf('|'));
+      return find(ipaKey(ipa), referenceOnly: true);
+    }
+    if (seg.startsWith('§emph:')) {
+      final parts = seg.split(':');
+      final skill = parts[1];
+      final word = parts.skip(2).join(':');
+      return find(emphasisKey(skill, speakForm(word)), referenceOnly: true) ?? find(textKey(speakForm(word)));
+    }
+    return find(textKey(speakForm(seg)));
+  }
+
+  /// Parle une suite de segments, en interrompant toute parole en cours.
+  /// [instruction] : mémorisée pour « réécouter ».
+  Future<void> say(List<String> segments, {bool instruction = false}) async {
+    if (instruction) lastInstruction = segments;
+    final gen = ++_generation;
+    await _voice.stop();
+    if (_ttsReady) await _tts.stop();
+    if (!_settings.masterOn || !_settings.voiceOn) {
+      speaking.value = false;
+      return;
+    }
+    _setSpeaking(true);
+    try {
+      for (final seg in segments) {
+        if (gen != _generation) return;
+        if (seg.trim().isEmpty) continue;
+        if (seg.startsWith('§pause:')) {
+          await Future.delayed(Duration(milliseconds: int.tryParse(seg.substring(7)) ?? 300));
+          continue;
+        }
+        await _speakOne(seg, gen);
+      }
+    } finally {
+      if (gen == _generation) _setSpeaking(false);
+    }
+  }
+
+  Future<void> sayOne(String text, {bool instruction = false}) => say([text], instruction: instruction);
+
+  Future<void> repeatInstruction() => say(lastInstruction);
+
+  Future<void> _speakOne(String seg, int gen) async {
+    final custom = customAudioFor?.call(seg.startsWith('§') ? _fallbackText(seg) : seg);
+    if (custom != null) {
+      await _playAndWait(BytesSource(base64Decode(custom)), gen);
+      return;
+    }
+    final asset = _settings.voiceId == 'system' && !seg.startsWith('§') ? null : resolveAsset(seg);
+    if (asset != null) {
+      await _playAndWait(AssetSource(asset), gen);
+      return;
+    }
+    final text = speakForm(_fallbackText(seg));
+    if (text.isEmpty || !_ttsReady) return;
+    try {
+      await _tts.speak(text);
+    } catch (_) {}
+  }
+
+  Future<void> _playAndWait(Source src, int gen) async {
+    final done = Completer<void>();
+    late StreamSubscription sub;
+    sub = _voice.onPlayerComplete.listen((_) {
+      if (!done.isCompleted) done.complete();
+    });
+    try {
+      await _voice.setVolume(_voiceVol());
+      await _voice.setPlaybackRate(_settings.speechRate);
+      await _voice.play(src);
+      await done.future.timeout(const Duration(seconds: 40), onTimeout: () {});
+    } catch (e) {
+      debugPrint('Lecture audio impossible: $e');
+    } finally {
+      await sub.cancel();
+    }
+  }
+
+  void _setSpeaking(bool v) {
+    speaking.value = v;
+    if (_musicTrack != null && _settings.musicOn && _settings.masterOn) {
+      _music.setVolume(_musicVol(ducked: v));
+    }
+  }
+
+  /// Arrêt immédiat de la parole (changement d'écran, son coupé).
+  Future<void> stopVoice() async {
+    _generation++;
+    _setSpeaking(false);
+    try {
+      await _voice.stop();
+      if (_ttsReady) await _tts.stop();
+    } catch (_) {}
+  }
+
+  Future<void> playMusic(String track) async {
+    if (_musicTrack == track && _music.state == PlayerState.playing) return;
+    _musicTrack = track;
+    await _playMusic(track);
+  }
+
+  Future<void> _playMusic(String track) async {
+    if (!_settings.masterOn || !_settings.musicOn) return;
+    try {
+      await _music.stop();
+      await _music.setVolume(_musicVol(ducked: speaking.value));
+      await _music.play(AssetSource('audio/music/$track.mp3'));
+    } catch (e) {
+      debugPrint('Musique impossible: $e');
+    }
+  }
+
+  Future<void> stopMusic() async {
+    _musicTrack = null;
+    await _music.stop();
+  }
+
+  Future<void> sfx(String name) async {
+    if (!_settings.masterOn || !_settings.sfxOn) return;
+    final p = _sfx[_sfxNext];
+    _sfxNext = (_sfxNext + 1) % _sfx.length;
+    try {
+      await p.stop();
+      await p.setVolume(_sfxVol());
+      await p.play(AssetSource('audio/sfx/$name.mp3'));
+    } catch (_) {}
+  }
+
+  /// Arrête tout (mise en pause de l'application, porte parents…).
+  Future<void> stopAll() async {
+    await stopVoice();
+    await _music.pause();
+  }
+
+  Future<void> resume() async {
+    if (_musicTrack != null) await _playMusic(_musicTrack!);
+  }
+}

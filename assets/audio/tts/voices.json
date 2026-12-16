@@ -1,0 +1,50 @@
+[
+ {
+  "id": "siwis",
+  "label": "Siwis (voix féminine)",
+  "gender": "f",
+  "license": "CC-BY 4.0 (SIWIS, Univ. Edinburgh)",
+  "engine": "piper",
+  "reference": true
+ },
+ {
+  "id": "jessica",
+  "label": "Jessica (voix féminine)",
+  "gender": "f",
+  "license": "CC-BY-SA 4.0 (UPMC, MaryTTS)",
+  "engine": "piper",
+  "reference": false
+ },
+ {
+  "id": "css10",
+  "label": "CSS10 (voix masculine, lecteur LibriVox)",
+  "gender": "m",
+  "license": "Domaine public (CSS10 / LibriVox)",
+  "engine": "sherpa-onnx",
+  "reference": false
+ },
+ {
+  "id": "pierre",
+  "label": "Pierre (voix masculine)",
+  "gender": "m",
+  "license": "CC-BY-SA 4.0 (UPMC, MaryTTS)",
+  "engine": "piper",
+  "reference": false
+ },
+ {
+  "id": "gilles",
+  "label": "Gilles (voix masculine)",
+  "gender": "m",
+  "license": "CC0 (French Single Speaker Speech Dataset)",
+  "engine": "piper",
+  "reference": false
+ },
+ {
+  "id": "tom",
+  "label": "Tom (voix masculine)",
+  "gender": "m",
+  "license": "AGPLv3 (Tjiho) — usage familial privé uniquement",
+  "engine": "piper",
+  "reference": false
+ }
+]

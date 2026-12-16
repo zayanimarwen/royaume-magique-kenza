@@ -1,18 +1,39 @@
 #!/usr/bin/env python3
-"""Offline TTS pre-rendering for Le Royaume Magique de Kenza (Piper, fr_FR-siwis-medium).
+"""Offline TTS pre-rendering for Le Royaume Magique de Kenza — several selectable French voices.
 
 Run with the Piper venv:
     /root/pvenv/bin/python tools/audio/render_tts.py \
-        [--content-dir assets/content] [--out-dir assets/audio/tts] [--jobs 4]
-        [--force] [--dry-run] [--no-prune] [--name Kenza]
+        [--voices siwis,jessica,css10,pierre,gilles,tom] [--content-dir assets/content]
+        [--out-dir assets/audio/tts] [--jobs 4] [--bitrate 32k]
+        [--force] [--dry-run] [--no-prune] [--name Kénza] [--verify 40]
+
+VOICES (see VOICES below; order = order of voices.json):
+  siwis    piper  fr_FR-siwis-medium            female  CC-BY 4.0      REFERENCE VOICE
+  jessica  piper  fr_FR-upmc-medium speaker 0   female  CC-BY-SA 4.0
+  css10    sherpa-onnx Coqui VITS fr css10      character based, LibriVox public domain
+  pierre   piper  fr_FR-upmc-medium speaker 1   male    CC-BY-SA 4.0
+  gilles   piper  fr_FR-gilles-low              male    CC0
+  tom      piper  fr_FR-tom-medium              male    AGPLv3 (private family use only!)
+
+OUTPUT LAYOUT:
+  <out>/voices.json                      [{id,label,gender,license,engine}, ...]
+  <out>/<voice_id>/manifest.json         {"version":1,"voice":id,"entries":{key:{file,text,kind,dur,src,...}}}
+  <out>/<voice_id>/<key>.mp3
+  Keys are identical across voices (same text -> same key).
+
+REFERENCE-VOICE RULE: pronunciation-critical clips (kinds phoneme, pseudo, syllable) are
+rendered ONLY with the reference voice siwis (exact phoneme-input control) and are NOT
+duplicated in the other voices: their manifests simply omit those keys and the app falls
+back to siwis/<key>.mp3. Pour les sons, syllabes et pseudo-mots, la voix de référence
+Siwis est toujours utilisée afin de garantir une prononciation contrôlée.
 
 What it renders (all static utterances of the app):
   * words.json, words_sentences.json ........ every `text`            kind word / sentence
   * pseudowords.json ......................... from the `ipa` field     kind pseudo (phoneme input)
   * sentences.json ........................... `text`, `words`, question prompt + choices
-  * stories.json ............................. every human-readable string (titles, pages,
-                                               questions, choices, events, instructions)
-  * dialogues.json ........................... every line/variant; `{name}` -> "Kenza";
+  * stories.json ............................. title, pages[].text, questions[].prompt/choices,
+                                               events[], instructions[].prompt
+  * dialogues.json ........................... {context: [lines]}; `{name}` -> "Kénza";
                                                lines with any other {var} are skipped
   * tts_extra.json (optional) ................ JSON array of strings  kind extra
   * syllables ................................ CV grid: consonants l r f s ch v j m n p t b d c g z
@@ -30,7 +51,9 @@ What it renders (all static utterances of the app):
         syllable C+a (e.g. "pa"), C+i for w ("wi")
       - plus one "<sound>, comme dans <example>" clip per skill (examples[0])
 
-DART-SIDE LOOKUP RULE (assets/audio/tts/manifest.json is also shipped):
+DART-SIDE LOOKUP RULE (voices.json and every <voice>/manifest.json are shipped):
+  file = <voice>/<key>.mp3 if <voice>/manifest has key, else siwis/<key>.mp3 if siwis has
+  it, else on-device TTS.
   normalize(s) = Unicode NFC, trim, collapse every whitespace run to a single space
   text clip     key = first 16 hex chars of sha1(utf8(normalize(text)))       -> <key>.mp3
                 (dialogue lines: substitute {name} first, then normalize + hash)
@@ -40,11 +63,22 @@ DART-SIDE LOOKUP RULE (assets/audio/tts/manifest.json is also shipped):
   syllables use the TEXT rule on their spelling ("cha").
   Example: sha1("chat")[:16] -> "chat" clip. Unknown keys -> fall back to on-device TTS.
 
-Audio: Piper 22.05 kHz -> leading/trailing silence trimmed to ~80 ms, peak -3 dBFS
-(-6 dBFS for isolated sustained consonants),
-MP3 mono 22.05 kHz 40 kbps. length_scale 1.1 for word / syllable / pseudo / phoneme,
-1.0 otherwise. Incremental: an entry is skipped when its file exists and its source
-(text/ipa/length_scale) is unchanged. Stale clips are deleted unless --no-prune.
+Audio (every voice): model output (16 / 22.05 / 44.1 kHz) -> leading/trailing silence
+trimmed to ~80 ms, peak -3 dBFS (-6 dBFS for isolated sustained consonants),
+MP3 mono 22.05 kHz (--bitrate, default 32 kbps). length_scale 1.1 for word / syllable /
+pseudo / phoneme, 1.0 otherwise, times a per-voice `rate` that evens out speaking speeds.
+Incremental per voice: an entry is skipped when its file exists and its source
+(text/ipa/length_scale/voice settings) is unchanged. Stale clips are deleted unless
+--no-prune. An old flat layout (<out>/manifest.json + <out>/*.mp3) is migrated into siwis/.
+Non-reference voices: clips > 2.2x (and > 1.2 s) the siwis clip are re-rendered up to 3
+times, shortest kept (VITS duration noise). gilles-low (`clean_align`): unstable duration
+predictor -> alignment-guided cleanup (_aligned_clean) and a final "." on bare words.
+
+css10 (Coqui, character input, no phonemizer): the text is lower-cased, quotes « » " are
+dropped, ’ -> ', … -> ., ; : -> ",", dashes -> ",", hyphens -> space (as Coqui's
+multilingual_cleaners did at training time), digits are spelled out in French and any
+character missing from tokens.txt is reduced to its base letter or dropped. Long texts are
+split into sentences and joined with 0.25 s gaps (like piper).
 
 How phoneme input works in piper-tts 1.9: PiperVoice.phonemize() returns espeak-ng
 phonemes (list of single code points, NFD, e.g. "chat" -> ['ʃ','ˈ','a']); any part of
@@ -72,13 +106,51 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_MODEL = "/root/piper/vits-piper-fr_FR-siwis-medium/fr_FR-siwis-medium.onnx"
-VOICE_NAME = "fr_FR-siwis-medium"
-BITRATE = "40k"
+PIPER_DIR = Path(os.environ.get("PIPER_DIR", "/root/piper"))
+OUT_SR = 22050
+BITRATE = "32k"
 PAD_S = 0.08
 PEAK_DB = -3.0
 SLOW_KINDS = {"word", "syllable", "pseudo", "phoneme"}
+REFERENCE_ONLY_KINDS = {"phoneme", "pseudo", "syllable"}  # rendered by the reference voice only
 RENDER_VERSION = 2  # bump when the audio processing changes -> everything re-renders
+REFERENCE_VOICE = "siwis"
+# kinds owned by another script (render_emphasis.py, "sons étirés"): their entries of the
+# old manifest are carried over unchanged, so neither the manifest rewrite nor the
+# pruner below ever drops them or deletes their files.
+PRESERVED_KINDS = {"emphasis"}
+
+# Order = order of voices.json. `rate` multiplies length_scale (>1 = slower) to even out
+# the natural speaking speed of each model (measured on story pages, see docs/AUDIO.md);
+# `word_rate` additionally multiplies it for isolated words.
+VOICES: dict[str, dict] = {
+    "siwis": {"engine": "piper", "model": "vits-piper-fr_FR-siwis-medium/fr_FR-siwis-medium.onnx",
+              "speaker": None, "rate": 1.0, "name": "fr_FR-siwis-medium",
+              "label": "Siwis (voix féminine)", "gender": "f",
+              "license": "CC-BY 4.0 (SIWIS, Univ. Edinburgh)"},
+    "jessica": {"engine": "piper", "model": "vits-piper-fr_FR-upmc-medium/fr_FR-upmc-medium.onnx",
+                "speaker": 0, "rate": 0.9, "name": "fr_FR-upmc-medium#jessica",
+                "label": "Jessica (voix féminine)", "gender": "f",
+                "license": "CC-BY-SA 4.0 (UPMC, MaryTTS)"},
+    "css10": {"engine": "sherpa-vits", "model": "vits-coqui-fr-css10/model.onnx",
+              "tokens": "vits-coqui-fr-css10/tokens.txt", "speaker": 0, "rate": 1.0,
+              "name": "coqui-vits-fr-css10",
+              "label": "CSS10 (voix masculine, lecteur LibriVox)", "gender": "m",
+              "license": "Domaine public (CSS10 / LibriVox)"},
+    "pierre": {"engine": "piper", "model": "vits-piper-fr_FR-upmc-medium/fr_FR-upmc-medium.onnx",
+               "speaker": 1, "rate": 1.0, "name": "fr_FR-upmc-medium#pierre",
+               "label": "Pierre (voix masculine)", "gender": "m",
+               "license": "CC-BY-SA 4.0 (UPMC, MaryTTS)"},
+    "gilles": {"engine": "piper", "model": "vits-piper-fr_FR-gilles-low/fr_FR-gilles-low.onnx",
+               "speaker": None, "rate": 0.9, "word_rate": 0.75, "clean_align": True,
+               "name": "fr_FR-gilles-low",
+               "label": "Gilles (voix masculine)", "gender": "m",
+               "license": "CC0 (French Single Speaker Speech Dataset)"},
+    "tom": {"engine": "piper", "model": "vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx",
+            "speaker": None, "rate": 0.85, "name": "fr_FR-tom-medium",
+            "label": "Tom (voix masculine)", "gender": "m",
+            "license": "AGPLv3 (Tjiho) — usage familial privé uniquement"},
+}
 
 # ---------------------------------------------------------------------------
 # keys / normalisation
@@ -89,6 +161,22 @@ _WS = re.compile(r"\s+")
 
 def normalize(s: str) -> str:
     return _WS.sub(" ", unicodedata.normalize("NFC", s)).strip()
+
+
+# Prononciations : le texte affiché garde l'orthographe, la voix reçoit la
+# forme parlée. La même substitution est faite côté Dart (VoiceService.speakForm)
+# avant le calcul de la clé.
+PRONUNCIATIONS = {"Kenza": "Kénza"}
+_PRON_RE = re.compile(r"\b(" + "|".join(map(re.escape, PRONUNCIATIONS)) + r")\b", re.IGNORECASE)
+
+
+def speak_form(s: str) -> str:
+    return _PRON_RE.sub(lambda m: _pron_case(m.group(1)), s)
+
+
+def _pron_case(w: str) -> str:
+    out = PRONUNCIATIONS[w.capitalize()]
+    return out if w[:1].isupper() else out.lower()
 
 
 def text_key(text: str) -> str:
@@ -214,7 +302,7 @@ def collect(content: Path, name: str):
     items: dict[str, dict] = {}
 
     def add_text(text, kind):
-        t = normalize(text)
+        t = normalize(speak_form(text))
         if not humanish(t):
             return
         k = text_key(t)
@@ -247,11 +335,21 @@ def collect(content: Path, name: str):
             add_text(s, "sentence")
         for s in walk_keys(d, {"words"}):
             add_text(s, "word")
-    # stories
+    # stories: only the spoken fields (ids, scene, mode, characters, steps... are not speech)
     d = load(content / "stories.json")
     if d is not None:
-        for _, s in walk_strings(d):
-            add_text(s, "story")
+        for st in _records(d):
+            strs = [st.get("title")]
+            strs += [p.get("text") if isinstance(p, dict) else p for p in st.get("pages") or []]
+            for q in st.get("questions") or []:
+                strs.append(q.get("prompt"))
+                strs += list(q.get("choices") or [])
+            strs += list(st.get("events") or [])
+            strs += [i.get("prompt") if isinstance(i, dict) else i
+                     for i in st.get("instructions") or []]
+            for s in strs:
+                if isinstance(s, str):
+                    add_text(s, "story")
     # dialogues
     d = load(content / "dialogues.json")
     if d is not None:
@@ -316,13 +414,96 @@ def phoneme_render(ipa: str):
 # synthesis (worker processes)
 # ---------------------------------------------------------------------------
 
-_VOICE = None
+# ---------------------------------------------------------------------------
+# css10 (character-based Coqui VITS) text preparation
+# ---------------------------------------------------------------------------
+
+_UNITS = ("zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze "
+          "quinze seize dix-sept dix-huit dix-neuf").split()
+_TENS = {2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante"}
 
 
-def _init_worker(model: str):
-    global _VOICE
+def fr_number(n: int) -> str:
+    """French cardinal (rectified spelling with hyphens), 0..999999."""
+    if n < 20:
+        return _UNITS[n]
+    if n < 100:
+        t, u = divmod(n, 10)
+        if t in (7, 9):
+            base = "soixante" if t == 7 else "quatre-vingt"
+            return base + ("-et-" if n == 71 else "-") + _UNITS[10 + u]
+        base = "quatre-vingt" if t == 8 else _TENS[t]
+        if u == 0:
+            return base + ("s" if t == 8 else "")
+        return base + ("-et-un" if u == 1 and t != 8 else "-" + _UNITS[u])
+    if n < 1000:
+        c, r = divmod(n, 100)
+        head = "cent" if c == 1 else _UNITS[c] + "-cent" + ("s" if r == 0 else "")
+        return head + ("" if r == 0 else "-" + fr_number(r))
+    m, r = divmod(n, 1000)
+    head = "mille" if m == 1 else fr_number(m) + "-mille"
+    return head + ("" if r == 0 else "-" + fr_number(r))
+
+
+def css10_text(s: str, allowed: set[str]) -> str:
+    s = unicodedata.normalize("NFC", s)
+    s = re.sub(r"\d+", lambda m: " " + fr_number(int(m.group())) + " " if len(m.group()) < 7
+               else " ".join(_UNITS[int(c)] for c in m.group()), s)
+    for a, b in (("’", "'"), ("‘", "'"), ("ʼ", "'"), ("…", "."), ("—", ","), ("–", ","),
+                 (";", ","), (":", ","), ("&", " et "), ("/", " "), ("-", " "), ("_", " ")):
+        s = s.replace(a, b)
+    s = re.sub(r"[«»“”„\"<>\[\]{}()*#=+]", " ", s).lower()
+    out = []
+    for ch in s:
+        if ch in allowed or ch.isspace():
+            out.append(ch)
+        else:  # unknown -> base letter (e.g. ŷ -> y) or nothing
+            base = "".join(c for c in unicodedata.normalize("NFKD", ch)
+                           if not unicodedata.combining(c))
+            out.append("".join(c for c in base if c in allowed) or " ")
+    s = _WS.sub(" ", "".join(out))
+    s = re.sub(r"\s+([,.!?])", r"\1", s)          # "oui !" -> "oui!" (no stray space token)
+    s = re.sub(r"([,.!?])(?:\s*[,.])+", r"\1", s)  # ", ," / "!." left by removals
+    return s.strip(" ,")
+
+
+def _final_stop(s: str) -> str:
+    """Bare words ("chat") are drawn out by models trained on full sentences: add a final
+    stop (used for css10 and gilles only)."""
+    return s if s[-1:] in ".!?…»" else s + "."
+
+
+def split_sentences(s: str) -> list[str]:
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", s)]
+    return [p for p in parts if any(c.isalpha() for c in p)] or [s]
+
+
+# ---------------------------------------------------------------------------
+# workers
+# ---------------------------------------------------------------------------
+
+_VOICE = None     # PiperVoice (piper engine)
+_SHERPA = None    # sherpa_onnx.OfflineTts (sherpa-vits engine)
+_VCFG: dict = {}  # VOICES[voice_id] + "id"
+
+
+def _init_worker(voice_id: str):
+    global _VOICE, _SHERPA, _VCFG
     import warnings
     warnings.filterwarnings("ignore")
+    _VCFG = dict(VOICES[voice_id], id=voice_id)
+    _VOICE = _SHERPA = None
+    model = str(PIPER_DIR / _VCFG["model"])
+    if _VCFG["engine"] == "sherpa-vits":
+        import sherpa_onnx
+        cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
+            vits=sherpa_onnx.OfflineTtsVitsModelConfig(
+                model=model, tokens=str(PIPER_DIR / _VCFG["tokens"])), num_threads=1))
+        _SHERPA = sherpa_onnx.OfflineTts(cfg)
+        with open(PIPER_DIR / _VCFG["tokens"], encoding="utf-8") as f:
+            toks = {ln.rsplit(" ", 1)[0] for ln in f.read().split("\n") if ln.strip()}
+        _VCFG["allowed"] = {t for t in toks if len(t) == 1} | {" "}
+        return
     import onnxruntime
     from piper_tts import PiperVoice
     from piper_tts.config import PiperConfig
@@ -332,17 +513,22 @@ def _init_worker(model: str):
     so.intra_op_num_threads = 1
     so.inter_op_num_threads = 1
     model_or_bytes = model
-    try:  # expose phoneme/audio alignments (needed to cut sustained consonants)
-        import onnx
-        from piper_tts.patch_voice_with_alignment import add_alignment_output
-        m = onnx.load(model)
-        add_alignment_output(m)
-        model_or_bytes = m.SerializeToString()
-    except Exception as err:  # noqa: BLE001
-        print(f"[warn] no alignments ({err}); sustained consonants use the 'Cːː' fallback",
-              file=sys.stderr)
+    if voice_id == REFERENCE_VOICE or _VCFG.get("clean_align"):
+        try:  # expose phoneme/audio alignments (needed to cut sustained consonants)
+            import onnx
+            from piper_tts.patch_voice_with_alignment import add_alignment_output
+            m = onnx.load(model)
+            add_alignment_output(m)
+            model_or_bytes = m.SerializeToString()
+        except Exception as err:  # noqa: BLE001
+            print(f"[warn] no alignments ({err}); sustained consonants use the 'Cːː' fallback",
+                  file=sys.stderr)
     _VOICE = PiperVoice(config=cfg, session=onnxruntime.InferenceSession(
         model_or_bytes, sess_options=so, providers=["CPUExecutionProvider"]))
+
+
+def _sample_rate() -> int:
+    return _SHERPA.sample_rate if _SHERPA is not None else _VOICE.config.sample_rate
 
 
 def _phase_vocoder(x: np.ndarray, factor: float, sr: int, n: int = 1024, hop: int = 256):
@@ -388,10 +574,26 @@ def _sustained(ph: list[str], syn, target_s: float = 0.6) -> np.ndarray:
     return y
 
 
+def _synth_sherpa(item) -> np.ndarray:
+    sr = _SHERPA.sample_rate
+    text = _final_stop(css10_text(item["text"], _VCFG["allowed"]))
+    parts = []
+    gap = np.zeros(int(0.25 * sr))
+    for sent in split_sentences(text):
+        a = _SHERPA.generate(sent, sid=_VCFG.get("speaker") or 0, speed=1.0 / item["ls"])
+        if parts:
+            parts.append(gap)
+        parts.append(np.asarray(a.samples, dtype=np.float64))
+    return np.concatenate(parts) if parts else np.zeros(1)
+
+
 def _synth(item) -> np.ndarray:
+    if _SHERPA is not None:
+        return _synth_sherpa(item)
     from piper_tts import SynthesisConfig
     v = _VOICE
-    syn = SynthesisConfig(length_scale=item["ls"], normalize_audio=False)
+    syn = SynthesisConfig(speaker_id=_VCFG.get("speaker"), length_scale=item["ls"],
+                          normalize_audio=False)
     sr = v.config.sample_rate
     if item["mode"] == "sustain":
         x = _sustained(list(item["ph"]), syn)
@@ -407,11 +609,63 @@ def _synth(item) -> np.ndarray:
         return np.asarray(v.phoneme_ids_to_audio(v.phonemes_to_ids(ph), syn), dtype=np.float64)
     parts = []
     gap = np.zeros(int(0.25 * sr))
-    for ch in v.synthesize(item["text"], syn):
+    if _VCFG.get("clean_align"):
+        chunks = (_aligned_clean(sent, syn) for sent in v.phonemize(_final_stop(item["text"])))
+    else:
+        chunks = (ch.audio_float_array for ch in v.synthesize(item["text"], syn))
+    for a in chunks:
         if parts:
             parts.append(gap)
-        parts.append(ch.audio_float_array.astype(np.float64))
+        parts.append(np.asarray(a, dtype=np.float64))
     return np.concatenate(parts) if parts else np.zeros(1)
+
+
+def _aligned_clean(ph: list[str], syn, max_pad: int = 6, max_ph: int = 16,
+                   hop: int = 256) -> np.ndarray:
+    """For unstable models (gilles-low): the duration predictor sometimes gives the
+    BOS/EOS/padding/stress/punctuation symbols (and some phonemes) seconds of babble, esp.
+    on short inputs. Using the alignment output, drop BOS/EOS frames, cap every
+    non-phoneme symbol to `max_pad` frames and every phoneme to `max_ph` frames (keeping
+    head and tail), joined with 5 ms crossfades."""
+    v = _VOICE
+    # gilles-low has no nasal mark in its map: drop unknown symbols (same as piper does,
+    # without one warning per phoneme)
+    ids = v.phonemes_to_ids([p for p in ph if p in v.config.phoneme_id_map])
+    res = v.phoneme_ids_to_audio(ids, syn, include_alignments=True)
+    audio, al = res if isinstance(res, tuple) else (res, None)
+    audio = np.asarray(audio, dtype=np.float64)
+    if al is None or len(al) != len(ids):
+        return audio
+    inv = {i: k for k, lst in v.config.phoneme_id_map.items() for i in lst}
+    edges = np.concatenate([[0], np.cumsum(al)]).astype(int)
+    keep_max = max_pad * hop
+    segs = []
+    for n, i in enumerate(ids):
+        a, b = edges[n], min(edges[n + 1], len(audio))
+        sym = inv.get(i, "")
+        if b <= a:
+            continue
+        if sym in ("^", "$"):
+            continue
+        lim = max_ph * hop if (sym.isalpha() or sym == "ː") else keep_max
+        if b - a > lim:
+            segs += [(a, a + lim // 2), (b - lim // 2, b)]
+        else:
+            segs.append((a, b))
+    if not segs:
+        return audio
+    xf = int(0.005 * v.config.sample_rate)
+    out = audio[segs[0][0]:segs[0][1]].copy()
+    prev_b = segs[0][1]
+    for a, b in segs[1:]:
+        seg = audio[a:b]
+        if len(out) > xf and len(seg) > xf and a != prev_b:
+            r = np.linspace(0, 1, xf)
+            out[-xf:] = out[-xf:] * (1 - r) + seg[:xf] * r
+            seg = seg[xf:]
+        out = np.concatenate([out, seg])
+        prev_b = b
+    return out
 
 
 def _postprocess(x: np.ndarray, sr: int, peak_db: float = PEAK_DB) -> np.ndarray:
@@ -436,17 +690,17 @@ def _postprocess(x: np.ndarray, sr: int, peak_db: float = PEAK_DB) -> np.ndarray
 
 
 def _render(job):
-    key, item, out_dir = job
-    sr = _VOICE.config.sample_rate
+    key, item, out_dir, bitrate, *name = job
+    sr = _sample_rate()
     # isolated sustained hiss (s, ʃ, f...) is dense: 3 dB lower so it is not harsh
     peak = PEAK_DB - 3 if item["mode"] == "sustain" and not item.get("suffix") else PEAK_DB
     x = _postprocess(_synth(item), sr, peak)
     pcm = (np.clip(x, -1, 1) * 32767).astype("<i2").tobytes()
-    out = Path(out_dir) / f"{key}.mp3"
+    out = Path(out_dir) / (name[0] if name else f"{key}.mp3")
     tmp = out.with_suffix(".tmp.mp3")
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "s16le",
-                    "-ar", str(sr), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", BITRATE,
-                    "-ar", str(sr), "-ac", "1", str(tmp)], input=pcm, check=True)
+                    "-ar", str(sr), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", bitrate,
+                    "-ar", str(OUT_SR), "-ac", "1", str(tmp)], input=pcm, check=True)
     os.replace(tmp, out)
     rms = float(np.sqrt(np.mean(x ** 2)))
     return key, round(len(x) / sr, 2), rms
@@ -456,49 +710,78 @@ def _render(job):
 # main
 # ---------------------------------------------------------------------------
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--content-dir", type=Path, default=ROOT / "assets/content")
-    ap.add_argument("--out-dir", type=Path, default=ROOT / "assets/audio/tts")
-    ap.add_argument("--model", default=DEFAULT_MODEL)
-    ap.add_argument("--jobs", type=int, default=4)
-    ap.add_argument("--name", default="Kenza", help="value substituted for {name}")
-    ap.add_argument("--force", action="store_true", help="re-render everything")
-    ap.add_argument("--dry-run", action="store_true", help="only list what would be rendered")
-    ap.add_argument("--no-prune", action="store_true", help="keep clips no longer referenced")
-    args = ap.parse_args()
+def migrate_flat_layout(out_dir: Path):
+    """Old single-voice layout (<out>/manifest.json + <out>/*.mp3) -> <out>/siwis/."""
+    ref = out_dir / REFERENCE_VOICE
+    flat = out_dir / "manifest.json"
+    if flat.exists():
+        ref.mkdir(parents=True, exist_ok=True)
+        moved = 0
+        for f in out_dir.glob("*.mp3"):
+            if not (ref / f.name).exists():
+                os.replace(f, ref / f.name)
+                moved += 1
+        if not (ref / "manifest.json").exists():
+            m = load(flat) or {}
+            m["voice"] = REFERENCE_VOICE
+            (ref / "manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=1),
+                                               encoding="utf-8")
+        flat.unlink()
+        print(f"migrated flat layout: {moved} clips -> {ref}")
+    for f in list(out_dir.glob("*.mp3")) + list(out_dir.glob("*.tmp")):
+        f.unlink()  # nothing but voices.json and voice folders at the root
 
-    items = collect(args.content_dir, args.name)
+
+def item_src(it: dict, voice_id: str) -> str:
+    src = it["text"] if it["mode"] == "text" else (
+        it["mode"] + ":" + " ".join(it["ph"]) + "|" + (it.get("suffix") or ""))
+    v = VOICES[voice_id]
+    vtag = f"{v['name']}|{v.get('speaker')}" if voice_id != REFERENCE_VOICE else ""
+    return hashlib.sha1(f"{src}|{it['ls']}|{RENDER_VERSION}{vtag}".encode()).hexdigest()[:12]
+
+
+def render_voice(voice_id: str, all_items: dict, args) -> dict:
+    vcfg = VOICES[voice_id]
+    out_dir = args.out_dir / voice_id
+    if voice_id == REFERENCE_VOICE:
+        items = {k: dict(it) for k, it in all_items.items()}
+    else:  # pronunciation-critical clips: reference voice only (app falls back to siwis)
+        items = {k: dict(it) for k, it in all_items.items()
+                 if it["kind"] not in REFERENCE_ONLY_KINDS}
     for it in items.values():
-        it["ls"] = 1.1 if it["kind"] in SLOW_KINDS else 1.0
-        src = it["text"] if it["mode"] == "text" else (
-            it["mode"] + ":" + " ".join(it["ph"]) + "|" + (it.get("suffix") or ""))
-        it["src"] = hashlib.sha1(f"{src}|{it['ls']}|{RENDER_VERSION}".encode()).hexdigest()[:12]
+        it["ls"] = round((1.1 if it["kind"] in SLOW_KINDS else 1.0) * vcfg["rate"]
+                         * (vcfg.get("word_rate", 1.0) if it["kind"] == "word" else 1.0), 3)
+        it["src"] = item_src(it, voice_id)
 
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    man_path = args.out_dir / "manifest.json"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    man_path = out_dir / "manifest.json"
     old = (load(man_path) or {}).get("entries", {})
     todo = [k for k, it in items.items()
             if args.force or k not in old or old[k].get("src") != it["src"]
-            or not (args.out_dir / f"{k}.mp3").exists()]
-    print(f"{len(items)} utterances, {len(todo)} to render, {len(items) - len(todo)} up to date")
+            or not (out_dir / f"{k}.mp3").exists()]
+    print(f"[{voice_id}] {len(items)} utterances, {len(todo)} to render, "
+          f"{len(items) - len(todo)} up to date", flush=True)
     if args.dry_run:
-        for k in todo:
-            print(f"  {k}  [{items[k]['kind']}] {items[k]['text']}")
-        return
+        if voice_id == args.voices[0]:
+            for k in todo:
+                print(f"  {k}  [{items[k]['kind']}] {items[k]['text']}")
+        return {}
 
-    results = {}
+    results, rms_of = {}, {}
     t0 = time.time()
-    silent = []
     if todo:
-        jobs = [(k, items[k], str(args.out_dir)) for k in todo]
-        with ProcessPoolExecutor(args.jobs, initializer=_init_worker, initargs=(args.model,)) as ex:
+        jobs = [(k, items[k], str(out_dir), args.bitrate) for k in todo]
+        with ProcessPoolExecutor(args.jobs, initializer=_init_worker, initargs=(voice_id,)) as ex:
             for i, (k, dur, rms) in enumerate(ex.map(_render, jobs, chunksize=4), 1):
                 results[k] = dur
-                if rms < 0.01:
-                    silent.append(k)
-                if i % 100 == 0 or i == len(jobs):
-                    print(f"  {i}/{len(jobs)}  ({time.time() - t0:.0f}s)", flush=True)
+                rms_of[k] = rms
+                if i % 250 == 0 or i == len(jobs):
+                    print(f"  [{voice_id}] {i}/{len(jobs)}  ({time.time() - t0:.0f}s)", flush=True)
+    if voice_id != REFERENCE_VOICE:
+        durs = {k: results.get(k, old.get(k, {}).get("dur", 0.0)) for k in items}
+        _retry_outliers(voice_id, items, durs, rms_of, out_dir, args)
+        results.update({k: d for k, d in durs.items() if k in results or d != old[k]["dur"]})
+    wall = time.time() - t0
 
     entries = {}
     for k, it in sorted(items.items()):
@@ -508,31 +791,149 @@ def main():
             if it.get(extra):
                 e[extra] = it[extra]
         entries[k] = e
-    manifest = {"version": 1, "voice": VOICE_NAME, "entries": entries}
+    for k, e in old.items():  # e.g. emphasis clips of render_emphasis.py
+        if e.get("kind") in PRESERVED_KINDS and k not in entries and (out_dir / e["file"]).exists():
+            entries[k] = e
+    entries = dict(sorted(entries.items()))
+    manifest = {"version": 1, "voice": voice_id, "model": vcfg["name"],
+                "fallback": None if voice_id == REFERENCE_VOICE else REFERENCE_VOICE,
+                "entries": entries}
     tmp = man_path.with_suffix(".tmp")
     tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     os.replace(tmp, man_path)
 
     if not args.no_prune:
         pruned = 0
-        for f in args.out_dir.glob("*.mp3"):
+        for f in out_dir.glob("*.mp3"):
             if f.stem not in entries:
                 f.unlink()
                 pruned += 1
         if pruned:
-            print(f"pruned {pruned} stale clips")
+            print(f"  [{voice_id}] pruned {pruned} stale clips")
 
     counts: dict[str, int] = {}
     for e in entries.values():
         counts[e["kind"]] = counts.get(e["kind"], 0) + 1
-    size = sum((args.out_dir / e["file"]).stat().st_size for e in entries.values()
-               if (args.out_dir / e["file"]).exists())
+    size = sum((out_dir / e["file"]).stat().st_size for e in entries.values()
+               if (out_dir / e["file"]).exists())
     total = sum(e["dur"] for e in entries.values())
-    print("per kind: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())))
-    print(f"total: {len(entries)} clips, {size / 1e6:.2f} MB, {total / 60:.1f} min audio, "
-          f"rendered {len(results)} in {time.time() - t0:.0f}s")
-    if silent:
-        print(f"WARNING: {len(silent)} near-silent clips: {silent[:10]}", file=sys.stderr)
+    silent = [k for k, r in rms_of.items() if r < 0.01]
+    too_long = [(k, e["dur"]) for k, e in entries.items() if e["dur"] > 25]
+    too_short = [(k, e["dur"]) for k, e in entries.items() if e["dur"] < 0.15]
+    print(f"  [{voice_id}] per kind: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())))
+    print(f"  [{voice_id}] total: {len(entries)} clips, {size / 1e6:.2f} MB, "
+          f"{total / 60:.1f} min audio, rendered {len(results)} in {wall:.0f}s", flush=True)
+    for label, lst in (("near-silent", silent), ("> 25 s", too_long), ("< 0.15 s", too_short)):
+        if lst:
+            print(f"  [{voice_id}] WARNING {len(lst)} clips {label}: {lst[:8]}", file=sys.stderr)
+    return {"clips": len(entries), "bytes": size, "minutes": total / 60, "wall": wall,
+            "rendered": len(results)}
+
+
+def _retry_outliers(voice_id, items, results, rms_of, out_dir, args, tries: int = 3):
+    # `results`: key -> current duration of every clip of this voice (updated in place)
+    """VITS duration noise sometimes yields a drawn-out / babbling clip. Re-render the
+    clips that are > 2.2x (and > 1.2 s) the reference voice's duration and keep the
+    shortest attempt."""
+    ref = (load(args.out_dir / REFERENCE_VOICE / "manifest.json") or {}).get("entries", {})
+    bad = [k for k, d in results.items() if k in ref and d > 1.2 and d > 2.2 * ref[k]["dur"]]
+    if not bad:
+        return
+    fixed = 0
+    with ProcessPoolExecutor(args.jobs, initializer=_init_worker, initargs=(voice_id,)) as ex:
+        for attempt in range(tries):
+            jobs = [(k, items[k], str(out_dir), args.bitrate, f"{k}.retry.mp3") for k in bad]
+            for k, dur, rms in ex.map(_render, jobs):
+                tmp = out_dir / f"{k}.retry.mp3"
+                if dur < results[k] and rms >= 0.01:
+                    os.replace(tmp, out_dir / f"{k}.mp3")
+                    results[k], rms_of[k] = dur, rms
+                    fixed += 1
+                else:
+                    tmp.unlink()
+            bad = [k for k in bad if results[k] > 2.2 * ref[k]["dur"]]
+            if not bad:
+                break
+    print(f"  [{voice_id}] outlier retries: {fixed} improved, {len(bad)} still > 2.2x reference"
+          + (f": {[items[k]['text'][:30] for k in bad[:8]]}" if bad else ""), flush=True)
+
+
+def write_voices_json(out_dir: Path):
+    voices = [{"id": vid, "label": v["label"], "gender": v["gender"], "license": v["license"],
+               "engine": "piper" if v["engine"] == "piper" else "sherpa-onnx",
+               "reference": vid == REFERENCE_VOICE}
+              for vid, v in VOICES.items() if (out_dir / vid / "manifest.json").exists()]
+    (out_dir / "voices.json").write_text(json.dumps(voices, ensure_ascii=False, indent=1) + "\n",
+                                         encoding="utf-8")
+    return voices
+
+
+def verify(out_dir: Path, voice_ids, n: int, seed: int = 7):
+    """Decode a random sample of clips per voice; report RMS and duration outliers."""
+    import random
+    rnd = random.Random(seed)
+    for vid in voice_ids:
+        man = load(out_dir / vid / "manifest.json") or {}
+        keys = sorted(man.get("entries", {}))
+        by_kind: dict[str, list] = {}
+        for k in keys:
+            by_kind.setdefault(man["entries"][k]["kind"], []).append(k)
+        sample = []
+        for ks in by_kind.values():  # a few of every kind, rest random
+            sample += rnd.sample(ks, min(len(ks), max(2, n // max(len(by_kind), 1))))
+        bad, rms_all, durs = [], [], []
+        for k in sample:
+            raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(out_dir / vid / f"{k}.mp3"),
+                                  "-f", "s16le", "-ac", "1", "-ar", str(OUT_SR), "-"],
+                                 capture_output=True, check=True).stdout
+            x = np.frombuffer(raw, "<i2").astype(np.float64) / 32768
+            rms, dur = float(np.sqrt(np.mean(x ** 2))), len(x) / OUT_SR
+            rms_all.append(rms)
+            durs.append(dur)
+            if rms < 0.01 or dur < 0.15 or dur > 25:
+                bad.append((k, man["entries"][k]["kind"], round(rms, 4), round(dur, 2),
+                            man["entries"][k]["text"][:40]))
+        print(f"[verify {vid}] {len(sample)} clips decoded: RMS min {min(rms_all):.3f} "
+              f"median {np.median(rms_all):.3f}, dur {min(durs):.2f}-{max(durs):.2f} s; "
+              f"outliers: {bad if bad else 'none'}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--content-dir", type=Path, default=ROOT / "assets/content")
+    ap.add_argument("--out-dir", type=Path, default=ROOT / "assets/audio/tts")
+    ap.add_argument("--voices", default=",".join(VOICES),
+                    help=f"comma-separated voice ids (default all: {','.join(VOICES)})")
+    ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--bitrate", default=BITRATE, help="MP3 bitrate (default %(default)s)")
+    ap.add_argument("--name", default="Kénza", help="value substituted for {name}")
+    ap.add_argument("--force", action="store_true", help="re-render everything")
+    ap.add_argument("--dry-run", action="store_true", help="only list what would be rendered")
+    ap.add_argument("--no-prune", action="store_true", help="keep clips no longer referenced")
+    ap.add_argument("--verify", type=int, default=0, metavar="N",
+                    help="after rendering, decode ~N clips per voice and check RMS/duration")
+    args = ap.parse_args()
+    args.voices = [v.strip() for v in args.voices.split(",") if v.strip()]
+    unknown = [v for v in args.voices if v not in VOICES]
+    if unknown:
+        ap.error(f"unknown voice(s) {unknown}; known: {list(VOICES)}")
+
+    items = collect(args.content_dir, args.name)
+    if not args.dry_run:
+        args.out_dir.mkdir(parents=True, exist_ok=True)
+        migrate_flat_layout(args.out_dir)
+    t0 = time.time()
+    stats = {v: render_voice(v, items, args) for v in args.voices}
+    if args.dry_run:
+        return
+    voices = write_voices_json(args.out_dir)
+    print("\nvoice     clips   MB      min audio  rendered  wall")
+    for v, s in stats.items():
+        print(f"{v:8s} {s['clips']:6d} {s['bytes'] / 1e6:6.2f}  {s['minutes']:8.1f}  "
+              f"{s['rendered']:8d}  {s['wall']:5.0f}s")
+    print(f"voices.json: {[v['id'] for v in voices]}; total wall {time.time() - t0:.0f}s")
+    if args.verify:
+        verify(args.out_dir, args.voices, args.verify)
 
 
 if __name__ == "__main__":

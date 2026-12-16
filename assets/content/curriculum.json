@@ -68,6 +68,12 @@
    "type": "vowel"
   },
   {
+   "token": "e=é",
+   "letters": "e",
+   "skill": "gpc.e_acute",
+   "type": "vowel"
+  },
+  {
    "token": "ou",
    "letters": "ou",
    "skill": "gpc.ou",

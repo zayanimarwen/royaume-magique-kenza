@@ -1,794 +1,795 @@
 [
-  {
-    "id": "ws_applaudissent",
-    "text": "applaudissent",
-    "gpcs": "a.p/p.l.au/d.i.s/s.ent#",
-    "picture": null,
-    "category": "action",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_arbres",
-    "text": "arbres",
-    "gpcs": "a.r/b.r.es#",
-    "picture": null,
-    "category": "nature",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_attend",
-    "text": "attend",
-    "gpcs": "a.t/t.en.d#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_autour",
-    "text": "autour",
-    "gpcs": "au/t.ou.r",
-    "picture": null,
-    "category": "outil",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_avons",
-    "text": "avons",
-    "gpcs": "a/v.on.s#",
-    "picture": null,
-    "category": "action",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_bonhomme",
-    "text": "bonhomme",
-    "gpcs": "b.on/h.o.m/m.e#",
-    "picture": null,
-    "category": "conte",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_bonjour",
-    "text": "bonjour",
-    "gpcs": "b.on/j.ou.r",
-    "picture": null,
-    "category": "outil",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_bruno",
-    "text": "bruno",
-    "gpcs": "b.r.u/n.o",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_carres",
-    "text": "carrés",
-    "gpcs": "c.a.r/r.é.s#",
-    "picture": null,
-    "category": "qualite",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_carte",
-    "text": "carte",
-    "gpcs": "c.a.r/t.e#",
-    "picture": null,
-    "category": "outil",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_chambre",
-    "text": "chambre",
-    "gpcs": "ch.am/b.r.e#",
-    "picture": null,
-    "category": "maison",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_champignons",
-    "text": "champignons",
-    "gpcs": "ch.am/p.i/gn.on.s#",
-    "picture": null,
-    "category": "nature",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_collectionne",
-    "text": "collectionne",
-    "gpcs": "c.o.l/l.e=è.c/t.i/o.n/n.e#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_colorie",
-    "text": "colorie",
-    "gpcs": "c.o/l.o/r.i.e#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_compte",
-    "text": "compte",
-    "gpcs": "c.om.p/t.e#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_connais",
-    "text": "connais",
-    "gpcs": "c.o.n/n.ai.s#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_contents",
-    "text": "contents",
-    "gpcs": "c.on/t.en.ts#",
-    "picture": null,
-    "category": "qualite",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_coule",
-    "text": "coule",
-    "gpcs": "c.ou/l.e#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_couleurs",
-    "text": "couleurs",
-    "gpcs": "c.ou/l.eu.r.s#",
-    "picture": null,
-    "category": "couleur",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_coussin",
-    "text": "coussin",
-    "gpcs": "c.ou.s/s.in",
-    "picture": null,
-    "category": "maison",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_dores",
-    "text": "dorés",
-    "gpcs": "d.o/r.é.s#",
-    "picture": null,
-    "category": "qualite",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_dragons",
-    "text": "dragons",
-    "gpcs": "d.r.a/g.on.s#",
-    "picture": null,
-    "category": "conte",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_en",
-    "text": "en",
-    "gpcs": "en",
-    "picture": null,
-    "category": "outil",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_enfants",
-    "text": "enfants",
-    "gpcs": "en/f.an.ts#",
-    "picture": null,
-    "category": "personne",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_fatiguee",
-    "text": "fatiguée",
-    "gpcs": "f.a/t.i/gu.é.e#",
-    "picture": null,
-    "category": "qualite",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_ferons",
-    "text": "ferons",
-    "gpcs": "f.e/r.on.s#",
-    "picture": null,
-    "category": "action",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_fraises",
-    "text": "fraises",
-    "gpcs": "f.r.ai/s=z.es#",
-    "picture": null,
-    "category": "nourriture",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_fete",
-    "text": "fête",
-    "gpcs": "f.ê/t.e#",
-    "picture": null,
-    "category": "temps",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_graine",
-    "text": "graine",
-    "gpcs": "g.r.ai/n.e#",
-    "picture": null,
-    "category": "nature",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_geante",
-    "text": "géante",
-    "gpcs": "g=j.é/an/t.e#",
-    "picture": null,
-    "category": "qualite",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_histoire",
-    "text": "histoire",
-    "gpcs": "h.i.s/t.oi/r.e#",
-    "picture": null,
-    "category": "ecole",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_idee",
-    "text": "idée",
-    "gpcs": "i/d.é.e#",
-    "picture": null,
-    "category": "outil",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_kenza",
-    "text": "kenza",
-    "gpcs": "k.e=è.n/z.a",
-    "picture": null,
-    "category": "personne",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_lapins",
-    "text": "lapins",
-    "gpcs": "l.a/p.in.s#",
-    "picture": null,
-    "category": "animal",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_leurs",
-    "text": "leurs",
-    "gpcs": "l.eu.r.s#",
-    "picture": null,
-    "category": "outil",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_lili",
-    "text": "lili",
-    "gpcs": "l.i/l.i",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_lina",
-    "text": "lina",
-    "gpcs": "l.i/n.a",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_lou",
-    "text": "lou",
-    "gpcs": "l.ou",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_lucioles",
-    "text": "lucioles",
-    "gpcs": "l.u/c=s.i/o.l.es#",
-    "picture": null,
-    "category": "animal",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_luna",
-    "text": "luna",
-    "gpcs": "l.u/n.a",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_lutins",
-    "text": "lutins",
-    "gpcs": "l.u/t.in.s#",
-    "picture": null,
-    "category": "conte",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_leve",
-    "text": "lève",
-    "gpcs": "l.è/v.e#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_malle",
-    "text": "malle",
-    "gpcs": "m.a.l/l.e#",
-    "picture": null,
-    "category": "maison",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_malo",
-    "text": "malo",
-    "gpcs": "m.a/l.o",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_marina",
-    "text": "marina",
-    "gpcs": "m.a/r.i/n.a",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_merci",
-    "text": "merci",
-    "gpcs": "m.e=è.r/c=s.i",
-    "picture": null,
-    "category": "outil",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_mila",
-    "text": "mila",
-    "gpcs": "m.i/l.a",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_offrent",
-    "text": "offrent",
-    "gpcs": "o.f/f.r.ent#",
-    "picture": null,
-    "category": "action",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_oiseaux",
-    "text": "oiseaux",
-    "gpcs": "oi/s=z.eau.x#",
-    "picture": null,
-    "category": "animal",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_ouvrent",
-    "text": "ouvrent",
-    "gpcs": "ou/v.r.ent#",
-    "picture": null,
-    "category": "action",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_paillettes",
-    "text": "paillettes",
-    "gpcs": "p.a/ill.e=è.t/t.es#",
-    "picture": null,
-    "category": "outil",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_passer",
-    "text": "passer",
-    "gpcs": "p.a.s/s.er",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_pays",
-    "text": "pays",
-    "gpcs": "p.a/y.s#",
-    "picture": null,
-    "category": "lieu",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_perdue",
-    "text": "perdue",
-    "gpcs": "p.e=è.r/d.u.e#",
-    "picture": null,
-    "category": "qualite",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_petits",
-    "text": "petits",
-    "gpcs": "p.e/t.i.ts#",
-    "picture": null,
-    "category": "qualite",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_pivote",
-    "text": "pivote",
-    "gpcs": "p.i/v.o/t.e#",
-    "picture": null,
-    "category": "action",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_pleut",
-    "text": "pleut",
-    "gpcs": "p.l.eu.t#",
-    "picture": null,
-    "category": "temps",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_poissons",
-    "text": "poissons",
-    "gpcs": "p.oi.s/s.on.s#",
-    "picture": null,
-    "category": "animal",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_pommes",
-    "text": "pommes",
-    "gpcs": "p.o.m/m.es#",
-    "picture": null,
-    "category": "nourriture",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_porter",
-    "text": "porter",
-    "gpcs": "p.o.r/t.er",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_pose",
-    "text": "pose",
-    "gpcs": "p.o/s=z.e#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_petales",
-    "text": "pétales",
-    "gpcs": "p.é/t.a/l.es#",
-    "picture": null,
-    "category": "nature",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_quel",
-    "text": "quel",
-    "gpcs": "qu.e=è.l",
-    "picture": null,
-    "category": "outil",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_rapporte",
-    "text": "rapporte",
-    "gpcs": "r.a.p/p.o.r/t.e#",
-    "picture": null,
-    "category": "action",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_repose",
-    "text": "repose",
-    "gpcs": "r.e/p.o/s=z.e#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_retrouve",
-    "text": "retrouvé",
-    "gpcs": "r.e/t.r.ou/v.é",
-    "picture": null,
-    "category": "action",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_royaume",
-    "text": "royaume",
-    "gpcs": "r.o/y=j.au/m.e#",
-    "picture": null,
-    "category": "conte",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_remi",
-    "text": "rémi",
-    "gpcs": "r.é/m.i",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_repare",
-    "text": "réparé",
-    "gpcs": "r.é/p.a/r.é",
-    "picture": null,
-    "category": "action",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_sami",
-    "text": "sami",
-    "gpcs": "s.a/m.i",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_secret",
-    "text": "secret",
-    "gpcs": "s.e/c.r.et#",
-    "picture": null,
-    "category": "qualite",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_si",
-    "text": "si",
-    "gpcs": "s.i",
-    "picture": null,
-    "category": "outil",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_soufflent",
-    "text": "soufflent",
-    "gpcs": "s.ou.f/f.l.ent#",
-    "picture": null,
-    "category": "action",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_souriant",
-    "text": "souriant",
-    "gpcs": "s.ou/r.i/an.t#",
-    "picture": null,
-    "category": "action",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_sucres",
-    "text": "sucrés",
-    "gpcs": "s.u/c.r.é.s#",
-    "picture": null,
-    "category": "qualite",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_suis",
-    "text": "suis",
-    "gpcs": "s.u.i.s#",
-    "picture": null,
-    "category": "action",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_terre",
-    "text": "terre",
-    "gpcs": "t.e=è.r/r.e#",
-    "picture": null,
-    "category": "nature",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_tire",
-    "text": "tire",
-    "gpcs": "t.i/r.e#",
-    "picture": null,
-    "category": "action",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_tom",
-    "text": "tom",
-    "gpcs": "t.o.m",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_toto",
-    "text": "toto",
-    "gpcs": "t.o/t.o",
-    "picture": null,
-    "category": "personne",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_toutes",
-    "text": "toutes",
-    "gpcs": "t.ou/t.es#",
-    "picture": null,
-    "category": "outil",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_trous",
-    "text": "trous",
-    "gpcs": "t.r.ou.s#",
-    "picture": null,
-    "category": "outil",
-    "level": "GS",
-    "status": "auto"
-  },
-  {
-    "id": "ws_vais",
-    "text": "vais",
-    "gpcs": "v.ai.s#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_viens",
-    "text": "viens",
-    "gpcs": "v.i.en=in.s#",
-    "picture": null,
-    "category": "action",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_vieux",
-    "text": "vieux",
-    "gpcs": "v.i.eu.x#",
-    "picture": null,
-    "category": "qualite",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_voix",
-    "text": "voix",
-    "gpcs": "v.oi.x#",
-    "picture": null,
-    "category": "corps",
-    "level": "CP",
-    "status": "auto"
-  },
-  {
-    "id": "ws_eclairent",
-    "text": "éclairent",
-    "gpcs": "é/c.l.ai/r.ent#",
-    "picture": null,
-    "category": "action",
-    "level": "CE1",
-    "status": "auto"
-  },
-  {
-    "id": "ws_eternue",
-    "text": "éternue",
-    "gpcs": "é/t.e=è.r/n.u.e#",
-    "picture": null,
-    "category": "action",
-    "level": "CP",
-    "status": "auto"
-  }
+ {
+  "id": "ws_applaudissent",
+  "text": "applaudissent",
+  "gpcs": "a.p/p.l.au/d.i.s/s.ent#",
+  "picture": null,
+  "category": "action",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_arbres",
+  "text": "arbres",
+  "gpcs": "a.r/b.r.es#",
+  "picture": null,
+  "category": "nature",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_attend",
+  "text": "attend",
+  "gpcs": "a.t/t.en.d#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_autour",
+  "text": "autour",
+  "gpcs": "au/t.ou.r",
+  "picture": null,
+  "category": "outil",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_avons",
+  "text": "avons",
+  "gpcs": "a/v.on.s#",
+  "picture": null,
+  "category": "action",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_bonhomme",
+  "text": "bonhomme",
+  "gpcs": "b.on/h.o.m/m.e#",
+  "picture": null,
+  "category": "conte",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_bonjour",
+  "text": "bonjour",
+  "gpcs": "b.on/j.ou.r",
+  "picture": null,
+  "category": "outil",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_bruno",
+  "text": "bruno",
+  "gpcs": "b.r.u/n.o",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_carres",
+  "text": "carrés",
+  "gpcs": "c.a.r/r.é.s#",
+  "picture": null,
+  "category": "qualite",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_carte",
+  "text": "carte",
+  "gpcs": "c.a.r/t.e#",
+  "picture": null,
+  "category": "outil",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_chambre",
+  "text": "chambre",
+  "gpcs": "ch.am/b.r.e#",
+  "picture": null,
+  "category": "maison",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_champignons",
+  "text": "champignons",
+  "gpcs": "ch.am/p.i/gn.on.s#",
+  "picture": null,
+  "category": "nature",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_collectionne",
+  "text": "collectionne",
+  "gpcs": "c.o.l/l.e=è.c/t.i/o.n/n.e#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_colorie",
+  "text": "colorie",
+  "gpcs": "c.o/l.o/r.i.e#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_compte",
+  "text": "compte",
+  "gpcs": "c.om.p/t.e#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_connais",
+  "text": "connais",
+  "gpcs": "c.o.n/n.ai.s#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_contents",
+  "text": "contents",
+  "gpcs": "c.on/t.en.ts#",
+  "picture": null,
+  "category": "qualite",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_coule",
+  "text": "coule",
+  "gpcs": "c.ou/l.e#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_couleurs",
+  "text": "couleurs",
+  "gpcs": "c.ou/l.eu.r.s#",
+  "picture": null,
+  "category": "couleur",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_coussin",
+  "text": "coussin",
+  "gpcs": "c.ou.s/s.in",
+  "picture": null,
+  "category": "maison",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_dores",
+  "text": "dorés",
+  "gpcs": "d.o/r.é.s#",
+  "picture": null,
+  "category": "qualite",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_dragons",
+  "text": "dragons",
+  "gpcs": "d.r.a/g.on.s#",
+  "picture": null,
+  "category": "conte",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_en",
+  "text": "en",
+  "gpcs": "en",
+  "picture": null,
+  "category": "outil",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_enfants",
+  "text": "enfants",
+  "gpcs": "en/f.an.ts#",
+  "picture": null,
+  "category": "personne",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_fatiguee",
+  "text": "fatiguée",
+  "gpcs": "f.a/t.i/gu.é.e#",
+  "picture": null,
+  "category": "qualite",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_ferons",
+  "text": "ferons",
+  "gpcs": "f.e/r.on.s#",
+  "picture": null,
+  "category": "action",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_fraises",
+  "text": "fraises",
+  "gpcs": "f.r.ai/s=z.es#",
+  "picture": null,
+  "category": "nourriture",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_fete",
+  "text": "fête",
+  "gpcs": "f.ê/t.e#",
+  "picture": null,
+  "category": "temps",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_graine",
+  "text": "graine",
+  "gpcs": "g.r.ai/n.e#",
+  "picture": null,
+  "category": "nature",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_geante",
+  "text": "géante",
+  "gpcs": "g=j.é/an/t.e#",
+  "picture": null,
+  "category": "qualite",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_histoire",
+  "text": "histoire",
+  "gpcs": "h.i.s/t.oi/r.e#",
+  "picture": null,
+  "category": "ecole",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_idee",
+  "text": "idée",
+  "gpcs": "i/d.é.e#",
+  "picture": null,
+  "category": "outil",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_kenza",
+  "text": "kenza",
+  "gpcs": "k.e=é.n/z.a",
+  "picture": null,
+  "category": "personne",
+  "level": "CP",
+  "status": "auto",
+  "note": "prénom : prononcé Kénza"
+ },
+ {
+  "id": "ws_lapins",
+  "text": "lapins",
+  "gpcs": "l.a/p.in.s#",
+  "picture": null,
+  "category": "animal",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_leurs",
+  "text": "leurs",
+  "gpcs": "l.eu.r.s#",
+  "picture": null,
+  "category": "outil",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_lili",
+  "text": "lili",
+  "gpcs": "l.i/l.i",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_lina",
+  "text": "lina",
+  "gpcs": "l.i/n.a",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_lou",
+  "text": "lou",
+  "gpcs": "l.ou",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_lucioles",
+  "text": "lucioles",
+  "gpcs": "l.u/c=s.i/o.l.es#",
+  "picture": null,
+  "category": "animal",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_luna",
+  "text": "luna",
+  "gpcs": "l.u/n.a",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_lutins",
+  "text": "lutins",
+  "gpcs": "l.u/t.in.s#",
+  "picture": null,
+  "category": "conte",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_leve",
+  "text": "lève",
+  "gpcs": "l.è/v.e#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_malle",
+  "text": "malle",
+  "gpcs": "m.a.l/l.e#",
+  "picture": null,
+  "category": "maison",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_malo",
+  "text": "malo",
+  "gpcs": "m.a/l.o",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_marina",
+  "text": "marina",
+  "gpcs": "m.a/r.i/n.a",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_merci",
+  "text": "merci",
+  "gpcs": "m.e=è.r/c=s.i",
+  "picture": null,
+  "category": "outil",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_mila",
+  "text": "mila",
+  "gpcs": "m.i/l.a",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_offrent",
+  "text": "offrent",
+  "gpcs": "o.f/f.r.ent#",
+  "picture": null,
+  "category": "action",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_oiseaux",
+  "text": "oiseaux",
+  "gpcs": "oi/s=z.eau.x#",
+  "picture": null,
+  "category": "animal",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_ouvrent",
+  "text": "ouvrent",
+  "gpcs": "ou/v.r.ent#",
+  "picture": null,
+  "category": "action",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_paillettes",
+  "text": "paillettes",
+  "gpcs": "p.a/ill.e=è.t/t.es#",
+  "picture": null,
+  "category": "outil",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_passer",
+  "text": "passer",
+  "gpcs": "p.a.s/s.er",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_pays",
+  "text": "pays",
+  "gpcs": "p.a/y.s#",
+  "picture": null,
+  "category": "lieu",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_perdue",
+  "text": "perdue",
+  "gpcs": "p.e=è.r/d.u.e#",
+  "picture": null,
+  "category": "qualite",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_petits",
+  "text": "petits",
+  "gpcs": "p.e/t.i.ts#",
+  "picture": null,
+  "category": "qualite",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_pivote",
+  "text": "pivote",
+  "gpcs": "p.i/v.o/t.e#",
+  "picture": null,
+  "category": "action",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_pleut",
+  "text": "pleut",
+  "gpcs": "p.l.eu.t#",
+  "picture": null,
+  "category": "temps",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_poissons",
+  "text": "poissons",
+  "gpcs": "p.oi.s/s.on.s#",
+  "picture": null,
+  "category": "animal",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_pommes",
+  "text": "pommes",
+  "gpcs": "p.o.m/m.es#",
+  "picture": null,
+  "category": "nourriture",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_porter",
+  "text": "porter",
+  "gpcs": "p.o.r/t.er",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_pose",
+  "text": "pose",
+  "gpcs": "p.o/s=z.e#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_petales",
+  "text": "pétales",
+  "gpcs": "p.é/t.a/l.es#",
+  "picture": null,
+  "category": "nature",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_quel",
+  "text": "quel",
+  "gpcs": "qu.e=è.l",
+  "picture": null,
+  "category": "outil",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_rapporte",
+  "text": "rapporte",
+  "gpcs": "r.a.p/p.o.r/t.e#",
+  "picture": null,
+  "category": "action",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_repose",
+  "text": "repose",
+  "gpcs": "r.e/p.o/s=z.e#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_retrouve",
+  "text": "retrouvé",
+  "gpcs": "r.e/t.r.ou/v.é",
+  "picture": null,
+  "category": "action",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_royaume",
+  "text": "royaume",
+  "gpcs": "r.o/y=j.au/m.e#",
+  "picture": null,
+  "category": "conte",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_remi",
+  "text": "rémi",
+  "gpcs": "r.é/m.i",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_repare",
+  "text": "réparé",
+  "gpcs": "r.é/p.a/r.é",
+  "picture": null,
+  "category": "action",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_sami",
+  "text": "sami",
+  "gpcs": "s.a/m.i",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_secret",
+  "text": "secret",
+  "gpcs": "s.e/c.r.et#",
+  "picture": null,
+  "category": "qualite",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_si",
+  "text": "si",
+  "gpcs": "s.i",
+  "picture": null,
+  "category": "outil",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_soufflent",
+  "text": "soufflent",
+  "gpcs": "s.ou.f/f.l.ent#",
+  "picture": null,
+  "category": "action",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_souriant",
+  "text": "souriant",
+  "gpcs": "s.ou/r.i/an.t#",
+  "picture": null,
+  "category": "action",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_sucres",
+  "text": "sucrés",
+  "gpcs": "s.u/c.r.é.s#",
+  "picture": null,
+  "category": "qualite",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_suis",
+  "text": "suis",
+  "gpcs": "s.u.i.s#",
+  "picture": null,
+  "category": "action",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_terre",
+  "text": "terre",
+  "gpcs": "t.e=è.r/r.e#",
+  "picture": null,
+  "category": "nature",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_tire",
+  "text": "tire",
+  "gpcs": "t.i/r.e#",
+  "picture": null,
+  "category": "action",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_tom",
+  "text": "tom",
+  "gpcs": "t.o.m",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_toto",
+  "text": "toto",
+  "gpcs": "t.o/t.o",
+  "picture": null,
+  "category": "personne",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_toutes",
+  "text": "toutes",
+  "gpcs": "t.ou/t.es#",
+  "picture": null,
+  "category": "outil",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_trous",
+  "text": "trous",
+  "gpcs": "t.r.ou.s#",
+  "picture": null,
+  "category": "outil",
+  "level": "GS",
+  "status": "auto"
+ },
+ {
+  "id": "ws_vais",
+  "text": "vais",
+  "gpcs": "v.ai.s#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_viens",
+  "text": "viens",
+  "gpcs": "v.i.en=in.s#",
+  "picture": null,
+  "category": "action",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_vieux",
+  "text": "vieux",
+  "gpcs": "v.i.eu.x#",
+  "picture": null,
+  "category": "qualite",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_voix",
+  "text": "voix",
+  "gpcs": "v.oi.x#",
+  "picture": null,
+  "category": "corps",
+  "level": "CP",
+  "status": "auto"
+ },
+ {
+  "id": "ws_eclairent",
+  "text": "éclairent",
+  "gpcs": "é/c.l.ai/r.ent#",
+  "picture": null,
+  "category": "action",
+  "level": "CE1",
+  "status": "auto"
+ },
+ {
+  "id": "ws_eternue",
+  "text": "éternue",
+  "gpcs": "é/t.e=è.r/n.u.e#",
+  "picture": null,
+  "category": "action",
+  "level": "CP",
+  "status": "auto"
+ }
 ]

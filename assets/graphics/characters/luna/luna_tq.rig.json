@@ -9,6 +9,7 @@
   "note": "Lot 01 b (17/12) : retouches ChatGPT de la pose recalées par Claude. Corps et tête sans crinière ni queue ; crinière entière (fichier criniere_avant_t1) et queue (queue_t1) animées à part. Yeux et bouches = zones modifiées des retouches.",
   "pieces": [
     {"id": "queue", "img": "characters/luna/luna_tq_queue_t1", "parent": "corps", "pivot": [0.4232, 0.5859], "z": 0},
+    {"id": "dos", "img": "characters/luna/luna_tq_dos", "parent": "corps", "pivot": [0.480, 0.906], "z": 0.5},
     {"id": "corps", "img": "characters/luna/luna_tq_corps", "pivot": [0.480, 0.906], "z": 1},
     {"id": "tete", "img": "characters/luna/luna_tq_tete", "parent": "corps", "pivot": [0.6055, 0.5469], "z": 2},
     {"id": "yeux", "emplacement": "yeux", "parent": "tete", "pivot": [0.6055, 0.5469], "z": 3},
@@ -30,10 +31,11 @@
       "i": "characters/luna/luna_tq_bouche_i",
       "u": "characters/luna/luna_tq_bouche_u",
       "ch": "characters/luna/luna_tq_bouche_ch",
+      "f": "characters/luna/luna_tq_bouche_f",
       "s": "characters/luna/luna_tq_bouche_s"
     }}
   },
-  "visemes": {"X": "fermee_sourire", "M": "m", "F": "m", "A": "ouverte", "E": "mi_ouverte", "I": "i", "O": "o", "U": "u", "C": "ch", "S": "s"},
+  "visemes": {"X": "fermee_sourire", "M": "m", "F": "f", "A": "ouverte", "E": "mi_ouverte", "I": "i", "O": "o", "U": "u", "C": "ch", "S": "s"},
   "expressions": {
     "neutre": {"yeux": "ouverts", "bouche": "fermee_sourire"},
     "sourire": {"yeux": "ouverts", "bouche": "fermee_sourire"},

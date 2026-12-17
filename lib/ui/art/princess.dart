@@ -170,7 +170,9 @@ class _PrincessAvatarState extends State<PrincessAvatar> with SingleTickerProvid
       reduceMotion: !widget.animate,
       // Teint et cheveux de Kenza ne sont pas modifiables (décision du
       // 17/12) : seule la robe se teinte.
-      tints: {if (l.dress != d.dress) 'look.dress': l.dress},
+      // La « Robe rose » de départ (F48FB1) garde la robe illustrée d'origine :
+      // la teinter la rendrait mauve terne.
+      tints: {if (l.dress != d.dress && l.dress != const Color(0xFFF48FB1)) 'look.dress': l.dress},
       choices: {
         'look.hairStyle': l.hairStyle.name,
         'look.crown': l.crown.name,

@@ -15,7 +15,17 @@ Offset? _off(Object? v) {
 /// Une pièce du personnage.
 @immutable
 class RigPiece {
-  const RigPiece({required this.id, this.img, this.slot, this.parent, this.pivot, this.z = 0, this.tint, this.attach});
+  const RigPiece({
+    required this.id,
+    this.img,
+    this.slot,
+    this.parent,
+    this.pivot,
+    this.z = 0,
+    this.tint,
+    this.attach,
+    this.hidden = false,
+  });
 
   final String id;
 
@@ -38,6 +48,10 @@ class RigPiece {
   /// Point d'attache nommé où se pose un objet dessiné sur sa propre toile.
   final String? attach;
 
+  /// Pièce cachée par défaut (pose illustrée : bras levé, mains jointes…) :
+  /// elle n'apparaît que si un clip lui donne une `apparition` > 0.
+  final bool hidden;
+
   static RigPiece? fromJson(Object? j) {
     if (j is! Map) return null;
     final id = j['id'];
@@ -54,6 +68,7 @@ class RigPiece {
       z: (j['z'] as num?)?.toDouble() ?? 0,
       tint: j['teinte'] is String ? j['teinte'] as String : null,
       attach: j['attache'] is String ? j['attache'] as String : null,
+      hidden: j['cache'] == true,
     );
   }
 }
@@ -295,7 +310,8 @@ class RigDef {
 }
 
 /// Propriétés animables d'une pièce.
-enum RigProp { rotation, dx, dy, scaleX, scaleY, opacity }
+/// `show` (« apparition ») s'additionne : il rend visible une pièce cachée.
+enum RigProp { rotation, dx, dy, scaleX, scaleY, opacity, show }
 
 RigProp? _prop(Object? s) => switch (s) {
   'rotation' => RigProp.rotation,
@@ -304,6 +320,7 @@ RigProp? _prop(Object? s) => switch (s) {
   'scaleX' => RigProp.scaleX,
   'scaleY' => RigProp.scaleY,
   'opacite' || 'opacity' => RigProp.opacity,
+  'apparition' || 'show' => RigProp.show,
   _ => null,
 };
 
@@ -425,12 +442,11 @@ final Map<String, RigClip> builtinClips = {
     _tr('racine', RigProp.dy, [(0, 0), (0.45, -0.06), (0.9, 0), (1, 0)]),
     _tr('racine', RigProp.scaleY, [(0, 0.95), (0.15, 1.04), (0.85, 1.0), (0.95, 0.95), (1, 0.95)]),
     _tr('queue', RigProp.rotation, [(0, -12), (0.5, 12), (1, -12)]),
-    // Applaudissements : bras légèrement ramenés, avant-bras pliés au coude,
-    // les mains se rejoignent devant la robe deux fois par saut.
-    _tr('bras_g', RigProp.rotation, [(0, -10), (0.25, -16), (0.5, -10), (0.75, -16), (1, -10)]),
-    _tr('bras_d', RigProp.rotation, [(0, 10), (0.25, 16), (0.5, 10), (0.75, 16), (1, 10)]),
-    _tr('avant_bras_g', RigProp.rotation, [(0, -55), (0.25, -78), (0.5, -55), (0.75, -78), (1, -55)]),
-    _tr('avant_bras_d', RigProp.rotation, [(0, 55), (0.25, 78), (0.5, 55), (0.75, 78), (1, 55)]),
+    // Applaudissements : pose illustrée « mains jointes » à la place des
+    // quatre segments de bras (fondu de 0,3 s à l'entrée et à la sortie).
+    for (final p in ['bras_g', 'avant_bras_g', 'bras_d', 'avant_bras_d']) _tr(p, RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('mains_jointes', RigProp.show, [(0, 1), (1, 1)]),
+    _tr('mains_jointes', RigProp.dy, [(0, 0), (0.25, -0.004), (0.5, 0), (0.75, -0.004), (1, 0)]),
   ]),
   'encouragement': _clip('encouragement', 1.1, [
     _tr('tete', RigProp.rotation, [(0, 0), (0.5, 3), (1, 0)]),
@@ -445,19 +461,22 @@ final Map<String, RigClip> builtinClips = {
     _tr('avant_bras_g', RigProp.rotation, [(0, -20), (0.5, -35), (1, -20)]),
     _tr('avant_bras_d', RigProp.rotation, [(0, 35), (0.5, 20), (1, 35)]),
   ]),
-  // Bras levé (côté droit de l'image) : épaule écartée, coude plié, la main
-  // s'agite au poignet de l'avant-bras (rotation au coude).
+  // Salut : bras levé illustré (côté droit de l'image) à la place du bras
+  // articulé ; la main s'agite par une petite rotation autour de l'épaule.
   'salut': _clip('salut', 1.2, [
-    _tr('bras_d', RigProp.rotation, [(0, -42), (0.5, -45), (1, -42)]),
-    _tr('avant_bras_d', RigProp.rotation, [(0, -78), (0.25, -98), (0.5, -78), (0.75, -98), (1, -78)]),
+    _tr('bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('avant_bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('bras_leve', RigProp.show, [(0, 1), (1, 1)]),
+    _tr('bras_leve', RigProp.rotation, [(0, 0), (0.25, 4), (0.5, 0), (0.75, 4), (1, 0)]),
     _tr('tete', RigProp.rotation, [(0, 1.5), (0.5, 2.2), (1, 1.5)]),
   ]),
   // Joué en continu, sous toutes les humeurs : queue, crinière et bras
   // bougent doucement pour que le personnage ne soit jamais figé.
   'secondaire': _clip('secondaire', 3.6, [
     _tr('queue', RigProp.rotation, [(0, -4), (0.5, 4), (1, -4)]),
-    // Crinière : balancement léger ; au-delà, le dos sous la crinière se voit.
-    _tr('criniere', RigProp.rotation, [(0, 0.6), (0.5, -0.6), (1, 0.6)]),
+    // Crinière : balancement franc ; le calque « dos » (cou lisse sous le
+    // corps) comble le vide qu'elle laisse en bougeant.
+    _tr('criniere', RigProp.rotation, [(0, 1.5), (0.5, -1.5), (1, 1.5)]),
     _tr('bras_g', RigProp.rotation, [(0, 1.5), (0.5, -1), (1, 1.5)]),
     _tr('bras_d', RigProp.rotation, [(0, -1.5), (0.5, 1), (1, -1.5)]),
     _tr('avant_bras_g', RigProp.rotation, [(0, -1), (0.5, -2.5), (1, -1)]),

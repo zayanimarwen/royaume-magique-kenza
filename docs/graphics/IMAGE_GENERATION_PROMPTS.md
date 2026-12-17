@@ -1158,6 +1158,34 @@ COHÉRENCE : même personnage exactement que dans les images jointes validées :
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
+#### 01.13.27 — luna_tq_dos.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_dos`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Dessous du cou et du haut du dos de Luna, lisse, sans crinière (tiré de la retouche luna_tq_edit_sans_criniere) : calque placé sous le corps pour combler le vide quand la crinière ondule ou que la tête penche.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : sol (0,500 ; 0,898), soit (768, 920) px.
+Parties cachées : cou et haut du dos lisses, sans crinière, dessinés SOUS le corps : ne se voient que si la crinière ou la tête bougent.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
 #### 01.14 — Kenza : image de pose entière, debout de 3/4
 
 Produit : `references/poses/kenza_tq_pose`.
@@ -1932,6 +1960,34 @@ COHÉRENCE : même personnage exactement que dans les images jointes validées :
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
+#### 01.15.28 — kenza_tq_mains_jointes.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_mains_jointes`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Les deux bras de Kenza pliés, paumes jointes devant la poitrine (applaudissement), manches ballon comprises, tirés de la retouche kenza_tq_edit_mains_jointes : calque qui remplace les quatre segments de bras pendant la célébration.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : sol (0,500 ; 0,898), soit (512, 1380) px.
+Parties cachées : les deux bras pliés, paumes jointes devant la poitrine ; manches ballon attachées aux épaules ; remplace les quatre segments de bras.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
 ## Lot 02 — Accueil et compagnons
 
 ### Planches de style (à valider en premier)
@@ -2147,6 +2203,7 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/kenza/kenza_tq_bouche_moue` | kenza_tq_bouche_moue.png | 1024×1536 | Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : petite moue de réflexion, coin de la bouche relevé — posée exactement sur la tête sans traits |
 | `characters/kenza/kenza_tq_bouche_baille` | kenza_tq_bouche_baille.png | 1024×1536 | Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : bâillement, bouche ovale ouverte (fatigue) — posée exactement sur la tête sans traits |
 | `characters/kenza/kenza_tq_bras_d_avant` | kenza_tq_bras_d_avant.png | 1024×1536 | Bras droit (premier plan) de Kenza de 3/4 vers la droite, avant-bras ramené devant la poitrine, main ouverte paume vers le centre (applaudir, tenir contre soi), manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule) |
+| `characters/kenza/kenza_tq_mains_jointes` | kenza_tq_mains_jointes.png | 1024×1536 | Les deux bras de Kenza pliés, paumes jointes devant la poitrine (applaudissement), manches ballon comprises, tirés de la retouche kenza_tq_edit_mains_jointes : calque qui remplace les quatre segments de bras pendant la célébration |
 | `characters/kenza/kenza_tq_bras_g_avant` | kenza_tq_bras_g_avant.png | 1024×1536 | Bras gauche (fond) de Kenza de 3/4 vers la droite, avant-bras ramené devant la poitrine, main ouverte paume vers le centre (applaudir), manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule) |
 | `characters/kenza/kenza_tq_bras_d_menton` | kenza_tq_bras_d_menton.png | 1024×1536 | Bras droit (premier plan) de Kenza de 3/4 vers la droite, main posée sous le menton, index sur la joue (réflexion), manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule) |
 

@@ -18,7 +18,15 @@ enum CharacterMood { idle, talking, listening, thinking, happy, celebrating, enc
 /// échelles et opacités se multiplient.
 @immutable
 class PieceXf {
-  const PieceXf({this.rotation = 0, this.dx = 0, this.dy = 0, this.scaleX = 1, this.scaleY = 1, this.opacity = 1});
+  const PieceXf({
+    this.rotation = 0,
+    this.dx = 0,
+    this.dy = 0,
+    this.scaleX = 1,
+    this.scaleY = 1,
+    this.opacity = 1,
+    this.show = 0,
+  });
   static const identity = PieceXf();
 
   /// Degrés.
@@ -28,6 +36,9 @@ class PieceXf {
   final double dx, dy;
   final double scaleX, scaleY, opacity;
 
+  /// Apparition d'une pièce cachée (0 = invisible, 1 = visible).
+  final double show;
+
   PieceXf apply(RigProp p, double v) => switch (p) {
     RigProp.rotation => _copy(rotation: rotation + v),
     RigProp.dx => _copy(dx: dx + v),
@@ -35,6 +46,7 @@ class PieceXf {
     RigProp.scaleX => _copy(scaleX: scaleX * v),
     RigProp.scaleY => _copy(scaleY: scaleY * v),
     RigProp.opacity => _copy(opacity: opacity * v),
+    RigProp.show => _copy(show: show + v),
   };
 
   /// Interpolation linéaire vers [b] (0 = this, 1 = b).
@@ -47,16 +59,26 @@ class PieceXf {
       scaleX: l(scaleX, b.scaleX),
       scaleY: l(scaleY, b.scaleY),
       opacity: l(opacity, b.opacity),
+      show: l(show, b.show),
     );
   }
 
-  PieceXf _copy({double? rotation, double? dx, double? dy, double? scaleX, double? scaleY, double? opacity}) => PieceXf(
+  PieceXf _copy({
+    double? rotation,
+    double? dx,
+    double? dy,
+    double? scaleX,
+    double? scaleY,
+    double? opacity,
+    double? show,
+  }) => PieceXf(
     rotation: rotation ?? this.rotation,
     dx: dx ?? this.dx,
     dy: dy ?? this.dy,
     scaleX: scaleX ?? this.scaleX,
     scaleY: scaleY ?? this.scaleY,
     opacity: opacity ?? this.opacity,
+    show: show ?? this.show,
   );
 }
 

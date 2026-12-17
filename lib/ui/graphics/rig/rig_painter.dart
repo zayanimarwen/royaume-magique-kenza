@@ -175,7 +175,8 @@ class RigPainter extends CustomPainter {
       final img = (tint != null ? images['${id}_gris'] : null) ?? images[id];
       if (img == null) return;
       final (m, dest) = place;
-      final op = (pose.of(p.id).opacity * opacity).clamp(0.0, 1.0);
+      final xf = pose.of(p.id);
+      final op = (xf.opacity * opacity * (p.hidden ? xf.show.clamp(0.0, 1.0) : 1)).clamp(0.0, 1.0);
       if (op <= 0) return;
       paint
         ..colorFilter = tint == null ? null : ColorFilter.mode(tint, BlendMode.modulate)

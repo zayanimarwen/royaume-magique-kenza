@@ -426,6 +426,7 @@ CONTRAINTES : image de 1536×1024 px exactement. Marge vide de 64 px sur chaque 
 
 # ---------------------------------------------------------------- poses et découpe test
 PIV_LUNA = {
+    'dos': ('sol (0,500 ; 0,898), soit (768, 920) px', 'cou et haut du dos lisses, sans crinière, dessinés SOUS le corps : ne se voient que si la crinière ou la tête bougent'),
     'corps': ('sol (0,500 ; 0,898), soit (768, 920) px', 'complète le haut des quatre pattes, la base du cou sous la tête, la nuque sous la crinière et la croupe sous la queue'),
     'patte_avant_g': ('épaule avant gauche (0,600 ; 0,680), soit (922, 696) px', 'complète le haut de la patte dans le corps sur 10 % de sa longueur'),
     'patte_avant_d': ('épaule avant droite (0,550 ; 0,700), soit (845, 717) px', 'complète le haut de la patte dans le corps sur 10 % de sa longueur'),
@@ -441,6 +442,7 @@ PIV_LUNA = {
     'queue_t2': ('base de la queue (0,310 ; 0,600), soit (476, 614) px', 'complète la base de la queue dans la croupe'),
 }
 PIV_KENZA = {
+    'mains_jointes': ('sol (0,500 ; 0,898), soit (512, 1380) px', 'les deux bras pliés, paumes jointes devant la poitrine ; manches ballon attachées aux épaules ; remplace les quatre segments de bras'),
     'cheveux_long_arriere': ('pivot des cheveux arrière (0,500 ; 0,240), soit (512, 369) px', 'complète la masse des cheveux cachée par la tête et le corps'),
     'corps': ('sol (0,500 ; 0,898), soit (512, 1380) px', 'dessine le cou et l\'encolure, et les jambes du bas de la jupe jusqu\'aux chevilles ; sous la robe, complète une silhouette simple de torse et de jambes en justaucorps rose pâle uni (on ne la verra que si la robe bouge) ; aucun pied'),
     'pied_g': ('cheville gauche (0,560 ; 0,840), soit (573, 1290) px', 'complète la cheville vers le haut sous la jupe sur 10 % de la hauteur du pied'),
@@ -528,7 +530,7 @@ sur chaque bord. Aucun texte. Bord net sans halo.
 _l_order = ['corps', 'patte_avant_g', 'patte_avant_d', 'patte_arriere_g', 'patte_arriere_d', 'tete', 'corne',
             'criniere_arriere_t1', 'criniere_arriere_t2', 'criniere_avant_t1', 'criniere_avant_t2', 'queue_t1', 'queue_t2',
             'yeux_ouverts', 'bouche_fermee_sourire', 'yeux_mi_clos', 'yeux_fermes', 'bouche_ouverte', 'bouche_o', 'bouche_mi_ouverte', 'bouche_m',
-            'bouche_i', 'bouche_u', 'bouche_f', 'bouche_ch', 'bouche_s']
+            'bouche_i', 'bouche_u', 'bouche_f', 'bouche_ch', 'bouche_s', 'dos']
 layer_prompts('01.13', 'luna', 'references/poses/luna_tq_pose', ['characters/luna/luna_tq_' + x for x in _l_order], '[DESCRIPTION_LUNA]')
 prompt('01.14', 'Kenza : image de pose entière, debout de 3/4', ['references/poses/kenza_tq_pose'], '''
 [STYLE]
@@ -548,7 +550,7 @@ sur chaque bord. Aucun texte. Bord net sans halo.
 ''' + COHERENCE + '\n' + EVITER)
 _k_order = ['cheveux_long_arriere', 'corps', 'pied_g', 'pied_d', 'robe_bas', 'robe_bas_garniture', 'robe_haut', 'robe_haut_garniture',
             'bras_d_bas', 'bras_g_bas', 'avant_bras_d', 'avant_bras_g', 'tete', 'cheveux_long_avant', 'yeux_ouverts', 'bouche_fermee', 'yeux_mi_clos', 'yeux_fermes',
-            'bouche_a', 'bouche_o', 'bouche_e', 'bouche_m', 'bouche_i', 'bouche_u', 'bouche_f', 'bouche_ch', 'bouche_s']
+            'bouche_a', 'bouche_o', 'bouche_e', 'bouche_m', 'bouche_i', 'bouche_u', 'bouche_f', 'bouche_ch', 'bouche_s', 'mains_jointes']
 layer_prompts('01.15', 'kenza', 'references/poses/kenza_tq_pose', ['characters/kenza/kenza_tq_' + x for x in _k_order], '[DESCRIPTION_KENZA]')
 
 # =============================================================================== LOT 02

@@ -117,6 +117,7 @@
     "characters/kenza/kenza_tq_cheveux_long_arriere",
     "characters/kenza/kenza_tq_cheveux_long_avant",
     "characters/luna/luna_tq_corps",
+    "characters/luna/luna_tq_dos",
     "characters/luna/luna_tq_patte_avant_g",
     "characters/luna/luna_tq_patte_avant_d",
     "characters/luna/luna_tq_patte_arriere_g",
@@ -283,6 +284,7 @@
     "characters/kenza/kenza_tq_bouche_moue",
     "characters/kenza/kenza_tq_bouche_baille",
     "characters/kenza/kenza_tq_bras_d_avant",
+    "characters/kenza/kenza_tq_mains_jointes",
     "characters/kenza/kenza_tq_bras_g_avant",
     "characters/kenza/kenza_tq_bras_d_menton",
     "characters/luna/luna_tq_yeux_brillants",
@@ -1837,6 +1839,67 @@
    "shared_with": [],
    "sharing_note": "livré en couleur par défaut sans motif — Claude dérive une version en niveaux de gris clairs teintée par Flutter (ColorFilter modulate) (5 couleurs de Luna)",
    "status": "remplacer"
+  },
+  {
+   "id": "characters/luna/luna_tq_dos",
+   "file": "luna_tq_dos.png",
+   "category": "personnage",
+   "description": "Dessous du cou et du haut du dos de Luna, lisse, sans crinière (tiré de la retouche luna_tq_edit_sans_criniere) : calque placé sous le corps pour combler le vide quand la crinière ondule ou que la tête penche",
+   "size": {
+    "w": 1536,
+    "h": 1024
+   },
+   "ratio": "3:2",
+   "orientation": "paysage",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 sabots au sol de la toile (y = 920)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig luna (toile 1536×1024, position conservée, canvasPos)"
+   ],
+   "animation": "aucune (suit le corps)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "pause",
+    "onboarding",
+    "garde_robe",
+    "chateau",
+    "S00",
+    "S01",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "meca:maze",
+    "meca:order"
+   ],
+   "path": "assets/graphics/characters/luna/luna_tq_dos.webp",
+   "max_kb": 250,
+   "priority": "P1",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/luna_turnaround",
+    "references/poses/luna_tq_pose"
+   ],
+   "shared_with": [],
+   "sharing_note": "livré en couleur par défaut sans motif — Claude dérive une version en niveaux de gris clairs teintée par Flutter (ColorFilter modulate) (5 couleurs de Luna)",
+   "status": "creer"
   },
   {
    "id": "characters/luna/luna_tq_patte_avant_g",
@@ -9249,6 +9312,65 @@
     "S18"
    ],
    "path": "assets/graphics/characters/kenza/kenza_tq_bras_d_avant.webp",
+   "max_kb": 80,
+   "priority": "P0",
+   "lot": "lot_02",
+   "depends_on": [
+    "references/kenza_turnaround",
+    "references/poses/kenza_tq_pose"
+   ],
+   "shared_with": [],
+   "sharing_note": "teinte de peau et de manche par Flutter",
+   "status": "creer"
+  },
+  {
+   "id": "characters/kenza/kenza_tq_mains_jointes",
+   "file": "kenza_tq_mains_jointes.png",
+   "category": "personnage",
+   "description": "Les deux bras de Kenza pliés, paumes jointes devant la poitrine (applaudissement), manches ballon comprises, tirés de la retouche kenza_tq_edit_mains_jointes : calque qui remplace les quatre segments de bras pendant la célébration",
+   "size": {
+    "w": 1024,
+    "h": 1536
+   },
+   "ratio": "2:3",
+   "orientation": "portrait",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 pieds au sol de la toile (y = 1380)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig kenza (toile tq 1024×1536, position conservée, canvasPos)"
+   ],
+   "animation": "applaudir (rotation ±8° à l'épaule, en opposition avec le bras gauche), danse",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "chateau",
+    "onboarding",
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18"
+   ],
+   "path": "assets/graphics/characters/kenza/kenza_tq_mains_jointes.webp",
    "max_kb": 80,
    "priority": "P0",
    "lot": "lot_02",

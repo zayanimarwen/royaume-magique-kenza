@@ -8,3 +8,6 @@ docs/graphics/, validées par le parent, intégrées par tools/graphics/check_as
 - lot01c_lot : 11 fichiers, intégré le 17/12/2026.
 - lot01c_lot : 17 fichiers, intégré le 17/12/2026.
 - lot01c_lot : 4 fichiers, intégré le 17/12/2026.
+- lot01d_lot : 3 fichiers, intégré le 17/12/2026.
+- lot01d_lot : 1 fichiers, intégré le 17/12/2026.
+- lot01d_lot : 2 fichiers, intégré le 17/12/2026.

@@ -1,16 +1,16 @@
 # Storyboard narratif — Le Royaume Magique de Kenza (V1.1)
 
 Document de travail pour Marwen (validation), ChatGPT (illustrations) et Claude (intégration Flutter).
-Il est valable quelle que soit la direction artistique retenue (1 « Royaume enchanté 2,5D », 2 « Livre de contes », 3 « Aventure cartoon premium »).
+Direction artistique validée par Marwen le 17/12 : « Aventure féerique premium » (personnages jouables en chibi 3D stylisé, scènes narratives en rendu cartoon cinématographique plus détaillé, aucun texte dans les images).
 Les exigences de dessin (fiches personnages, formats, calques) sont dans `ART_DIRECTION_REQUIREMENTS.md`.
 
-> **Statut** : proposition. Rien de ce qui suit n'est encore codé. Les déclencheurs s'appuient uniquement sur des données qui existent déjà dans le code (voir § 3.3) ; il faudra ajouter un petit module de progression narrative (calculé, jamais retiré) et des répliques de Luna dans `assets/content/dialogues.json`.
+> **Statut** : narration **validée par Marwen le 17/12** (réveiller Zakaria, sommeil enchanté) ; rien de ce qui suit n'est encore codé. Les déclencheurs s'appuient uniquement sur des données qui existent déjà dans le code (voir § 3.3) ; il faudra ajouter un petit module de progression narrative (calculé, jamais retiré) et des répliques de Luna dans `assets/content/dialogues.json`.
 
 ---
 
 ## 1. Prémisse
 
-### 1.1 Version recommandée : le sort de sommeil et la bulle de cristal
+### 1.1 Version retenue : le sort de sommeil et la bulle de cristal
 
 Un matin, Kenza (5 ans, princesse, personnage principal) découvre que son grand frère, le prince Zakaria, s'est endormi tout en haut de sa tour, dans une **grande bulle de cristal** qui flotte doucement. Il dort profondément **en souriant** : il fait un beau rêve. Un enchantement mystérieux s'est posé sur le royaume ; il a aussi rendu le château de Kenza pâle et un peu abîmé.
 
@@ -18,10 +18,9 @@ Luna, la licorne magique qui parle, explique : le sort est fait de **huit fragme
 
 Révélation finale (facultative, à valider) : le sort venait de **Pompon, le petit nuage** (personnage déjà présent dans l'histoire `h_09` « Le petit nuage qui voulait jouer »). Il avait chanté une berceuse pour que Zakaria fasse de beaux rêves, mais elle était « trop douce ». Pompon n'est pas grondé : tout le monde rit, et Pompon devient le nuage-oreiller de la tour. **Il n'y a aucun méchant.**
 
-### 1.2 Alternative notée : « prisonnier de la tour »
+### 1.2 Alternative « prisonnier de la tour » : écartée
 
-Zakaria est enfermé dans sa tour derrière une porte magique à huit serrures ; chaque monde donne une clé qui ouvre une serrure. Même structure (huit clés, mêmes déclencheurs) et mêmes écrans, seuls changent les visuels de la tour (serrures au lieu de la bulle) et quelques répliques.
-**Non recommandée** : l'idée d'enfermement est plus inquiétante pour un enfant de 5 ans (« qui l'a enfermé ? », « il a peur ? ») et elle appelle un geôlier. Si Marwen la choisit : pas de geôlier, porte « coincée par magie », Zakaria joue tranquillement derrière la fenêtre et fait coucou.
+Écartée par Marwen le 17/12 ; conservée pour mémoire en annexe.
 
 ### 1.3 Ton
 
@@ -175,13 +174,43 @@ Règle commune : **Fragment 1** = première activité du monde terminée (imméd
 
 Les objets magiques gagnés s'affichent sur les rebords des fenêtres de la tour (8 emplacements fixes).
 
+### 3.5 Les chapitres : apprendre vraiment et avancer dans l'aventure
+
+Chaque monde est un **chapitre** qui fait progresser **en même temps** les compétences réelles de Kenza (celles du moteur adaptatif, § 3.2) et le réveil de Zakaria (fragments → clé → état de la tour, § 3.4). Aucun chapitre ne se termine : on peut y revenir pour toujours ; les fragments arrivent quand les progrès réels arrivent.
+
+**Déroulé type d'un chapitre** (les personnages parlent, réagissent, se déplacent et célèbrent ; toutes les répliques sont **affichées dans une bulle et dites par l'application**, jamais écrites dans les images) :
+
+1. **Départ sur la carte** : Kenza et Luna **marchent** (Luna trottine ou vole) du château jusqu'au lieu, en 3/4 retourné selon le sens (clip `marcher`, plan § 5.7.4) ; Luna : « On va au jardin des lettres ? » ; Kenza : « Oui, on y va ! ».
+2. **Arrivée** (première visite : scène S01 à S08) : le gardien **apparaît** (clip `apparition_magique`), salue, présente sa mission ; Kenza s'émerveille et répond une courte phrase.
+3. **Activités** : Luna explique la consigne (existant), le gardien réagit dans un coin de l'écran (hoche la tête, sourit, parle quand on le touche) ; Kenza est en bas de l'écran pendant le jeu (expression concentrée, joie quand elle réussit).
+4. **Bravo** : Luna, Kenza et le gardien **célèbrent** (clips `joie`, `applaudir`, `danse` selon le nombre d'étoiles, sans jamais classer) ; si un progrès réel est atteint, un fragment arrive (S10).
+5. **Clé** (3 fragments) : S11, puis, si l'état de la tour change, la scène de réveil (S12–S14, S16) : **Zakaria réagit** à chaque étape (il sourit, parle en rêvant, bâille, ouvre un œil).
+6. **Retour** : Kenza et Luna repartent vers le château ou le lieu suivant proposé par le moteur.
+
+**Quand Kenza se trompe (tous les chapitres)** : rien ne se perd, rien ne recule, aucune scène ne se déclenche (S19). Luna encourage (répliques existantes `incorrect_first`, `incorrect_second`, `encourage_effort`, clip `encouragement`), le gardien fait un petit signe bienveillant (sourire, hochement), Kenza prend l'air de réfléchir (clip `reflexion`), puis l'aide existante se déclenche au deuxième essai. Jamais de son d'échec, de gardien triste, de brume qui revient ni de compte à rebours. La persévérance rapporte une étoile (`starsForActivity`).
+
+| Chapitre | Ce que Kenza apprend vraiment (compétences du moteur) | Ce qui avance dans l'aventure | Qui parle, bouge et réagit | Célébration | Quand Kenza se trompe |
+|---|---|---|---|---|---|
+| 1. Jardin des lettres | Correspondances lettres-sons (`gpc.*` dans l'ordre CSEN), lecture de mots (`peche_lettres`, `coffres_secrets`, `memory_mots`) | Fragments 1–3 (première activité ; 3 puis 8 correspondances après les voyelles) → **clé 1** ; les fleurs-lettres s'ouvrent | Monsieur Radis arrose, présente les fleurs-lettres (« Cette fleur fait le son [a] ! ») ; Kenza : « Je l'ai trouvée ! » ; Luna explique | Radis lève son arrosoir, les fleurs dansent | Radis : « On regarde encore la fleur ? » ; la fleur reste en bouton, sans faner |
+| 2. Forêt des sons | Phonologie : rimes, son d'attaque, son dans le mot, discrimination (`foret_rimes`, `dragon_sons`, `labyrinthe`, `memory_sonore`) | Fragments (5 puis 10 sons entraînés, rimes) → **clé 2** ; les champignons chantent | Pistache mange les bons mots (« Miam, il y a le son [ch] ! ») et a le hoquet ; Kenza rit | Pistache fait des bulles roses, Kenza et Luna dansent | Pistache, gentil : « Pas celui-là, il chatouille ! », sans grimace |
+| 3. Gare des syllabes | Structure syllabique et fusion : CV, VC, CVC, syllabe manquante (`train_syllabes`, `bulles`, `mot_disparu`) | Fragments (syllabes inversées puis fermées accessibles, 5 activités) → **clé 3** ; nouveaux wagons sur le quai | Chef Tchou-Tchou siffle le départ ; Kenza lit le mot du train (voix de l'application) ; Luna encourage | Le train part en tchou-tchou, le chef salue de sa casquette | Le chef : « Ce wagon cherche sa place, on essaie l'autre ? » ; le train attend, sans s'impatienter |
+| 4. Académie de l'écriture | Tracé des lettres, encodage de syllabes et de mots, phrase (`baguette_tracer`, `dictee_fee`, `atelier_lettres`, `puzzle_phrases`) | Fragments (capitales entraînées ; script et 10 mots écrits) → **clé 4** ; les tableaux s'allument | Fée Virgule montre le tracé avec sa plume ; Kenza trace avec sa baguette (bras `tenir`) | Étincelles de la plume, la fée virevolte | La fée refait le tracé lentement : « Regarde ma plume, à toi ! » |
+| 5. Bibliothèque enchantée | Compréhension orale et écrite, chronologie, personnages (`histoires`, `livre_phrases`, `chronologie`) | Fragments (3 histoires ; compréhension et chronologie entraînées) → **clé 5** ; les livres reprennent leurs couleurs | Plume raconte et pose des questions ; Kenza écoute (yeux attentifs), répond | Les livres volent en rond, Plume ouvre ses ailes | Plume : « Écoutons encore ce passage » ; l'histoire se relit, aucune page ne se ferme |
+| 6. Village des maths | Nombres, dénombrement, comparaison, décomposition, additions et soustractions, monnaie (`panier_pommes`, `marchand`, `pont_calculs`, `escaliers`, `nombres_chateau`) | Fragments (3 puis 6 compétences entraînées) → **clé 6** ; lanternes et étals | Madame Pomme compte avec Kenza ; Kenza : « Il y en a cinq ! » | Les pommes sautent dans le panier, lanternes allumées | Madame Pomme : « On recompte ensemble, une, deux… » ; aucune pomme ne tombe ni ne se perd |
+| 7. Grotte des énigmes | Formes, suites logiques, discrimination fine (`puzzle_geo`, `jardin_suites`, `detective`) | Fragments (formes ou motifs ; les deux et 3 enquêtes) → **clé 7** ; cristaux colorés | Lumi éclaire et cherche avec sa loupe ; Kenza réfléchit (main sous le menton) | Les cristaux s'allument en arc-en-ciel | Lumi : « Hmm, un autre indice ? » ; la lumière reste allumée, la grotte ne s'assombrit jamais |
+| 8. Île aux trésors | Premier son, syllabes, **révisions espacées** de tout ce qui a été appris (`chasse_tresor`, révisions du moteur) | Fragments (syllabes ; 5 révisions réussies) → **clé 8** ; le coffre se remplit de perles | Pinçon garde le coffre aux souvenirs et claque des pinces ; Kenza : « Je m'en souviens ! » | Perles qui brillent, Pinçon danse sur le coffre | Pinçon : « Ce souvenir se cache, on le cherche encore ? » ; aucun trésor ne s'en va |
+| Château, palais, tour | Consignes (`ordres_reine`), pseudo-mots (`mots_magiques`) | Château restauré pièce par pièce (existant) ; les mots magiques font scintiller la bulle | La Reine (P2) donne les ordres ; Kenza lit les mots magiques à son frère ; Zakaria murmure en rêvant à partir de T2 | Château qui brille, bulle qui scintille | Comme ailleurs : encouragement, rien ne se perd |
+
+**Paroles de Kenza et de Zakaria** : Kenza dit de courtes répliques (6 mots au plus) dans les scènes narratives et aux moments de célébration, jamais pendant une consigne ni à la place d'une réponse de l'enfant (la reconnaissance vocale ne fait jamais avancer l'histoire). Zakaria parle en rêvant à partir de T2 (« Kenza… les jolies fleurs… »), puis normalement après le final. Le choix des voix de Kenza et de Zakaria (voix d'enfant de synthèse, voix enregistrée par la famille, ou Luna qui rapporte leurs paroles) est une **décision ouverte** (`README.md`) ; tant qu'elle n'est pas prise, leurs répliques sont affichées dans leur bulle et lues provisoirement avec la voix existante de l'application ; la bouche du personnage qui parle suit l'amplitude.
+
 ---
 
 ## 4. Scènes narratives
 
 Règles communes à toutes les scènes :
 - Composées dans Flutter à partir des calques livrés (fond, personnages découpés, objets) : déplacements, rotations, mises à l'échelle, fondus, particules. Pas de vidéo.
-- La voix est celle de Luna (synthèse existante, « Kénza » prononcé correctement). Une réplique = une phrase courte, 12 mots maximum, à ajouter dans `dialogues.json`. Le texte écrit n'est pas dans les images.
+- Les personnages **parlent** : surtout Luna (synthèse existante, « Kénza » prononcé correctement), mais aussi le gardien du monde, Kenza (courtes exclamations) et Zakaria (en rêvant, puis réveillé) ; voix de Kenza et de Zakaria : décision ouverte (§ 3.5). Une réplique = une phrase courte, 12 mots maximum (6 pour Kenza), à ajouter dans `dialogues.json`, **affichée dans une bulle par Flutter et dite par l'application** ; la bouche du personnage qui parle suit l'amplitude de la voix. Le texte écrit n'est jamais dans les images.
+- Les personnages **bougent** dans chaque scène (entrées, marche, sauts, gestes) par les clips communs du rig (`GRAPHICS_INTEGRATION_PLAN.md` § 5.7.4), sans image supplémentaire.
 - Toucher l'écran passe au plan suivant ; un bouton « Revoir l'histoire » dans la tour rejoue toutes les scènes déjà vues.
 - Avec « animations réduites » (réglage existant) : images fixes en fondu, voix inchangée.
 - Une scène n'est jamais lancée quand le plafond quotidien est atteint ; si le temps se termine pendant une scène, la scène finit puis la pause est proposée.
@@ -210,7 +239,7 @@ Durée : 8–10 s, 2 plans : (1) Kenza et Luna arrivent, (2) le gardien les salu
 | S07 | Grotte des énigmes | Lumi la luciole, loupe, lumière qui pulse, sourire | « Oh, la grotte des énigmes ! » / « Lumi éclaire le chemin. Elle aime les mystères. » | Cristaux qui s'allument, lumière de Lumi qui pulse |
 | S08 | Île aux trésors | Pinçon le crabe sur le coffre, pinces qui claquent, joie | « Ahoy, l'île aux trésors ! » / « Pinçon garde le coffre aux souvenirs. » | Vagues, palmier, sable qui scintille |
 
-Kenza dans ces scènes : 3/4, expression « émerveillée » au plan 1, « joie » au plan 2, bras qui salue.
+Kenza dans ces scènes : 3/4, elle **arrive en marchant** avec Luna depuis le bord de l'écran (clip `marcher`), expression « surprise » (émerveillée) au plan 1, « joie » au plan 2, bras qui salue ; elle répond au gardien par une courte réplique (« Bonjour ! », « D'accord, on t'aide ! »). Le gardien entre par le clip `apparition_magique`.
 
 ### S09 — Retour de Luna (début de chaque séance)
 Remplace l'accueil actuel (`welcome_*`, `welcome_back`) par une version narrative courte.
@@ -222,7 +251,7 @@ Remplace l'accueil actuel (`welcome_*`, `welcome_back`) par une version narrativ
 ### S10 — Fragment trouvé (après l'écran « Bravo »)
 - Décor : écran de résultat de l'activité, assombri légèrement (voile clair, pas noir).
 - Un éclat de cristal sort de l'activité, tourne et vole vers l'icône du monde sur un petit médaillon (3 emplacements : 1, 2 ou 3 fragments).
-- Luna, pose « joie » : « Un morceau du sort ! » (fragment 1 ou 2) ; « Le troisième morceau ! » (fragment 3).
+- Luna, pose « joie » : « Un morceau du sort ! » (fragment 1 ou 2) ; « Le troisième morceau ! » (fragment 3). Kenza saute de joie et applaudit (clips `joie`, `applaudir`) ; Kenza : « Encore un ! ».
 - Durée : 3 s. Animé : rotation de l'éclat, traînée d'étincelles, remplissage du médaillon.
 
 ### S11 — Clé de cristal obtenue (3 fragments réunis)
@@ -284,7 +313,7 @@ Après le final : diplôme « Réveil de Zakaria » (même mécanisme que `dip_c
 - Ne pas associer la pause au sommeil de Zakaria (éviter « toi aussi tu vas dormir comme lui »).
 
 ### S19 — Erreur (micro-scène, pendant le jeu)
-- Aucune conséquence dans l'histoire. Luna « encouragement » avec les répliques existantes (`incorrect_first`, `incorrect_second`, `encourage_effort`).
+- Aucune conséquence dans l'histoire. Luna « encouragement » avec les répliques existantes (`incorrect_first`, `incorrect_second`, `encourage_effort`) ; le gardien du monde sourit et hoche la tête ; Kenza prend l'air de réfléchir (clip `reflexion`), jamais l'air triste. Aide existante au deuxième essai ; pas de limite de temps.
 - Interdit : le gardien triste, la brume qui revient, un fragment qui tremble ou s'éteint.
 
 ---
@@ -294,9 +323,9 @@ Après le final : diplôme « Réveil de Zakaria » (même mécanisme que `dip_c
 ### 5.1 Principaux
 | Personnage | Rôle |
 |---|---|
-| **Princesse Kenza** (5 ans) | Héroïne, personnalisable (robe, couronne, baguette, coiffure, peau, cheveux : `wardrobe_screen.dart`). Elle ne parle pas (l'enfant est Kenza). |
-| **Prince Zakaria** (grand frère) | Endormi dans la bulle, puis réveillé ; second compagnon après le final. Âge apparent à confirmer par Marwen. |
-| **Luna** | Licorne magique qui parle : guide, explique les missions (`intro` de chaque activité), encourage, raconte. Humeurs existantes : `idle`, `talking`, `listening`, `thinking`, `happy`, `celebrating`, `encouraging`, `sleeping`. Personnalisable (5 couleurs, 6 accessoires). |
+| **Princesse Kenza** (5 ans) | Héroïne, personnalisable (robe, couronne, baguette, coiffure, peau, cheveux : `wardrobe_screen.dart`). L'enfant joue Kenza : elle ne parle jamais à la place de l'enfant pendant les exercices ; dans les scènes, elle dit de courtes répliques (§ 3.5). |
+| **Prince Zakaria** (grand frère) | Endormi dans la bulle, puis réveillé ; second compagnon après le final. Apparence (référence du parent) : nettement plus grand que Kenza, lunettes à fine monture transparente, cheveux bruns courts, tenue de prince bleu roi et or, cape bleue doublée violet, blason à couronne sur l'épaule, ceinture de cuir à boucle dorée ; endormi, ses lunettes sont un peu de travers. Âge apparent à confirmer par Marwen. |
+| **Luna** | Licorne blanche « peluche » en 3D, grands yeux violets brillants, crinière et queue rose et lavande, corne dorée torsadée, fleur rose à l'oreille, collier doré à cœur violet. Licorne magique qui parle : guide, explique les missions (`intro` de chaque activité), encourage, raconte. Humeurs existantes : `idle`, `talking`, `listening`, `thinking`, `happy`, `celebrating`, `encouraging`, `sleeping`. Personnalisable (5 couleurs, 6 accessoires). |
 
 ### 5.2 Gardiens des mondes et personnages secondaires
 | Personnage | Lieu | Rôle | Origine |
@@ -329,3 +358,12 @@ Personnages des histoires seulement (illustrations de couverture, P2) : Noisette
 7. **Honnêteté pédagogique** : les clés suivent l'entraînement réel, les objets magiques la maîtrise réelle ; aucune récompense narrative n'est donnée pour du jeu « vide » (sauf le premier fragment de chaque monde, qui récompense la découverte).
 8. **Reconnaissance vocale** : ne sert jamais à noter ni à faire avancer l'histoire (règle existante).
 9. **Animations réduites** respectées dans toutes les scènes ; toutes les scènes peuvent être passées d'un toucher.
+
+---
+
+## Annexe — Alternative écartée : « prisonnier de la tour »
+
+Écartée le 17/12 (narration validée : sommeil enchanté). Aucune ressource n'est inventoriée pour elle. Texte d'origine :
+
+Zakaria est enfermé dans sa tour derrière une porte magique à huit serrures ; chaque monde donne une clé qui ouvre une serrure. Même structure (huit clés, mêmes déclencheurs) et mêmes écrans, seuls changent les visuels de la tour (serrures au lieu de la bulle) et quelques répliques.
+**Raison** : l'idée d'enfermement est plus inquiétante pour un enfant de 5 ans (« qui l'a enfermé ? », « il a peur ? ») et elle appelle un geôlier. Si Marwen la choisit : pas de geôlier, porte « coincée par magie », Zakaria joue tranquillement derrière la fenêtre et fait coucou.

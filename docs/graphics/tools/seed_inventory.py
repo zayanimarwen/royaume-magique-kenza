@@ -83,7 +83,7 @@ def reference(id, desc, size, lot, prio, deps='', ecrans='production'):
     name = id.split('/')[-1]
     add(id, 'reference', desc, size, zone=M64, ancre='0.000/0.000 sans objet', calques='sans objet',
         anim='aucune', ecrans=ecrans, poids=0, prio=prio, lot=lot, deps=deps, statut='creer',
-        fmt_int=NON_EMB, chemin='docs/graphics/references/' + name + '.png')
+        fmt_int=NON_EMB, chemin='/mnt/project-files/graphics-references/feuilles/' + name + '.png (hors dépôt)')
 
 
 def pose(id, desc, size, lot, prio, deps, derive):

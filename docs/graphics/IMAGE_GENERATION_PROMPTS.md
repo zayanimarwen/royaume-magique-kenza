@@ -1,43 +1,1627 @@
 # Prompts de génération d'images (ChatGPT) — V1.1
 
-Pour : Marwen (envoi des prompts à ChatGPT, validation), Claude (vérification et intégration). Valable pour les trois directions artistiques.
+Pour : Marwen (envoi des prompts à ChatGPT, validation), Claude (vérification et intégration). Direction retenue : **« Aventure féerique premium »** (`ART_DIRECTION_REQUIREMENTS.md` § 0).
 Chaque prompt indique les identifiants de `ASSETS_INVENTORY.csv` qu'il produit. Toutes les ressources à produire de l'inventaire sont couvertes (contrôlé par `tools/build_manifest.py`).
 
 ## Mode d'emploi
 
-**Remplacements à faire avant de coller un prompt**
+**Textes déjà insérés** : chaque prompt contient le bloc de style définitif (`ART_DIRECTION_REQUIREMENTS.md` § 0.2) et, pour un personnage, sa description définitive (§ 1.8, fiches A à D), recopiés mot pour mot : ne pas les reformuler. Seuls restent à remplacer :
 
-- `[STYLE]` : le bloc de style de la direction retenue (`ART_DIRECTION_REQUIREMENTS.md`, partie 2), recopié tel quel, toujours le même.
-- `[ADN]`, `[DESCRIPTION_KENZA]`, `[DESCRIPTION_LUNA]`, `[DESCRIPTION_ZAKARIA]`, `[DESCRIPTION_<GARDIEN>]` : le paragraphe d'ADN du personnage (`ART_DIRECTION_REQUIREMENTS.md` § 1.8, fiches A à D), mot pour mot, crochets complétés une fois pour toutes. Pour les ressources sans personnage, `[ADN]` est supprimé.
-- `[SUJET]` : la dernière colonne du tableau qui suit le prompt (une image par ligne).
+- `[SUJET]` : la dernière colonne du tableau qui suit le prompt (une image par ligne), ou la ligne « — Pour … » correspondante ;
+- `[N]` (lot 01 seulement, prompts 01.02 et 01.06) : le numéro de la proposition de visage choisie par Marwen ;
+- `[DESCRIPTION_REINE]` : pas encore figée, le rôle de la Reine est une décision ouverte (`README.md`). Écrire sa description dans `ART_DIRECTION_REQUIREMENTS.md` (fiche D) avant le lot 12.
 
-**Ordre** : suivre les lots dans l'ordre (lot 01 → lot 12) ; dans un lot, toujours (1) la feuille de référence ou la planche de style, validée par Marwen ; (2) l'image de pose entière ou la composition de décor, validée ; (3) les calques, plans ou objets un par un. Une conversation ChatGPT par famille (Luna, Kenza, Zakaria, chaque gardien, icônes, objets, interface, chaque monde, château, thèmes) ; joindre à chaque demande l'image de référence validée de la famille.
+**Images à joindre** : à **chaque** prompt de personnage, joindre dans ChatGPT les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage ; pour un calque, aussi l'image de pose validée). Pour les propositions de visage et les turnarounds du lot 01 seulement, joindre les illustrations du pack de Marwen indiquées. Pour les décors, icônes, objets et interface : la planche de style ou l'image validée indiquée dans le prompt.
 
-**Photos de Kenza et Zakaria** : jointes directement dans la conversation ChatGPT pour les seules feuilles de référence, avec la phrase « Utilise la photo jointe seulement pour la couleur des cheveux, la coiffure, le teint et le sourire. Ne reproduis pas le visage photographique : dessine un personnage stylisé selon le style ci-dessous. » Elles ne vont **jamais** dans le dépôt, ni dans le dossier de livraison, ni dans ce document, ni dans une note. Les images suivantes s'appuient sur la feuille de référence dessinée, pas sur la photo.
+**Ordre** : commencer par le **lot 01 « Validation des personnages »** (visages stylisés, fiches de référence officielles de Kenza, Zakaria et Luna, première découpe test), avec sa procédure de validation ; rien d'autre n'est lancé avant sa validation finale. Puis suivre les lots dans l'ordre (lot 02 → lot 13) ; dans un lot, toujours (1) la feuille de référence ou la planche de style, validée par Marwen ; (2) l'image de pose entière ou la composition de décor, validée ; (3) les calques, plans ou objets un par un. Une conversation ChatGPT par famille (Luna, Kenza, Zakaria, chaque gardien, icônes, objets, interface, chaque monde, château, thèmes).
+
+**Images de référence et photos** : les illustrations du pack de Marwen et les photos ne vont **jamais** dans le dépôt, ni dans ce document, ni dans une note : elles restent hors dépôt dans `/mnt/project-files/graphics-references/pack_parent/` et sont jointes directement dans ChatGPT. Les photos ne sont plus nécessaires (le pack fixe l'apparence) ; si une ressemblance se perd, les rejoindre avec la phrase « Utilise la photo jointe seulement pour la couleur des cheveux, la coiffure, le teint et le sourire. Ne reproduis pas le visage photographique : garde le visage stylisé de la feuille de référence. » Après le lot 01, les images s'appuient sur les fiches de référence stylisées, jamais sur une photo ni sur une illustration quasi réaliste.
 
 **Vérifier avant de livrer** (chaque image) :
 
 1. Taille exacte : 1024×1024, 1536×1024 ou 1024×1536 comme indiqué (pas de capture d'écran : télécharger l'original PNG).
-2. Fond : transparent réel quand c'est demandé (ouvrir l'image sur un fond sombre : aucun damier gris et blanc, aucun halo clair autour du sujet).
-3. Marge : rien ne touche le bord (64 px vides) ; personnage entier, oreilles, couronne et queue comprises.
-4. Aucun texte, aucune lettre, aucun chiffre, même décoratif.
-5. Lumière en haut à gauche ; même style, même trait et mêmes couleurs que la référence validée.
+2. Fond : transparent réel quand c'est demandé (ouvrir l'image sur un fond sombre : aucun damier gris et blanc, aucun fond clair incrusté, aucun halo clair autour du sujet).
+3. Marge : rien ne touche le bord (64 px vides) ; personnage entier, oreilles, diadème et queue comprises.
+4. Aucun texte, aucune lettre, aucun chiffre, aucun prénom, même décoratif.
+5. Visage stylisé conforme à la feuille de référence (jamais photographique) ; lumière en haut à gauche ; même rendu, mêmes matières et mêmes couleurs que la référence validée.
 6. Calques : posés sur l'image de pose à 50 % d'opacité dans une visionneuse, ils tombent à leur place (Claude refait ce contrôle à 4 px près).
 
-**Livrer à Claude** : déposer les PNG dans `/mnt/project-files/graphics-inbox/lot_NN_AAAAMMJJ/` (NN = numéro du lot), nommés **exactement** comme la colonne « Fichier à livrer » (`fichier` de l'inventaire), sans sous-dossier, sauf les images de pose dans `poses/` et les compositions de décor dans `compositions/`. Les feuilles de référence et planches de style validées vont aussi dans le dossier du lot (Claude les range dans `docs/graphics/references/`). Facultatif : `notes.txt` (direction retenue, images refaites, remarques). Une image refaite garde le même nom. Claude lance ensuite `tools/graphics/check_assets.py` (plan § 10) et renvoie un rapport et une planche contact.
+**Livrer à Claude** : déposer les PNG dans `/mnt/project-files/graphics-inbox/lot_NN_AAAAMMJJ/` (NN = numéro du lot), nommés **exactement** comme la colonne « Fichier à livrer » (`fichier` de l'inventaire), sans sous-dossier, sauf les images de pose dans `poses/` et les compositions de décor dans `compositions/`. Les feuilles de référence et planches de style validées vont dans `/mnt/project-files/graphics-references/feuilles/` (hors dépôt, jamais dans git). Facultatif : `notes.txt` (images refaites, remarques). Une image refaite garde le même nom. Claude lance ensuite `tools/graphics/check_assets.py` (plan § 10) et renvoie un rapport et une planche contact.
 
-**Si ChatGPT** dessine un damier, refuse la transparence ou décale une pièce : répondre « Le fond doit être réellement transparent (canal alpha), sans damier » ou « Reprends l'image jointe au pixel près, même position » et redemander ; ne jamais retoucher à la main les proportions.
+**Si ChatGPT** dessine un damier, refuse la transparence, ajoute un prénom ou décale une pièce : répondre « Le fond doit être réellement transparent (canal alpha), sans damier ni fond incrusté », « Retire tout texte et tout prénom » ou « Reprends l'image jointe au pixel près, même position » et redemander ; ne jamais retoucher à la main les proportions.
 
-## Lot 01 — Accueil et compagnons
+## Lot 01 — Validation des personnages (avant toute autre image)
+
+**Contenu** : uniquement ce qu'il faut pour valider Kenza, Zakaria et Luna (54 ressources) : propositions de visage stylisé (Kenza, Zakaria), fiches de référence officielles des trois personnages (turnaround, planche d'expressions, planche bouches + yeux : `ART_DIRECTION_REQUIREMENTS.md` partie 2), poses 3/4 de Luna et de Kenza, puis une **première découpe test en calques** de ces deux poses (21 calques de Luna, 20 de Kenza) pour valider la méthode d'animation sur appareil. Rien d'autre n'est lancé avant la validation finale de ce lot.
+
+**Où ranger** : les propositions et les fiches validées dans `/mnt/project-files/graphics-references/feuilles/` (hors dépôt, jamais dans git, jamais embarquées) ; les poses dans `/mnt/project-files/graphics-inbox/lot_01_AAAAMMJJ/poses/` ; les calques test dans `/mnt/project-files/graphics-inbox/lot_01_AAAAMMJJ/` (même dossier que tout lot). Une conversation ChatGPT par personnage : « Kenza », « Zakaria », « Luna ».
+
+**Images du parent** : le pack (`kenza_chibi.png`, `kenza_zakaria_luna.png`) reste hors dépôt dans `/mnt/project-files/graphics-references/pack_parent/01_Illustrations/` ; Marwen le joint directement dans ChatGPT quand le prompt le demande. Ne jamais déposer une image du pack ni une photo dans le dépôt.
+
+### Procédure de validation
+
+Chaque étape attend la validation de Marwen avant la suivante (« V » = point de validation). Claude contrôle les critères mesurables dès la livraison et renvoie un rapport ; Marwen juge la ressemblance et le style.
+
+| Étape | Prompts | Validation |
+|---|---|---|
+| 1. Visage de Kenza | 01.01 | **V1** : Marwen choisit la proposition 1, 2 ou 3 (ou demande une retouche) |
+| 2. Fiches de Kenza | 01.02, 01.03, 01.04 | **V2** : critères T, E, B ci-dessous ; la fiche fait foi pour toute la suite |
+| 3. Visage puis fiches de Zakaria | 01.05 → choix → 01.06, 01.07, 01.08 | **V3** (choix du visage), **V4** (fiches) : même style que Kenza |
+| 4. Fiches de Luna | 01.09, 01.10, 01.11 | **V5** : identité de la scène de groupe conservée |
+| 5. Poses 3/4 | 01.12 (Luna), 01.14 (Kenza) | **V6** : critères P |
+| 6. Découpe test | 01.13.xx (Luna), 01.15.xx (Kenza) | critères L, contrôlés par Claude au fur et à mesure |
+| 7. Essai sur appareil (Claude) | — | montage des deux rigs dans Flutter (plan § 5.7), clips respiration, clignement, parole sur une vraie réplique, joie, marche ; captures vidéo sur Android d'entrée de gamme et sur le Web ; décision « yeux et bouches séparés » ou « têtes entières » ; poids mesuré. **V7** : Marwen valide la méthode → lancement du lot 02 |
+
+> **Tolérance réelle (à lire avant de juger une image).** ChatGPT ne place pas un personnage au pixel près. Les positions, hauteurs et marges chiffrées ci-dessous sont des **cibles** : Claude recentre, remet à l'échelle et réaligne automatiquement chaque image livrée (script de lot) avant tout contrôle de position. Une image n'est refusée que pour ce qu'un script ne peut pas corriger : style, ressemblance, couleurs, cohérence entre vues, texte incrusté, fond non transparent, partie du personnage coupée par le bord, calque qui ne se superpose pas à la pose même après recalage.
+
+**Critères communs (toutes les images du lot, vérifiés par Claude)** :
+
+- C1 Taille exacte indiquée (1536×1024 ou 1024×1536), PNG original téléchargé (pas de capture d'écran).
+- C2 PNG RGBA, les quatre coins à alpha 0 (pour une fiche, fond blanc uni toléré) ; aucun damier dessiné, aucun fond incrusté semi-transparent.
+- C3 Marge : la boîte englobante des pixels d'alpha > 8 reste à au moins 64 px de chaque bord.
+- C4 Aucun texte, chiffre, numéro, prénom, étiquette (contrôle visuel de Claude et de Marwen).
+- C5 Visage stylisé (jamais photographique), lumière en haut à gauche, ombres violet nuit, pas d'ombre au sol, pas de halo clair sur fond sombre.
+- C6 Couleurs : robe de Kenza à ΔE ≤ 8 du Rose royal `#F49AC2`, or à ΔE ≤ 8 de `#FFC94A`, crinière de Luna rose et lavande de la palette, tunique de Zakaria bleu roi ; mêmes couleurs dans toutes les cases (écart ΔE ≤ 5 entre deux vues d'une même zone).
+
+**Critères par type de fiche** :
+
+| Code | Type | Critères d'acceptation (vérifiables) |
+|---|---|---|
+| V | Propositions de visage | 3 têtes et épaules de 3/4 vers la droite, centres à x = 288, 768, 1 248 (± 40 px), séparées d'au moins 64 px ; même coiffure, même teint, même tenue dans les trois ; gradation visible de 1 (proche de l'illustration) à 3 (plus stylisée) ; yeux ≥ 18 % de la hauteur de la tête ; Marwen reconnaît l'enfant dans au moins une proposition. |
+| T | Turnaround | 4 vues dans l'ordre face, 3/4, profil, dos, centrées sur les colonnes indiquées (± 24 px) ; pieds (ou sabots) de chaque vue sur y = 960 (± 4 px) ; hauteur de chaque vue égale à la valeur demandée (± 2 %) ; proportions de la partie 2 respectées : Kenza 3,5 têtes (± 0,15), Zakaria 4 têtes (± 0,15), tête de Luna 45 % (± 3 points) de la hauteur sans corne ; ligne des yeux à la position indiquée (± 2 % de la tête) ; détails identiques d'une vue à l'autre (diadème, boucles d'oreilles, blason sur l'épaule droite, fleur à l'oreille de Luna, collier) ; profil et dos cohérents avec la face (volume des cheveux, nœud du dos, cape, queue). |
+| E | Planche d'expressions | nombre de têtes demandé, dans l'ordre, centrées sur la grille (± 24 px) ; toutes les têtes à la même hauteur (± 2 %) et au même angle de 3/4 ; chaque expression reconnaissable sans légende à 128 px de haut (test de Claude : planche réduite, Marwen nomme chaque expression) ; aucune expression triste, fâchée ou effrayée ; visage identique à la fiche turnaround validée. |
+| B | Planche bouches + yeux | cases dans l'ordre de la liste, grille 5 × 3 (± 24 px) ; **en dehors de la zone de la bouche ou des yeux, la tête est identique d'une case à l'autre** (Claude superpose les cases : moins de 3 % de pixels différents hors de ces zones) ; les cinq bouches de parole (fermée, M, E/I, A, O/U) se distinguent à 64 px de haut de tête ; les trois états de clignement (ouverts, mi-clos, fermés) s'enchaînent sans changer la forme de l'œil. |
+| P | Pose 3/4 | toile et position exactes (Kenza : 1 080 px de haut, pieds à y = 1 380 ; Luna : 800 px, sabots à y = 920 ; ± 4 px) ; centrée horizontalement (± 16 px) ; identique à la vue 3/4 du turnaround validé ; yeux ouverts, bouche fermée souriante ; bras ou pattes bien détachés du corps (au moins 12 px d'écart visible) pour faciliter la découpe. |
+| L | Calque de la découpe test | même toile que la pose, rien recadré ; superposé à la pose à 50 %, il tombe à sa place à 4 px près ; la partie cachée est complétée (au moins 10 % de la longueur de la pièce) ; aucun pixel d'une autre pièce ; tous les calques empilés dans l'ordre Z reconstituent la pose (écart moyen ≤ 6 niveaux sur 255 hors des zones complétées) ; rotation de ±15° autour du pivot indiqué sans trou visible ; yeux et bouches : raccord de teinte invisible à 100 % sur la tête. |
+
+**En cas d'échec** : redemander l'image avec la phrase de correction du mode d'emploi ; au bout de trois essais sur un même calque, Claude le découpe lui-même dans la pose (méthode de secours, à noter dans `notes.txt`).
+
+### Kenza (conversation « Kenza »)
+
+#### 01.01 — Kenza : trois propositions de visage stylisé
+
+Produit : `references/kenza_visage_propositions`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : l'illustration kenza_chibi.png du pack de Marwen (référence principale).
+Demande : étude de stylisation du visage (fiche de référence, non destinée à l'application).
+Garde de l'image jointe : la coiffure, la couleur et la texture des cheveux, le teint, la forme du grand sourire qui montre les dents du
+haut, le diadème, les boucles d'oreilles cœur et le haut de la robe. Change uniquement le rendu du visage : remplace le rendu quasi
+photographique par un visage de personnage chibi de film d'animation 3D stylisé premium (très grands yeux brun foncé expressifs à deux
+reflets, nez minuscule, bouche simple, peau lisse), simplifié mais ressemblant : on doit reconnaître l'enfant.
+Composition : image paysage 1536×1024 ; trois propositions de tête et d'épaules de 3/4 tournées vers la droite, côte à côte, centrées à
+x = 288, 768 et 1248 px, à mi-hauteur, même taille (tête d'environ 420 px de haut), bien séparées ; de gauche à droite, de la plus proche
+de l'illustration (1) à la plus stylisée (3).
+Expression : grand sourire joyeux. Vue : 3/4 vers la droite, à hauteur des yeux. Éclairage : principal chaud en haut à gauche.
+CONTRAINTES : image de 1536×1024 px exactement (taille native). Marge vide de 64 px sur chaque bord. Aucun numéro sous les têtes.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+#### 01.02 — Kenza : fiche turnaround (face, 3/4, profil, dos)
+
+Produit : `references/kenza_turnaround`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : la proposition de visage choisie par Marwen (image 01.01, en indiquant « la proposition [N] ») et l'illustration kenza_chibi.png.
+Demande : fiche turnaround officielle de Kenza (référence de personnage, non destinée à l'application).
+Visage : exactement celui de la proposition [N]. Proportions : chibi, 3,5 têtes de haut (une tête = du sommet des cheveux au menton) ;
+ligne des yeux à 53 % de la hauteur de la tête ; épaules étroites (0,75 tête) ; taille à 46 % de la hauteur ; jupe en cloche jusqu'aux
+chevilles ; les poignets arrivent à la taille.
+Composition : image paysage 1536×1024 ; quatre vues en pied de Kenza, de gauche à droite : FACE, 3/4 tournée vers la droite, PROFIL tourné
+vers la droite, DOS ; centrées à x = 240, 592, 944 et 1296 px ; les quatre exactement à la même hauteur (600 px du sommet des cheveux à la
+plante des pieds, diadème en plus) et les pieds sur la même ligne horizontale à 960 px du haut ; aucune vue ne déborde de sa colonne de
+352 px.
+Pose : debout, droite, bras le long du corps, mains ouvertes, pieds joints, expression neutre souriante (yeux ouverts, bouche fermée
+souriante). Dans la vue de dos : demi-queue et mèches du dos, nœud de la ceinture, fermeture du corsage. Mêmes couleurs, même diadème,
+mêmes boucles d'oreilles, même collier dans les quatre vues.
+Éclairage : identique pour les quatre vues, principal en haut à gauche. Pas d'ombre au sol.
+CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). Marge vide de 64 px sur chaque bord.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+#### 01.03 — Kenza : planche d'expressions
+
+Produit : `references/kenza_expressions`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : la fiche turnaround de Kenza validée (01.02).
+Demande : planche d'expressions officielle de Kenza (référence, non destinée à l'application).
+Composition : image paysage 1536×1024 ; neuf têtes de Kenza de 3/4 tournées vers la droite, avec le haut du cou, même taille (environ
+200 px du sommet des cheveux au menton), même angle, même coiffure, même diadème ; rangée du haut centrée à y = 288 (cinq têtes à
+x = 205, 486, 768, 1050, 1331), rangée du bas centrée à y = 736 (quatre têtes à x = 205, 486, 768, 1050).
+Ordre des expressions : 1 neutre (yeux ouverts, bouche fermée souriante) ; 2 sourire (grand sourire qui montre les dents du haut, comme la
+référence) ; 3 joie (yeux en arcs fermés, sourire ouvert) ; 4 rire (yeux en arcs, bouche grande ouverte, tête légèrement renversée) ;
+5 surprise joyeuse (yeux grands et ronds, sourcils levés, bouche en petit o) ; 6 réflexion (regard levé vers le haut, petite moue sur le
+côté) ; 7 tendresse et encouragement (yeux mi-clos, sourire doux) ; 8 fatigue (yeux mi-clos, petit bâillement) ; 9 sommeil (yeux fermés
+en courbes douces, sourire paisible).
+Éclairage identique pour toutes les têtes, principal en haut à gauche.
+CONTRAINTES : image de 1536×1024 px exactement. Marge vide de 64 px sur chaque bord. Aucune légende.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+#### 01.04 — Kenza : planche bouches + yeux (parole et clignement)
+
+Produit : `references/kenza_bouches_yeux`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : la fiche turnaround et la planche d'expressions de Kenza validées.
+Demande : planche bouches + yeux officielle de Kenza (référence, non destinée à l'application), pour l'animation de la parole et du
+clignement.
+Composition : image paysage 1536×1024 ; la MÊME tête de Kenza de 3/4 vers la droite (environ 200 px de haut), répétée 15 fois sur une
+grille de 5 colonnes (x = 205, 486, 768, 1050, 1331) et 3 rangées (y = 213, 512, 811). La tête, les cheveux, le diadème, l'angle et la
+lumière sont identiques au pixel près dans toutes les cases ; seule la bouche ou seuls les yeux changent.
+Cases 1 à 8, yeux ouverts, bouches : 1 fermée souriante ; 2 A, bien ouverte ; 3 O/U, arrondie ; 4 E/I, entrouverte et étirée, dents du
+haut visibles ; 5 M/B/P, lèvres serrées ; 6 rire, grande ouverte ; 7 petite moue de réflexion ; 8 bâillement ovale.
+Cases 9 à 15, bouche fermée souriante, yeux : 9 ouverts ; 10 mi-clos (paupières à moitié baissées) ; 11 fermés en courbes douces ;
+12 joie, en arcs ; 13 surpris, grands ronds ; 14 regard vers le haut ; 15 regard vers le bas.
+Les bouches restent petites et simples (style chibi), dans la même zone du visage ; les yeux gardent la même forme et la même taille de
+l'état ouvert à l'état fermé.
+CONTRAINTES : image de 1536×1024 px exactement. Marge vide de 64 px sur chaque bord. Aucune légende ni numéro.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+### Zakaria (conversation « Zakaria »)
+
+#### 01.05 — Zakaria : trois propositions de visage stylisé
+
+Produit : `references/zakaria_visage_propositions`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Zakaria, grand frère de Kenza, garçon d'âge scolaire nettement plus grand que sa sœur (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
+Joindre : la scène de groupe kenza_zakaria_luna.png du pack de Marwen et la fiche turnaround de Kenza validée (01.02).
+Demande : étude de stylisation du visage (fiche de référence, non destinée à l'application). Dans la scène jointe, ne prends que le grand
+garçon à lunettes à gauche ; ignore la fillette, la licorne, le décor et les cartouches de prénom.
+Garde : sa coiffure, la couleur de ses cheveux, son teint, son sourire calme, ses lunettes à fine monture transparente, le col et la
+tunique. Donne-lui exactement le même style que la Kenza de la fiche jointe (même rendu 3D stylisé premium, même forme d'yeux, même peau
+lisse), simplifié mais ressemblant.
+Composition : image paysage 1536×1024 ; trois propositions de tête et d'épaules de 3/4 tournées vers la droite, centrées à x = 288, 768 et
+1248 px, même taille (tête d'environ 420 px de haut), bien séparées ; de gauche à droite, de la plus proche de la scène de groupe (1) à la
+plus stylisée (3).
+Expression : sourire calme et bienveillant. Éclairage : principal chaud en haut à gauche ; verres des lunettes sans reflet.
+CONTRAINTES : image de 1536×1024 px exactement. Marge vide de 64 px sur chaque bord. Aucun prénom, aucun cartouche, aucun numéro.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+#### 01.06 — Zakaria : fiche turnaround (face, 3/4, profil, dos)
+
+Produit : `references/zakaria_turnaround`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Zakaria, grand frère de Kenza, garçon d'âge scolaire nettement plus grand que sa sœur (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
+Joindre : la proposition de visage choisie par Marwen (image 01.05, « la proposition [N] »), la fiche turnaround de Kenza validée et la
+scène de groupe kenza_zakaria_luna.png (pour la tenue).
+Demande : fiche turnaround officielle de Zakaria (référence, non destinée à l'application), exactement dans le même style que celle de Kenza.
+Visage : exactement celui de la proposition [N]. Proportions : 4 têtes de haut (une tête = du sommet des cheveux au menton), silhouette
+plus élancée que Kenza, épaules de 1 tête ; ligne des yeux et des lunettes à 52 % de la hauteur de la tête ; jambes de 1,5 tête.
+Composition : image paysage 1536×1024 ; quatre vues en pied, de gauche à droite : FACE, 3/4 tourné vers la droite, PROFIL tourné vers la
+droite, DOS (cape entière avec son galon doré) ; centrées à x = 240, 592, 944 et 1296 px ; les quatre exactement à la même hauteur (840 px
+du sommet des cheveux à la semelle) et les pieds sur la même ligne horizontale à 960 px du haut ; aucune vue ne déborde de sa colonne de
+352 px.
+Pose : debout, droit, bras le long du corps (pas croisés), sourire calme, lunettes. Le blason à couronne est sur son épaule droite dans
+toutes les vues où elle est visible.
+Éclairage : identique pour les quatre vues, principal en haut à gauche. Pas d'ombre au sol.
+CONTRAINTES : image de 1536×1024 px exactement. Marge vide de 64 px sur chaque bord. Aucun prénom, aucun cartouche.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+#### 01.07 — Zakaria : planche d'expressions
+
+Produit : `references/zakaria_expressions`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Zakaria, grand frère de Kenza, garçon d'âge scolaire nettement plus grand que sa sœur (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
+Joindre : la fiche turnaround de Zakaria validée (01.06).
+Demande : planche d'expressions officielle de Zakaria (référence, non destinée à l'application).
+Composition : image paysage 1536×1024 ; neuf têtes de 3/4 tournées vers la droite avec le haut du cou et le col, même taille (environ
+210 px du sommet des cheveux au menton), mêmes lunettes ; rangée du haut à y = 288 (x = 205, 486, 768, 1050, 1331), rangée du bas à
+y = 736 (x = 205, 486, 768, 1050).
+Ordre : 1 neutre (yeux ouverts, bouche fermée) ; 2 sourire (sourire plus large qui montre un peu les dents) ; 3 joie (yeux en arcs, sourire) ;
+4 rire (yeux en arcs, grand rire) ; 5 surprise joyeuse (sourcils levés, bouche en o) ; 6 réflexion (regard vers le haut, bouche fermée) ;
+7 encouragement (clin d'œil, sourire) ; 8 fatigue (yeux mi-clos, petit bâillement) ; 9 sommeil (yeux fermés, sourire paisible, lunettes un
+peu de travers).
+Éclairage identique pour toutes les têtes. Les lunettes gardent exactement la même forme dans toutes les têtes.
+CONTRAINTES : image de 1536×1024 px exactement. Marge vide de 64 px sur chaque bord. Aucune légende.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+#### 01.08 — Zakaria : planche bouches + yeux
+
+Produit : `references/zakaria_bouches_yeux`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Zakaria, grand frère de Kenza, garçon d'âge scolaire nettement plus grand que sa sœur (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
+Joindre : la fiche turnaround et la planche d'expressions de Zakaria validées.
+Demande : planche bouches + yeux officielle de Zakaria (référence, non destinée à l'application).
+Composition : image paysage 1536×1024 ; la MÊME tête de 3/4 vers la droite (environ 210 px de haut), répétée 12 fois sur une grille de
+5 colonnes (x = 205, 486, 768, 1050, 1331) et 3 rangées (y = 213, 512, 811), dans l'ordre de lecture ; tête, cheveux, lunettes, angle et
+lumière identiques au pixel près ; seule la bouche ou seuls les yeux changent.
+Cases 1 à 6, yeux ouverts, bouches : 1 fermée, sourire calme ; 2 A, ouverte ; 3 O/U, arrondie ; 4 E/I, entrouverte et étirée ; 5 M/B/P,
+lèvres serrées ; 6 rire.
+Cases 7 à 12, bouche fermée, yeux : 7 ouverts ; 8 mi-clos ; 9 fermés ; 10 joie, en arcs ; 11 surpris ; 12 clin d'œil (œil du premier plan
+fermé). Les lunettes restent identiques et laissent voir les yeux dans toutes les cases.
+CONTRAINTES : image de 1536×1024 px exactement. Marge vide de 64 px sur chaque bord. Aucune légende ni numéro.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+### Luna (conversation « Luna »)
+
+#### 01.09 — Luna : fiche turnaround (face, 3/4, profil, dos)
+
+Produit : `references/luna_turnaround`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : la scène de groupe kenza_zakaria_luna.png du pack de Marwen (n'en prendre que la licorne : ignorer les enfants, le décor et les
+cartouches de prénom) et la fiche turnaround de Kenza validée (même rendu).
+Demande : fiche turnaround officielle de Luna (référence, non destinée à l'application). Luna garde exactement l'identité de la licorne
+de la scène jointe.
+Proportions : tête égale à 45 % de la hauteur sans la corne ; corne dorée de 17 % de la hauteur totale ; pattes courtes et rondes
+(25 % de la hauteur) ; corps rond ; pas d'ailes.
+Composition : image paysage 1536×1024 ; quatre vues debout, de gauche à droite : FACE (centrée à x = 172), 3/4 tournée vers la droite
+(x = 514), PROFIL tourné vers la droite (x = 974), DOS (x = 1346) ; les quatre exactement à la même hauteur (390 px des sabots à la pointe
+de la corne), sabots sur la même ligne horizontale à 960 px du haut.
+Pose : debout, quatre sabots au sol, yeux ouverts, bouche fermée souriante. Vue de dos : queue en boucles, crinière qui tombe sur l'encolure.
+Fleur à l'oreille et collier à cœur visibles et identiques dans toutes les vues où ils sont visibles.
+Éclairage identique pour les quatre vues, principal en haut à gauche. Pas d'ombre au sol.
+CONTRAINTES : image de 1536×1024 px exactement. Marge vide de 64 px sur chaque bord. Aucun prénom, aucun cartouche.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+#### 01.10 — Luna : planche d'expressions
+
+Produit : `references/luna_expressions`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : la fiche turnaround de Luna validée (01.09).
+Demande : planche d'expressions officielle de Luna (référence, non destinée à l'application).
+Composition : image paysage 1536×1024 ; onze têtes de Luna de 3/4 tournées vers la droite, avec la corne, la crinière et le haut de
+l'encolure, même taille (environ 170 px du haut de la tête au bas du museau), même angle ; rangée du haut à y = 288 (six têtes à
+x = 181, 416, 650, 885, 1120, 1354), rangée du bas à y = 736 (cinq têtes à x = 181, 416, 650, 885, 1120).
+Ordre : 1 neutre (yeux ouverts, bouche fermée souriante) ; 2 sourire (bouche ouverte joyeuse, comme la scène jointe) ; 3 joie (yeux en
+arcs, bouche ouverte) ; 4 rire (yeux en arcs, grande bouche ouverte, petite langue rose) ; 5 surprise (grands yeux ronds, bouche en o) ;
+6 réflexion (regard vers le haut, un sourcil levé) ; 7 encouragement (clin d'œil, sourire) ; 8 fatigue (yeux mi-clos) ; 9 sommeil (yeux
+fermés en courbes douces, sourire) ; 10 fierté (yeux mi-clos satisfaits, sourire fermé, menton levé) ; 11 émerveillement (très grands
+yeux brillants à reflets en étoile, bouche en o).
+Éclairage identique pour toutes les têtes.
+CONTRAINTES : image de 1536×1024 px exactement. Marge vide de 64 px sur chaque bord. Aucune légende.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+#### 01.11 — Luna : planche bouches + yeux
+
+Produit : `references/luna_bouches_yeux`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : la fiche turnaround et la planche d'expressions de Luna validées.
+Demande : planche bouches + yeux officielle de Luna (référence, non destinée à l'application).
+Composition : image paysage 1536×1024 ; la MÊME tête de Luna de 3/4 vers la droite (environ 170 px de haut), répétée 14 fois sur une grille
+de 5 colonnes (x = 205, 486, 768, 1050, 1331) et 3 rangées (y = 213, 512, 811), dans l'ordre de lecture ; tête, crinière, corne, angle et
+lumière identiques au pixel près ; seule la bouche ou seuls les yeux changent.
+Cases 1 à 6, yeux ouverts, bouches sur le museau : 1 fermée souriante ; 2 A, grande ouverte ; 3 O/U, en o ; 4 E/I, mi-ouverte ; 5 M/B/P,
+lèvres serrées, joues un peu gonflées ; 6 rire, petite langue rose.
+Cases 7 à 14, bouche fermée souriante, yeux : 7 ouverts ; 8 mi-clos ; 9 fermés ; 10 joie, en arcs ; 11 réflexion, regard en haut ;
+12 écoute, grands ronds ; 13 clin d'œil ; 14 brillants, reflets en étoile.
+CONTRAINTES : image de 1536×1024 px exactement. Marge vide de 64 px sur chaque bord. Aucune légende ni numéro.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+Fond transparent réel de préférence ; un fond blanc uni est accepté pour cette fiche de référence seulement (elle n'est jamais embarquée). Aucun repère, aucune grille, aucun trait de construction dessiné.
+À ÉVITER : texte, lettres, chiffres, numéros de case, étiquettes, prénoms, cartouches, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure, visage photoréaliste ou peau texturée, expression triste, fâchée ou effrayée, personnage qui change d'une case à l'autre (coiffure, couleur, tenue, taille de la tête), détails plus fins que 4 px.
+```
+
+### Poses 3/4 et première découpe test (Luna, puis Kenza)
+
+Les calques de la découpe test sont de vrais calques du jeu (ils ne seront pas refaits s'ils sont acceptés). Ordre : la pose, puis les pièces isolées (« pièce isolée »), puis les variantes (yeux et bouches). Claude monte les deux rigs dès que les pièces obligatoires sont là (plan § 5.7).
+
+#### 01.12 — Luna : image de pose entière, debout de 3/4
+
+Produit : `references/poses/luna_tq_pose`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : la fiche turnaround et la planche bouches + yeux de Luna validées.
+Demande : image de pose entière de référence (servira à découper les calques ; non embarquée).
+Pose : Luna debout de 3/4 tournée vers la droite, exactement comme la vue 3/4 de la fiche turnaround ; quatre sabots au sol, les quatre pattes
+bien visibles et légèrement écartées (au moins 12 px entre deux pattes), tête légèrement levée, yeux ouverts, bouche fermée souriante,
+crinière rose et lavande, queue en boucles bien détachée de la croupe.
+Proportions et position : hauteur des sabots à la pointe de la corne 800 px ; sabots à 920 px du haut de l'image ; centrée horizontalement
+(centre du corps vers x = 768) ; tête vers x = 860 à 1100 ; base de la queue vers (476, 614) px.
+Éclairage : principal chaud en haut à gauche. Pas d'ombre au sol.
+CONTRAINTES : image de 1536×1024 px exactement (taille native). PNG à fond transparent réel (canal alpha ; aucun damier). Marge vide de 64 px
+sur chaque bord. Aucun texte. Bord net sans halo.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.01 — luna_tq_corps.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_corps`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Corps de Luna de 3/4 vers la droite sans tête, pattes, crinière ni queue : ventre rond au pelage blanc de peluche, collier doré à pendentif cœur violet au cou, attaches des pattes et du cou complétées.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : sol (0,500 ; 0,898), soit (768, 920) px.
+Parties cachées : complète le haut des quatre pattes, la base du cou sous la tête, la nuque sous la crinière et la croupe sous la queue.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.02 — luna_tq_patte_avant_g.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_patte_avant_g`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Patte avant gauche (côté du fond) de Luna seule, courte et ronde, sabot doré, haut de la patte complété dans le corps (pivot hanche ou épaule).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : épaule avant gauche (0,600 ; 0,680), soit (922, 696) px.
+Parties cachées : complète le haut de la patte dans le corps sur 10 % de sa longueur.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.03 — luna_tq_patte_avant_d.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_patte_avant_d`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Patte avant droite (côté du spectateur) de Luna seule, courte et ronde, sabot doré, haut de la patte complété dans le corps (pivot hanche ou épaule).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : épaule avant droite (0,550 ; 0,700), soit (845, 717) px.
+Parties cachées : complète le haut de la patte dans le corps sur 10 % de sa longueur.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.04 — luna_tq_patte_arriere_g.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_patte_arriere_g`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Patte arrière gauche de Luna seule, courte et ronde, sabot doré, haut de la patte complété dans le corps (pivot hanche ou épaule).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : hanche arrière gauche (0,400 ; 0,670), soit (614, 686) px.
+Parties cachées : complète le haut de la patte dans le corps sur 10 % de sa longueur.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.05 — luna_tq_patte_arriere_d.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_patte_arriere_d`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Patte arrière droite de Luna seule, courte et ronde, sabot doré, haut de la patte complété dans le corps (pivot hanche ou épaule).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : hanche arrière droite (0,360 ; 0,690), soit (553, 707) px.
+Parties cachées : complète le haut de la patte dans le corps sur 10 % de sa longueur.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.06 — luna_tq_tete.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_tete`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Tête de Luna sans yeux ni bouche : grosse tête ronde au pelage de peluche blanc, oreilles pointues à intérieur rose, fleur rose à cœur doré à la base d'une oreille, joues roses, museau rond rose pâle, cou complété (pivot à la base du cou).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : base du cou (0,560 ; 0,550), soit (860, 563) px.
+Parties cachées : complète le cou sous la tête sur 10 % et la base de la corne ; la zone des yeux et de la bouche est un pelage lisse uni (sans yeux, sans sourcils, sans bouche), museau et joues roses gardés.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.07 — luna_tq_corne.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_corne`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Corne dorée torsadée brillante de Luna seule, base complétée sous la crinière.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : base de la corne (0,625 ; 0,270), soit (960, 276) px.
+Parties cachées : complète la base de la corne dans la crinière.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.08 — luna_tq_criniere_arriere_t1.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_criniere_arriere_t1`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Luna : mèches arrière de la crinière, sur la nuque, seulement les mèches du premier ton (mèches roses), à leur place exacte.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : nuque (0,530 ; 0,330), soit (814, 338) px.
+Parties cachées : complète la base des mèches sous la tête.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.09 — luna_tq_criniere_arriere_t2.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_criniere_arriere_t2`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Luna : mèches arrière de la crinière, sur la nuque, seulement les mèches du second ton (mèches lavande), à leur place exacte.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : nuque (0,530 ; 0,330), soit (814, 338) px.
+Parties cachées : complète la base des mèches sous la tête.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.10 — luna_tq_criniere_avant_t1.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_criniere_avant_t1`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Luna : mèches avant de la crinière et toupet, seulement les mèches du premier ton (mèches roses), à leur place exacte.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : nuque (0,530 ; 0,330), soit (814, 338) px.
+Parties cachées : complète la base des mèches sur la tête.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.11 — luna_tq_criniere_avant_t2.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_criniere_avant_t2`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Luna : mèches avant de la crinière et toupet, seulement les mèches du second ton (mèches lavande), à leur place exacte.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : nuque (0,530 ; 0,330), soit (814, 338) px.
+Parties cachées : complète la base des mèches sur la tête.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.12 — luna_tq_queue_t1.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_queue_t1`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Luna : queue en boucles rondes, seulement les mèches du premier ton (mèches roses), à leur place exacte.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : base de la queue (0,310 ; 0,600), soit (476, 614) px.
+Parties cachées : complète la base de la queue dans la croupe.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.13 — luna_tq_queue_t2.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_queue_t2`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Luna : queue en boucles rondes, seulement les mèches du second ton (mèches lavande), à leur place exacte.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : base de la queue (0,310 ; 0,600), soit (476, 614) px.
+Parties cachées : complète la base de la queue dans la croupe.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.14 — luna_tq_yeux_ouverts.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_yeux_ouverts`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Yeux de Luna seuls : grands yeux violets ouverts avec reflets (défaut), posés exactement sur la tête sans traits.
+Efface tout le reste (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la ligne des yeux (0,660 ; 0,400), soit (1014, 410) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.15 — luna_tq_bouche_fermee_sourire.png — pièce isolée
+
+Produit : `characters/luna/luna_tq_bouche_fermee_sourire`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1536×1024 px, même position, même échelle, au pixel près. Garde uniquement : Bouche de Luna seule : bouche fermée souriante (repos), sur le museau, à sa place exacte.
+Efface tout le reste (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la museau (0,710 ; 0,490), soit (1091, 502) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.16 — luna_tq_yeux_mi_clos.png — variante sur la toile de la pose
+
+Produit : `characters/luna/luna_tq_yeux_mi_clos`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1536×1024 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Yeux de Luna seuls : yeux mi-clos, paupières à moitié baissées, longs cils (clignement, fatigue, fierté), posés exactement sur la tête sans traits. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la ligne des yeux (0,660 ; 0,400), soit (1014, 410) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.17 — luna_tq_yeux_fermes.png — variante sur la toile de la pose
+
+Produit : `characters/luna/luna_tq_yeux_fermes`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1536×1024 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Yeux de Luna seuls : yeux fermés en courbes douces (clignement, sommeil), posés exactement sur la tête sans traits. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la ligne des yeux (0,660 ; 0,400), soit (1014, 410) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.18 — luna_tq_bouche_ouverte.png — variante sur la toile de la pose
+
+Produit : `characters/luna/luna_tq_bouche_ouverte`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1536×1024 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Bouche de Luna seule : bouche grande ouverte, sur le museau, à sa place exacte. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la museau (0,710 ; 0,490), soit (1091, 502) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.19 — luna_tq_bouche_o.png — variante sur la toile de la pose
+
+Produit : `characters/luna/luna_tq_bouche_o`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1536×1024 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Bouche de Luna seule : bouche en o, sur le museau, à sa place exacte. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la museau (0,710 ; 0,490), soit (1091, 502) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.20 — luna_tq_bouche_mi_ouverte.png — variante sur la toile de la pose
+
+Produit : `characters/luna/luna_tq_bouche_mi_ouverte`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1536×1024 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Bouche de Luna seule : bouche mi-ouverte, sur le museau, à sa place exacte. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la museau (0,710 ; 0,490), soit (1091, 502) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.13.21 — luna_tq_bouche_m.png — variante sur la toile de la pose
+
+Produit : `characters/luna/luna_tq_bouche_m`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : (1) l'image de pose validée luna_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1536×1024 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Bouche de Luna seule : lèvres serrées souriantes M/B/P, joues un peu gonflées, sur le museau, à sa place exacte. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la museau (0,710 ; 0,490), soit (1091, 502) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1536×1024 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.14 — Kenza : image de pose entière, debout de 3/4
+
+Produit : `references/poses/kenza_tq_pose`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : la fiche turnaround et la planche bouches + yeux de Kenza validées.
+Demande : image de pose entière de référence (servira à découper les calques ; non embarquée).
+Pose : Kenza debout de 3/4 tournée vers la droite, exactement comme la vue 3/4 de la fiche turnaround ; bras le long du corps, légèrement
+écartés de la robe (au moins 12 px de vide visible entre le bras et la jupe), pieds légèrement écartés, yeux ouverts, bouche fermée
+souriante ; robe rose royal (corsage, manches ballon, jupe à volants, garnitures dorées) ; cheveux de la référence (mi-longs ondulés
+demi-attachés) ; sans diadème ni baguette (ils sont posés à part).
+Proportions et position : 3,5 têtes ; hauteur des pieds au sommet des cheveux 1080 px ; pieds à 1380 px du haut de l'image ; centrée
+horizontalement (x = 512) ; ligne des yeux vers y = 464 ; base du cou vers y = 636 ; taille vers y = 799 ; ourlet de la jupe vers
+y = 1236.
+Éclairage : principal chaud en haut à gauche. Pas d'ombre au sol.
+CONTRAINTES : image de 1024×1536 px exactement (taille native). PNG à fond transparent réel (canal alpha ; aucun damier). Marge vide de 64 px
+sur chaque bord. Aucun texte. Bord net sans halo.
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.01 — kenza_tq_cheveux_long_arriere.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_cheveux_long_arriere`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Coiffure cheveux longs de Kenza de 3/4 tournée vers la droite, partie arrière (derrière le corps, pivot au sommet du crâne), couleur de cheveux de référence unie sans reflets imprimés.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : pivot des cheveux arrière (0,500 ; 0,240), soit (512, 369) px.
+Parties cachées : complète la masse des cheveux cachée par la tête et le corps.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.02 — kenza_tq_corps.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_corps`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Corps de Kenza de 3/4 tournée vers la droite sans tête, sans bras et sans pieds : cou, torse et jambes jusqu'aux chevilles sous la robe (recouvrement de 10 % sous le col et dans les ballerines), collier doré à pendentif cœur — teint doré clair de la fiche de référence.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : sol (0,500 ; 0,898), soit (512, 1380) px.
+Parties cachées : dessine le cou et l'encolure, et les jambes du bas de la jupe jusqu'aux chevilles ; sous la robe, complète une silhouette simple de torse et de jambes en justaucorps rose pâle uni (on ne la verra que si la robe bouge) ; aucun pied.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.03 — kenza_tq_pied_g.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_pied_g`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Pied gauche (côté du fond en 3/4) de Kenza de 3/4 tournée vers la droite : cheville et ballerine rose pailletée à nœud, cheville complétée de 10 % vers le haut sous la jupe (pivot à la cheville).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : cheville gauche (0,560 ; 0,840), soit (573, 1290) px.
+Parties cachées : complète la cheville vers le haut sous la jupe sur 10 % de la hauteur du pied.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.04 — kenza_tq_pied_d.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_pied_d`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Pied droit (côté du premier plan en 3/4) de Kenza de 3/4 tournée vers la droite : cheville et ballerine rose pailletée à nœud, cheville complétée de 10 % vers le haut sous la jupe (pivot à la cheville).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : cheville droite (0,460 ; 0,846), soit (471, 1300) px.
+Parties cachées : complète la cheville vers le haut sous la jupe sur 10 % de la hauteur du pied.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.05 — kenza_tq_robe_bas.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_robe_bas`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Bas de la robe de Kenza de 3/4 tournée vers la droite : jupe en cloche jusqu'aux chevilles à volants superposés et jupon de tulle rose pâle, satin rose royal pailleté uni par défaut, sans nœud ni bordure dorée (dans la garniture), haut de la jupe complété de 10 % au-dessus de la taille, sous le haut de robe.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : taille (0,500 ; 0,520), soit (512, 799) px.
+Parties cachées : complète le haut de la jupe au-dessus de la taille sous le corsage, et l'arrière de la jupe derrière les jambes.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.06 — kenza_tq_robe_bas_garniture.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_robe_bas_garniture`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Garnitures du bas de la robe de Kenza de 3/4 tournée vers la droite seules : bordures dorées des volants et petits nœuds roses à cœur doré de la jupe, à leur place exacte.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : taille (0,500 ; 0,520), soit (512, 799) px.
+Parties cachées : aucune partie cachée à compléter.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.07 — kenza_tq_robe_haut.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_robe_haut`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Haut de la robe de Kenza de 3/4 tournée vers la droite : corsage ajusté à encolure en cœur, sans les manches (les manches ballon font partie des calques de bras), satin rose royal pailleté uni par défaut, sans ornement (ornements dans la garniture), bord bas complété de 10 % sous la taille (recouvrement avec le bas de robe).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : sol (0,500 ; 0,898) : suit le corps.
+Parties cachées : complète le bas du corsage sous la ceinture sur 10 % et les emmanchures sous les manches.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.08 — kenza_tq_robe_haut_garniture.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_robe_haut_garniture`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Garnitures du haut de la robe de Kenza de 3/4 tournée vers la droite seules : liserés et volutes dorés du corsage, ceinture dorée et nœud rose à cœur doré de la taille, à leur place exacte.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : sol (0,500 ; 0,898) : suit le corps.
+Parties cachées : complète la ceinture derrière le bras du premier plan.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.09 — kenza_tq_bras_d_bas.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_bras_d_bas`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Bras droit le long du corps de Kenza de 3/4 tournée vers la droite, manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : épaule droite (0,420 ; 0,432), soit (430, 663) px.
+Parties cachées : complète le haut du bras et de la manche ballon dans l'épaule sur 10 % de la longueur du bras.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.10 — kenza_tq_bras_g_bas.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_bras_g_bas`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Bras gauche le long du corps de Kenza de 3/4 tournée vers la droite, manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : épaule gauche (0,600 ; 0,425), soit (614, 653) px.
+Parties cachées : complète le haut du bras et de la manche derrière le corps sur 10 % de la longueur.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.11 — kenza_tq_tete.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_tete`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Tête de Kenza de 3/4 tournée vers la droite sans traits du visage et sans cheveux : grosse tête ronde de chibi, joues rondes, oreilles avec petites boucles cœur roses — cou complété sous le menton (pivot à la base du cou).
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : base du cou (0,500 ; 0,414), soit (512, 636) px.
+Parties cachées : complète le cou sous le menton sur 10 % ; crâne entier sous les cheveux ; la zone des yeux, des sourcils et de la bouche est une peau lisse unie (sans yeux, sans sourcils, sans bouche), nez et joues roses gardés, oreilles avec les boucles d'oreilles cœur.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.12 — kenza_tq_cheveux_long_avant.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_cheveux_long_avant`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Coiffure cheveux longs de Kenza de 3/4 tournée vers la droite, mèches avant et frange, couleur de cheveux de référence unie sans reflets imprimés.
+Efface tout le reste (fond transparent réel).
+Pivot : la pièce tournera autour de ce point : base du cou (0,500 ; 0,414) : suit la tête.
+Parties cachées : complète la base des mèches sous le diadème absent et sur le crâne.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.13 — kenza_tq_yeux_ouverts.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_yeux_ouverts`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Yeux de Kenza de 3/4 tournée vers la droite seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : yeux ouverts, regard vers l'avant, sourcils doux — posés exactement sur la tête sans traits.
+Efface tout le reste (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la ligne des yeux (0,530 ; 0,302), soit (543, 464) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.14 — kenza_tq_bouche_fermee.png — pièce isolée
+
+Produit : `characters/kenza/kenza_tq_bouche_fermee`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : isoler une pièce de l'image de pose jointe (méthode par soustraction).
+Reprends exactement cette image : même toile de 1024×1536 px, même position, même échelle, au pixel près. Garde uniquement : Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : bouche fermée souriante (repos, sourire) — posée exactement sur la tête sans traits.
+Efface tout le reste (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la bouche (0,535 ; 0,367), soit (548, 564) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.15 — kenza_tq_yeux_mi_clos.png — variante sur la toile de la pose
+
+Produit : `characters/kenza/kenza_tq_yeux_mi_clos`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1024×1536 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Yeux de Kenza de 3/4 tournée vers la droite seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : yeux mi-clos (paupières à moitié baissées) : clignement, tendresse, fatigue — posés exactement sur la tête sans traits. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la ligne des yeux (0,530 ; 0,302), soit (543, 464) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.16 — kenza_tq_yeux_fermes.png — variante sur la toile de la pose
+
+Produit : `characters/kenza/kenza_tq_yeux_fermes`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1024×1536 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Yeux de Kenza de 3/4 tournée vers la droite seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : yeux fermés en courbes douces vers le bas : clignement, sommeil — posés exactement sur la tête sans traits. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la ligne des yeux (0,530 ; 0,302), soit (543, 464) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.17 — kenza_tq_bouche_a.png — variante sur la toile de la pose
+
+Produit : `characters/kenza/kenza_tq_bouche_a`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1024×1536 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : bouche ouverte en A (parole, amplitude forte) — posée exactement sur la tête sans traits. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la bouche (0,535 ; 0,367), soit (548, 564) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.18 — kenza_tq_bouche_o.png — variante sur la toile de la pose
+
+Produit : `characters/kenza/kenza_tq_bouche_o`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1024×1536 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : bouche en petit o (surprise, son O/U) — posée exactement sur la tête sans traits. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la bouche (0,535 ; 0,367), soit (548, 564) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.19 — kenza_tq_bouche_e.png — variante sur la toile de la pose
+
+Produit : `characters/kenza/kenza_tq_bouche_e`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1024×1536 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : bouche entrouverte étirée en E/I (parole, amplitude moyenne) — posée exactement sur la tête sans traits. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la bouche (0,535 ; 0,367), soit (548, 564) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+#### 01.15.20 — kenza_tq_bouche_m.png — variante sur la toile de la pose
+
+Produit : `characters/kenza/kenza_tq_bouche_m`.
+
+```
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : (1) l'image de pose validée kenza_tq_pose.png ; (2) la fiche turnaround validée ; (3) la planche bouches + yeux validée ; (4) le calque de tête validé de cette découpe.
+Demande : dessiner une variante sur la même toile que l'image de pose jointe.
+Même toile de 1024×1536 px, même échelle, même tête au même endroit au pixel près. Dessine uniquement : Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : lèvres serrées M/B/P (parole, consonne fermée) — posée exactement sur la tête sans traits. La forme est exactement celle de la case correspondante de la planche bouches + yeux validée. Rien d'autre sur l'image (fond transparent réel).
+Pivot : aucun pivot propre : le calque suit la tête ; sa zone est centrée sur la bouche (0,535 ; 0,367), soit (548, 564) px.
+Parties cachées : garde autour une pastille de peau (ou de pelage) de la tête, au bord progressif sur 12 px, qui recouvre exactement la zone lisse de la tête sans traits : la teinte et l'ombrage de cette pastille sont ceux de la tête validée, pour un raccord invisible.
+Vue : 3/4 vers la droite, comme la pose. Expression : celle de la pièce, sinon inchangée. Éclairage : exactement celui de la pose (principal
+en haut à gauche) ; ne pas ajouter d'ombre ni de lumière sur les bords découpés.
+CONTRAINTES : image de 1024×1536 px exactement, même cadrage que la pose (ne pas recadrer, ne pas centrer la pièce, ne pas l'agrandir). PNG à fond
+transparent réel (canal alpha ; aucun damier, aucun fond). Marge vide de 64 px sur chaque bord. Aucun texte. Pas d'ombre au sol. Bord net,
+antialiasé, sans halo. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place (4 px près).
+COHÉRENCE : même personnage exactement que dans les images jointes validées : même visage stylisé, même coiffure, mêmes couleurs, mêmes matières, même tenue, même lumière ; ne rien inventer ni ajouter.
+À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
+```
+
+## Lot 02 — Accueil et compagnons
 
 ### Planches de style (à valider en premier)
 
-#### 01.01 — vue type du royaume (style des décors)
+#### 02.01 — vue type du royaume (style des décors)
 
 Produit : `references/planche_decor_style`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : planche de style des décors, non destinée à l'application.
 Sujet : une vue type du royaume de conte pour enfants de 5 ans : colline douce au premier plan, chemin clair qui serpente,
 arbres ronds, petit château rose et lavande au loin, ciel du matin avec nuages ronds.
@@ -46,12 +1630,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.02 — planche de style des icônes
+#### 02.02 — planche de style des icônes
 
 Produit : `references/planche_icones_style`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : planche de style d'icônes pour une application d'apprentissage pour enfants de 5 ans.
 Sujet : six icônes isolées, alignées sur deux rangées de trois, même taille visuelle et même cadrage : une canne à pêche avec un
 poisson qui saute, une petite locomotive, trois bulles de savon, un livre ouvert, un panier de pommes, une cloche dorée.
@@ -60,12 +1650,18 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.03 — planche de style de l'interface
+#### 02.03 — planche de style de l'interface
 
 Produit : `references/planche_ui_style`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : planche de style d'éléments d'interface pour enfants, sans aucun texte.
 Sujet, côte à côte et bien séparés : un bouton rond bombé, une carte de choix arrondie vide, une bulle de parole vide,
 une barre de progression à moitié remplie, une étoile dorée, un ruban de titre vide.
@@ -76,46 +1672,21 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 
 ### Luna (conversation « Luna »)
 
-#### 01.04 — feuille de référence de Luna
-
-Produit : `references/luna_reference`.
-
-```
-[STYLE]
-[DESCRIPTION_LUNA]
-Demande : feuille de personnage de référence (non destinée à l'application).
-Composition : Luna de 3/4 tournée vers la droite debout, en vol (galop en l'air, pattes repliées) et couchée (pattes repliées sous elle),
-puis une rangée de têtes : yeux ouverts, yeux fermés, yeux de joie en arcs, réflexion (regard en haut, sourcil levé), écoute (grands yeux ronds),
-clin d'œil ; puis quatre bouches : fermée souriante, mi-ouverte, grande ouverte, en o.
-Proportions : tête environ 45 % de la hauteur sans la corne, pattes courtes et rondes, pas d'ailes.
-CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
-À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
-```
-
-#### 01.05 — image de pose entière de Luna debout
-
-Produit : `references/poses/luna_tq_pose`.
-
-```
-[STYLE]
-[DESCRIPTION_LUNA]
-Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
-Pose : Luna debout de 3/4 tournée vers la droite, quatre sabots au sol, tête légèrement levée, yeux ouverts, bouche fermée souriante,
-crinière rose et lavande, queue en boucles. Hauteur des sabots à la pointe de la corne : 800 px ; sabots à 920 px du haut de l'image,
-centrée horizontalement.
-CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
-À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
-```
-
-#### 01.06 — images de pose de Luna en vol et couchée
+#### 02.04 — images de pose de Luna en vol et couchée
 
 Produit : `references/poses/luna_vol_pose`, `references/poses/luna_couchee_pose`.
 
 Une image par pose, avec la ligne correspondante à la place de [SUJET].
 
 ```
-[STYLE]
-[DESCRIPTION_LUNA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
 Demande : image de pose entière, même échelle que la pose debout validée (jointe).
 [SUJET]
 — Pour references/poses/luna_vol_pose : Luna en vol, galop en l'air, pattes repliées sous elle, crinière et queue étirées vers l'arrière, joie.
@@ -124,44 +1695,20 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.07.1a — pièces isolées de la pose debout (joindre l'image de pose validée)
+#### 02.05.1b — variantes dessinées sur la toile de la pose debout (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_LUNA]
-Demande : isoler une pièce de l'image de pose validée jointe.
-Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
-CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
-À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
-```
-
-| Identifiant | Fichier à livrer | Toile | [SUJET] à recopier |
-|---|---|---|---|
-| `characters/luna/luna_tq_corps` | luna_tq_corps.png | 1536×1024 | Corps de Luna de 3/4 vers la droite sans tête, pattes, crinière ni queue : ventre rond blanc nacré, attaches des pattes et du cou complétées |
-| `characters/luna/luna_tq_patte_avant_g` | luna_tq_patte_avant_g.png | 1536×1024 | Patte avant gauche (côté du fond) de Luna seule, courte et ronde, sabot doré, haut de la patte complété dans le corps (pivot hanche ou épaule) |
-| `characters/luna/luna_tq_patte_avant_d` | luna_tq_patte_avant_d.png | 1536×1024 | Patte avant droite (côté du spectateur) de Luna seule, courte et ronde, sabot doré, haut de la patte complété dans le corps (pivot hanche ou épaule) |
-| `characters/luna/luna_tq_patte_arriere_g` | luna_tq_patte_arriere_g.png | 1536×1024 | Patte arrière gauche de Luna seule, courte et ronde, sabot doré, haut de la patte complété dans le corps (pivot hanche ou épaule) |
-| `characters/luna/luna_tq_patte_arriere_d` | luna_tq_patte_arriere_d.png | 1536×1024 | Patte arrière droite de Luna seule, courte et ronde, sabot doré, haut de la patte complété dans le corps (pivot hanche ou épaule) |
-| `characters/luna/luna_tq_tete` | luna_tq_tete.png | 1536×1024 | Tête de Luna sans yeux ni bouche : grosse tête ronde, oreilles, joues roses, museau rose, cou complété (pivot à la base du cou) |
-| `characters/luna/luna_tq_corne` | luna_tq_corne.png | 1536×1024 | Corne dorée en spirale de Luna seule, base complétée sous la crinière |
-| `characters/luna/luna_tq_criniere_arriere_t1` | luna_tq_criniere_arriere_t1.png | 1536×1024 | Luna : mèches arrière de la crinière, sur la nuque, seulement les mèches du premier ton (mèches roses), à leur place exacte |
-| `characters/luna/luna_tq_criniere_arriere_t2` | luna_tq_criniere_arriere_t2.png | 1536×1024 | Luna : mèches arrière de la crinière, sur la nuque, seulement les mèches du second ton (mèches lavande), à leur place exacte |
-| `characters/luna/luna_tq_criniere_avant_t1` | luna_tq_criniere_avant_t1.png | 1536×1024 | Luna : mèches avant de la crinière et toupet, seulement les mèches du premier ton (mèches roses), à leur place exacte |
-| `characters/luna/luna_tq_criniere_avant_t2` | luna_tq_criniere_avant_t2.png | 1536×1024 | Luna : mèches avant de la crinière et toupet, seulement les mèches du second ton (mèches lavande), à leur place exacte |
-| `characters/luna/luna_tq_queue_t1` | luna_tq_queue_t1.png | 1536×1024 | Luna : queue en boucles rondes, seulement les mèches du premier ton (mèches roses), à leur place exacte |
-| `characters/luna/luna_tq_queue_t2` | luna_tq_queue_t2.png | 1536×1024 | Luna : queue en boucles rondes, seulement les mèches du second ton (mèches lavande), à leur place exacte |
-| `characters/luna/luna_tq_yeux_ouverts` | luna_tq_yeux_ouverts.png | 1536×1024 | Yeux de Luna seuls : grands yeux violets ouverts avec reflets (défaut), posés exactement sur la tête sans traits |
-| `characters/luna/luna_tq_bouche_fermee_sourire` | luna_tq_bouche_fermee_sourire.png | 1536×1024 | Bouche de Luna seule : bouche fermée souriante (repos), sur le museau, à sa place exacte |
-
-#### 01.07.1b — variantes dessinées sur la toile de la pose debout (joindre la pose validée et la feuille de référence)
-
-Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
-
-```
-[STYLE]
-[DESCRIPTION_LUNA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -170,22 +1717,27 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 
 | Identifiant | Fichier à livrer | Toile | [SUJET] à recopier |
 |---|---|---|---|
-| `characters/luna/luna_tq_yeux_fermes` | luna_tq_yeux_fermes.png | 1536×1024 | Yeux de Luna seuls : yeux fermés en courbes douces (clignement, sommeil), posés exactement sur la tête sans traits |
 | `characters/luna/luna_tq_yeux_joie` | luna_tq_yeux_joie.png | 1536×1024 | Yeux de Luna seuls : yeux en arcs de joie, posés exactement sur la tête sans traits |
 | `characters/luna/luna_tq_yeux_reflexion` | luna_tq_yeux_reflexion.png | 1536×1024 | Yeux de Luna seuls : regard vers le haut, un sourcil levé, posés exactement sur la tête sans traits |
 | `characters/luna/luna_tq_yeux_ecoute` | luna_tq_yeux_ecoute.png | 1536×1024 | Yeux de Luna seuls : grands yeux ronds attentifs, posés exactement sur la tête sans traits |
 | `characters/luna/luna_tq_yeux_clin` | luna_tq_yeux_clin.png | 1536×1024 | Yeux de Luna seuls : clin d'œil (encouragement), posés exactement sur la tête sans traits |
-| `characters/luna/luna_tq_bouche_mi_ouverte` | luna_tq_bouche_mi_ouverte.png | 1536×1024 | Bouche de Luna seule : bouche mi-ouverte, sur le museau, à sa place exacte |
-| `characters/luna/luna_tq_bouche_ouverte` | luna_tq_bouche_ouverte.png | 1536×1024 | Bouche de Luna seule : bouche grande ouverte, sur le museau, à sa place exacte |
-| `characters/luna/luna_tq_bouche_o` | luna_tq_bouche_o.png | 1536×1024 | Bouche de Luna seule : bouche en o, sur le museau, à sa place exacte |
+| `characters/luna/luna_tq_yeux_brillants` | luna_tq_yeux_brillants.png | 1536×1024 | Yeux de Luna seuls : très grands yeux violets brillants à reflets en étoile (émerveillement), posés exactement sur la tête sans traits |
+| `characters/luna/luna_tq_bouche_rire` | luna_tq_bouche_rire.png | 1536×1024 | Bouche de Luna seule : grande bouche ouverte qui rit, petite langue rose visible (comme la scène de groupe du parent), sur le museau, à sa place exacte |
 
-#### 01.07.2a — pièces isolées de la pose vol (joindre l'image de pose validée)
+#### 02.05.2a — pièces isolées de la pose vol (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_LUNA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -198,13 +1750,20 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 | `characters/luna/luna_vol_queue_t1` | luna_vol_queue_t1.png | 1536×1024 | Queue de Luna en vol, étirée vers l'arrière, mèches du ton 1 seulement |
 | `characters/luna/luna_vol_queue_t2` | luna_vol_queue_t2.png | 1536×1024 | Queue de Luna en vol, étirée vers l'arrière, mèches du ton 2 seulement |
 
-#### 01.07.3a — pièces isolées de la pose couchée (joindre l'image de pose validée)
+#### 02.05.3a — pièces isolées de la pose couchée (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_LUNA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -217,69 +1776,22 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 
 ### Kenza de 3/4 (conversation « Kenza »)
 
-#### 01.08 — feuille de référence de Kenza
+Les fiches de référence officielles de Kenza et la pose 3/4 (`references/poses/kenza_tq_pose`) sont produites et validées au lot 01, avec les 20 premiers calques ; joindre la fiche turnaround, la planche bouches + yeux et la pose validées à chaque prompt de Kenza.
 
-Produit : `references/kenza_reference`.
-
-```
-[STYLE]
-[DESCRIPTION_KENZA]
-Demande : feuille de personnage de référence (non destinée à l'application). Utilise la photo jointe seulement pour la couleur des cheveux,
-la coiffure, le teint et le sourire. Ne reproduis pas le visage photographique : dessine un personnage stylisé selon le style ci-dessus.
-Composition : Kenza debout de face et de 3/4 tournée vers la droite, bras le long du corps, robe rose unie sans motif, garnitures dorées,
-cheveux longs ; puis une rangée de six têtes : sourire, joie (yeux en arcs, rit), émerveillée (yeux brillants, bouche en o),
-concentrée (regard en bas, bout de langue), tendresse (yeux mi-clos), yeux fermés.
-Proportions : enfant de 5 ans ronde et douce, tête et proportions de la direction (voir le style), jamais une adulte miniature.
-CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
-À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
-```
-
-#### 01.09 — image de pose entière de Kenza de 3/4
-
-Produit : `references/poses/kenza_tq_pose`.
-
-```
-[STYLE]
-[DESCRIPTION_KENZA]
-Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
-Pose : Kenza debout de 3/4 tournée vers la droite, bras le long du corps, sourire, robe rose unie sans motif, cheveux longs, sans couronne
-ni baguette. Hauteur des pieds au sommet du crâne : 1080 px ; pieds à 1380 px du haut de l'image, centrée horizontalement.
-CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
-À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
-```
-
-#### 01.10a — pièces isolées de la pose Kenza 3/4 (joindre l'image de pose validée)
+#### 02.06b — variantes dessinées sur la toile de la pose Kenza 3/4 (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_KENZA]
-Demande : isoler une pièce de l'image de pose validée jointe.
-Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
-CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
-À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
-```
-
-| Identifiant | Fichier à livrer | Toile | [SUJET] à recopier |
-|---|---|---|---|
-| `characters/kenza/kenza_tq_corps` | kenza_tq_corps.png | 1024×1536 | Corps de Kenza de 3/4 tournée vers la droite sans tête ni bras : cou, torse, jambes et ballerines, sous la robe — peau au teint de référence |
-| `characters/kenza/kenza_tq_tete` | kenza_tq_tete.png | 1024×1536 | Tête de Kenza de 3/4 tournée vers la droite sans traits du visage et sans cheveux : forme ronde, joues, oreilles — cou complété sous le menton (pivot à la base du cou) |
-| `characters/kenza/kenza_tq_robe` | kenza_tq_robe.png | 1024×1536 | Robe de princesse de Kenza de 3/4 tournée vers la droite : manches ballon courtes, corsage ajusté, jupe en cloche jusqu'aux chevilles, couleur rose unie par défaut sans aucun motif |
-| `characters/kenza/kenza_tq_robe_garniture` | kenza_tq_robe_garniture.png | 1024×1536 | Garnitures dorées de la robe de Kenza de 3/4 tournée vers la droite seules : ceinture, col, ourlet et petits ornements dorés, à leur place exacte |
-| `characters/kenza/kenza_tq_bras_d_bas` | kenza_tq_bras_d_bas.png | 1024×1536 | Bras droit le long du corps de Kenza de 3/4 tournée vers la droite, manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule) |
-| `characters/kenza/kenza_tq_bras_g_bas` | kenza_tq_bras_g_bas.png | 1024×1536 | Bras gauche le long du corps de Kenza de 3/4 tournée vers la droite, manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule) |
-| `characters/kenza/kenza_tq_cheveux_long_arriere` | kenza_tq_cheveux_long_arriere.png | 1024×1536 | Coiffure cheveux longs de Kenza de 3/4 tournée vers la droite, partie arrière (derrière le corps, pivot au sommet du crâne), couleur de cheveux de référence unie sans reflets imprimés |
-| `characters/kenza/kenza_tq_cheveux_long_avant` | kenza_tq_cheveux_long_avant.png | 1024×1536 | Coiffure cheveux longs de Kenza de 3/4 tournée vers la droite, mèches avant et frange, couleur de cheveux de référence unie sans reflets imprimés |
-| `characters/kenza/kenza_tq_expr_sourire` | kenza_tq_expr_sourire.png | 1024×1536 | Visage de Kenza de 3/4 tournée vers la droite, expression sourire content neutre (expression par défaut) : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
-
-#### 01.10b — variantes dessinées sur la toile de la pose Kenza 3/4 (joindre la pose validée et la feuille de référence)
-
-Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
-
-```
-[STYLE]
-[DESCRIPTION_KENZA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -301,22 +1813,33 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/kenza/kenza_tq_cheveux_boucles_avant` | kenza_tq_cheveux_boucles_avant.png | 1024×1536 | Coiffure boucles de Kenza de 3/4 tournée vers la droite, mèches avant et frange, couleur de cheveux de référence unie sans reflets imprimés |
 | `characters/kenza/kenza_tq_cheveux_courts_arriere` | kenza_tq_cheveux_courts_arriere.png | 1024×1536 | Coiffure cheveux courts de Kenza de 3/4 tournée vers la droite, partie arrière (derrière le corps, pivot au sommet du crâne), couleur de cheveux de référence unie sans reflets imprimés |
 | `characters/kenza/kenza_tq_cheveux_courts_avant` | kenza_tq_cheveux_courts_avant.png | 1024×1536 | Coiffure cheveux courts de Kenza de 3/4 tournée vers la droite, mèches avant et frange, couleur de cheveux de référence unie sans reflets imprimés |
-| `characters/kenza/kenza_tq_expr_joie` | kenza_tq_expr_joie.png | 1024×1536 | Visage de Kenza de 3/4 tournée vers la droite, expression yeux en arcs fermés, bouche ouverte qui rit : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
-| `characters/kenza/kenza_tq_expr_emerveillee` | kenza_tq_expr_emerveillee.png | 1024×1536 | Visage de Kenza de 3/4 tournée vers la droite, expression yeux grands et brillants, bouche en o : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
-| `characters/kenza/kenza_tq_expr_concentree` | kenza_tq_expr_concentree.png | 1024×1536 | Visage de Kenza de 3/4 tournée vers la droite, expression regard vers le bas, petite moue, bout de langue : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
-| `characters/kenza/kenza_tq_expr_tendresse` | kenza_tq_expr_tendresse.png | 1024×1536 | Visage de Kenza de 3/4 tournée vers la droite, expression yeux mi-clos, sourire doux : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
-| `characters/kenza/kenza_tq_expr_clignement` | kenza_tq_expr_clignement.png | 1024×1536 | Visage de Kenza de 3/4 tournée vers la droite, expression yeux fermés neutres pour le clignement automatique : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_tq_yeux_joie` | kenza_tq_yeux_joie.png | 1024×1536 | Yeux de Kenza de 3/4 tournée vers la droite seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : yeux en arcs fermés vers le haut (joie, rire) — posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_tq_yeux_surpris` | kenza_tq_yeux_surpris.png | 1024×1536 | Yeux de Kenza de 3/4 tournée vers la droite seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : yeux grands ouverts et ronds, sourcils levés (surprise, émerveillement) — posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_tq_yeux_haut` | kenza_tq_yeux_haut.png | 1024×1536 | Yeux de Kenza de 3/4 tournée vers la droite seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : regard levé vers le haut, sourcils levés (réflexion, regarder la tour) — posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_tq_yeux_bas` | kenza_tq_yeux_bas.png | 1024×1536 | Yeux de Kenza de 3/4 tournée vers la droite seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : regard vers le bas (concentration sur l'exercice) — posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_tq_bouche_rire` | kenza_tq_bouche_rire.png | 1024×1536 | Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : bouche grande ouverte qui rit, dents du haut visibles (joie, rire) — posée exactement sur la tête sans traits |
+| `characters/kenza/kenza_tq_bouche_moue` | kenza_tq_bouche_moue.png | 1024×1536 | Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : petite moue de réflexion, coin de la bouche relevé — posée exactement sur la tête sans traits |
+| `characters/kenza/kenza_tq_bouche_baille` | kenza_tq_bouche_baille.png | 1024×1536 | Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : bâillement, bouche ovale ouverte (fatigue) — posée exactement sur la tête sans traits |
+| `characters/kenza/kenza_tq_bras_d_avant` | kenza_tq_bras_d_avant.png | 1024×1536 | Bras droit (premier plan) de Kenza de 3/4 vers la droite, avant-bras ramené devant la poitrine, main ouverte paume vers le centre (applaudir, tenir contre soi), manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule) |
+| `characters/kenza/kenza_tq_bras_g_avant` | kenza_tq_bras_g_avant.png | 1024×1536 | Bras gauche (fond) de Kenza de 3/4 vers la droite, avant-bras ramené devant la poitrine, main ouverte paume vers le centre (applaudir), manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule) |
+| `characters/kenza/kenza_tq_bras_d_menton` | kenza_tq_bras_d_menton.png | 1024×1536 | Bras droit (premier plan) de Kenza de 3/4 vers la droite, main posée sous le menton, index sur la joue (réflexion), manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule) |
 
 Note pour les coiffures autres que « long » : si la variante ne tombe pas juste, demander d'abord la pose entière avec la nouvelle coiffure (même toile), puis isoler `_arriere` et `_avant` par le prompt de soustraction.
 
 ### Carte du royaume, lieux et tour
 
-#### 01.11 — ciel commun du royaume
+#### 02.07 — ciel commun du royaume
 
 Produit : `worlds/commun/ciel_royaume`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : fond de ciel plein cadre, utilisé derrière tous les lieux extérieurs. Joindre la vue type validée.
 Sujet : ciel clair du matin en dégradé doux, nuages ronds et moelleux, horizon bas (vers 75 % de la hauteur) fait de collines très
 lointaines et pâles. Aucun bâtiment, aucun arbre au premier plan, aucun personnage.
@@ -324,12 +1847,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.12.01 — tuile 01 de la carte
+#### 02.08.01 — tuile 01 de la carte
 
 Produit : `worlds/carte/carte_tile_01`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : tuile 01 sur 3 d'une carte du royaume qui défile horizontalement. Joindre la vue type validée.
 Sujet : Tuile 1/3 de la carte du royaume vue de haut en perspective douce, partie ouest : château de Kenza sur sa colline, jardin des lettres en fleurs, début du chemin — terrain, chemins sinueux, rivière, collines — les bâtiments ne sont que des emplacements plats (ils sont des calques séparés) — raccord bord à bord exact avec la tuile voisine
 Composition : vue de haut en perspective douce (environ 35°), terrain continu, chemin clair qui traverse la tuile de gauche à droite à
@@ -338,12 +1867,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.12.02 — tuile 02 de la carte
+#### 02.08.02 — tuile 02 de la carte
 
 Produit : `worlds/carte/carte_tile_02`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : tuile 02 sur 3 d'une carte du royaume qui défile horizontalement. Joindre la vue type validée et la tuile précédente : les 64 px de son bord droit doivent se prolonger exactement dans le bord gauche de cette tuile.
 Sujet : Tuile 2/3 de la carte du royaume vue de haut en perspective douce, partie centrale : forêt enchantée des sons, gare des syllabes avec ses rails, académie de magie, bibliothèque, au centre la tour de Zakaria — terrain, chemins sinueux, rivière, collines — les bâtiments ne sont que des emplacements plats (ils sont des calques séparés) — raccord bord à bord exact avec la tuile voisine
 Composition : vue de haut en perspective douce (environ 35°), terrain continu, chemin clair qui traverse la tuile de gauche à droite à
@@ -352,12 +1887,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.12.03 — tuile 03 de la carte
+#### 02.08.03 — tuile 03 de la carte
 
 Produit : `worlds/carte/carte_tile_03`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : tuile 03 sur 3 d'une carte du royaume qui défile horizontalement. Joindre la vue type validée et la tuile précédente : les 64 px de son bord droit doivent se prolonger exactement dans le bord gauche de cette tuile.
 Sujet : Tuile 3/3 de la carte du royaume vue de haut en perspective douce, partie est : village des mathématiques, grotte des énigmes dans la falaise, île aux trésors dans la mer, palais des récompenses — terrain, chemins sinueux, rivière, collines — les bâtiments ne sont que des emplacements plats (ils sont des calques séparés) — raccord bord à bord exact avec la tuile voisine
 Composition : vue de haut en perspective douce (environ 35°), terrain continu, chemin clair qui traverse la tuile de gauche à droite à
@@ -366,23 +1907,35 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.13 — nuages au-dessus de la carte
+#### 02.09 — nuages au-dessus de la carte
 
 Produit : `worlds/carte/carte_nuages`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : calque de nuages à superposer à la carte. Sujet : nuages ronds blancs et légers, en haut et en bas de l'image, centre entièrement vide.
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Nuages partiellement transparents acceptés.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.14 — repères des lieux sur la carte
+#### 02.10 — repères des lieux sur la carte
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : repère illustré d'un lieu de la carte, comme une petite maquette posée sur la carte. Joindre la planche d'icônes et la tuile de carte validées.
 Sujet : [SUJET]
 Cadrage : vue en 3/4 plongée légère, objet entier, centré, base posée à 90 % de la hauteur.
@@ -403,12 +1956,18 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `icons/lieux/lieu_ile_tresors` | lieu_ile_tresors.png | 1024×1024 | Repère illustré de lieu, vu en 3/4 plongée légère comme sur une maquette : Île aux trésors : petite île de sable, palmier, coffre, vaguelettes autour — posé sur une petite pastille de terrain ronde |
 | `icons/lieux/lieu_palais_recompenses` | lieu_palais_recompenses.png | 1024×1024 | Repère illustré de lieu, vu en 3/4 plongée légère comme sur une maquette : Palais des récompenses : petit palais doré à coupole, rubans et étoile au sommet — posé sur une petite pastille de terrain ronde |
 
-#### 01.15 — tour de Zakaria, état T0
+#### 02.11 — tour de Zakaria, état T0
 
 Produit : `worlds/tour_zakaria/tour_zakaria_t0`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : la tour de Zakaria, objet seul. Joindre la vue type validée.
 Sujet : Tour de Zakaria, haute tour ronde de conte, état T0 : brume mauve enroulée autour de toute la tour, fenêtres éteintes, petites étoiles autour, bulle laiteuse visible au sommet — même cadrage et même silhouette pour les 5 états
 Cadrage : tour entière, centrée, pied de la tour à 95 % de la hauteur, la tour occupe environ 80 % de la hauteur ; même cadrage pour les 5 états.
@@ -417,12 +1976,18 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.16 — tour de Zakaria, états T1 à T4
+#### 02.12 — tour de Zakaria, états T1 à T4
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : reprends exactement l'image de la tour T0 jointe (même toile, même tour, même position, même échelle) et change seulement son état.
 Nouvel état : [SUJET]
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
@@ -438,12 +2003,18 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 
 ### Icônes, navigation, interface, application
 
-#### 01.17 — 28 icônes d'activités (toutes différentes)
+#### 02.13 — 28 icônes d'activités (toutes différentes)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : icône d'activité pour une application d'apprentissage d'enfants de 5 ans. Joindre la planche d'icônes validée : même famille.
 Sujet : [SUJET]
 Cadrage : objet seul centré, vu de face légèrement en 3/4, occupe environ 75 % de l'image, sans cadre ni pastille de fond.
@@ -483,12 +2054,18 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `icons/activites/ordres_reine` | ordres_reine.png | 1024×1024 | Icône de l'activité « ordres_reine » : couronne de reine posée sur un coussin rouge, parchemin roulé scellé à côté — objet seul, sans cadre, sans texte ni lettre ni chiffre, lisible à 54 pt |
 | `icons/activites/chronologie` | chronologie.png | 1024×1024 | Icône de l'activité « chronologie » : trois petites cartes en éventail montrant une graine, une pousse puis une fleur, reliées par une flèche courbe — objet seul, sans cadre, sans texte ni lettre ni chiffre, lisible à 54 pt |
 
-#### 01.18 — pictogrammes des boutons de navigation
+#### 02.14 — pictogrammes des boutons de navigation
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : pictogramme de bouton, posé ensuite sur un bouton rond coloré. Joindre la planche d'interface validée.
 Sujet : [SUJET]
 Cadrage : pictogramme centré occupant environ 60 % de l'image, formes épaisses et arrondies, très lisible à 30 pt.
@@ -510,12 +2087,18 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `icons/navigation/nav_baguette_demo` | nav_baguette_demo.png | 1024×1024 | Pictogramme de bouton : baguette magique d'où sortent trois étincelles (« Montre-moi ») — dessiné en blanc crème avec contour et ombre propre, posé par Flutter sur le bouton rond teinté |
 | `icons/navigation/nav_acheter` | nav_acheter.png | 1024×1024 | Pictogramme de bouton : petit panier de boutique avec une étoile dorée — dessiné en blanc crème avec contour et ombre propre, posé par Flutter sur le bouton rond teinté |
 
-#### 01.19 — éléments d'interface
+#### 02.15 — éléments d'interface
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : élément d'interface seul, vide, sans aucun texte. Joindre la planche d'interface validée.
 Sujet : [SUJET]
 Cadrage : élément centré ; pour les cadres étirables, coins et bordure dans les 96 px depuis chaque bord et centre parfaitement uni
@@ -542,50 +2125,74 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `ui/barres/pastille_progression` | pastille_progression.png | 1024×1024 | Petite pastille ronde bombée unie (points de progression de 18 px) — aucun texte |
 | `ui/progression/rayons_lumiere` | rayons_lumiere.png | 1024×1024 | Rayons de lumière dorés doux qui partent du centre en éventail circulaire, alpha partiel — aucun texte |
 
-#### 01.20 — planche d'effets
+#### 02.16 — planche d'effets
 
 Produit : `ui/fx/fx_commun`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : planche de petits sprites d'effets. Joindre la planche d'interface validée.
 Sujet : Planche de 16 petits sprites d'effets en grille 4×4 régulière (cases de 256 px, sujet centré dans chaque case, 32 px vides autour) : étincelle à 4 branches, étoile, cœur, 3 confettis (rond, rectangle, spirale), bulle de savon, note de musique, goutte d'eau, bouffée de fumée ronde, étoile zzz, halo doux, éclat de cristal, pétale, feuille, paillette
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Grille régulière : chaque sprite reste dans sa case de 256 px, aucun ne touche sa voisine.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.21 — étoile (compteur et résultats)
+#### 02.17 — étoile (compteur et résultats)
 
 Produit : `icons/props/star`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : objet seul. Joindre la planche d'icônes validée.
 Sujet : Objet « star » : étoile dorée à cinq branches arrondies, reflet brillant — seul, centré, vu de face légèrement en 3/4, sans texte
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.22 — emblème de l'application
+#### 02.18 — emblème de l'application
 
 Produit : `ui/logo_embleme`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : emblème de l'application, sans aucun texte (le titre est écrit par l'application). Joindre la feuille de Luna et la planche d'icônes validées.
 Sujet : Emblème du Royaume Magique de Kenza sans aucun texte : petit château rose sur un nuage, étoile dorée au-dessus, Luna en petit à côté — le titre est écrit par Flutter
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 01.23 — icône Android adaptative (premier plan puis arrière-plan)
+#### 02.19 — icône Android adaptative (premier plan puis arrière-plan)
 
 Produit : `app/icone_app_premier_plan`, `app/icone_app_arriere_plan`.
 
 Une image par couche, avec la ligne correspondante à la place de [SUJET].
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : couche d'icône adaptative Android. Joindre l'emblème validé.
 [SUJET]
 — Pour icone_app_premier_plan : château rose et étoile dorée simplifiés de l'emblème, formes épaisses, entièrement contenus dans le cercle
@@ -595,14 +2202,20 @@ CONTRAINTES : 1024×1024 px exactement ; premier plan en PNG à fond transparent
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-## Lot 02 — Objets, trophées et onglets
+## Lot 03 — Objets, trophées et onglets
 
-#### 02.01 — planche de style des objets
+#### 03.01 — planche de style des objets
 
 Produit : `references/planche_objets_style`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : planche de style d'objets (non destinée à l'application). Joindre la planche d'icônes validée.
 Sujet : huit objets isolés sur deux rangées : étoile dorée, cœur rose, pomme rouge, coffre en bois fermé, clé de cristal, clochette dorée,
 lanterne ronde, coquillage nacré ; même taille visuelle, même lumière, bien séparés.
@@ -610,14 +2223,20 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 02.02 — objets du jeu (PropKind)
+#### 03.02 — objets du jeu (PropKind)
 
 Le coffre ouvert (`chest_open`) se fait en reprenant l'image du coffre fermé validée : « même coffre, même position, couvercle relevé ».
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : objet seul pour une application d'enfants de 5 ans. Joindre la planche d'objets validée.
 Sujet : [SUJET]
 Cadrage : objet centré, vu de face légèrement en 3/4, occupe environ 70 % de l'image ; s'il est recoloré par l'application, couleur claire unie
@@ -663,12 +2282,18 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `icons/props/bell` | bell.png | 1024×1024 | Objet « bell » : clochette dorée avec un ruban rose — seul, centré, vu de face légèrement en 3/4, sans texte |
 | `icons/props/lantern` | lantern.png | 1024×1024 | Objet « lantern » : lanterne ronde dorée à vitres jaune doux — seul, centré, vu de face légèrement en 3/4, sans texte |
 
-#### 02.03 — trophées
+#### 03.03 — trophées
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : trophée pour enfant, sans aucun texte. Joindre la planche d'objets validée ; tous les trophées partagent la même médaille ronde dorée à ruban,
 seul l'emblème change.
 Sujet : [SUJET]
@@ -696,12 +2321,18 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `icons/trophees/trophee_writer` | trophee_writer.png | 1024×1024 | Trophée « Petite plume » : médaille ronde dorée à ruban portant une plume d'oie et un encrier rond — emblème différent de tous les autres trophées, sans texte |
 | `icons/trophees/trophee_reveil_zakaria` | trophee_reveil_zakaria.png | 1024×1024 | Trophée « Réveil de Zakaria (nouveau, après S16) » : médaille ronde dorée à ruban portant une bulle de cristal qui éclate en bulles de savon autour d'une petite couronne de prince — emblème différent de tous les autres trophées, sans texte |
 
-#### 02.04 — onglets de la garde-robe et badge de diplôme
+#### 03.04 — onglets de la garde-robe et badge de diplôme
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : icône d'interface, sans aucun texte. Joindre la planche d'interface validée.
 Sujet : [SUJET]
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
@@ -717,29 +2348,43 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `icons/navigation/onglet_luna_couleur` | onglet_luna_couleur.png | 1024×1024 | Icône d'onglet de la garde-robe : tête de licorne de profil avec une crinière en trois bandes de couleur — couleurs pleines, sans texte |
 | `ui/progression/badge_diplome` | badge_diplome.png | 1024×1024 | Rosette de diplôme à rubans, centre rond uni vide (le son maîtrisé est écrit par Flutter) — aucun texte |
 
-## Lot 03 — Garde-robe et palais
+## Lot 04 — Garde-robe et palais
 
-#### 03.01 — image de pose entière de Kenza de face
+#### 04.01 — image de pose entière de Kenza de face
 
 Produit : `references/poses/kenza_f_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_KENZA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
 Demande : image de pose entière, de face. Joindre la feuille de référence et la pose de 3/4 validées.
-Pose : Kenza debout de face, bras le long du corps, sourire, robe rose unie sans motif, cheveux longs, sans couronne ni baguette.
+Pose : Kenza debout de face, bras le long du corps, sourire, robe rose unie sans motif, cheveux de la référence (mi-longs ondulés
+demi-attachés), sans diadème ni baguette.
 Hauteur des pieds au sommet du crâne : 1080 px ; pieds à 1380 px du haut de l'image, centrée.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 03.02a — pièces isolées de la pose Kenza de face (joindre l'image de pose validée)
+#### 04.02a — pièces isolées de la pose Kenza de face (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_KENZA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -748,23 +2393,35 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 
 | Identifiant | Fichier à livrer | Toile | [SUJET] à recopier |
 |---|---|---|---|
-| `characters/kenza/kenza_f_corps` | kenza_f_corps.png | 1024×1536 | Corps de Kenza de face (garde-robe, essayage) sans tête ni bras : cou, torse, jambes et ballerines, sous la robe — peau au teint de référence |
+| `characters/kenza/kenza_f_corps` | kenza_f_corps.png | 1024×1536 | Corps de Kenza de face (garde-robe, essayage) sans tête, sans bras et sans pieds : cou, torse et jambes jusqu'aux chevilles sous la robe (recouvrement de 10 % sous le col et dans les ballerines), collier doré à pendentif cœur — teint doré clair de la fiche de référence |
 | `characters/kenza/kenza_f_tete` | kenza_f_tete.png | 1024×1536 | Tête de Kenza de face (garde-robe, essayage) sans traits du visage et sans cheveux : forme ronde, joues, oreilles — cou complété sous le menton (pivot à la base du cou) |
-| `characters/kenza/kenza_f_robe` | kenza_f_robe.png | 1024×1536 | Robe de princesse de Kenza de face (garde-robe, essayage) : manches ballon courtes, corsage ajusté, jupe en cloche jusqu'aux chevilles, couleur rose unie par défaut sans aucun motif |
-| `characters/kenza/kenza_f_robe_garniture` | kenza_f_robe_garniture.png | 1024×1536 | Garnitures dorées de la robe de Kenza de face (garde-robe, essayage) seules : ceinture, col, ourlet et petits ornements dorés, à leur place exacte |
 | `characters/kenza/kenza_f_bras_d_bas` | kenza_f_bras_d_bas.png | 1024×1536 | Bras droit le long du corps de Kenza de face (garde-robe, essayage), manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule) |
 | `characters/kenza/kenza_f_bras_g_bas` | kenza_f_bras_g_bas.png | 1024×1536 | Bras gauche le long du corps de Kenza de face (garde-robe, essayage), manche ballon comprise, haut du bras complété sous la manche sur 10 % de sa longueur (pivot à l'épaule) |
 | `characters/kenza/kenza_f_cheveux_long_arriere` | kenza_f_cheveux_long_arriere.png | 1024×1536 | Coiffure cheveux longs de Kenza de face (garde-robe, essayage), partie arrière (derrière le corps, pivot au sommet du crâne), couleur de cheveux de référence unie sans reflets imprimés |
 | `characters/kenza/kenza_f_cheveux_long_avant` | kenza_f_cheveux_long_avant.png | 1024×1536 | Coiffure cheveux longs de Kenza de face (garde-robe, essayage), mèches avant et frange, couleur de cheveux de référence unie sans reflets imprimés |
-| `characters/kenza/kenza_f_expr_sourire` | kenza_f_expr_sourire.png | 1024×1536 | Visage de Kenza de face (garde-robe, essayage), expression sourire content neutre (expression par défaut) : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_f_robe_haut` | kenza_f_robe_haut.png | 1024×1536 | Haut de la robe de Kenza de face (garde-robe, essayage) : corsage ajusté à encolure en cœur, sans les manches (les manches ballon font partie des calques de bras), satin rose royal pailleté uni par défaut, sans ornement (ornements dans la garniture), bord bas complété de 10 % sous la taille (recouvrement avec le bas de robe) |
+| `characters/kenza/kenza_f_robe_haut_garniture` | kenza_f_robe_haut_garniture.png | 1024×1536 | Garnitures du haut de la robe de Kenza de face (garde-robe, essayage) seules : liserés et volutes dorés du corsage, ceinture dorée et nœud rose à cœur doré de la taille, à leur place exacte |
+| `characters/kenza/kenza_f_robe_bas` | kenza_f_robe_bas.png | 1024×1536 | Bas de la robe de Kenza de face (garde-robe, essayage) : jupe en cloche jusqu'aux chevilles à volants superposés et jupon de tulle rose pâle, satin rose royal pailleté uni par défaut, sans nœud ni bordure dorée (dans la garniture), haut de la jupe complété de 10 % au-dessus de la taille, sous le haut de robe |
+| `characters/kenza/kenza_f_robe_bas_garniture` | kenza_f_robe_bas_garniture.png | 1024×1536 | Garnitures du bas de la robe de Kenza de face (garde-robe, essayage) seules : bordures dorées des volants et petits nœuds roses à cœur doré de la jupe, à leur place exacte |
+| `characters/kenza/kenza_f_pied_g` | kenza_f_pied_g.png | 1024×1536 | Pied gauche de Kenza de face (garde-robe, essayage) : cheville et ballerine rose pailletée à nœud, cheville complétée de 10 % vers le haut sous la jupe (pivot à la cheville) |
+| `characters/kenza/kenza_f_pied_d` | kenza_f_pied_d.png | 1024×1536 | Pied droit de Kenza de face (garde-robe, essayage) : cheville et ballerine rose pailletée à nœud, cheville complétée de 10 % vers le haut sous la jupe (pivot à la cheville) |
+| `characters/kenza/kenza_f_yeux_ouverts` | kenza_f_yeux_ouverts.png | 1024×1536 | Yeux de Kenza de face (garde-robe, essayage) seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : yeux ouverts, regard vers l'avant, sourcils doux — posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_f_bouche_fermee` | kenza_f_bouche_fermee.png | 1024×1536 | Bouche de Kenza de face (garde-robe, essayage) seule, avec une pastille de peau fondue autour : bouche fermée souriante (repos, sourire) — posée exactement sur la tête sans traits |
 
-#### 03.02b — variantes dessinées sur la toile de la pose Kenza de face (joindre la pose validée et la feuille de référence)
+#### 04.02b — variantes dessinées sur la toile de la pose Kenza de face (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_KENZA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Kenza, petite princesse de 5 ans, personnage chibi en 3D stylisée (environ 3,5 têtes de haut, grosse tête ronde), visage stylisé de film d'animation : très grands yeux brun foncé chaleureux à deux reflets, cils fins, sourcils bruns doux, petit nez arrondi, joues rondes rosées, grand sourire joyeux qui montre les dents du haut ; teint doré clair légèrement hâlé ; cheveux brun foncé presque noirs, mi-longs sous les épaules, ondulés et un peu bouclés, volumineux, demi-attachés en arrière, quelques mèches libres qui encadrent le visage ; diadème doré à cœur rose sur le haut de la tête, petites boucles d'oreilles cœur roses ; robe de princesse rose royal satinée et pailletée : manches ballon courtes à liseré doré, corsage ajusté à volutes dorées et encolure en cœur, nœud rose à cœur doré à la taille, jupe en cloche jusqu'aux chevilles à volants superposés bordés d'or, jupon de tulle rose pâle, petits nœuds roses sur la jupe ; collier fin doré à pendentif cœur, bracelets dorés à pierre rose ; ballerines roses pailletées à nœud ; silhouette ronde et douce d'enfant, jamais une adulte miniature.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -785,18 +2442,25 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/kenza/kenza_f_cheveux_boucles_avant` | kenza_f_cheveux_boucles_avant.png | 1024×1536 | Coiffure boucles de Kenza de face (garde-robe, essayage), mèches avant et frange, couleur de cheveux de référence unie sans reflets imprimés |
 | `characters/kenza/kenza_f_cheveux_courts_arriere` | kenza_f_cheveux_courts_arriere.png | 1024×1536 | Coiffure cheveux courts de Kenza de face (garde-robe, essayage), partie arrière (derrière le corps, pivot au sommet du crâne), couleur de cheveux de référence unie sans reflets imprimés |
 | `characters/kenza/kenza_f_cheveux_courts_avant` | kenza_f_cheveux_courts_avant.png | 1024×1536 | Coiffure cheveux courts de Kenza de face (garde-robe, essayage), mèches avant et frange, couleur de cheveux de référence unie sans reflets imprimés |
-| `characters/kenza/kenza_f_expr_joie` | kenza_f_expr_joie.png | 1024×1536 | Visage de Kenza de face (garde-robe, essayage), expression yeux en arcs fermés, bouche ouverte qui rit : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
-| `characters/kenza/kenza_f_expr_emerveillee` | kenza_f_expr_emerveillee.png | 1024×1536 | Visage de Kenza de face (garde-robe, essayage), expression yeux grands et brillants, bouche en o : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
-| `characters/kenza/kenza_f_expr_concentree` | kenza_f_expr_concentree.png | 1024×1536 | Visage de Kenza de face (garde-robe, essayage), expression regard vers le bas, petite moue, bout de langue : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
-| `characters/kenza/kenza_f_expr_tendresse` | kenza_f_expr_tendresse.png | 1024×1536 | Visage de Kenza de face (garde-robe, essayage), expression yeux mi-clos, sourire doux : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
-| `characters/kenza/kenza_f_expr_clignement` | kenza_f_expr_clignement.png | 1024×1536 | Visage de Kenza de face (garde-robe, essayage), expression yeux fermés neutres pour le clignement automatique : yeux, sourcils, nez, bouche et joues roses seuls, posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_f_yeux_mi_clos` | kenza_f_yeux_mi_clos.png | 1024×1536 | Yeux de Kenza de face (garde-robe, essayage) seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : yeux mi-clos (paupières à moitié baissées) : clignement, tendresse, fatigue — posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_f_yeux_fermes` | kenza_f_yeux_fermes.png | 1024×1536 | Yeux de Kenza de face (garde-robe, essayage) seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : yeux fermés en courbes douces vers le bas : clignement, sommeil — posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_f_yeux_joie` | kenza_f_yeux_joie.png | 1024×1536 | Yeux de Kenza de face (garde-robe, essayage) seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : yeux en arcs fermés vers le haut (joie, rire) — posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_f_yeux_surpris` | kenza_f_yeux_surpris.png | 1024×1536 | Yeux de Kenza de face (garde-robe, essayage) seuls, avec sourcils et une pastille de peau fondue autour (paupières comprises) : yeux grands ouverts et ronds, sourcils levés (surprise, émerveillement) — posés exactement sur la tête sans traits |
+| `characters/kenza/kenza_f_bouche_rire` | kenza_f_bouche_rire.png | 1024×1536 | Bouche de Kenza de face (garde-robe, essayage) seule, avec une pastille de peau fondue autour : bouche grande ouverte qui rit, dents du haut visibles (joie, rire) — posée exactement sur la tête sans traits |
+| `characters/kenza/kenza_f_bouche_o` | kenza_f_bouche_o.png | 1024×1536 | Bouche de Kenza de face (garde-robe, essayage) seule, avec une pastille de peau fondue autour : bouche en petit o (surprise, son O/U) — posée exactement sur la tête sans traits |
 
-#### 03.03 — couronnes et baguettes de Kenza
+#### 04.03 — couronnes et baguettes de Kenza
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : accessoire de princesse seul. Joindre la feuille de référence de Kenza validée (mêmes dorures).
 Sujet : [SUJET]
 Cadrage : objet centré, entier ; la couronne est vue comme posée sur une tête invisible ; la baguette est verticale, poignée en bas.
@@ -815,13 +2479,20 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/kenza/kenza_baguette_lune` | kenza_baguette_lune.png | 1024×1024 | Accessoire de Kenza seul : baguette magique à pointe en croissant de lune argenté, vu de face légèrement en 3/4, centré |
 | `characters/kenza/kenza_baguette_fleur` | kenza_baguette_fleur.png | 1024×1024 | Accessoire de Kenza seul : baguette magique à pointe en fleur à cinq pétales, vu de face légèrement en 3/4, centré |
 
-#### 03.04.1b — variantes dessinées sur la toile de la pose Luna debout (joindre la pose validée et la feuille de référence)
+#### 04.04.1b — variantes dessinées sur la toile de la pose Luna debout (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_LUNA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -840,13 +2511,20 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 | `characters/luna/luna_acc_lunettes` | luna_acc_lunettes.png | 1536×1024 | Accessoire de Luna seul : petites lunettes rondes sur le museau, dessiné sur la toile de Luna à sa place exacte (valeur glasses du code) |
 | `characters/luna/luna_acc_etoile` | luna_acc_etoile.png | 1536×1024 | Accessoire de Luna seul : étoile dorée brillante accrochée à la crinière, dessiné sur la toile de Luna à sa place exacte (valeur star du code) |
 
-#### 03.04.2b — variantes dessinées sur la toile de la pose Luna en vol (joindre la pose validée et la feuille de référence)
+#### 04.04.2b — variantes dessinées sur la toile de la pose Luna en vol (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_LUNA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Luna, petite licorne ronde et douce en 3D stylisée, aspect de peluche : pelage blanc très doux, légèrement rosé dans les ombres ; grosse tête ronde (environ 45 % de sa hauteur sans la corne) ; très grands yeux violet profond brillants à grands reflets blancs, longs cils noirs recourbés, fins sourcils bruns ; joues roses, museau rond rose pâle à petites narines, bouche souriante ; oreilles pointues à intérieur rose ; corne dorée torsadée et brillante ; crinière volumineuse en grosses boucles souples rose vif et lavande, une mèche lavande sur le front ; fleur rose à cœur doré piquée à la base d'une oreille ; collier doré fin à pendentif cœur violet serti d'or ; longue queue bouclée rose et lavande ; quatre pattes courtes et rondes, petits sabots dorés ; pas d'ailes.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -859,12 +2537,18 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 
 ### Palais des récompenses et Étincelle
 
-#### 03.05.1 — composition entière de la scène palais_recompenses
+#### 04.05.1 — composition entière de la scène palais_recompenses
 
 Produit : `references/compositions/palais_recompenses_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée.
 Sujet : Composition entière de la scène intérieure palais_recompenses (paysage 1536×1024) : Fond du palais des récompenses : grand hall doré et crème, colonnes, rideaux roses, coupole lumineuse / Plan médian du palais : présentoirs, vitrines et portants vides (les objets sont posés par Flutter), miroir ovale sans reflet de personnage / Premier plan du palais : tapis rond, coussins, rubans dans les coins bas
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -873,12 +2557,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 03.05.2 — plans de la scène palais_recompenses
+#### 04.05.2 — plans de la scène palais_recompenses
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -894,51 +2584,76 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/palais_recompenses/palais_recompenses_near` | palais_recompenses_near.png | 1536×1024 | Premier plan du palais : tapis rond, coussins, rubans dans les coins bas |
 | `worlds/palais_recompenses/palais_recompenses_jardin_bg` | palais_recompenses_jardin_bg.png | 1536×1024 | Jardin du palais en plein cadre, vu en légère plongée : grande pelouse douce et vide où l'on plante, allées de gravier claires sur les bords, haie arrondie au fond, ciel en haut sur 20 % |
 
-#### 03.06 — jardin du palais (écran Jardin)
+#### 04.06 — jardin du palais (écran Jardin)
 
 Produit : `worlds/palais_recompenses/palais_recompenses_jardin_bg`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : fond plein cadre de l'écran où l'enfant plante ses fleurs. Joindre la vue type validée.
 Sujet : Jardin du palais en plein cadre, vu en légère plongée : grande pelouse douce et vide où l'on plante, allées de gravier claires sur les bords, haie arrondie au fond, ciel en haut sur 20 %
 CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine et opaque. Tout élément important dans le rectangle central x 85→1451, y 166→857 (les bords peuvent être recadrés selon l'écran). Rien d'important dans la bande haute de 80 px ni dans le coin bas gauche (environ 150×150 px) : l'interface s'y place. Aucun texte, aucune lettre, aucun chiffre, aucune enseigne lisible. Lumière principale en haut à gauche. Pas de personnage. La pelouse centrale doit rester uniforme et vide.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 03.07.1 — feuille de référence de etincelle
+#### 04.07.1 — feuille de référence de etincelle
 
 Produit : `references/etincelle_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_ETINCELLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Étincelle, gardienne du palais des récompenses, en 3D stylisée douce : petite étoile or magique à cinq branches arrondies et brillantes, visage stylisé au centre à grands yeux, deux branches qui servent de bras.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Étincelle la petite étoile : 3/4 vers la droite en pose neutre et en salut, rangée de têtes de ses expressions — respecte l'ADN court de ART_DIRECTION_REQUIREMENTS.md fiche D
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 03.07.2 — image de pose entière de etincelle
+#### 04.07.2 — image de pose entière de etincelle
 
 Produit : `references/poses/etincelle_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_ETINCELLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Étincelle, gardienne du palais des récompenses, en 3D stylisée douce : petite étoile or magique à cinq branches arrondies et brillantes, visage stylisé au centre à grands yeux, deux branches qui servent de bras.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Étincelle de 3/4 vers la droite, pose neutre, sourire (Petite étoile jaune dorée à cinq branches arrondies, visage au centre). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 03.07.3a — pièces isolées de la pose etincelle (joindre l'image de pose validée)
+#### 04.07.3a — pièces isolées de la pose etincelle (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_ETINCELLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Étincelle, gardienne du palais des récompenses, en 3D stylisée douce : petite étoile or magique à cinq branches arrondies et brillantes, visage stylisé au centre à grands yeux, deux branches qui servent de bras.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -951,13 +2666,20 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/etincelle/etincelle_tq_expr_sourire` | etincelle_tq_expr_sourire.png | 1024×1024 | Étincelle (Petite étoile jaune dorée à cinq branches arrondies, visage au centre) de 3/4 vers la droite : visage au centre : sourire, à sa place exacte sur la toile de pose |
 | `characters/pnj/etincelle/etincelle_tq_bras_repos` | etincelle_tq_bras_repos.png | 1024×1024 | Étincelle (Petite étoile jaune dorée à cinq branches arrondies, visage au centre) de 3/4 vers la droite : bras-branches au repos, à sa place exacte sur la toile de pose |
 
-#### 03.07.3b — variantes dessinées sur la toile de la pose etincelle (joindre la pose validée et la feuille de référence)
+#### 04.07.3b — variantes dessinées sur la toile de la pose etincelle (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_ETINCELLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Étincelle, gardienne du palais des récompenses, en 3D stylisée douce : petite étoile or magique à cinq branches arrondies et brillantes, visage stylisé au centre à grands yeux, deux branches qui servent de bras.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -970,14 +2692,20 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/etincelle/etincelle_tq_expr_joie` | etincelle_tq_expr_joie.png | 1024×1024 | Étincelle (Petite étoile jaune dorée à cinq branches arrondies, visage au centre) de 3/4 vers la droite : visage : joie, à sa place exacte sur la toile de pose |
 | `characters/pnj/etincelle/etincelle_tq_bras_salut` | etincelle_tq_bras_salut.png | 1024×1024 | Étincelle (Petite étoile jaune dorée à cinq branches arrondies, visage au centre) de 3/4 vers la droite : bras-branche qui salue, à sa place exacte sur la toile de pose |
 
-## Lot 04 — Château de Kenza
+## Lot 05 — Château de Kenza
 
-#### 04.01.1 — composition entière de la scène chateau_kenza
+#### 05.01.1 — composition entière de la scène chateau_kenza
 
 Produit : `references/compositions/chateau_kenza_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée et le ciel commun validé (le décor se pose dessus, même horizon).
 Sujet : Composition entière de la scène chateau_kenza (paysage 1536×1024) sur le ciel commun : Plan lointain du château de Kenza : collines vert tendre, bosquets ronds, petit lac lointain, vallée / Premier plan du château : allée pavée claire, bordures de fleurs, petits buissons ronds dans les coins, bas de l'image — centre bas dégagé pour les personnages
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -986,12 +2714,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 04.01.2 — plans de la scène chateau_kenza
+#### 05.01.2 — plans de la scène chateau_kenza
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -1005,12 +2739,18 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/chateau_kenza/chateau_kenza_far` | chateau_kenza_far.png | 1536×1024 | Plan lointain du château de Kenza : collines vert tendre, bosquets ronds, petit lac lointain, vallée — fond transparent (le ciel est le plan commun ciel_royaume) |
 | `worlds/chateau_kenza/chateau_kenza_near` | chateau_kenza_near.png | 1536×1024 | Premier plan du château : allée pavée claire, bordures de fleurs, petits buissons ronds dans les coins, bas de l'image — centre bas dégagé pour les personnages — fond transparent (le ciel est le plan commun ciel_royaume) |
 
-#### 04.02 — image entière du château restauré
+#### 05.02 — image entière du château restauré
 
 Produit : `references/poses/chateau_pose`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : château entier, objet seul, servira à découper les parties. Joindre la vue type et la composition du château validées.
 Sujet : Image entière du château de Kenza entièrement restauré avec toutes ses décorations, sur sa colline, toile paysage 1536×1024, château centré dans la zone sûre Décorations visibles : fanions à cœurs et à étoiles, lanternes, jardinières, fontaine à vasques, arc-en-ciel, ballons, guirlande,
 arbustes taillés, statue de licorne, étang aux cygnes, feu d'artifice dans le ciel.
@@ -1018,14 +2758,20 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 04.03 — parties restaurées et décorations du château
+#### 05.03 — parties restaurées et décorations du château
 
 Joindre l'image entière du château validée. Les toits et les drapeaux en couleur unie claire (ils seront teintés selon le thème).
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse se superposer sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. La pièce sera superposée aux autres : elle doit tomber exactement à sa place.
@@ -1060,26 +2806,38 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 | `items/decorations_chateau/statue_unicorn` | statue_unicorn.png | 1536×1024 | Décoration du château « Statue de licorne en pierre claire sur un socle rond » (clé statue_unicorn de castleDecorationKeys), seule, à sa place exacte sur la toile du château |
 | `items/decorations_chateau/pond_swans` | pond_swans.png | 1536×1024 | Décoration du château « Étang aux cygnes : petit étang rond avec deux cygnes blancs » (clé pond_swans de castleDecorationKeys), seule, à sa place exacte sur la toile du château |
 
-#### 04.04 — château non restauré
+#### 05.04 — château non restauré
 
 Produit : `worlds/chateau_kenza/chateau_ruine`.
 
 Joindre l'image entière du château validée : la ruine doit rester sous l'emprise du château restauré (chaque partie restaurée la recouvre).
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement Le château non restauré en une seule image, pâle et un peu abîmé mais jamais sinistre : murs et tours plus bas, pierres manquantes arrondies, échafaudage de bois, lierre doux — même emprise que le château restauré pour être recouvert par les parties restaurées. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 04.05 — support de jeu du château
+#### 05.05 — support de jeu du château
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : élément de mini-jeu seul, sans aucun texte (les lettres, mots et nombres sont ajoutés par l'application). Joindre la composition
 du monde validée et la planche d'objets validée.
 Sujet : [SUJET]
@@ -1094,48 +2852,48 @@ CONTRAINTES : taille de la colonne « Toile » exactement ; fond transparent ré
 |---|---|---|---|
 | `games/ordres_reine/ordres_reine_tapis` | ordres_reine_tapis.png | 1536×1024 | Grand tapis royal rouge et or vu de haut, franges, motif sobre en bordure seulement, centre uni (la grille d'objets est posée par Flutter) |
 
-## Lot 05 — Zakaria et la tour
+## Lot 06 — Zakaria et la tour
 
-#### 05.01 — feuille de référence de Zakaria
+Les fiches de référence officielles de Zakaria (`references/zakaria_turnaround`, `references/zakaria_expressions`, `references/zakaria_bouches_yeux`) sont produites au lot 01. Les joindre à chaque prompt de Zakaria.
 
-Produit : `references/zakaria_reference`.
-
-```
-[STYLE]
-[DESCRIPTION_ZAKARIA]
-Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée (même famille de visage).
-Utilise la photo jointe seulement pour la couleur des cheveux, la coiffure, le teint et le sourire. Ne reproduis pas le visage photographique.
-Composition : Zakaria debout de face et de 3/4 vers la droite, puis rangée de têtes : sourire, rire, surprise joyeuse, clin d'œil, endormi souriant.
-Proportions : une demi-tête de plus que Kenza dans la même direction, plus élancé.
-CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
-À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
-```
-
-#### 05.02 — images de pose de Zakaria
+#### 06.02 — images de pose de Zakaria
 
 Produit : `references/poses/zakaria_dort_pose`, `references/poses/zakaria_tq_pose`.
 
 Une image par pose.
 
 ```
-[STYLE]
-[DESCRIPTION_ZAKARIA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Zakaria, grand frère de Kenza, garçon d'âge scolaire nettement plus grand que sa sœur (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
 Demande : image de pose entière. Joindre la feuille de référence validée.
 [SUJET]
 — Pour zakaria_dort_pose (1536×1024) : endormi, couché sur le côté et recroquevillé, flottant, la cape comme couverture, un petit coussin
-  serré dans les bras, couronne de travers, yeux fermés, sourire paisible ; centré.
-— Pour zakaria_tq_pose (1024×1536) : debout de 3/4 vers la droite, bras le long du corps, sourire ; hauteur 1300 px, pieds à 1400 px du haut.
+  serré dans les bras, lunettes un peu de travers, yeux fermés, sourire paisible ; centré.
+— Pour zakaria_tq_pose (1024×1536) : debout de 3/4 vers la droite, comme la vue 3/4 du turnaround, bras le long du corps légèrement écartés, jambes légèrement écartées, yeux ouverts, bouche fermée souriante, lunettes, cape entière visible ; 4 têtes, hauteur 1300 px, pieds à 1400 px du haut, centré.
 CONTRAINTES : taille indiquée exactement ; fond transparent réel ; marge vide de 64 px ; aucun texte ; pas d'ombre au sol ; lumière en haut à gauche.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 05.03.1a — pièces isolées de la pose endormie (joindre l'image de pose validée)
+#### 06.03.1a — pièces isolées de la pose endormie (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_ZAKARIA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Zakaria, grand frère de Kenza, garçon d'âge scolaire nettement plus grand que sa sœur (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1144,17 +2902,25 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 
 | Identifiant | Fichier à livrer | Toile | [SUJET] à recopier |
 |---|---|---|---|
-| `characters/zakaria/zakaria_dort_corps` | zakaria_dort_corps.png | 1536×1024 | Zakaria endormi couché sur le côté, recroquevillé, flottant, la cape comme couverture, un petit coussin serré dans les bras, sans la tête |
-| `characters/zakaria/zakaria_dort_tete` | zakaria_dort_tete.png | 1536×1024 | Tête de Zakaria endormi sans traits, couronne de travers, cheveux compris, cou complété (pivot au cou) |
+| `characters/zakaria/zakaria_dort_corps` | zakaria_dort_corps.png | 1536×1024 | Zakaria endormi couché sur le côté, recroquevillé, flottant, la cape bleue doublée violet comme couverture, un petit coussin serré dans les bras, tunique bleu roi et or visible, sans la tête |
+| `characters/zakaria/zakaria_dort_tete` | zakaria_dort_tete.png | 1536×1024 | Tête de Zakaria endormi sans traits ni lunettes, cheveux bruns courts compris, cou complété (pivot au cou) |
 | `characters/zakaria/zakaria_dort_expr_sourire` | zakaria_dort_expr_sourire.png | 1536×1024 | Visage de Zakaria endormi : yeux fermés, sourire paisible |
+| `characters/zakaria/zakaria_dort_lunettes` | zakaria_dort_lunettes.png | 1536×1024 | Lunettes de Zakaria endormi seules, à fine monture transparente gris clair, un peu de travers sur le nez, à leur place exacte au-dessus des expressions |
 
-#### 05.03.1b — variantes dessinées sur la toile de la pose endormie (joindre la pose validée et la feuille de référence)
+#### 06.03.1b — variantes dessinées sur la toile de la pose endormie (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_ZAKARIA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Zakaria, grand frère de Kenza, garçon d'âge scolaire nettement plus grand que sa sœur (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1167,13 +2933,20 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 | `characters/zakaria/zakaria_dort_expr_baille` | zakaria_dort_expr_baille.png | 1536×1024 | Visage de Zakaria endormi qui bâille, bouche grande ouverte ronde, yeux fermés |
 | `characters/zakaria/zakaria_dort_expr_oeil_ouvert` | zakaria_dort_expr_oeil_ouvert.png | 1536×1024 | Visage de Zakaria endormi qui ouvre un œil et sourit |
 
-#### 05.03.2a — pièces isolées de la pose debout (joindre l'image de pose validée)
+#### 06.03.2a — pièces isolées de la pose debout (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_ZAKARIA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Zakaria, grand frère de Kenza, garçon d'âge scolaire nettement plus grand que sa sœur (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1182,21 +2955,32 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 
 | Identifiant | Fichier à livrer | Toile | [SUJET] à recopier |
 |---|---|---|---|
-| `characters/zakaria/zakaria_tq_corps` | zakaria_tq_corps.png | 1024×1536 | Corps de Zakaria debout de 3/4 vers la droite sans tête ni bras : tunique bleue à boutons dorés, ceinture, pantalon, bottines |
-| `characters/zakaria/zakaria_tq_cape` | zakaria_tq_cape.png | 1024×1536 | Cape de Zakaria seule, attachée aux épaules (pivot aux épaules) |
-| `characters/zakaria/zakaria_tq_tete` | zakaria_tq_tete.png | 1024×1536 | Tête de Zakaria debout sans traits, petite couronne non comprise, cou complété |
-| `characters/zakaria/zakaria_tq_cheveux_avant` | zakaria_tq_cheveux_avant.png | 1024×1536 | Mèches avant et frange de Zakaria seules |
+| `characters/zakaria/zakaria_tq_corps` | zakaria_tq_corps.png | 1024×1536 | Corps de Zakaria debout de 3/4 vers la droite sans tête, sans bras et sans jambes : tunique bleu roi satinée à col montant crème, broderies de feuillages dorées et fermoir doré à pierre bleue, ceinture de cuir brun à boucle dorée carrée, haut du pantalon complété de 10 % sous la tunique — blason sur la cape |
+| `characters/zakaria/zakaria_tq_cape` | zakaria_tq_cape.png | 1024×1536 | Cape de Zakaria seule : bleu roi doublée violet prune, galon doré, blason bleu bordé d'or à petite couronne dorée sur l'épaule, attachée aux épaules (pivot aux épaules) |
+| `characters/zakaria/zakaria_tq_tete` | zakaria_tq_tete.png | 1024×1536 | Tête de Zakaria debout sans traits ni lunettes, cou complété |
+| `characters/zakaria/zakaria_tq_cheveux_avant` | zakaria_tq_cheveux_avant.png | 1024×1536 | Mèches avant de Zakaria seules : cheveux bruns courts et épais, petite mèche sur le front |
 | `characters/zakaria/zakaria_tq_bras_g_bas` | zakaria_tq_bras_g_bas.png | 1024×1536 | Bras gauche de Zakaria le long du corps (pivot épaule) |
 | `characters/zakaria/zakaria_tq_bras_d_bas` | zakaria_tq_bras_d_bas.png | 1024×1536 | Bras droit de Zakaria le long du corps |
-| `characters/zakaria/zakaria_tq_expr_sourire` | zakaria_tq_expr_sourire.png | 1024×1536 | Visage de Zakaria : sourire |
+| `characters/zakaria/zakaria_tq_lunettes` | zakaria_tq_lunettes.png | 1024×1536 | Lunettes de Zakaria debout seules, rondes-carrées à fine monture transparente gris clair, verres sans reflet, à leur place exacte au-dessus des expressions |
+| `characters/zakaria/zakaria_tq_jambe_g` | zakaria_tq_jambe_g.png | 1024×1536 | Jambe gauche (fond) de Zakaria de 3/4 vers la droite : pantalon bleu roi à bande dorée et bottine brune, haut de la cuisse complété de 10 % sous la tunique (pivot à la hanche) |
+| `characters/zakaria/zakaria_tq_jambe_d` | zakaria_tq_jambe_d.png | 1024×1536 | Jambe droite (premier plan) de Zakaria de 3/4 vers la droite : pantalon bleu roi à bande dorée et bottine brune, haut de la cuisse complété de 10 % sous la tunique (pivot à la hanche) |
+| `characters/zakaria/zakaria_tq_yeux_ouverts` | zakaria_tq_yeux_ouverts.png | 1024×1536 | Yeux de Zakaria debout seuls, avec sourcils et une pastille de peau fondue autour : yeux ouverts, sourcils droits, regard bienveillant — sous le calque des lunettes, posés exactement sur la tête sans traits |
+| `characters/zakaria/zakaria_tq_bouche_fermee` | zakaria_tq_bouche_fermee.png | 1024×1536 | Bouche de Zakaria debout seule, avec une pastille de peau fondue autour : bouche fermée, sourire calme — posée exactement sur la tête sans traits |
 
-#### 05.03.2b — variantes dessinées sur la toile de la pose debout (joindre la pose validée et la feuille de référence)
+#### 06.03.2b — variantes dessinées sur la toile de la pose debout (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_ZAKARIA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Zakaria, grand frère de Kenza, garçon d'âge scolaire nettement plus grand que sa sœur (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1207,16 +2991,31 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 |---|---|---|---|
 | `characters/zakaria/zakaria_tq_bras_g_tendu` | zakaria_tq_bras_g_tendu.png | 1024×1536 | Bras gauche de Zakaria tendu, main ouverte pour donner la main |
 | `characters/zakaria/zakaria_tq_bras_d_salut` | zakaria_tq_bras_d_salut.png | 1024×1536 | Bras droit de Zakaria levé (salut, étirement) |
-| `characters/zakaria/zakaria_tq_expr_rire` | zakaria_tq_expr_rire.png | 1024×1536 | Visage de Zakaria : rire, yeux en arcs |
-| `characters/zakaria/zakaria_tq_expr_surprise` | zakaria_tq_expr_surprise.png | 1024×1536 | Visage de Zakaria : surprise joyeuse, bouche en o |
-| `characters/zakaria/zakaria_tq_expr_clin_oeil` | zakaria_tq_expr_clin_oeil.png | 1024×1536 | Visage de Zakaria : clin d'œil complice |
+| `characters/zakaria/zakaria_tq_bras_d_avant` | zakaria_tq_bras_d_avant.png | 1024×1536 | Bras droit (premier plan) de Zakaria de 3/4 vers la droite, avant-bras ramené devant la poitrine, main ouverte (applaudir), manche crème à brassard bleu roi bordé d'or, haut du bras complété sous l'épaule (pivot à l'épaule) |
+| `characters/zakaria/zakaria_tq_bras_g_avant` | zakaria_tq_bras_g_avant.png | 1024×1536 | Bras gauche (fond) de Zakaria de 3/4 vers la droite, avant-bras ramené devant la poitrine, main ouverte (applaudir), manche crème à brassard bleu roi bordé d'or, haut du bras complété sous l'épaule (pivot à l'épaule) |
+| `characters/zakaria/zakaria_tq_yeux_mi_clos` | zakaria_tq_yeux_mi_clos.png | 1024×1536 | Yeux de Zakaria debout seuls, avec sourcils et une pastille de peau fondue autour : yeux mi-clos (clignement, fatigue) — sous le calque des lunettes, posés exactement sur la tête sans traits |
+| `characters/zakaria/zakaria_tq_yeux_fermes` | zakaria_tq_yeux_fermes.png | 1024×1536 | Yeux de Zakaria debout seuls, avec sourcils et une pastille de peau fondue autour : yeux fermés en courbes douces (clignement) — sous le calque des lunettes, posés exactement sur la tête sans traits |
+| `characters/zakaria/zakaria_tq_yeux_joie` | zakaria_tq_yeux_joie.png | 1024×1536 | Yeux de Zakaria debout seuls, avec sourcils et une pastille de peau fondue autour : yeux en arcs (joie, rire) — sous le calque des lunettes, posés exactement sur la tête sans traits |
+| `characters/zakaria/zakaria_tq_yeux_surpris` | zakaria_tq_yeux_surpris.png | 1024×1536 | Yeux de Zakaria debout seuls, avec sourcils et une pastille de peau fondue autour : yeux grands ouverts, sourcils levés (surprise) — sous le calque des lunettes, posés exactement sur la tête sans traits |
+| `characters/zakaria/zakaria_tq_yeux_clin` | zakaria_tq_yeux_clin.png | 1024×1536 | Yeux de Zakaria debout seuls, avec sourcils et une pastille de peau fondue autour : clin d'œil, œil du premier plan fermé (encouragement) — sous le calque des lunettes, posés exactement sur la tête sans traits |
+| `characters/zakaria/zakaria_tq_bouche_a` | zakaria_tq_bouche_a.png | 1024×1536 | Bouche de Zakaria debout seule, avec une pastille de peau fondue autour : bouche ouverte en A (parole, amplitude forte) — posée exactement sur la tête sans traits |
+| `characters/zakaria/zakaria_tq_bouche_o` | zakaria_tq_bouche_o.png | 1024×1536 | Bouche de Zakaria debout seule, avec une pastille de peau fondue autour : bouche en o (O/U, surprise) — posée exactement sur la tête sans traits |
+| `characters/zakaria/zakaria_tq_bouche_e` | zakaria_tq_bouche_e.png | 1024×1536 | Bouche de Zakaria debout seule, avec une pastille de peau fondue autour : bouche entrouverte étirée E/I (parole, amplitude moyenne) — posée exactement sur la tête sans traits |
+| `characters/zakaria/zakaria_tq_bouche_m` | zakaria_tq_bouche_m.png | 1024×1536 | Bouche de Zakaria debout seule, avec une pastille de peau fondue autour : lèvres serrées M/B/P — posée exactement sur la tête sans traits |
+| `characters/zakaria/zakaria_tq_bouche_rire` | zakaria_tq_bouche_rire.png | 1024×1536 | Bouche de Zakaria debout seule, avec une pastille de peau fondue autour : grand rire, dents du haut visibles — posée exactement sur la tête sans traits |
 
-#### 05.04 — couronne de Zakaria et bulle de cristal
+#### 06.04 — couronne de Zakaria et bulle de cristal
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : objet seul. Joindre la feuille de Zakaria validée. Pour les quatre calques de la bulle : même toile, même centre, même diamètre
 (sphère d'environ 820 px de diamètre centrée) ; transparences partielles autorisées et nécessaires.
 Sujet : [SUJET]
@@ -1226,18 +3025,24 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 
 | Identifiant | Fichier à livrer | Toile | [SUJET] à recopier |
 |---|---|---|---|
-| `characters/zakaria/zakaria_couronne` | zakaria_couronne.png | 1024×1024 | Petite couronne dorée simple de prince, seule, vue de face légèrement en 3/4 |
+| `characters/zakaria/zakaria_couronne` | zakaria_couronne.png | 1024×1024 | Petite couronne dorée simple de prince assortie au blason (Zakaria n'en porte pas pendant l'aventure : posée au final, décision ouverte), seule, vue de face légèrement en 3/4 |
 | `characters/zakaria/bulle_arriere` | bulle_arriere.png | 1024×1024 | Paroi du fond de la grande bulle de cristal, sphère très transparente légèrement mauve, alpha partiel |
 | `characters/zakaria/bulle_avant` | bulle_avant.png | 1024×1024 | Reflets et irisations de la face avant de la bulle de cristal : grands reflets courbes blancs, liseré arc-en-ciel, alpha partiel |
 | `characters/zakaria/bulle_voile` | bulle_voile.png | 1024×1024 | Brume laiteuse intérieure de la bulle, nuage mauve doux qui remplit la sphère, alpha partiel |
 | `characters/zakaria/bulle_coussin_nuage` | bulle_coussin_nuage.png | 1024×1024 | Petit nuage-socle blanc et rose sous la bulle, bords moelleux |
 
-#### 05.05.1 — composition entière de la scène tour_zakaria
+#### 06.05.1 — composition entière de la scène tour_zakaria
 
 Produit : `references/compositions/tour_zakaria_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée et le ciel commun validé (le décor se pose dessus, même horizon).
 Sujet : Composition entière de la scène tour_zakaria (paysage 1536×1024) sur le ciel commun : Plan lointain du pied de la tour : collines mauves, bosquets ronds, étoiles pâles, ciel apaisé / Premier plan du pied de la tour : pelouse, petites fleurs et lucioles posées, chemin qui mène à la porte — centre bas dégagé
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -1246,12 +3051,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 05.05.2 — plans de la scène tour_zakaria
+#### 06.05.2 — plans de la scène tour_zakaria
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -1265,12 +3076,18 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/tour_zakaria/tour_zakaria_far` | tour_zakaria_far.png | 1536×1024 | Plan lointain du pied de la tour : collines mauves, bosquets ronds, étoiles pâles, ciel apaisé — fond transparent (le ciel est le plan commun ciel_royaume) |
 | `worlds/tour_zakaria/tour_zakaria_near` | tour_zakaria_near.png | 1536×1024 | Premier plan du pied de la tour : pelouse, petites fleurs et lucioles posées, chemin qui mène à la porte — centre bas dégagé — fond transparent (le ciel est le plan commun ciel_royaume) |
 
-#### 05.06.1 — composition entière de la scène tour_zakaria_sommet
+#### 06.06.1 — composition entière de la scène tour_zakaria_sommet
 
 Produit : `references/compositions/tour_zakaria_sommet_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée.
 Sujet : Composition entière de la scène intérieure tour_zakaria_sommet (paysage 1536×1024) : Fond du sommet de la tour : chambre ronde, grande fenêtre ouverte sur un ciel mauve étoilé, murs de pierre claire, tentures / Plan médian du sommet : huit rebords de fenêtres vides (emplacements des objets magiques), coussins ronds, tapis étoilé, espace central libre pour la bulle / Premier plan du sommet : rideaux noués, guirlande de lumières, coussins dans les coins bas
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -1279,12 +3096,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 05.06.2 — plans de la scène tour_zakaria_sommet
+#### 06.06.2 — plans de la scène tour_zakaria_sommet
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -1299,12 +3122,18 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/tour_zakaria_sommet/tour_zakaria_sommet_mid` | tour_zakaria_sommet_mid.png | 1536×1024 | Plan médian du sommet : huit rebords de fenêtres vides (emplacements des objets magiques), coussins ronds, tapis étoilé, espace central libre pour la bulle |
 | `worlds/tour_zakaria_sommet/tour_zakaria_sommet_near` | tour_zakaria_sommet_near.png | 1536×1024 | Premier plan du sommet : rideaux noués, guirlande de lumières, coussins dans les coins bas |
 
-#### 05.07 — objets de la narration
+#### 06.07 — objets de la narration
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : objet seul pour une application d'enfants de 5 ans. Joindre la planche d'objets validée.
 Sujet : [SUJET]
 Cadrage : objet centré, vu de face légèrement en 3/4, occupe environ 70 % de l'image ; s'il est recoloré par l'application, couleur claire unie
@@ -1329,51 +3158,76 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `items/objets_magiques/objet_lanterne_cristal` | objet_lanterne_cristal.png | 1024×1024 | Objet magique du monde grotte_enigmes : La lanterne de cristal : lanterne aux parois de cristal facetté avec une lueur intérieure — seul, centré, sans texte |
 | `items/objets_magiques/objet_boussole_etoile` | objet_boussole_etoile.png | 1024×1024 | Objet magique du monde ile_tresors : La boussole-étoile : boussole dorée dont l'aiguille est une étoile, sans lettres cardinales — seul, centré, sans texte |
 
-#### 05.08 — ciel du soir
+#### 06.08 — ciel du soir
 
 Produit : `worlds/commun/ciel_soir`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : variante du ciel commun validé (joint), même horizon, même cadrage.
 Sujet : Ciel du soir doux en plein cadre : dégradé mauve et pêche, premières étoiles, lune ronde souriante sans visage effrayant, collines lointaines
 CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine et opaque. Tout élément important dans le rectangle central x 85→1451, y 166→857 (les bords peuvent être recadrés selon l'écran). Rien d'important dans la bande haute de 80 px ni dans le coin bas gauche (environ 150×150 px) : l'interface s'y place. Aucun texte, aucune lettre, aucun chiffre, aucune enseigne lisible. Lumière principale en haut à gauche. Pas de personnage.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 05.09.1 — feuille de référence de pompon
+#### 06.09.1 — feuille de référence de pompon
 
 Produit : `references/pompon_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_POMPON]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pompon, petit nuage de la tour de Zakaria, en 3D stylisée douce : petit nuage blanc tout rond et moelleux comme une peluche, grands yeux doux, joues roses, petits bras flous intégrés au nuage.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Pompon le petit nuage : 3/4 vers la droite en pose neutre et en salut, rangée de têtes de ses expressions — respecte l'ADN court de ART_DIRECTION_REQUIREMENTS.md fiche D
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 05.09.2 — image de pose entière de pompon
+#### 06.09.2 — image de pose entière de pompon
 
 Produit : `references/poses/pompon_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_POMPON]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pompon, petit nuage de la tour de Zakaria, en 3D stylisée douce : petit nuage blanc tout rond et moelleux comme une peluche, grands yeux doux, joues roses, petits bras flous intégrés au nuage.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Pompon de 3/4 vers la droite, pose neutre, sourire (Petit nuage blanc tout rond et moelleux, joues roses, petits bras flous). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 05.09.3a — pièces isolées de la pose pompon (joindre l'image de pose validée)
+#### 06.09.3a — pièces isolées de la pose pompon (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_POMPON]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pompon, petit nuage de la tour de Zakaria, en 3D stylisée douce : petit nuage blanc tout rond et moelleux comme une peluche, grands yeux doux, joues roses, petits bras flous intégrés au nuage.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1385,13 +3239,20 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/pompon/pompon_tq_corps` | pompon_tq_corps.png | 1024×1024 | Pompon (Petit nuage blanc tout rond et moelleux, joues roses, petits bras flous) de 3/4 vers la droite : corps de nuage avec petits bras flous intégrés, sans visage, à sa place exacte sur la toile de pose |
 | `characters/pnj/pompon/pompon_tq_expr_sourire` | pompon_tq_expr_sourire.png | 1024×1024 | Pompon (Petit nuage blanc tout rond et moelleux, joues roses, petits bras flous) de 3/4 vers la droite : visage : sourire, à sa place exacte sur la toile de pose |
 
-#### 05.09.3b — variantes dessinées sur la toile de la pose pompon (joindre la pose validée et la feuille de référence)
+#### 06.09.3b — variantes dessinées sur la toile de la pose pompon (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_POMPON]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pompon, petit nuage de la tour de Zakaria, en 3D stylisée douce : petit nuage blanc tout rond et moelleux comme une peluche, grands yeux doux, joues roses, petits bras flous intégrés au nuage.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1403,14 +3264,20 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/pompon/pompon_tq_expr_chante` | pompon_tq_expr_chante.png | 1024×1024 | Pompon (Petit nuage blanc tout rond et moelleux, joues roses, petits bras flous) de 3/4 vers la droite : visage : chante, bouche en o, à sa place exacte sur la toile de pose |
 | `characters/pnj/pompon/pompon_tq_expr_rire` | pompon_tq_expr_rire.png | 1024×1024 | Pompon (Petit nuage blanc tout rond et moelleux, joues roses, petits bras flous) de 3/4 vers la droite : visage : rire, à sa place exacte sur la toile de pose |
 
-## Lot 06 — Jardin des lettres et forêt des sons
+## Lot 07 — Jardin des lettres et forêt des sons
 
-#### 06.01.1 — composition entière de la scène jardin_lettres
+#### 07.01.1 — composition entière de la scène jardin_lettres
 
 Produit : `references/compositions/jardin_lettres_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée et le ciel commun validé (le décor se pose dessus, même horizon).
 Sujet : Composition entière de la scène jardin_lettres (paysage 1536×1024) sur le ciel commun : Plan lointain du jardin des lettres : haies arrondies, arbres fruitiers ronds, serre de verre lointaine / Plan médian du jardin : arche de roses, parterres de grandes fleurs (sans lettres dessinées), cabane de Monsieur Radis, petit étang à gauche / Premier plan du jardin : herbe, pierres plates, arrosoir posé, fleurs dans les coins bas — centre bas dégagé
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -1419,12 +3286,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 06.01.2 — plans de la scène jardin_lettres
+#### 07.01.2 — plans de la scène jardin_lettres
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -1439,12 +3312,18 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/jardin_lettres/jardin_lettres_mid` | jardin_lettres_mid.png | 1536×1024 | Plan médian du jardin : arche de roses, parterres de grandes fleurs (sans lettres dessinées), cabane de Monsieur Radis, petit étang à gauche — fond transparent (le ciel est le plan commun ciel_royaume) |
 | `worlds/jardin_lettres/jardin_lettres_near` | jardin_lettres_near.png | 1536×1024 | Premier plan du jardin : herbe, pierres plates, arrosoir posé, fleurs dans les coins bas — centre bas dégagé — fond transparent (le ciel est le plan commun ciel_royaume) |
 
-#### 06.02.1 — composition entière de la scène foret_sons
+#### 07.02.1 — composition entière de la scène foret_sons
 
 Produit : `references/compositions/foret_sons_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée et le ciel commun validé (le décor se pose dessus, même horizon).
 Sujet : Composition entière de la scène foret_sons (paysage 1536×1024) sur le ciel commun : Plan lointain de la forêt des sons : troncs ronds et feuillages en boules dans une brume verte lumineuse, rayons doux / Plan médian de la forêt : grands arbres arrondis, gros champignons à pois, arbre creux d'où Pistache peut sortir, clairière centrale / Premier plan de la forêt : fougères, mousse, petits champignons, racines dans les coins bas — centre bas dégagé
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -1453,12 +3332,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 06.02.2 — plans de la scène foret_sons
+#### 07.02.2 — plans de la scène foret_sons
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -1473,39 +3358,58 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/foret_sons/foret_sons_mid` | foret_sons_mid.png | 1536×1024 | Plan médian de la forêt : grands arbres arrondis, gros champignons à pois, arbre creux d'où Pistache peut sortir, clairière centrale — fond transparent (le ciel est le plan commun ciel_royaume) |
 | `worlds/foret_sons/foret_sons_near` | foret_sons_near.png | 1536×1024 | Premier plan de la forêt : fougères, mousse, petits champignons, racines dans les coins bas — centre bas dégagé — fond transparent (le ciel est le plan commun ciel_royaume) |
 
-#### 06.03.1 — feuille de référence de radis
+#### 07.03.1 — feuille de référence de radis
 
 Produit : `references/radis_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_RADIS]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Monsieur Radis, gardien du jardin des lettres, en 3D stylisée douce : radis rose rond et brillant avec des fanes vertes en guise de cheveux, grands yeux expressifs, joues roses, petits bras et petits pieds, tablier de jardinier vert féerique, chapeau de paille ; air accueillant.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Monsieur Radis : 3/4 vers la droite en pose neutre et en salut, rangée de têtes de ses expressions — respecte l'ADN court de ART_DIRECTION_REQUIREMENTS.md fiche D
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 06.03.2 — image de pose entière de radis
+#### 07.03.2 — image de pose entière de radis
 
 Produit : `references/poses/radis_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_RADIS]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Monsieur Radis, gardien du jardin des lettres, en 3D stylisée douce : radis rose rond et brillant avec des fanes vertes en guise de cheveux, grands yeux expressifs, joues roses, petits bras et petits pieds, tablier de jardinier vert féerique, chapeau de paille ; air accueillant.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Monsieur Radis de 3/4 vers la droite, pose neutre, sourire (Radis rose rond, fanes vertes en cheveux, petits bras et pieds, tablier de jardinier, chapeau de paille). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 06.03.3a — pièces isolées de la pose radis (joindre l'image de pose validée)
+#### 07.03.3a — pièces isolées de la pose radis (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_RADIS]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Monsieur Radis, gardien du jardin des lettres, en 3D stylisée douce : radis rose rond et brillant avec des fanes vertes en guise de cheveux, grands yeux expressifs, joues roses, petits bras et petits pieds, tablier de jardinier vert féerique, chapeau de paille ; air accueillant.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1519,13 +3423,20 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/radis/radis_tq_expr_sourire` | radis_tq_expr_sourire.png | 1024×1024 | Monsieur Radis (Radis rose rond, fanes vertes en cheveux, petits bras et pieds, tablier de jardinier, chapeau de paille) de 3/4 vers la droite : visage : sourire, à sa place exacte sur la toile de pose |
 | `characters/pnj/radis/radis_tq_bras_repos` | radis_tq_bras_repos.png | 1024×1024 | Monsieur Radis (Radis rose rond, fanes vertes en cheveux, petits bras et pieds, tablier de jardinier, chapeau de paille) de 3/4 vers la droite : bras au repos tenant un arrosoir, à sa place exacte sur la toile de pose |
 
-#### 06.03.3b — variantes dessinées sur la toile de la pose radis (joindre la pose validée et la feuille de référence)
+#### 07.03.3b — variantes dessinées sur la toile de la pose radis (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_RADIS]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Monsieur Radis, gardien du jardin des lettres, en 3D stylisée douce : radis rose rond et brillant avec des fanes vertes en guise de cheveux, grands yeux expressifs, joues roses, petits bras et petits pieds, tablier de jardinier vert féerique, chapeau de paille ; air accueillant.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1538,39 +3449,58 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/radis/radis_tq_expr_joie` | radis_tq_expr_joie.png | 1024×1024 | Monsieur Radis (Radis rose rond, fanes vertes en cheveux, petits bras et pieds, tablier de jardinier, chapeau de paille) de 3/4 vers la droite : visage : joie, yeux en arcs, à sa place exacte sur la toile de pose |
 | `characters/pnj/radis/radis_tq_bras_salut` | radis_tq_bras_salut.png | 1024×1024 | Monsieur Radis (Radis rose rond, fanes vertes en cheveux, petits bras et pieds, tablier de jardinier, chapeau de paille) de 3/4 vers la droite : bras levé qui salue (pivot à l'épaule), à sa place exacte sur la toile de pose |
 
-#### 06.04.1 — feuille de référence de pistache
+#### 07.04.1 — feuille de référence de pistache
 
 Produit : `references/pistache_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_PISTACHE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pistache, bébé dragon de la forêt des sons, en 3D stylisée douce : petit dragon rond vert pistache, ventre crème, petites ailes arrondies, crête ronde et souple, très grands yeux gentils, joues roses, dents rondes ou absentes, aucune griffe ; air très gentil et un peu maladroit.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Pistache : 3/4 vers la droite en pose neutre et en salut, rangée de têtes de ses expressions — respecte l'ADN court de ART_DIRECTION_REQUIREMENTS.md fiche D
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 06.04.2 — image de pose entière de pistache
+#### 07.04.2 — image de pose entière de pistache
 
 Produit : `references/poses/pistache_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_PISTACHE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pistache, bébé dragon de la forêt des sons, en 3D stylisée douce : petit dragon rond vert pistache, ventre crème, petites ailes arrondies, crête ronde et souple, très grands yeux gentils, joues roses, dents rondes ou absentes, aucune griffe ; air très gentil et un peu maladroit.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Pistache de 3/4 vers la droite, pose neutre, sourire (Bébé dragon vert pistache, ventre crème, petites ailes, crête ronde, joues roses, dents rondes). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 06.04.3a — pièces isolées de la pose pistache (joindre l'image de pose validée)
+#### 07.04.3a — pièces isolées de la pose pistache (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_PISTACHE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pistache, bébé dragon de la forêt des sons, en 3D stylisée douce : petit dragon rond vert pistache, ventre crème, petites ailes arrondies, crête ronde et souple, très grands yeux gentils, joues roses, dents rondes ou absentes, aucune griffe ; air très gentil et un peu maladroit.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1586,13 +3516,20 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/pistache/pistache_tq_queue` | pistache_tq_queue.png | 1024×1024 | Pistache (Bébé dragon vert pistache, ventre crème, petites ailes, crête ronde, joues roses, dents rondes) de 3/4 vers la droite : queue seule (pivot à la base), à sa place exacte sur la toile de pose |
 | `characters/pnj/pistache/pistache_tq_ailes` | pistache_tq_ailes.png | 1024×1024 | Pistache (Bébé dragon vert pistache, ventre crème, petites ailes, crête ronde, joues roses, dents rondes) de 3/4 vers la droite : petites ailes seules, à sa place exacte sur la toile de pose |
 
-#### 06.04.3b — variantes dessinées sur la toile de la pose pistache (joindre la pose validée et la feuille de référence)
+#### 07.04.3b — variantes dessinées sur la toile de la pose pistache (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_PISTACHE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pistache, bébé dragon de la forêt des sons, en 3D stylisée douce : petit dragon rond vert pistache, ventre crème, petites ailes arrondies, crête ronde et souple, très grands yeux gentils, joues roses, dents rondes ou absentes, aucune griffe ; air très gentil et un peu maladroit.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1606,12 +3543,18 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/pistache/pistache_tq_expr_hoquet` | pistache_tq_expr_hoquet.png | 1024×1024 | Pistache (Bébé dragon vert pistache, ventre crème, petites ailes, crête ronde, joues roses, dents rondes) de 3/4 vers la droite : visage : hoquet, joues gonflées, petite bulle rose, à sa place exacte sur la toile de pose |
 | `characters/pnj/pistache/pistache_tq_bras_salut` | pistache_tq_bras_salut.png | 1024×1024 | Pistache (Bébé dragon vert pistache, ventre crème, petites ailes, crête ronde, joues roses, dents rondes) de 3/4 vers la droite : petit bras qui salue, à sa place exacte sur la toile de pose |
 
-#### 06.05 — objets de jeu et de progression du lot
+#### 07.05 — objets de jeu et de progression du lot
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : élément de mini-jeu seul, sans aucun texte (les lettres, mots et nombres sont ajoutés par l'application). Joindre la composition
 du monde validée et la planche d'objets validée.
 Sujet : [SUJET]
@@ -1633,14 +3576,20 @@ CONTRAINTES : taille de la colonne « Toile » exactement ; fond transparent ré
 | `games/labyrinthe/labyrinthe_pierre` | labyrinthe_pierre.png | 1024×1024 | Pierre de gué plate et ronde, dessus clair uni où Flutter écrit le mot ou pose l'image |
 | `games/labyrinthe/labyrinthe_eau` | labyrinthe_eau.png | 1536×1024 | Nappe d'eau de ruisseau vue de haut, bleu clair, reflets ronds, bords de mousse sur le pourtour |
 
-## Lot 07 — Gare des syllabes et académie
+## Lot 08 — Gare des syllabes et académie
 
-#### 07.01.1 — composition entière de la scène gare_syllabes
+#### 08.01.1 — composition entière de la scène gare_syllabes
 
 Produit : `references/compositions/gare_syllabes_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée et le ciel commun validé (le décor se pose dessus, même horizon).
 Sujet : Composition entière de la scène gare_syllabes (paysage 1536×1024) sur le ciel commun : Plan lointain de la gare : collines, viaduc de pierre arrondi, nuages de fumée ronde lointains / Plan médian de la gare : quai couvert à colonnes, horloge ronde sans chiffres ni aiguilles (Flutter les dessine), banc, lanternes, sans aucune inscription / Premier plan de la gare : bord du quai, valises rondes, bac de fleurs — centre bas dégagé pour le train
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -1649,12 +3598,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 07.01.2 — plans de la scène gare_syllabes
+#### 08.01.2 — plans de la scène gare_syllabes
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -1669,12 +3624,18 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/gare_syllabes/gare_syllabes_mid` | gare_syllabes_mid.png | 1536×1024 | Plan médian de la gare : quai couvert à colonnes, horloge ronde sans chiffres ni aiguilles (Flutter les dessine), banc, lanternes, sans aucune inscription — fond transparent (le ciel est le plan commun ciel_royaume) |
 | `worlds/gare_syllabes/gare_syllabes_near` | gare_syllabes_near.png | 1536×1024 | Premier plan de la gare : bord du quai, valises rondes, bac de fleurs — centre bas dégagé pour le train — fond transparent (le ciel est le plan commun ciel_royaume) |
 
-#### 07.02.1 — composition entière de la scène academie_ecriture
+#### 08.02.1 — composition entière de la scène academie_ecriture
 
 Produit : `references/compositions/academie_ecriture_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée.
 Sujet : Composition entière de la scène intérieure academie_ecriture (paysage 1536×1024) : Fond de l'académie de magie de l'écriture : grande salle ronde aux murs lilas, hautes fenêtres en arc, ciel étoilé doux derrière / Plan médian de l'académie : grands tableaux vierges (les lettres lumineuses sont dessinées par Flutter), pupitres ronds, plumes géantes dans un pot, étagère d'encriers sans étiquettes / Premier plan de l'académie : bord de pupitre, livres fermés sans titre, chandelier dans les coins bas
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -1683,12 +3644,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 07.02.2 — plans de la scène academie_ecriture
+#### 08.02.2 — plans de la scène academie_ecriture
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -1703,39 +3670,58 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/academie_ecriture/academie_ecriture_mid` | academie_ecriture_mid.png | 1536×1024 | Plan médian de l'académie : grands tableaux vierges (les lettres lumineuses sont dessinées par Flutter), pupitres ronds, plumes géantes dans un pot, étagère d'encriers sans étiquettes |
 | `worlds/academie_ecriture/academie_ecriture_near` | academie_ecriture_near.png | 1536×1024 | Premier plan de l'académie : bord de pupitre, livres fermés sans titre, chandelier dans les coins bas |
 
-#### 07.03.1 — feuille de référence de tchoutchou
+#### 08.03.1 — feuille de référence de tchoutchou
 
 Produit : `references/tchoutchou_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_TCHOUTCHOU]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Chef Tchou-Tchou, chef de gare des syllabes, en 3D stylisée douce : blaireau rond et jovial au pelage gris et blanc, grands yeux expressifs, casquette de chef de gare bleue sans aucune inscription, veste bleue à boutons dorés, sifflet doré.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Chef Tchou-Tchou : 3/4 vers la droite en pose neutre et en salut, rangée de têtes de ses expressions — respecte l'ADN court de ART_DIRECTION_REQUIREMENTS.md fiche D
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 07.03.2 — image de pose entière de tchoutchou
+#### 08.03.2 — image de pose entière de tchoutchou
 
 Produit : `references/poses/tchoutchou_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_TCHOUTCHOU]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Chef Tchou-Tchou, chef de gare des syllabes, en 3D stylisée douce : blaireau rond et jovial au pelage gris et blanc, grands yeux expressifs, casquette de chef de gare bleue sans aucune inscription, veste bleue à boutons dorés, sifflet doré.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Chef Tchou-Tchou de 3/4 vers la droite, pose neutre, sourire (Blaireau rond, casquette de chef de gare sans inscription, veste bleue à boutons dorés). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 07.03.3a — pièces isolées de la pose tchoutchou (joindre l'image de pose validée)
+#### 08.03.3a — pièces isolées de la pose tchoutchou (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_TCHOUTCHOU]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Chef Tchou-Tchou, chef de gare des syllabes, en 3D stylisée douce : blaireau rond et jovial au pelage gris et blanc, grands yeux expressifs, casquette de chef de gare bleue sans aucune inscription, veste bleue à boutons dorés, sifflet doré.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1749,13 +3735,20 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/pnj/tchoutchou/tchoutchou_tq_expr_sourire` | tchoutchou_tq_expr_sourire.png | 1024×1536 | Chef Tchou-Tchou (Blaireau rond, casquette de chef de gare sans inscription, veste bleue à boutons dorés) de 3/4 vers la droite : visage : sourire, à sa place exacte sur la toile de pose |
 | `characters/pnj/tchoutchou/tchoutchou_tq_bras_repos` | tchoutchou_tq_bras_repos.png | 1024×1536 | Chef Tchou-Tchou (Blaireau rond, casquette de chef de gare sans inscription, veste bleue à boutons dorés) de 3/4 vers la droite : bras au repos (pivot à l'épaule), à sa place exacte sur la toile de pose |
 
-#### 07.03.3b — variantes dessinées sur la toile de la pose tchoutchou (joindre la pose validée et la feuille de référence)
+#### 08.03.3b — variantes dessinées sur la toile de la pose tchoutchou (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_TCHOUTCHOU]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Chef Tchou-Tchou, chef de gare des syllabes, en 3D stylisée douce : blaireau rond et jovial au pelage gris et blanc, grands yeux expressifs, casquette de chef de gare bleue sans aucune inscription, veste bleue à boutons dorés, sifflet doré.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1768,39 +3761,58 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/pnj/tchoutchou/tchoutchou_tq_expr_joie` | tchoutchou_tq_expr_joie.png | 1024×1536 | Chef Tchou-Tchou (Blaireau rond, casquette de chef de gare sans inscription, veste bleue à boutons dorés) de 3/4 vers la droite : visage : joie, yeux en arcs, à sa place exacte sur la toile de pose |
 | `characters/pnj/tchoutchou/tchoutchou_tq_bras_salut` | tchoutchou_tq_bras_salut.png | 1024×1536 | Chef Tchou-Tchou (Blaireau rond, casquette de chef de gare sans inscription, veste bleue à boutons dorés) de 3/4 vers la droite : bras levé tenant le sifflet doré, à sa place exacte sur la toile de pose |
 
-#### 07.04.1 — feuille de référence de virgule
+#### 08.04.1 — feuille de référence de virgule
 
 Produit : `references/virgule_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_VIRGULE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Fée Virgule, fée de l'académie de l'écriture, en 3D stylisée douce : petite fée souriante au visage stylisé à grands yeux, robe lilas satinée, cheveux en chignon tenu par une plume, longue plume-baguette à pointe étoilée dorée, ailes transparentes irisées.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Fée Virgule : 3/4 vers la droite en pose neutre et en salut, rangée de têtes de ses expressions — respecte l'ADN court de ART_DIRECTION_REQUIREMENTS.md fiche D
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 07.04.2 — image de pose entière de virgule
+#### 08.04.2 — image de pose entière de virgule
 
 Produit : `references/poses/virgule_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_VIRGULE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Fée Virgule, fée de l'académie de l'écriture, en 3D stylisée douce : petite fée souriante au visage stylisé à grands yeux, robe lilas satinée, cheveux en chignon tenu par une plume, longue plume-baguette à pointe étoilée dorée, ailes transparentes irisées.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Fée Virgule de 3/4 vers la droite, pose neutre, sourire (Petite fée souriante, robe lilas, chignon tenu par une plume, plume-baguette à pointe étoilée, ailes transparentes). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 07.04.3a — pièces isolées de la pose virgule (joindre l'image de pose validée)
+#### 08.04.3a — pièces isolées de la pose virgule (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_VIRGULE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Fée Virgule, fée de l'académie de l'écriture, en 3D stylisée douce : petite fée souriante au visage stylisé à grands yeux, robe lilas satinée, cheveux en chignon tenu par une plume, longue plume-baguette à pointe étoilée dorée, ailes transparentes irisées.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1815,13 +3827,20 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/pnj/virgule/virgule_tq_bras_repos` | virgule_tq_bras_repos.png | 1024×1536 | Fée Virgule (Petite fée souriante, robe lilas, chignon tenu par une plume, plume-baguette à pointe étoilée, ailes transparentes) de 3/4 vers la droite : bras au repos (pivot à l'épaule), à sa place exacte sur la toile de pose |
 | `characters/pnj/virgule/virgule_tq_ailes` | virgule_tq_ailes.png | 1024×1536 | Fée Virgule (Petite fée souriante, robe lilas, chignon tenu par une plume, plume-baguette à pointe étoilée, ailes transparentes) de 3/4 vers la droite : ailes transparentes seules, à sa place exacte sur la toile de pose |
 
-#### 07.04.3b — variantes dessinées sur la toile de la pose virgule (joindre la pose validée et la feuille de référence)
+#### 08.04.3b — variantes dessinées sur la toile de la pose virgule (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_VIRGULE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Fée Virgule, fée de l'académie de l'écriture, en 3D stylisée douce : petite fée souriante au visage stylisé à grands yeux, robe lilas satinée, cheveux en chignon tenu par une plume, longue plume-baguette à pointe étoilée dorée, ailes transparentes irisées.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1834,12 +3853,18 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/pnj/virgule/virgule_tq_expr_joie` | virgule_tq_expr_joie.png | 1024×1536 | Fée Virgule (Petite fée souriante, robe lilas, chignon tenu par une plume, plume-baguette à pointe étoilée, ailes transparentes) de 3/4 vers la droite : visage : joie, yeux en arcs, à sa place exacte sur la toile de pose |
 | `characters/pnj/virgule/virgule_tq_bras_salut` | virgule_tq_bras_salut.png | 1024×1536 | Fée Virgule (Petite fée souriante, robe lilas, chignon tenu par une plume, plume-baguette à pointe étoilée, ailes transparentes) de 3/4 vers la droite : bras levé qui salue (pivot à l'épaule), à sa place exacte sur la toile de pose |
 
-#### 07.05 — objets de jeu et de progression du lot
+#### 08.05 — objets de jeu et de progression du lot
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : élément de mini-jeu seul, sans aucun texte (les lettres, mots et nombres sont ajoutés par l'application). Joindre la composition
 du monde validée et la planche d'objets validée.
 Sujet : [SUJET]
@@ -1858,14 +3883,20 @@ CONTRAINTES : taille de la colonne « Toile » exactement ; fond transparent ré
 | `games/commun/etiquette_mot` | etiquette_mot.png | 1024×1024 | Étiquette allongée en papier épais à bouts arrondis, uni crème (le mot est écrit par Flutter) |
 | `games/commun/case_vide` | case_vide.png | 1024×1024 | Emplacement vide en creux, bord en pointillés arrondis doré pâle, intérieur translucide |
 
-## Lot 08 — Bibliothèque et village
+## Lot 09 — Bibliothèque et village
 
-#### 08.01.1 — composition entière de la scène bibliotheque
+#### 09.01.1 — composition entière de la scène bibliotheque
 
 Produit : `references/compositions/bibliotheque_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée.
 Sujet : Composition entière de la scène intérieure bibliotheque (paysage 1536×1024) : Fond de la bibliothèque enchantée : salle haute aux boiseries chaudes, grande fenêtre ronde, lumière dorée / Plan médian de la bibliothèque : étagères courbes pleines de livres aux dos sans titre, échelle roulante, perchoir de Plume / Premier plan de la bibliothèque : bureau de lecture, bougies, pile de livres dans les coins bas
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -1874,12 +3905,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 08.01.2 — plans de la scène bibliotheque
+#### 09.01.2 — plans de la scène bibliotheque
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -1894,12 +3931,18 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/bibliotheque/bibliotheque_mid` | bibliotheque_mid.png | 1536×1024 | Plan médian de la bibliothèque : étagères courbes pleines de livres aux dos sans titre, échelle roulante, perchoir de Plume |
 | `worlds/bibliotheque/bibliotheque_near` | bibliotheque_near.png | 1536×1024 | Premier plan de la bibliothèque : bureau de lecture, bougies, pile de livres dans les coins bas |
 
-#### 08.02.1 — composition entière de la scène village_maths
+#### 09.02.1 — composition entière de la scène village_maths
 
 Produit : `references/compositions/village_maths_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée et le ciel commun validé (le décor se pose dessus, même horizon).
 Sujet : Composition entière de la scène village_maths (paysage 1536×1024) sur le ciel commun : Plan lointain du village : collines, moulin à vent rond, vergers / Plan médian du village : place pavée, trois maisons rondes à colombages colorés, puits, guirlande de lanternes éteintes (allumées par Flutter) / Premier plan du village : pavés, caisses de pommes, pots de fleurs dans les coins bas — centre bas dégagé
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -1908,12 +3951,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 08.02.2 — plans de la scène village_maths
+#### 09.02.2 — plans de la scène village_maths
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -1928,39 +3977,58 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/village_maths/village_maths_mid` | village_maths_mid.png | 1536×1024 | Plan médian du village : place pavée, trois maisons rondes à colombages colorés, puits, guirlande de lanternes éteintes (allumées par Flutter) — fond transparent (le ciel est le plan commun ciel_royaume) |
 | `worlds/village_maths/village_maths_near` | village_maths_near.png | 1536×1024 | Premier plan du village : pavés, caisses de pommes, pots de fleurs dans les coins bas — centre bas dégagé — fond transparent (le ciel est le plan commun ciel_royaume) |
 
-#### 08.03.1 — feuille de référence de plume
+#### 09.03.1 — feuille de référence de plume
 
 Produit : `references/plume_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_PLUME]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Plume, chouette bibliothécaire, en 3D stylisée douce : chouette ronde au plumage caramel très doux, grands yeux ronds, petites lunettes rondes dorées, écharpe lavande, air savant et doux ; ses ailes servent de bras.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Plume la chouette : 3/4 vers la droite en pose neutre et en salut, rangée de têtes de ses expressions — respecte l'ADN court de ART_DIRECTION_REQUIREMENTS.md fiche D
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 08.03.2 — image de pose entière de plume
+#### 09.03.2 — image de pose entière de plume
 
 Produit : `references/poses/plume_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_PLUME]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Plume, chouette bibliothécaire, en 3D stylisée douce : chouette ronde au plumage caramel très doux, grands yeux ronds, petites lunettes rondes dorées, écharpe lavande, air savant et doux ; ses ailes servent de bras.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Plume de 3/4 vers la droite, pose neutre, sourire (Chouette ronde caramel, petites lunettes rondes, écharpe, air savant et doux). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 08.03.3a — pièces isolées de la pose plume (joindre l'image de pose validée)
+#### 09.03.3a — pièces isolées de la pose plume (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_PLUME]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Plume, chouette bibliothécaire, en 3D stylisée douce : chouette ronde au plumage caramel très doux, grands yeux ronds, petites lunettes rondes dorées, écharpe lavande, air savant et doux ; ses ailes servent de bras.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1974,13 +4042,20 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/plume/plume_tq_expr_sourire` | plume_tq_expr_sourire.png | 1024×1024 | Plume (Chouette ronde caramel, petites lunettes rondes, écharpe, air savant et doux) de 3/4 vers la droite : visage : sourire, à sa place exacte sur la toile de pose |
 | `characters/pnj/plume/plume_tq_bras_repos` | plume_tq_bras_repos.png | 1024×1024 | Plume (Chouette ronde caramel, petites lunettes rondes, écharpe, air savant et doux) de 3/4 vers la droite : aile repliée au repos (les ailes servent de bras), à sa place exacte sur la toile de pose |
 
-#### 08.03.3b — variantes dessinées sur la toile de la pose plume (joindre la pose validée et la feuille de référence)
+#### 09.03.3b — variantes dessinées sur la toile de la pose plume (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_PLUME]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Plume, chouette bibliothécaire, en 3D stylisée douce : chouette ronde au plumage caramel très doux, grands yeux ronds, petites lunettes rondes dorées, écharpe lavande, air savant et doux ; ses ailes servent de bras.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -1993,39 +4068,58 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/plume/plume_tq_expr_joie` | plume_tq_expr_joie.png | 1024×1024 | Plume (Chouette ronde caramel, petites lunettes rondes, écharpe, air savant et doux) de 3/4 vers la droite : visage : joie, yeux en arcs, à sa place exacte sur la toile de pose |
 | `characters/pnj/plume/plume_tq_bras_salut` | plume_tq_bras_salut.png | 1024×1024 | Plume (Chouette ronde caramel, petites lunettes rondes, écharpe, air savant et doux) de 3/4 vers la droite : aile levée qui salue, à sa place exacte sur la toile de pose |
 
-#### 08.04.1 — feuille de référence de madame_pomme
+#### 09.04.1 — feuille de référence de madame_pomme
 
 Produit : `references/madame_pomme_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_MADAME_POMME]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Madame Pomme, marchande du village des mathématiques, en 3D stylisée douce : hérissonne ronde aux piquants doux et arrondis, grands yeux gentils, tablier rouge à poche, foulard rose royal noué sur la tête.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Madame Pomme : 3/4 vers la droite en pose neutre et en salut, rangée de têtes de ses expressions — respecte l'ADN court de ART_DIRECTION_REQUIREMENTS.md fiche D
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 08.04.2 — image de pose entière de madame_pomme
+#### 09.04.2 — image de pose entière de madame_pomme
 
 Produit : `references/poses/madame_pomme_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_MADAME_POMME]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Madame Pomme, marchande du village des mathématiques, en 3D stylisée douce : hérissonne ronde aux piquants doux et arrondis, grands yeux gentils, tablier rouge à poche, foulard rose royal noué sur la tête.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Madame Pomme de 3/4 vers la droite, pose neutre, sourire (Hérissonne ronde, piquants doux arrondis, tablier rouge à poche, foulard). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 08.04.3a — pièces isolées de la pose madame_pomme (joindre l'image de pose validée)
+#### 09.04.3a — pièces isolées de la pose madame_pomme (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_MADAME_POMME]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Madame Pomme, marchande du village des mathématiques, en 3D stylisée douce : hérissonne ronde aux piquants doux et arrondis, grands yeux gentils, tablier rouge à poche, foulard rose royal noué sur la tête.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -2039,13 +4133,20 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/pnj/madame_pomme/madame_pomme_tq_expr_sourire` | madame_pomme_tq_expr_sourire.png | 1024×1536 | Madame Pomme (Hérissonne ronde, piquants doux arrondis, tablier rouge à poche, foulard) de 3/4 vers la droite : visage : sourire, à sa place exacte sur la toile de pose |
 | `characters/pnj/madame_pomme/madame_pomme_tq_bras_repos` | madame_pomme_tq_bras_repos.png | 1024×1536 | Madame Pomme (Hérissonne ronde, piquants doux arrondis, tablier rouge à poche, foulard) de 3/4 vers la droite : bras au repos (pivot à l'épaule), à sa place exacte sur la toile de pose |
 
-#### 08.04.3b — variantes dessinées sur la toile de la pose madame_pomme (joindre la pose validée et la feuille de référence)
+#### 09.04.3b — variantes dessinées sur la toile de la pose madame_pomme (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_MADAME_POMME]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Madame Pomme, marchande du village des mathématiques, en 3D stylisée douce : hérissonne ronde aux piquants doux et arrondis, grands yeux gentils, tablier rouge à poche, foulard rose royal noué sur la tête.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -2058,12 +4159,18 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/pnj/madame_pomme/madame_pomme_tq_expr_joie` | madame_pomme_tq_expr_joie.png | 1024×1536 | Madame Pomme (Hérissonne ronde, piquants doux arrondis, tablier rouge à poche, foulard) de 3/4 vers la droite : visage : joie, yeux en arcs, à sa place exacte sur la toile de pose |
 | `characters/pnj/madame_pomme/madame_pomme_tq_bras_salut` | madame_pomme_tq_bras_salut.png | 1024×1536 | Madame Pomme (Hérissonne ronde, piquants doux arrondis, tablier rouge à poche, foulard) de 3/4 vers la droite : bras levé tenant une pomme rouge, à sa place exacte sur la toile de pose |
 
-#### 08.05 — objets de jeu et de progression du lot
+#### 09.05 — objets de jeu et de progression du lot
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : élément de mini-jeu seul, sans aucun texte (les lettres, mots et nombres sont ajoutés par l'application). Joindre la composition
 du monde validée et la planche d'objets validée.
 Sujet : [SUJET]
@@ -2081,14 +4188,20 @@ CONTRAINTES : taille de la colonne « Toile » exactement ; fond transparent ré
 | `games/marchand/marchand_etal` | marchand_etal.png | 1536×1024 | Étal de marché en bois à auvent rayé rose et crème, comptoir vide devant (Madame Pomme se place derrière) |
 | `games/pont_calculs/pont_calculs_riviere` | pont_calculs_riviere.png | 1536×1024 | Rivière vue de profil avec deux berges et un pont de bois inachevé au milieu : un trou où manque une planche |
 
-## Lot 09 — Grotte et île
+## Lot 10 — Grotte et île
 
-#### 09.01.1 — composition entière de la scène grotte_enigmes
+#### 10.01.1 — composition entière de la scène grotte_enigmes
 
 Produit : `references/compositions/grotte_enigmes_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée.
 Sujet : Composition entière de la scène intérieure grotte_enigmes (paysage 1536×1024) : Fond de la grotte des énigmes : voûte violette douce (jamais noire), parois arrondies, lueurs lilas et bleues / Plan médian de la grotte : grappes de cristaux éteints (allumés par Flutter), passage voûté, flaque brillante / Premier plan de la grotte : rochers ronds, petits cristaux et champignons lumineux dans les coins bas
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -2097,12 +4210,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 09.01.2 — plans de la scène grotte_enigmes
+#### 10.01.2 — plans de la scène grotte_enigmes
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -2117,12 +4236,18 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/grotte_enigmes/grotte_enigmes_mid` | grotte_enigmes_mid.png | 1536×1024 | Plan médian de la grotte : grappes de cristaux éteints (allumés par Flutter), passage voûté, flaque brillante |
 | `worlds/grotte_enigmes/grotte_enigmes_near` | grotte_enigmes_near.png | 1536×1024 | Premier plan de la grotte : rochers ronds, petits cristaux et champignons lumineux dans les coins bas |
 
-#### 09.02.1 — composition entière de la scène ile_tresors
+#### 10.02.1 — composition entière de la scène ile_tresors
 
 Produit : `references/compositions/ile_tresors_composition`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : décor entier d'un lieu du royaume, vu à hauteur d'enfant, en trois plans bien distincts. Joindre la vue type validée et le ciel commun validé (le décor se pose dessus, même horizon).
 Sujet : Composition entière de la scène ile_tresors (paysage 1536×1024) sur le ciel commun : Plan lointain de l'île : mer turquoise jusqu'à l'horizon, petites îles lointaines, voilier / Plan médian de l'île : île de sable, palmiers, rochers ronds, gros coffre ouvert vide sur un rocher (les perles sont un calque séparé) / Premier plan de l'île : sable doré, coquillages, étoile de mer, écume des vagues dans les coins bas — centre bas dégagé
 Composition : plans nettement séparés en profondeur (lointain, médian, premier plan) pour pouvoir les découper ; centre bas dégagé pour les
@@ -2131,12 +4256,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 09.02.2 — plans de la scène ile_tresors
+#### 10.02.2 — plans de la scène ile_tresors
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : isoler un plan du décor de la composition validée jointe.
 Reprends exactement cette image : même toile 1536×1024, même position, même échelle. Garde uniquement : [SUJET]. Complète ce qui était caché
 derrière les plans plus proches pour qu'aucun trou n'apparaisse quand les plans glissent légèrement (parallaxe). Efface tout le reste.
@@ -2151,39 +4282,58 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 | `worlds/ile_tresors/ile_tresors_mid` | ile_tresors_mid.png | 1536×1024 | Plan médian de l'île : île de sable, palmiers, rochers ronds, gros coffre ouvert vide sur un rocher (les perles sont un calque séparé) — fond transparent (le ciel est le plan commun ciel_royaume) |
 | `worlds/ile_tresors/ile_tresors_near` | ile_tresors_near.png | 1536×1024 | Premier plan de l'île : sable doré, coquillages, étoile de mer, écume des vagues dans les coins bas — centre bas dégagé — fond transparent (le ciel est le plan commun ciel_royaume) |
 
-#### 09.03.1 — feuille de référence de lumi
+#### 10.03.1 — feuille de référence de lumi
 
 Produit : `references/lumi_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_LUMI]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Lumi, luciole détective de la grotte des énigmes, en 3D stylisée douce : luciole ronde et mignonne à grosse tête et grands yeux, petites ailes transparentes, loupe dorée tenue devant elle, abdomen lumineux jaune doré.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Lumi la luciole : 3/4 vers la droite en pose neutre et en salut, rangée de têtes de ses expressions — respecte l'ADN court de ART_DIRECTION_REQUIREMENTS.md fiche D
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 09.03.2 — image de pose entière de lumi
+#### 10.03.2 — image de pose entière de lumi
 
 Produit : `references/poses/lumi_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_LUMI]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Lumi, luciole détective de la grotte des énigmes, en 3D stylisée douce : luciole ronde et mignonne à grosse tête et grands yeux, petites ailes transparentes, loupe dorée tenue devant elle, abdomen lumineux jaune doré.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Lumi de 3/4 vers la droite, pose neutre, sourire (Luciole ronde, grosse tête, loupe tenue devant elle, abdomen lumineux jaune). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 09.03.3a — pièces isolées de la pose lumi (joindre l'image de pose validée)
+#### 10.03.3a — pièces isolées de la pose lumi (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_LUMI]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Lumi, luciole détective de la grotte des énigmes, en 3D stylisée douce : luciole ronde et mignonne à grosse tête et grands yeux, petites ailes transparentes, loupe dorée tenue devant elle, abdomen lumineux jaune doré.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -2198,13 +4348,20 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/lumi/lumi_tq_ailes` | lumi_tq_ailes.png | 1024×1024 | Lumi (Luciole ronde, grosse tête, loupe tenue devant elle, abdomen lumineux jaune) de 3/4 vers la droite : ailes seules, à sa place exacte sur la toile de pose |
 | `characters/pnj/lumi/lumi_tq_lumiere` | lumi_tq_lumiere.png | 1024×1024 | Lumi (Luciole ronde, grosse tête, loupe tenue devant elle, abdomen lumineux jaune) de 3/4 vers la droite : halo lumineux jaune de l'abdomen seul, alpha partiel, à sa place exacte sur la toile de pose |
 
-#### 09.03.3b — variantes dessinées sur la toile de la pose lumi (joindre la pose validée et la feuille de référence)
+#### 10.03.3b — variantes dessinées sur la toile de la pose lumi (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_LUMI]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Lumi, luciole détective de la grotte des énigmes, en 3D stylisée douce : luciole ronde et mignonne à grosse tête et grands yeux, petites ailes transparentes, loupe dorée tenue devant elle, abdomen lumineux jaune doré.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -2216,39 +4373,58 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/lumi/lumi_tq_expr_parle` | lumi_tq_expr_parle.png | 1024×1024 | Lumi (Luciole ronde, grosse tête, loupe tenue devant elle, abdomen lumineux jaune) de 3/4 vers la droite : visage : bouche ouverte qui parle, à sa place exacte sur la toile de pose |
 | `characters/pnj/lumi/lumi_tq_expr_joie` | lumi_tq_expr_joie.png | 1024×1024 | Lumi (Luciole ronde, grosse tête, loupe tenue devant elle, abdomen lumineux jaune) de 3/4 vers la droite : visage : joie, yeux en arcs, à sa place exacte sur la toile de pose |
 
-#### 09.04.1 — feuille de référence de pincon
+#### 10.04.1 — feuille de référence de pincon
 
 Produit : `references/pincon_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_PINCON]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pinçon, petit crabe de l'île aux trésors, en 3D stylisée douce : petit crabe orange brillant tout rond, grands yeux sur pédoncules, deux pinces arrondies, très expressif, aucune pointe agressive.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Pinçon le crabe : 3/4 vers la droite en pose neutre et en salut, rangée de têtes de ses expressions — respecte l'ADN court de ART_DIRECTION_REQUIREMENTS.md fiche D
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 09.04.2 — image de pose entière de pincon
+#### 10.04.2 — image de pose entière de pincon
 
 Produit : `references/poses/pincon_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_PINCON]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pinçon, petit crabe de l'île aux trésors, en 3D stylisée douce : petit crabe orange brillant tout rond, grands yeux sur pédoncules, deux pinces arrondies, très expressif, aucune pointe agressive.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Pinçon de 3/4 vers la droite, pose neutre, sourire (Petit crabe orange, yeux sur pédoncules, très expressif). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 09.04.3a — pièces isolées de la pose pincon (joindre l'image de pose validée)
+#### 10.04.3a — pièces isolées de la pose pincon (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_PINCON]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pinçon, petit crabe de l'île aux trésors, en 3D stylisée douce : petit crabe orange brillant tout rond, grands yeux sur pédoncules, deux pinces arrondies, très expressif, aucune pointe agressive.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -2261,13 +4437,20 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/pincon/pincon_tq_expr_sourire` | pincon_tq_expr_sourire.png | 1024×1024 | Pinçon (Petit crabe orange, yeux sur pédoncules, très expressif) de 3/4 vers la droite : yeux et bouche : sourire, à sa place exacte sur la toile de pose |
 | `characters/pnj/pincon/pincon_tq_pince_repos` | pincon_tq_pince_repos.png | 1024×1024 | Pinçon (Petit crabe orange, yeux sur pédoncules, très expressif) de 3/4 vers la droite : pinces au repos, à sa place exacte sur la toile de pose |
 
-#### 09.04.3b — variantes dessinées sur la toile de la pose pincon (joindre la pose validée et la feuille de référence)
+#### 10.04.3b — variantes dessinées sur la toile de la pose pincon (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_PINCON]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Pinçon, petit crabe de l'île aux trésors, en 3D stylisée douce : petit crabe orange brillant tout rond, grands yeux sur pédoncules, deux pinces arrondies, très expressif, aucune pointe agressive.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -2280,12 +4463,18 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/pincon/pincon_tq_expr_joie` | pincon_tq_expr_joie.png | 1024×1024 | Pinçon (Petit crabe orange, yeux sur pédoncules, très expressif) de 3/4 vers la droite : yeux et bouche : joie, à sa place exacte sur la toile de pose |
 | `characters/pnj/pincon/pincon_tq_pince_clac` | pincon_tq_pince_clac.png | 1024×1024 | Pinçon (Petit crabe orange, yeux sur pédoncules, très expressif) de 3/4 vers la droite : pinces ouvertes qui claquent, à sa place exacte sur la toile de pose |
 
-#### 09.05 — objets de jeu et de progression du lot
+#### 10.05 — objets de jeu et de progression du lot
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : élément de mini-jeu seul, sans aucun texte (les lettres, mots et nombres sont ajoutés par l'application). Joindre la composition
 du monde validée et la planche d'objets validée.
 Sujet : [SUJET]
@@ -2304,18 +4493,24 @@ CONTRAINTES : taille de la colonne « Toile » exactement ; fond transparent ré
 | `games/jardin_suites/jardin_suites_parterre` | jardin_suites_parterre.png | 1536×1024 | Parterre de terre allongé bordé de petites pierres, vide, vu de face (les éléments de la suite sont posés par Flutter) |
 | `games/chasse_tresor/chasse_tresor_carte` | chasse_tresor_carte.png | 1536×1024 | Grand parchemin de carte au trésor déroulé, bords roulés, petite île, palmiers et vagues dessinés, sans aucune écriture ni croix |
 
-## Lot 10 — Ambiances des thèmes
+## Lot 11 — Ambiances des thèmes
 
 Une conversation « Thèmes ». Joindre à chaque demande le ciel commun validé (`worlds/commun/ciel_royaume`) et, pour les premiers plans, `worlds/commun/premier_plan_royaume` validé : même horizon, même emprise.
 
-#### 10.01 — premier plan du thème princesses (par défaut) et particules
+#### 11.01 — premier plan du thème princesses (par défaut) et particules
 
 Produit : `worlds/commun/premier_plan_royaume`, `ui/fx/particules_royaume`.
 
 Une image par ligne.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : [SUJET]
 — Pour premier_plan_royaume (1536×1024) : touffes de roses, feuillage et petites fleurs dans les deux coins bas seulement (au plus 380 px de
   large et 300 px de haut chacun), tout le reste transparent.
@@ -2325,12 +4520,18 @@ CONTRAINTES : taille indiquée exactement ; fond transparent réel ; aucun texte
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 10.02 — ciel, premier plan et particules des cinq autres thèmes
+#### 11.02 — ciel, premier plan et particules des cinq autres thèmes
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : élément d'ambiance d'un thème du royaume. Reprends le cadrage de l'image commune jointe (même horizon pour un ciel, mêmes coins
 pour un premier plan, même grille 4×4 pour des particules).
 Sujet : [SUJET]
@@ -2357,14 +4558,20 @@ y 166→857 ; premier plan et particules : fond transparent réel ; aucun texte 
 | `themes/bonbons/ambiance/bonbons_premier_plan` | bonbons_premier_plan.png | 1536×1024 | Premier plan d'angle du thème bonbons : sucres d'orge, sucettes et guimauves dans les deux coins bas, centre transparent |
 | `themes/bonbons/ambiance/bonbons_particules` | bonbons_particules.png | 1024×1024 | Planche de particules du thème bonbons en grille 4×4 (cases de 256 px) : vermicelles colorés, petits bonbons, cœurs |
 
-## Lot 11 — Personnages et histoires (P2)
+## Lot 12 — Personnages et histoires (P2)
 
-#### 11.01.1 — feuille de référence de reine
+#### 12.01.1 — feuille de référence de reine
 
 Produit : `references/reine_reference`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 [DESCRIPTION_REINE]
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de la Reine (rôle à valider par Marwen : maman-reine ou reine des fées) : 3/4 vers la droite, neutre et salut, expressions
@@ -2372,12 +4579,18 @@ CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissem
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 11.01.2 — image de pose entière de reine
+#### 12.01.2 — image de pose entière de reine
 
 Produit : `references/poses/reine_tq_pose`.
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 [DESCRIPTION_REINE]
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de La Reine de 3/4 vers la droite, pose neutre, sourire (Reine douce et souriante (rôle à valider), robe longue, couronne, cape). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
@@ -2385,13 +4598,20 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 11.01.3a — pièces isolées de la pose reine (joindre l'image de pose validée)
+#### 12.01.3a — pièces isolées de la pose reine (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 [DESCRIPTION_REINE]
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -2405,13 +4625,20 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/pnj/reine/reine_tq_expr_sourire` | reine_tq_expr_sourire.png | 1024×1536 | La Reine (Reine douce et souriante (rôle à valider), robe longue, couronne, cape) de 3/4 vers la droite : visage : sourire, à sa place exacte sur la toile de pose |
 | `characters/pnj/reine/reine_tq_bras_repos` | reine_tq_bras_repos.png | 1024×1536 | La Reine (Reine douce et souriante (rôle à valider), robe longue, couronne, cape) de 3/4 vers la droite : bras au repos (pivot à l'épaule), à sa place exacte sur la toile de pose |
 
-#### 11.01.3b — variantes dessinées sur la toile de la pose reine (joindre la pose validée et la feuille de référence)
+#### 12.01.3b — variantes dessinées sur la toile de la pose reine (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 [DESCRIPTION_REINE]
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -2424,39 +4651,58 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/pnj/reine/reine_tq_expr_joie` | reine_tq_expr_joie.png | 1024×1536 | La Reine (Reine douce et souriante (rôle à valider), robe longue, couronne, cape) de 3/4 vers la droite : visage : joie, yeux en arcs, à sa place exacte sur la toile de pose |
 | `characters/pnj/reine/reine_tq_bras_salut` | reine_tq_bras_salut.png | 1024×1536 | La Reine (Reine douce et souriante (rôle à valider), robe longue, couronne, cape) de 3/4 vers la droite : bras levé qui salue (pivot à l'épaule), à sa place exacte sur la toile de pose |
 
-#### 11.02.1 — feuille de référence de marina
+#### 12.02.1 — feuille de référence de marina
 
 Produit : `references/marina_reference`.
 
 ```
-[STYLE]
-[DESCRIPTION_MARINA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Marina, petite sirène de l'île aux trésors, en 3D stylisée douce : petite sirène au visage stylisé à grands yeux, queue turquoise brillante à écailles douces, longs cheveux roux ondulés, bijoux de coquillages nacrés.
 Demande : feuille de personnage de référence (non destinée à l'application). Joindre la feuille de Kenza validée pour l'échelle et le style.
 Sujet : Feuille de personnage de Marina la petite sirène : queue turquoise, cheveux roux, coquillages — 3/4 vers la droite, expressions
 CONTRAINTES : image de 1536×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Fond transparent ou blanc uni accepté pour cette feuille seulement.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 11.02.2 — image de pose entière de marina
+#### 12.02.2 — image de pose entière de marina
 
 Produit : `references/poses/marina_tq_pose`.
 
 ```
-[STYLE]
-[DESCRIPTION_MARINA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Marina, petite sirène de l'île aux trésors, en 3D stylisée douce : petite sirène au visage stylisé à grands yeux, queue turquoise brillante à écailles douces, longs cheveux roux ondulés, bijoux de coquillages nacrés.
 Demande : image de pose entière (servira à découper les calques). Joindre la feuille de référence validée.
 Sujet : Image de pose entière de Marina de 3/4 vers la droite, pose neutre, sourire (Petite sirène, queue turquoise, cheveux roux, coquillages). Personnage entier, centré, pieds ou base à 90 % de la hauteur, il remplit la toile en respectant la marge.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
 ```
 
-#### 11.02.3a — pièces isolées de la pose marina (joindre l'image de pose validée)
+#### 12.02.3a — pièces isolées de la pose marina (joindre l'image de pose validée)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_MARINA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Marina, petite sirène de l'île aux trésors, en 3D stylisée douce : petite sirène au visage stylisé à grands yeux, queue turquoise brillante à écailles douces, longs cheveux roux ondulés, bijoux de coquillages nacrés.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : isoler une pièce de l'image de pose validée jointe.
 Reprends exactement cette image : même toile, même taille, même position, même échelle. Garde uniquement [SUJET]. Complète la partie normalement cachée par les autres pièces sur environ 10 % de sa longueur (attache, haut du bras, cou, base des mèches) pour qu'elle puisse pivoter sans trou. Efface tout le reste. Ne change ni le style, ni les couleurs, ni l'épaisseur du trait, ni la position.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -2470,13 +4716,20 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/pnj/marina/marina_tq_expr_sourire` | marina_tq_expr_sourire.png | 1024×1536 | Marina (Petite sirène, queue turquoise, cheveux roux, coquillages) de 3/4 vers la droite : visage : sourire, à sa place exacte sur la toile de pose |
 | `characters/pnj/marina/marina_tq_bras_repos` | marina_tq_bras_repos.png | 1024×1536 | Marina (Petite sirène, queue turquoise, cheveux roux, coquillages) de 3/4 vers la droite : bras au repos (pivot à l'épaule), à sa place exacte sur la toile de pose |
 
-#### 11.02.3b — variantes dessinées sur la toile de la pose marina (joindre la pose validée et la feuille de référence)
+#### 12.02.3b — variantes dessinées sur la toile de la pose marina (joindre la pose validée et la feuille de référence)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
-[DESCRIPTION_MARINA]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
+Marina, petite sirène de l'île aux trésors, en 3D stylisée douce : petite sirène au visage stylisé à grands yeux, queue turquoise brillante à écailles douces, longs cheveux roux ondulés, bijoux de coquillages nacrés.
+Joindre : les fiches de référence validées de ce personnage (turnaround ; planche bouches + yeux pour un visage) et l'image de pose validée (rappel : ne rien changer au personnage de ces images).
 Demande : dessiner une variante sur la même toile que l'image de pose validée jointe.
 Même toile, même taille, même échelle, même point d'attache que dans l'image de pose (épaule, sommet du crâne, visage ou cou au même endroit au pixel près). Dessine uniquement [SUJET]. Rien d'autre sur l'image. Même style, mêmes couleurs, même épaisseur de trait que la pose validée.
 CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet. Cette pièce sera superposée aux autres calques : elle doit tomber exactement à sa place.
@@ -2489,12 +4742,18 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native, sans agrandissem
 | `characters/pnj/marina/marina_tq_expr_joie` | marina_tq_expr_joie.png | 1024×1536 | Marina (Petite sirène, queue turquoise, cheveux roux, coquillages) de 3/4 vers la droite : visage : joie, yeux en arcs, à sa place exacte sur la toile de pose |
 | `characters/pnj/marina/marina_tq_bras_salut` | marina_tq_bras_salut.png | 1024×1536 | Marina (Petite sirène, queue turquoise, cheveux roux, coquillages) de 3/4 vers la droite : bras levé qui salue (pivot à l'épaule), à sa place exacte sur la toile de pose |
 
-#### 11.03 — personnages des histoires (une image chacun, sans calques)
+#### 12.03 — personnages des histoires (une image chacun, sans calques)
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : personnage secondaire d'une histoire pour enfants, en pied, une seule image. Joindre la feuille de Kenza validée (échelle et style).
 Sujet : [SUJET]
 CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissement). PNG à fond transparent réel (canal alpha ; aucun damier dessiné, aucun décor, aucun sol, aucune particule autour). Marge vide de 64 px sur chaque bord : rien ne touche le bord. Aucun texte, aucune lettre, aucun chiffre, aucun symbole écrit. Pas d'ombre portée au sol. Lumière principale en haut à gauche, ombres propres en bas à droite. Bord net, sans halo blanc ni coloré autour du sujet.
@@ -2512,15 +4771,22 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `characters/pnj/histoires/histoire_perso_tortue` | histoire_perso_tortue.png | 1024×1024 | Personnage d'histoire en une seule image (sans calques) : la Tortue, carapace verte à motifs ronds, air paisible, de 3/4 vers la droite, sourire, en pied |
 | `characters/pnj/histoires/histoire_perso_lutins` | histoire_perso_lutins.png | 1024×1024 | Personnage d'histoire en une seule image (sans calques) : les lutins : trois petits lutins côte à côte, bonnets pointus colorés, de 3/4 vers la droite, sourire, en pied |
 
-#### 11.04 — couvertures des 15 histoires et scènes manquantes
+#### 12.04 — couvertures des 15 histoires et scènes manquantes
 
 Le résumé de chaque histoire est dans `assets/content/stories.json` : en tirer une scène simple (lieu, personnages, action), sans écriture.
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : illustration plein cadre d'histoire pour enfants. Joindre la vue type validée et les feuilles des personnages présents.
+Exception illustration fixe : rendu cartoon cinématographique plus détaillé, visages un peu plus détaillés mais identiques aux fiches de référence, toujours dessinés.
 Sujet : [SUJET]
 CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine et opaque. Tout élément important dans le rectangle central x 85→1451, y 166→857 (les bords peuvent être recadrés selon l'écran). Rien d'important dans la bande haute de 80 px ni dans le coin bas gauche (environ 150×150 px) : l'interface s'y place. Aucun texte, aucune lettre, aucun chiffre, aucune enseigne lisible. Lumière principale en haut à gauche. Personnages autorisés (ceux de l'histoire), jamais effrayants.
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
@@ -2547,12 +4813,18 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 | `story/scenes/neige/scene_neige` | scene_neige.png | 1536×1024 | Fond de page d'histoire, paysage de neige : collines blanches, sapins, palais de glace lointain — partie basse dégagée pour les personnages |
 | `story/scenes/bonbons/scene_bonbons` | scene_bonbons.png | 1536×1024 | Fond de page d'histoire, pays des bonbons : collines de crème, sucettes, pont de sucre — partie basse dégagée pour les personnages |
 
-#### 11.05 — images de mots du merveilleux
+#### 12.05 — images de mots du merveilleux
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : objet seul pour une application d'enfants de 5 ans. Joindre la planche d'objets validée.
 Sujet : [SUJET]
 Cadrage : objet centré, vu de face légèrement en 3/4, occupe environ 70 % de l'image ; s'il est recoloré par l'application, couleur claire unie
@@ -2572,12 +4844,18 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `icons/mots/mot_magicien` | mot_magicien.png | 1024×1024 | Image du mot « magicien » : un magicien générique (différent de Luna, Kenza, Zakaria et des gardiens), en pied, centré, lisible à 80 pt, sans texte |
 | `icons/mots/mot_sirene` | mot_sirene.png | 1024×1024 | Image du mot « sirene » : une sirène générique (différent de Luna, Kenza, Zakaria et des gardiens), en pied, centré, lisible à 80 pt, sans texte |
 
-#### 11.06 — diplôme et carte de la saison 2
+#### 12.06 — diplôme et carte de la saison 2
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : [SUJET]
 CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine et opaque. Tout élément important dans le rectangle central x 85→1451, y 166→857 (les bords peuvent être recadrés selon l'écran). Rien d'important dans la bande haute de 80 px ni dans le coin bas gauche (environ 150×150 px) : l'interface s'y place. Aucun texte, aucune lettre, aucun chiffre, aucune enseigne lisible. Lumière principale en haut à gauche. Pas de personnage. Pour le diplôme, tout le centre reste vide (le texte est écrit par l'application).
 À ÉVITER : texte, lettres, chiffres, logo, filigrane, damier de transparence, ombre au sol, cadre ou bordure ajoutés, photoréalisme, éléments effrayants (dents pointues, yeux rouges, noir profond), détails plus fins que 4 px.
@@ -2588,14 +4866,20 @@ CONTRAINTES : image de 1536×1024 px exactement (paysage, taille native), pleine
 | `ui/progression/diplome_cadre` | diplome_cadre.png | 1536×1024 | Cadre de diplôme paysage en parchemin crème, bordure de fleurs et d'étoiles dorées, sceau rond vide en bas, tout le centre vide (texte écrit par Flutter et par le PDF) |
 | `story/narration/carte_saison2` | carte_saison2.png | 1536×1024 | Grande carte dépliée au-delà du royaume (saison 2) : nouvelles terres esquissées, observatoire, port, ruche, chemins en pointillés, sans écriture |
 
-## Lot 12 — Déclinaisons complètes (P2)
+## Lot 13 — Déclinaisons complètes (P2)
 
-#### 12.01 — premiers plans des lieux extérieurs et tuiles de carte par thème
+#### 13.01 — premiers plans des lieux extérieurs et tuiles de carte par thème
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : reprends exactement l'image jointe (le plan ou la tuile par défaut validé) : même toile, même tracé, mêmes formes et même emprise,
 et transforme seulement le sol, la végétation et les petits objets selon le thème.
 Sujet : [SUJET]
@@ -2657,12 +4941,18 @@ leur fond transparent réel ; aucun texte ; lumière en haut à gauche.
 | `themes/bonbons/worlds/carte/bonbons_carte_tile_02` | bonbons_carte_tile_02.png | 1536×1024 | Tuile 2/3 de la carte dans le thème bonbons : même tracé de terrain, de chemins et d'emplacements que carte_tile_02, sol et végétation transformés (sucres d'orge, sucettes et guimauves) |
 | `themes/bonbons/worlds/carte/bonbons_carte_tile_03` | bonbons_carte_tile_03.png | 1536×1024 | Tuile 3/3 de la carte dans le thème bonbons : même tracé de terrain, de chemins et d'emplacements que carte_tile_03, sol et végétation transformés (sucres d'orge, sucettes et guimauves) |
 
-#### 12.02 — objets d'habillage des thèmes
+#### 13.02 — objets d'habillage des thèmes
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : objet seul pour une application d'enfants de 5 ans. Joindre la planche d'objets validée.
 Sujet : [SUJET]
 Cadrage : objet centré, vu de face légèrement en 3/4, occupe environ 70 % de l'image ; s'il est recoloré par l'application, couleur claire unie
@@ -2692,12 +4982,18 @@ CONTRAINTES : image de 1024×1024 px exactement (taille native, sans agrandissem
 | `themes/bonbons/props/bonbons_sucette` | bonbons_sucette.png | 1024×1024 | Objet d'habillage du thème bonbons : sucette, seul, posé au sol, vu de face légèrement en 3/4 |
 | `themes/bonbons/props/bonbons_cupcake` | bonbons_cupcake.png | 1024×1024 | Objet d'habillage du thème bonbons : cupcake, seul, posé au sol, vu de face légèrement en 3/4 |
 
-#### 12.03 — compléments
+#### 13.03 — compléments
 
 Prompt à coller (remplacer [SUJET] par la dernière colonne du tableau, une image par ligne, dans la même conversation) :
 
 ```
-[STYLE]
+STYLE « Aventure féerique premium » : rendu 3D stylisé de film d'animation familial, volumes ronds et pleins, finition brillante et soignée, ambiance de conte de fées joyeuse et lumineuse. Personnages au visage STYLISÉ, jamais photographique : très grands yeux expressifs à deux reflets blancs, nez minuscule, bouche simple, joues rosées, peau lisse sans pores ; proportions chibi à grosse tête (Kenza environ 3,5 têtes de haut, Zakaria environ 4).
+PALETTE OFFICIELLE : Lavande #B49AEB, Rose royal #F49AC2, Or magique #FFC94A, Turquoise #63D9C6, Bleu ciel #8CCBFF, Vert féerique #A6DB92, Violet nuit #39245D (ombres les plus sombres, à la place du noir), Crème #FFF5E3 (lumières chaudes et blancs) ; les tenues des personnages gardent les couleurs de leur description.
+LUMIÈRE : principale chaude et dorée en haut à gauche, lumière d'ambiance douce rosée, fin liseré lavande sur le bord droit des volumes ; ombres propres douces teintées de violet nuit à faible opacité, jamais grises ni noires ; petits reflets spéculaires nets sur les yeux, l'or, les pierres et le satin.
+MATIÈRES : satin et tulle à fines paillettes scintillantes, or poli brillant aux bords arrondis, pierres en forme de cœur roses ou violettes translucides, pelage de peluche très doux, cheveux en mèches souples et brillantes, cristal irisé.
+CONTOURS : aucun trait noir ; silhouette lisible par le contraste des volumes et un fin liseré un ton plus sombre que la couleur de la zone ; bords nets, propres, antialiasés.
+DÉCORS (seulement quand un décor est demandé) : royaume féerique lumineux, château lavande aux toits violets et dorures, cascades, ponts arrondis, arbres en fleurs roses, papillons, ciel bleu clair à nuages ronds, profondeur douce.
+À ÉVITER : visage photoréaliste ou peau texturée sur un personnage de jeu ; tout texte, lettre, chiffre, logo ou étiquette de prénom ; fond non transparent quand la transparence est demandée ; damier de transparence dessiné ; ombre portée au sol ; halo blanc ou coloré autour du sujet ; noir pur ; couleurs néon ; ambiance sombre ou inquiétante ; flou de profondeur sur le sujet.
 Demande : [SUJET]
 CONTRAINTES : taille de la colonne « Toile » exactement ; fond transparent réel sauf pour l'écran de chargement (opaque) ; aucun texte ;
 lumière en haut à gauche ; joindre l'élément validé dont il dérive (emblème, planche d'objets, planche d'interface).

@@ -42,26 +42,35 @@ THEMES = ['princesses', 'licornes', 'neiges', 'sirenes', 'fees', 'bonbons']
 ASSET_ROOTS = ['characters', 'worlds', 'games', 'ui', 'icons', 'items', 'themes', 'story']
 NON_EMBEDDED_CATS = {'reference', 'pose_maitresse', 'composition_decor'}
 
+BUDGET_MO, REFUS_MO = 60, 70          # plan § 7.2
+EST_PERSO, EST_AUTRES = 0.35, 0.80     # part réelle estimée des plafonds (plan § 7.2)
+
 LOTS = OrderedDict([
     ('lot_00', ('Existant conservé', 'Ressources déjà présentes et gardées telles quelles (rien à produire).')),
-    ('lot_01', ('Accueil et compagnons', 'Refonte visible immédiate : Luna complète (hors garde-robe), Kenza de 3/4, carte du royaume avec les lieux et la tour, 28 icônes d\'activités, navigation, interface de base, logo et icône de l\'application.')),
-    ('lot_02', ('Objets, trophées et onglets', 'Remplacer les 41 PropKind (35 images), les 18 trophées, le badge de diplôme et les onglets de la garde-robe.')),
-    ('lot_03', ('Garde-robe et palais', 'Kenza de face, couronnes, baguettes, accessoires et Luna arc-en-ciel, palais des récompenses, jardin, Étincelle.')),
-    ('lot_04', ('Château de Kenza', 'Château en calques (socle, ruine, 12 parties, 12 décorations), décor du château, tapis des ordres de la reine.')),
-    ('lot_05', ('Zakaria et la tour', 'Zakaria, bulle de cristal, scènes de la tour, fragments, objets magiques, Pompon : débloque S00 et S10–S16.')),
-    ('lot_06', ('Jardin des lettres et forêt des sons', 'Deux premiers mondes, Monsieur Radis, Pistache, objets de la pêche, du memory, des rimes et du labyrinthe.')),
-    ('lot_07', ('Gare des syllabes et académie', 'Mondes 3 et 4, Chef Tchou-Tchou, fée Virgule, rails, supports d\'écriture communs.')),
-    ('lot_08', ('Bibliothèque et village', 'Mondes 5 et 6, Plume, Madame Pomme, livre ouvert, pommier, étal, rivière.')),
-    ('lot_09', ('Grotte et île', 'Mondes 7 et 8, Lumi, Pinçon, plateau des formes, parterre, carte au trésor.')),
-    ('lot_10', ('Ambiances des thèmes', 'Ciel, premier plan et particules des 6 thèmes : le thème change vraiment l\'extérieur.')),
-    ('lot_11', ('Personnages et histoires (P2)', 'La Reine, Marina, personnages et couvertures des 15 histoires, scènes manquantes, mots du merveilleux, diplôme, carte de la saison 2.')),
-    ('lot_12', ('Déclinaisons complètes (P2)', 'Premiers plans et carte redessinés par thème, objets d\'habillage des thèmes, icône monochrome, écran de chargement, trophée de quête, imprimer.')),
+    ('lot_01', ('Validation des personnages', 'Uniquement ce qu\'il faut pour valider Kenza, Zakaria et Luna avant toute autre image : propositions de visage stylisé (Kenza, Zakaria), fiches de référence officielles (turnaround, planche d\'expressions, planche bouches + yeux) des trois personnages, et première découpe test en calques (Luna 3/4 et Kenza 3/4) pour valider la méthode d\'animation sur appareil.')),
+    ('lot_02', ('Accueil et compagnons', 'Planches de style, Luna complète (hors garde-robe), Kenza de 3/4 complète, carte du royaume avec les lieux et la tour, 28 icônes d\'activités, navigation, interface de base, logo et icône de l\'application.')),
+    ('lot_03', ('Objets, trophées et onglets', 'Remplacer les 41 PropKind (35 images), les 18 trophées, le badge de diplôme et les onglets de la garde-robe.')),
+    ('lot_04', ('Garde-robe et palais', 'Kenza de face, couronnes, baguettes, accessoires et Luna arc-en-ciel, palais des récompenses, jardin, Étincelle.')),
+    ('lot_05', ('Château de Kenza', 'Château en calques (socle, ruine, 12 parties, 12 décorations), décor du château, tapis des ordres de la reine.')),
+    ('lot_06', ('Zakaria et la tour', 'Zakaria, bulle de cristal, scènes de la tour, fragments, objets magiques, Pompon : débloque S00 et S10–S16.')),
+    ('lot_07', ('Jardin des lettres et forêt des sons', 'Deux premiers mondes, Monsieur Radis, Pistache, objets de la pêche, du memory, des rimes et du labyrinthe.')),
+    ('lot_08', ('Gare des syllabes et académie', 'Mondes 3 et 4, Chef Tchou-Tchou, fée Virgule, rails, supports d\'écriture communs.')),
+    ('lot_09', ('Bibliothèque et village', 'Mondes 5 et 6, Plume, Madame Pomme, livre ouvert, pommier, étal, rivière.')),
+    ('lot_10', ('Grotte et île', 'Mondes 7 et 8, Lumi, Pinçon, plateau des formes, parterre, carte au trésor.')),
+    ('lot_11', ('Ambiances des thèmes', 'Ciel, premier plan et particules des 6 thèmes : le thème change vraiment l\'extérieur.')),
+    ('lot_12', ('Personnages et histoires (P2)', 'La Reine, Marina, personnages et couvertures des 15 histoires, scènes manquantes, mots du merveilleux, diplôme, carte de la saison 2.')),
+    ('lot_13', ('Déclinaisons complètes (P2)', 'Premiers plans et carte redessinés par thème, objets d\'habillage des thèmes, icône monochrome, écran de chargement, trophée de quête, imprimer.')),
 ])
 
 DIRECTIONS = [
-    {'id': 1, 'nom': 'Royaume enchanté 2,5D', 'bloc_style': 'ART_DIRECTION_REQUIREMENTS.md, partie 2, direction 1', 'tetes_kenza': 3},
-    {'id': 2, 'nom': 'Livre de contes', 'bloc_style': 'ART_DIRECTION_REQUIREMENTS.md, partie 2, direction 2', 'tetes_kenza': 3.5},
-    {'id': 3, 'nom': 'Aventure cartoon premium', 'bloc_style': 'ART_DIRECTION_REQUIREMENTS.md, partie 2, direction 3', 'tetes_kenza': 2.5},
+    {'id': 'aventure_feerique_premium', 'nom': 'Aventure féerique premium', 'statut': 'retenue',
+     'bloc_style': 'ART_DIRECTION_REQUIREMENTS.md § 0.2 (bloc [STYLE] définitif)', 'tetes_kenza': 3,
+     'rendu': '3D stylisée brillante, visages stylisés pour les personnages du jeu',
+     'palette': {'Lavande': '#B49AEB', 'Rose royal': '#F49AC2', 'Or magique': '#FFC94A', 'Turquoise': '#63D9C6',
+                 'Bleu ciel': '#8CCBFF', 'Vert féerique': '#A6DB92', 'Violet nuit': '#39245D', 'Crème': '#FFF5E3'}},
+    {'id': 1, 'nom': 'Royaume enchanté 2,5D', 'statut': 'non retenue', 'bloc_style': 'ART_DIRECTION_REQUIREMENTS.md, annexe, direction 1', 'tetes_kenza': 3},
+    {'id': 2, 'nom': 'Livre de contes', 'statut': 'non retenue', 'bloc_style': 'ART_DIRECTION_REQUIREMENTS.md, annexe, direction 2', 'tetes_kenza': 3.5},
+    {'id': 3, 'nom': 'Aventure cartoon premium', 'statut': 'non retenue', 'bloc_style': 'ART_DIRECTION_REQUIREMENTS.md, annexe, direction 3', 'tetes_kenza': 2.5},
 ]
 DESIGN = {
     'scene': [1536, 1024],
@@ -70,7 +79,7 @@ DESIGN = {
     'zone_sure_paysage': {'x': 85, 'y': 166, 'w': 1365, 'h': 691},
     'zones_reservees_pt': {'bandeau_haut': 80, 'coin_bas_gauche': [150, 150]},
     'sol_personnages': 0.9,
-    'lumiere': 'haut-gauche (45°)',
+    'lumiere': 'haut-gauche (45°), chaude et dorée',
     'webp_qualite': {'personnages_icones_ui_objets': 90, 'decors_plein_cadre_et_plans': 85},
     'resolution_unique': True,
 }
@@ -437,14 +446,23 @@ def readme_section(rows, cov):
     s.append(md_table(['Catégorie', 'P0', 'P1', 'P2', 'Total'], lines) + '\n')
     st = Counter(r['statut_existant'] for r in rows)
     s.append('Statut par rapport à l\'existant : créer %d, remplacer %d, conserver %d.\n' % (st['creer'], st['remplacer'], st['conserver']))
-    kb = Counter()
+    kb, est = Counter(), Counter()
     for r in emb:
         kb[r['priorite']] += int(r['poids_max_ko'])
+        # poids réel estimé (mesure sur l'illustration de référence de Kenza en 3D brillante, WebP q90/q85) :
+        # calques de personnage ≈ 35 % du plafond (calques rognés, souvent petits), autres ressources ≈ 80 %.
+        est[r['priorite']] += int(r['poids_max_ko']) * (EST_PERSO if r['categorie'] == 'personnage' else EST_AUTRES)
     p01 = (kb['P0'] + kb['P1']) / 1024
-    s.append('Poids embarqué maximal (somme des plafonds `poids_max_ko`, WebP) : P0 %.1f Mo, P1 %.1f Mo, P2 %.1f Mo, total %.1f Mo. Budget du plan (§ 7.2) : 60 Mo, refus au-delà de 70 Mo. %s\n'
+    e01 = (est['P0'] + est['P1']) / 1024
+    s.append('Poids embarqué maximal (somme des plafonds `poids_max_ko`, WebP) : P0 %.1f Mo, P1 %.1f Mo, P2 %.1f Mo, total %.1f Mo. '
+             'Poids réel estimé (calques de personnage à %d %% de leur plafond, autres ressources à %d %%, d\'après la mesure du plan § 7.2) : '
+             'P0 %.1f Mo, P1 %.1f Mo, P2 %.1f Mo, total %.1f Mo. Budget du plan (§ 7.2) : %d Mo de poids réel mesuré, refus au-delà de %d Mo. %s\n'
              % (kb['P0'] / 1024, kb['P1'] / 1024, kb['P2'] / 1024, sum(kb.values()) / 1024,
-                ('Les plafonds P0 + P1 (%.1f Mo) dépassent le budget : ce sont des maxima (un calque rogné pèse en pratique 20 à 50 %% de son plafond), mais le poids réel doit être mesuré dès le lot 01 avant d\'engager les déclinaisons P2.' % p01)
-                if p01 > 60 else 'Les plafonds P0 + P1 (%.1f Mo) tiennent dans le budget.' % p01))
+                round(EST_PERSO * 100), round(EST_AUTRES * 100),
+                est['P0'] / 1024, est['P1'] / 1024, est['P2'] / 1024, sum(est.values()) / 1024, BUDGET_MO, REFUS_MO,
+                ('Les plafonds P0 + P1 (%.1f Mo) dépassent le budget : le poids réel doit être mesuré dès les lots 01 et 02 avant d\'engager les déclinaisons P2.' % p01)
+                if p01 > BUDGET_MO else
+                'Les plafonds P0 + P1 (%.1f Mo, estimés à %.1f Mo réels) tiennent dans le budget ; les déclinaisons P2 (surtout les thèmes) ne sont engagées que si le poids mesuré des lots 01 à 11 le permet.' % (p01, e01)))
     s.append('### Ordre de production par lots\n')
     s.append('Chaque lot est intégrable seul : un rig (personnage, château) n\'est activé que si toutes ses parties obligatoires sont présentes, sinon l\'art programmatique actuel s\'affiche (repli du registre, plan § 2.3). Les dépendances d\'une ressource sont toujours dans le même lot ou dans un lot antérieur (vérifié par le script).\n')
     ll = []

@@ -102,6 +102,7 @@ jobs:
       # limite de taille par artefact, mais quota de stockage sur dépôt privé
       # (500 Mo en offre Free) -> rétention courte, fichiers déjà compressés.
       - name: Artefact APK universel
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
         uses: actions/upload-artifact@v4
         with:
           name: apk-universel
@@ -110,7 +111,7 @@ jobs:
           compression-level: 0
 
       - name: Artefact APK par architecture
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: false
         uses: actions/upload-artifact@v4
         with:
           name: apk-split
@@ -122,7 +123,7 @@ jobs:
           compression-level: 0
 
       - name: Artefact AAB
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: false
         uses: actions/upload-artifact@v4
         with:
           name: aab

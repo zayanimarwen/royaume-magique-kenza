@@ -428,16 +428,18 @@ class TerrainPainter extends CustomPainter {
       final w = pl.size * 0.62, hh = pl.size * pl.heightFactor * 0.85;
       if ((q.dx - pl.ground.dx).abs() < w &&
           q.dy < pl.ground.dy + 0.06 &&
-          q.dy > pl.ground.dy - hh)
+          q.dy > pl.ground.dy - hh) {
         return false;
+      }
       if ((q - pl.stand).distance < 0.12) return false;
     }
     if ((mapPath.at(mapPath.nearest(q)) - q).distance < 0.06) return false;
     if (q.dx > 4.1) return false;
     if (q.dx > 0.92 &&
         q.dx < 1.48 &&
-        (q.dy < 0.25 || (q.dx - 1.25).abs() < 0.1))
+        (q.dy < 0.25 || (q.dx - 1.25).abs() < 0.1)) {
       return false;
+    }
     return true;
   }
 

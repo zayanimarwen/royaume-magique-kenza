@@ -67,8 +67,11 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
     final items = shopItems.where((i) => i.category == ItemCategory.jardin).toList();
     return Scaffold(
       body: SceneryBackground.themed(
-        kind: SceneKind.forest,
+        // Thème des princesses : le jardin du château illustré ; sinon la
+        // forêt dessinée.
+        kind: t.scene == SceneKind.princess ? SceneKind.princess : SceneKind.forest,
         animate: !app.parent.reduceMotion,
+        illustration: 'games/labyrinthe/labyrinthe_fond',
         child: SafeArea(
           child: Column(
             children: [

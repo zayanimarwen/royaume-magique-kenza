@@ -21,10 +21,13 @@ import '../../ui/art/props.dart';
 import '../../ui/art/scenery.dart';
 import '../../ui/design/activity_icon.dart';
 import '../../ui/design/fairy.dart';
+import '../../ui/graphics/asset_registry.dart';
+import '../../ui/graphics/graphic_image.dart';
 import '../../ui/widgets/common.dart';
 import '../../ui/widgets/quit_dialog.dart';
 import 'map/kingdom_map.dart';
 import 'map/map_data.dart';
+import 'widgets/bedtime_ritual.dart';
 import 'widgets/child_kit.dart';
 import 'widgets/quest_badge.dart';
 
@@ -194,9 +197,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       },
       child: Scaffold(
         body: blocked
-            ? SceneryBackground.themed(
-                kind: t.scene,
-                animate: !app.parent.reduceMotion,
+            ? _RestBackground(
+                app: app,
+                dusk: app.dailyCapReached,
                 child: SafeArea(
                   child: Column(
                     children: [
@@ -392,6 +395,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               FairyRibbon(text: daily ? 'À demain !' : 'C’est l’heure de la pause', color: t.primary, fontSize: 30),
               const SizedBox(height: 14),
               if (line != null) SpeechBubble(text: line, theme: t),
+              // Fin de journée : Kenza choisit où Luna dort ce soir.
+              if (daily) ...[const SizedBox(height: 16), BedtimeRitual(app: app)],
               const SizedBox(height: 18),
               Wrap(
                 alignment: WrapAlignment.center,
@@ -422,20 +427,40 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     route: '/trophies',
                     onTap: _tapPlace,
                   ),
-                  _ExtraButton(
-                    app: app,
-                    k: 'book',
-                    label: 'Livre de l’aventure',
-                    icon: PropKind.book,
-                    route: '/book',
-                    onTap: _tapPlace,
-                  ),
                 ],
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Fond du repos : le pré du château illustré (au crépuscule en fin de
+/// journée), sinon le paysage dessiné du thème.
+class _RestBackground extends StatelessWidget {
+  const _RestBackground({required this.app, required this.dusk, required this.child});
+  final AppController app;
+  final bool dusk;
+  final Widget child;
+
+  static const _art = 'games/bulles/bulles_fond';
+
+  @override
+  Widget build(BuildContext context) {
+    final drawn = SceneryBackground.themed(kind: app.theme.scene, animate: !app.parent.reduceMotion, child: child);
+    if (!AssetRegistry.instance.has(_art)) return drawn;
+    final img = GraphicImage(_art, fit: BoxFit.cover, fallback: (_) => const SizedBox());
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (dusk)
+          ColorFiltered(colorFilter: const ColorFilter.mode(Color(0xFFB7A6E6), BlendMode.modulate), child: img)
+        else
+          img,
+        child,
+      ],
     );
   }
 }

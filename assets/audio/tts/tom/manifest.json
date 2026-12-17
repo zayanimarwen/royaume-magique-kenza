@@ -438,6 +438,13 @@
    "dur": 0.56,
    "src": "5d69f7c8cfc4"
   },
+  "064686c84542aebc": {
+   "file": "064686c84542aebc.mp3",
+   "text": "Où est-ce que je dors ce soir ? Choisis pour moi !",
+   "kind": "dialogue",
+   "dur": 2.97,
+   "src": "a4f4b04d4e84"
+  },
   "0662b675a757a804": {
    "file": "0662b675a757a804.mp3",
    "text": "Luna dort sous la lune.",
@@ -5527,6 +5534,13 @@
    "dur": 0.76,
    "src": "c3b25c180db1"
   },
+  "5194c350356cfff4": {
+   "file": "5194c350356cfff4.mp3",
+   "text": "Bonne nuit ! Je dors au château, bien au chaud.",
+   "kind": "dialogue",
+   "dur": 3.13,
+   "src": "df28c5405109"
+  },
   "519902d4d850872c": {
    "file": "519902d4d850872c.mp3",
    "text": "ami",
@@ -9146,6 +9160,13 @@
    "dur": 1.02,
    "src": "f4d8f3302de3"
   },
+  "8ab103c153c85a51": {
+   "file": "8ab103c153c85a51.mp3",
+   "text": "Bonne nuit ! Je dors dans la forêt, avec les lucioles.",
+   "kind": "dialogue",
+   "dur": 3.28,
+   "src": "10cb9d358b9e"
+  },
   "8abeb68fda0b9e40": {
    "file": "8abeb68fda0b9e40.mp3",
    "text": "ruche",
@@ -9971,6 +9992,13 @@
    "kind": "sentence",
    "dur": 0.89,
    "src": "45b25393f41c"
+  },
+  "973bea269928a2b8": {
+   "file": "973bea269928a2b8.mp3",
+   "text": "Bonne nuit ! Je dors dans la tour, près de Zakaria.",
+   "kind": "dialogue",
+   "dur": 3.42,
+   "src": "77057ff6d3ff"
   },
   "97504dec47b68ed2": {
    "file": "97504dec47b68ed2.mp3",

@@ -58,6 +58,7 @@ void main() {
     'garde_robe': '/wardrobe',
     'trophees': '/trophies',
     'livre': '/book',
+    'repos': '/',
     'porte_parents': '/parents',
     'parents': '/parents/home',
     'premier_lancement': '/onboarding',
@@ -117,6 +118,12 @@ void main() {
           final now = DateTime.now();
           app.rewards.counters['quest_day'] = now.year * 10000 + now.month * 100 + now.day;
           app.rewards.counters['quest_today'] = quest;
+        }
+        if (r.key == 'repos') {
+          app.updateParent(app.parent.copyWith(strictCap: true, dailyCapMinutes: 10));
+          final now = DateTime.now();
+          final ses = app.model.startSession(now.subtract(const Duration(minutes: 15)));
+          ses.end = now;
         }
         if (r.key == 'livre') {
           final st = app.rewards.story;

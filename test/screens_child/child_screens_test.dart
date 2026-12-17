@@ -11,6 +11,7 @@ import 'package:royaume_kenza/screens/child/garden_screen.dart';
 import 'package:royaume_kenza/screens/child/home_screen.dart';
 import 'package:royaume_kenza/screens/child/onboarding_screen.dart';
 import 'package:royaume_kenza/screens/child/trophies_screen.dart';
+import 'package:royaume_kenza/screens/child/widgets/bedtime_ritual.dart';
 import 'package:royaume_kenza/screens/child/wardrobe_screen.dart';
 import 'package:royaume_kenza/screens/child/widgets/diploma_pdf.dart';
 
@@ -238,6 +239,12 @@ void main() {
       expect(app.dailyCapReached, isTrue);
       await pumpScreen(tester, app, '/', const HomeScreen());
       expect(find.byKey(const ValueKey('rest_view')), findsOneWidget);
+      // Rituel du soir : Kenza choisit où Luna dort ; le choix tient la journée.
+      expect(bedtimeChoice(app), isNull);
+      await tester.ensureVisible(find.byKey(const ValueKey('bed_foret_sons')));
+      await tapKey(tester, 'bed_foret_sons');
+      expect(bedtimeChoice(app), 1);
+      expect(find.text('Bonne nuit !'), findsOneWidget);
       expect(find.text('À demain !'), findsOneWidget);
       expect(find.byKey(const ValueKey('suggestion_card')), findsNothing);
       await tapKey(tester, 'extra_castle');

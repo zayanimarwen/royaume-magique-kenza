@@ -1,407 +1,419 @@
 {
-  "welcome_first": [
-    "Bonjour {name}, je suis {companion}, la licorne du royaume.",
-    "Une tempête a dispersé les lettres du royaume. Tu m'aides à les retrouver ?",
-    "Je suis tellement contente de te rencontrer, {name}.",
-    "Bienvenue au royaume ! Ensemble, nous allons tout remettre en ordre.",
-    "Ici, on apprend en jouant. Et on a le droit de se tromper.",
-    "Je m'appelle {companion}. Je serai à côté de toi à chaque étape."
-  ],
-  "welcome_morning": [
-    "Bonjour {name} ! Le soleil se lève sur le château.",
-    "Bonjour ! Les fleurs du jardin viennent de se réveiller.",
-    "Un beau matin pour explorer le royaume, tu ne trouves pas ?",
-    "Bonjour {name}. J'ai gardé une surprise pour ce matin.",
-    "Les oiseaux chantent déjà. On commence doucement ?"
-  ],
-  "welcome_afternoon": [
-    "Bon après-midi, {name} ! Prête pour une petite aventure ?",
-    "Re-bonjour ! Le royaume t'attendait.",
-    "Coucou {name}. Le dragon fait la sieste, on joue sans bruit ?",
-    "Quel plaisir de te voir cet après-midi.",
-    "L'après-midi est parfait pour retrouver quelques étoiles."
-  ],
-  "welcome_evening": [
-    "Bonsoir {name}. Les étoiles commencent à briller.",
-    "Bonsoir ! On fait une petite activité calme avant la nuit ?",
-    "La lune se lève sur le château. Bonsoir !",
-    "Bonsoir {name}. Juste un moment ensemble, tout en douceur.",
-    "Les lucioles s'allument dans le jardin. Bonsoir !"
-  ],
-  "welcome_back": [
-    "Te revoilà, {name} ! Je suis contente.",
-    "Tu es revenue, {name} ! Le royaume brille un peu plus.",
-    "Bon retour au royaume, {name}.",
-    "Je t'attendais. On reprend là où on s'était arrêtées ?",
-    "Coucou ! Les lutins m'ont dit que tu arrivais.",
-    "Te voilà ! J'ai gardé ta place au château.",
-    "Bonjour à nouveau, {name}. Prête à continuer l'aventure ?",
-    "Quelle joie de te revoir ! Le jardin a fleuri pendant ton absence.",
-    "Le petit dragon t'a reconnue de loin. Bon retour !",
-    "Tu te souviens de notre dernière aventure ? On continue.",
-    "Re-bonjour {name}. Les étoiles t'ont attendue.",
-    "Ah, te voilà ! Il reste encore des trésors à trouver.",
-    "Bienvenue à nouveau. On commence par quelque chose de facile ?"
-  ],
-  "intro_activity": [
-    "Voici une nouvelle activité, {name}. Je t'explique d'abord.",
-    "{name}, regarde bien : je te montre comment on fait.",
-    "On essaie ensemble, {name} ? Je te guide.",
-    "Cette activité va nous aider à retrouver une étoile.",
-    "Écoute la consigne, puis prends ton temps.",
-    "Prête ? On y va, pas à pas."
-  ],
-  "new_sound": [
-    "Aujourd'hui, on découvre un nouveau son : {sound}.",
-    "{name}, je te présente le son {sound}.",
-    "Écoute bien ce son : {sound}. Tu l'entends ?",
-    "Un nouveau son est revenu au royaume : {sound}.",
-    "Voici le son {sound}. Dis-le avec moi.",
-    "On va jouer avec le son {sound}. Il se cache dans plein de mots.",
-    "Le son {sound} était perdu depuis la tempête. Tu l'as retrouvé.",
-    "Regarde comment on écrit le son {sound}.",
-    "Ouvre grand tes oreilles : {sound}.",
-    "{name}, ce son est tout nouveau : {sound}. On l'apprend ensemble ?",
-    "Le son {sound} chante dans beaucoup de mots. Cherchons-le.",
-    "Je dis le son {sound}, puis c'est ton tour.",
-    "Voici une nouvelle lettre pour notre collection : le son {sound}."
-  ],
-  "listen_carefully": [
-    "{name}, écoute bien, je vais le dire deux fois.",
-    "Ouvre grand tes oreilles, {name}.",
-    "Chut… écoute avec attention.",
-    "Je parle doucement. Écoute jusqu'au bout.",
-    "Écoute d'abord, puis tu choisiras."
-  ],
-  "correct": [
-    "Oui, c'est ça, {name}.",
-    "Bravo, {name} !",
-    "Exactement, {name}.",
-    "C'est juste. Tu as bien regardé.",
-    "Oui ! Tu as bien écouté.",
-    "Très bien, tu as pris le temps de lire.",
-    "Bien joué, {name}.",
-    "C'est la bonne réponse.",
-    "Parfait. On continue ?",
-    "Oui, tu as trouvé.",
-    "Super, tu as bien réfléchi.",
-    "Bravo, une étoile de plus pour le royaume.",
-    "C'est ça, {name}. Bien lu."
-  ],
-  "correct_streak": [
-    "Plusieurs réussites de suite, {name} ! Tu es bien concentrée.",
-    "{name}, tu enchaînes les bonnes réponses.",
-    "Encore juste. Ton entraînement porte ses fruits.",
-    "Quelle belle série ! Le château s'illumine.",
-    "Tu avances vite et bien. Bravo."
-  ],
-  "correct_after_help": [
-    "Voilà, {name} ! Avec l'indice, tu as trouvé.",
-    "Bravo, tu as utilisé l'aide comme il faut, {name}.",
-    "Oui, {name} ! Tu as réessayé et tu as réussi.",
-    "C'est ça, {name}. Tu n'as pas abandonné.",
-    "Bien joué. Chercher encore, c'est comme ça qu'on apprend.",
-    "Tu as trouvé ! Tu as bien regardé l'indice.",
-    "Oui. Tu as pris le temps de réfléchir.",
-    "Bravo pour ta patience, {name}.",
-    "Tu as réussi en essayant encore. Très bien.",
-    "Voilà, c'est juste. Tu as bien écouté mon aide.",
-    "Super ! On a trouvé ensemble.",
-    "Oui ! Ton deuxième essai était le bon."
-  ],
-  "incorrect_first": [
-    "Pas tout à fait, {name}. Essaie encore.",
-    "Hmm, regarde encore une fois, {name}.",
-    "Presque, {name}. Prends ton temps.",
-    "Ce n'est pas celui-là. Tu peux réessayer.",
-    "On réessaie ? Regarde bien chaque lettre.",
-    "Pas encore, {name}. Écoute de nouveau.",
-    "Ce n'est pas grave. Essaie une autre réponse.",
-    "Regarde encore, tu peux y arriver.",
-    "Pas cette fois. Relis doucement.",
-    "On cherche encore un peu ensemble ?",
-    "{name}, écoute bien et choisis à nouveau.",
-    "Hmm, pas tout à fait. Une autre idée ?",
-    "Se tromper, ça aide à apprendre. Essaie encore."
-  ],
-  "incorrect_second": [
-    "Ce n'est pas encore ça, {name}. Je vais t'aider.",
-    "Pas tout à fait. Regardons ensemble.",
-    "On va chercher ensemble, {name}.",
-    "Ce n'est pas grave. Je te montre un indice.",
-    "Pas encore. Écoute mon aide."
-  ],
-  "show_correction": [
-    "Regarde : ici, on voit le son {sound}.",
-    "Écoute bien : {sound}. Tu l'entends maintenant ?",
-    "Voilà la bonne réponse, {name}. Regarde bien comment elle s'écrit.",
-    "Regarde avec moi, {name} : on lit lettre par lettre.",
-    "Ici, ces deux lettres font un seul son : {sound}.",
-    "On relit ensemble, tout doucement, {name}.",
-    "Regarde : la réponse était cachée dans la phrase.",
-    "Voilà. La prochaine fois, tu la reconnaîtras.",
-    "Écoute la différence, {name}. Ces deux sons se ressemblent.",
-    "Regarde le début du mot. Il commence par {sound}.",
-    "On compte ensemble, un objet à la fois.",
-    "Voici comment on fait. Tu réessaieras bientôt.",
-    "Regarde : ce mot se lit en deux morceaux."
-  ],
-  "hint_offer": [
-    "Tu veux un petit indice, {name} ?",
-    "{name}, je peux t'aider si tu veux.",
-    "Si tu veux, je te donne une piste.",
-    "Touche mon étoile pour avoir un indice.",
-    "Besoin d'un coup de pouce ?"
-  ],
-  "hint_given": [
-    "{name}, voici un indice : écoute le premier son.",
-    "Regarde bien la première lettre, {name}.",
-    "Pense à ce qui s'est passé au début de l'histoire.",
-    "Essaie de lire le mot doucement, morceau par morceau.",
-    "{name}, compte avec ton doigt, un par un.",
-    "Écoute encore une fois, puis choisis."
-  ],
-  "encourage_effort": [
-    "Tu fais de gros efforts, {name}, ça se voit.",
-    "Tu réfléchis bien, {name}.",
-    "Je vois que tu t'appliques, {name}.",
-    "Continue comme ça, tu progresses.",
-    "Chaque essai te fait avancer.",
-    "Tu as pris ton temps. C'est très bien.",
-    "Tu n'abandonnes pas. Bravo, {name}.",
-    "Apprendre, c'est essayer encore. Tu le fais très bien.",
-    "Tu as bien regardé chaque lettre.",
-    "J'aime comme tu écoutes attentivement.",
-    "Même les grands lecteurs se trompent. Tu continues, c'est ça l'important.",
-    "{name}, ton travail aide tout le royaume.",
-    "Ce n'était pas facile, et tu as essayé."
-  ],
-  "idk_response": [
-    "Ce n'est pas grave de ne pas savoir. On regarde ensemble.",
-    "Merci de me le dire, {name}. Je t'aide.",
-    "D'accord, {name}. On va chercher ensemble.",
-    "Pas de souci. Je te montre une piste.",
-    "Tu as le droit de ne pas savoir encore."
-  ],
-  "repeat_request": [
-    "Bien sûr, {name}, je répète.",
-    "Je le redis, plus doucement.",
-    "D'accord {name}, écoute encore.",
-    "Pas de problème, je recommence.",
-    "Je répète autant de fois que tu veux."
-  ],
-  "reward_star": [
-    "Une nouvelle étoile pour toi, {name} !",
-    "{name}, tu as gagné une étoile.",
-    "Une étoile retourne dans le ciel du royaume.",
-    "Regarde, ton étoile brille.",
-    "Encore une étoile. Le ciel s'éclaire."
-  ],
-  "reward_trophy": [
-    "Un trophée pour ton beau travail, {name} !",
-    "Tu as gagné un trophée, {name}. Il est rangé au château.",
-    "Voici un trophée tout doré pour tes efforts.",
-    "Un trophée ! Les lutins vont l'admirer.",
-    "Bravo, ce trophée récompense tous tes essais."
-  ],
-  "reward_decoration": [
-    "Tu peux choisir une décoration pour ta chambre, {name}.",
-    "Une nouvelle décoration pour le château !",
-    "{name}, où veux-tu poser cette décoration ?",
-    "Regarde ce joli cadeau pour ton château.",
-    "Cette décoration t'attendait. À toi de jouer."
-  ],
-  "castle_progress": [
-    "Le château brille un peu plus, {name}.",
-    "Une nouvelle tour s'est illuminée.",
-    "{name}, regarde : le château se répare.",
-    "Grâce à toi, une fenêtre du château s'allume.",
-    "Le royaume retrouve ses couleurs, petit à petit."
-  ],
-  "world_unlocked": [
-    "Un nouveau monde s'ouvre : {world} !",
-    "{name}, le chemin vers {world} est ouvert.",
-    "Regarde, on peut maintenant visiter {world}.",
-    "Le pont vers {world} vient d'apparaître.",
-    "{world} t'attend. On ira quand tu voudras."
-  ],
-  "theme_changed": [
-    "Oh, quel joli décor, {name} !",
-    "Le château a changé de couleurs.",
-    "{name}, j'aime beaucoup ce nouveau décor.",
-    "Nouveau décor, nouvelle aventure.",
-    "C'est joli comme ça. Bon choix."
-  ],
-  "pause_suggest": [
-    "Et si on faisait une petite pause, {name} ?",
-    "{name}, on se repose un moment ?",
-    "Tu as bien travaillé, {name}. Une pause ?",
-    "Tes yeux méritent un petit repos, {name}.",
-    "On s'étire un peu, comme le petit dragon ?",
-    "Une pause, et on reprend après ?",
-    "Je propose une pause. Tu bois un peu d'eau ?",
-    "On fait une pause pour respirer tranquillement ?",
-    "Le cerveau aime les petites pauses. On en fait une ?",
-    "{name}, tu veux te reposer quelques minutes ?",
-    "Même les licornes font des pauses. On s'arrête un instant ?",
-    "On ferme les yeux et on respire trois fois ?",
-    "Petite pause ? Les lutins font la même chose."
-  ],
-  "pause_start": [
-    "C'est l'heure de la pause, {name}. Respire doucement.",
-    "On s'étire vers le ciel, puis vers le sol.",
-    "Pause ! Je t'attends ici.",
-    "{name}, repose-toi. Je garde le château.",
-    "Pendant la pause, regarde au loin par la fenêtre."
-  ],
-  "pause_end": [
-    "Me revoilà, {name} ! On reprend ?",
-    "La pause est finie. Prête, {name} ?",
-    "Bien reposée ? On continue doucement.",
-    "On reprend l'aventure là où on l'avait laissée.",
-    "Re-bonjour ! J'ai hâte de continuer avec toi."
-  ],
-  "session_end_summary": [
-    "Aujourd'hui, tu as gagné {stars} étoiles.",
-    "{name}, tu as fait {count} activités aujourd'hui.",
-    "Tu as fait {count} activités et gagné {stars} étoiles. Bravo.",
-    "Le ciel compte {stars} étoiles de plus grâce à toi.",
-    "Quel beau travail : {count} activités terminées.",
-    "{stars} étoiles brillent ce soir grâce à toi, {name}.",
-    "Tu as essayé {count} activités. J'ai vu tous tes efforts.",
-    "Bilan du jour : {count} activités et {stars} étoiles.",
-    "Merci pour cette séance, {name}. Tu as gagné {stars} étoiles.",
-    "Tu as beaucoup appris aujourd'hui, {name}. On en reparle demain ?",
-    "Le château est fier de toi. {count} activités terminées.",
-    "Aujourd'hui, tu as lu, écouté et réfléchi, {name}. Bravo.",
-    "{stars} étoiles de plus dans le ciel. Le royaume te remercie."
-  ],
-  "session_cap_warning": [
-    "Encore une activité, puis on se dit au revoir.",
-    "{name}, il nous reste un tout petit moment.",
-    "Bientôt l'heure de se reposer, {name}. Une dernière activité ?",
-    "On termine celle-ci, puis on fait une pause jusqu'à demain.",
-    "Plus qu'une petite aventure pour aujourd'hui."
-  ],
-  "session_cap_reached": [
-    "C'est fini pour aujourd'hui, {name}. Tu as bien travaillé.",
-    "Le temps de jeu est terminé. À demain, {name}.",
-    "On s'arrête ici. Ton cerveau va ranger tout ce que tu as appris.",
-    "C'est l'heure de faire autre chose. Je t'attends demain.",
-    "Le royaume se repose maintenant. Toi aussi ?"
-  ],
-  "goodbye": [
-    "Au revoir {name}, à bientôt.",
-    "À demain ! Je garde le château.",
-    "Bisous de licorne. À bientôt.",
-    "Merci pour ton aide. Au revoir !",
-    "Fais de beaux rêves, {name}."
-  ],
-  "parent_validation_wait": [
-    "Un adulte va regarder ton travail, {name}.",
-    "{name}, on attend qu'un grand vérifie.",
-    "Pendant qu'on attend, tu peux te reposer.",
-    "Ton travail est envoyé. Un adulte va le regarder.",
-    "On attend la réponse d'un adulte. Patience."
-  ],
-  "speech_listening": [
-    "Je t'écoute, {name}.",
-    "Vas-y, {name}, je t'écoute.",
-    "Parle doucement et clairement.",
-    "J'ouvre mes oreilles de licorne.",
-    "Dis-le quand tu es prête."
-  ],
-  "speech_not_understood": [
-    "Je n'ai pas bien entendu, {name}. Tu peux répéter ?",
-    "Pardon, mes oreilles n'ont pas tout compris. Encore une fois ?",
-    "{name}, tu peux le redire un peu plus fort ?",
-    "Il y avait du bruit. On réessaie ?",
-    "Je n'ai pas compris. Ce n'est pas grave, recommence."
-  ],
-  "quest_offer": [
-    "{name}, j'ai une mission pour toi : retrouver trois étoiles.",
-    "{name}, une fée a besoin d'aide. Tu veux l'aider ?",
-    "Une nouvelle quête t'attend au jardin.",
-    "Le petit dragon a perdu des lettres. On les cherche ?",
-    "Veux-tu partir en mission avec moi ?"
-  ],
-  "quest_done": [
-    "Mission accomplie ! Merci, {name}.",
-    "Tu as terminé la quête, {name}. Le royaume est ravi.",
-    "Quête réussie. Une nouvelle surprise t'attend.",
-    "Bravo, tu es allée jusqu'au bout de la mission.",
-    "La fée te remercie. Tu as tout retrouvé."
-  ],
-  "story_intro": [
-    "Installe-toi bien, {name}, je vais te raconter une histoire.",
-    "{name}, écoute cette histoire jusqu'au bout.",
-    "Il était une fois… Tu es prête ?",
-    "Voici une histoire du royaume. Ouvre grand tes oreilles.",
-    "Après l'histoire, je te poserai quelques questions."
-  ],
-  "story_end": [
-    "Et voilà, c'est la fin de l'histoire, {name}.",
-    "Tu as aimé cette histoire, {name} ?",
-    "Fin ! Maintenant, voyons ce dont tu te souviens.",
-    "C'était une belle histoire, tu ne trouves pas ?",
-    "L'histoire est finie. Quel moment as-tu préféré ?"
-  ],
-  "tracing_intro": [
-    "Pose ton doigt sur le point vert, puis suis le chemin.",
-    "{name}, on trace cette lettre ensemble.",
-    "Regarde d'abord comment je la trace, {name}.",
-    "Trace doucement, sans te presser.",
-    "Suis les flèches avec ton doigt."
-  ],
-  "tracing_good": [
-    "Joli tracé, {name} !",
-    "Tu as bien suivi le chemin, {name}.",
-    "Ton trait est bien régulier.",
-    "Bravo, tu as pris ton temps pour tracer.",
-    "Cette lettre est très bien formée."
-  ],
-  "math_intro": [
-    "On va compter ensemble, {name}.",
-    "{name}, les nombres du royaume ont besoin de toi.",
-    "Prête à compter les trésors ?",
-    "Aujourd'hui, on joue avec les nombres.",
-    "Compte avec ton doigt, un par un."
-  ],
-  "reading_intro": [
-    "À toi de lire, {name}. Prends ton temps.",
-    "Lis doucement, son par son, {name}.",
-    "On va lire des mots du royaume.",
-    "Montre chaque lettre avec ton doigt en lisant.",
-    "Tu peux lire à voix haute, je t'écoute."
-  ],
-  "writing_intro": [
-    "On va écrire un mot ensemble, {name}.",
-    "{name}, écoute le mot, puis choisis les lettres.",
-    "Dis le mot tout doucement pour entendre chaque son.",
-    "À toi d'écrire. Je t'aide si tu veux.",
-    "Écoute bien chaque son avant d'écrire."
-  ],
-  "comprehension_intro": [
-    "Écoute bien, puis réponds à ma question, {name}.",
-    "{name}, on va voir ce que tu as compris.",
-    "Lis la phrase, puis regarde les images.",
-    "Pense à ce qui se passe dans l'histoire.",
-    "Prends ton temps pour bien comprendre."
-  ],
-  "quest_today_0": [
-    "{name}, la quête du jour : finir trois jeux. Chaque jeu allume une étoile.",
-    "Quête du jour : trois jeux, et les trois étoiles s'allument !"
-  ],
-  "quest_today_1": [
-    "Une étoile de la quête brille déjà. Encore deux jeux !",
-    "Un jeu de fini ! Il en reste deux pour la quête."
-  ],
-  "quest_today_2": [
-    "Plus qu'un jeu, et la quête du jour est réussie !",
-    "Deux étoiles brillent ! Encore un jeu."
-  ],
-  "quest_today_done": [
-    "Quête du jour réussie ! Les trois étoiles brillent.",
-    "Bravo {name}, tu as réussi la quête du jour !"
-  ]
+ "welcome_first": [
+  "Bonjour {name}, je suis {companion}, la licorne du royaume.",
+  "Une tempête a dispersé les lettres du royaume. Tu m'aides à les retrouver ?",
+  "Je suis tellement contente de te rencontrer, {name}.",
+  "Bienvenue au royaume ! Ensemble, nous allons tout remettre en ordre.",
+  "Ici, on apprend en jouant. Et on a le droit de se tromper.",
+  "Je m'appelle {companion}. Je serai à côté de toi à chaque étape."
+ ],
+ "welcome_morning": [
+  "Bonjour {name} ! Le soleil se lève sur le château.",
+  "Bonjour ! Les fleurs du jardin viennent de se réveiller.",
+  "Un beau matin pour explorer le royaume, tu ne trouves pas ?",
+  "Bonjour {name}. J'ai gardé une surprise pour ce matin.",
+  "Les oiseaux chantent déjà. On commence doucement ?"
+ ],
+ "welcome_afternoon": [
+  "Bon après-midi, {name} ! Prête pour une petite aventure ?",
+  "Re-bonjour ! Le royaume t'attendait.",
+  "Coucou {name}. Le dragon fait la sieste, on joue sans bruit ?",
+  "Quel plaisir de te voir cet après-midi.",
+  "L'après-midi est parfait pour retrouver quelques étoiles."
+ ],
+ "welcome_evening": [
+  "Bonsoir {name}. Les étoiles commencent à briller.",
+  "Bonsoir ! On fait une petite activité calme avant la nuit ?",
+  "La lune se lève sur le château. Bonsoir !",
+  "Bonsoir {name}. Juste un moment ensemble, tout en douceur.",
+  "Les lucioles s'allument dans le jardin. Bonsoir !"
+ ],
+ "welcome_back": [
+  "Te revoilà, {name} ! Je suis contente.",
+  "Tu es revenue, {name} ! Le royaume brille un peu plus.",
+  "Bon retour au royaume, {name}.",
+  "Je t'attendais. On reprend là où on s'était arrêtées ?",
+  "Coucou ! Les lutins m'ont dit que tu arrivais.",
+  "Te voilà ! J'ai gardé ta place au château.",
+  "Bonjour à nouveau, {name}. Prête à continuer l'aventure ?",
+  "Quelle joie de te revoir ! Le jardin a fleuri pendant ton absence.",
+  "Le petit dragon t'a reconnue de loin. Bon retour !",
+  "Tu te souviens de notre dernière aventure ? On continue.",
+  "Re-bonjour {name}. Les étoiles t'ont attendue.",
+  "Ah, te voilà ! Il reste encore des trésors à trouver.",
+  "Bienvenue à nouveau. On commence par quelque chose de facile ?"
+ ],
+ "intro_activity": [
+  "Voici une nouvelle activité, {name}. Je t'explique d'abord.",
+  "{name}, regarde bien : je te montre comment on fait.",
+  "On essaie ensemble, {name} ? Je te guide.",
+  "Cette activité va nous aider à retrouver une étoile.",
+  "Écoute la consigne, puis prends ton temps.",
+  "Prête ? On y va, pas à pas."
+ ],
+ "new_sound": [
+  "Aujourd'hui, on découvre un nouveau son : {sound}.",
+  "{name}, je te présente le son {sound}.",
+  "Écoute bien ce son : {sound}. Tu l'entends ?",
+  "Un nouveau son est revenu au royaume : {sound}.",
+  "Voici le son {sound}. Dis-le avec moi.",
+  "On va jouer avec le son {sound}. Il se cache dans plein de mots.",
+  "Le son {sound} était perdu depuis la tempête. Tu l'as retrouvé.",
+  "Regarde comment on écrit le son {sound}.",
+  "Ouvre grand tes oreilles : {sound}.",
+  "{name}, ce son est tout nouveau : {sound}. On l'apprend ensemble ?",
+  "Le son {sound} chante dans beaucoup de mots. Cherchons-le.",
+  "Je dis le son {sound}, puis c'est ton tour.",
+  "Voici une nouvelle lettre pour notre collection : le son {sound}."
+ ],
+ "listen_carefully": [
+  "{name}, écoute bien, je vais le dire deux fois.",
+  "Ouvre grand tes oreilles, {name}.",
+  "Chut… écoute avec attention.",
+  "Je parle doucement. Écoute jusqu'au bout.",
+  "Écoute d'abord, puis tu choisiras."
+ ],
+ "correct": [
+  "Oui, c'est ça, {name}.",
+  "Bravo, {name} !",
+  "Exactement, {name}.",
+  "C'est juste. Tu as bien regardé.",
+  "Oui ! Tu as bien écouté.",
+  "Très bien, tu as pris le temps de lire.",
+  "Bien joué, {name}.",
+  "C'est la bonne réponse.",
+  "Parfait. On continue ?",
+  "Oui, tu as trouvé.",
+  "Super, tu as bien réfléchi.",
+  "Bravo, une étoile de plus pour le royaume.",
+  "C'est ça, {name}. Bien lu."
+ ],
+ "correct_streak": [
+  "Plusieurs réussites de suite, {name} ! Tu es bien concentrée.",
+  "{name}, tu enchaînes les bonnes réponses.",
+  "Encore juste. Ton entraînement porte ses fruits.",
+  "Quelle belle série ! Le château s'illumine.",
+  "Tu avances vite et bien. Bravo."
+ ],
+ "correct_after_help": [
+  "Voilà, {name} ! Avec l'indice, tu as trouvé.",
+  "Bravo, tu as utilisé l'aide comme il faut, {name}.",
+  "Oui, {name} ! Tu as réessayé et tu as réussi.",
+  "C'est ça, {name}. Tu n'as pas abandonné.",
+  "Bien joué. Chercher encore, c'est comme ça qu'on apprend.",
+  "Tu as trouvé ! Tu as bien regardé l'indice.",
+  "Oui. Tu as pris le temps de réfléchir.",
+  "Bravo pour ta patience, {name}.",
+  "Tu as réussi en essayant encore. Très bien.",
+  "Voilà, c'est juste. Tu as bien écouté mon aide.",
+  "Super ! On a trouvé ensemble.",
+  "Oui ! Ton deuxième essai était le bon."
+ ],
+ "incorrect_first": [
+  "Pas tout à fait, {name}. Essaie encore.",
+  "Hmm, regarde encore une fois, {name}.",
+  "Presque, {name}. Prends ton temps.",
+  "Ce n'est pas celui-là. Tu peux réessayer.",
+  "On réessaie ? Regarde bien chaque lettre.",
+  "Pas encore, {name}. Écoute de nouveau.",
+  "Ce n'est pas grave. Essaie une autre réponse.",
+  "Regarde encore, tu peux y arriver.",
+  "Pas cette fois. Relis doucement.",
+  "On cherche encore un peu ensemble ?",
+  "{name}, écoute bien et choisis à nouveau.",
+  "Hmm, pas tout à fait. Une autre idée ?",
+  "Se tromper, ça aide à apprendre. Essaie encore."
+ ],
+ "incorrect_second": [
+  "Ce n'est pas encore ça, {name}. Je vais t'aider.",
+  "Pas tout à fait. Regardons ensemble.",
+  "On va chercher ensemble, {name}.",
+  "Ce n'est pas grave. Je te montre un indice.",
+  "Pas encore. Écoute mon aide."
+ ],
+ "show_correction": [
+  "Regarde : ici, on voit le son {sound}.",
+  "Écoute bien : {sound}. Tu l'entends maintenant ?",
+  "Voilà la bonne réponse, {name}. Regarde bien comment elle s'écrit.",
+  "Regarde avec moi, {name} : on lit lettre par lettre.",
+  "Ici, ces deux lettres font un seul son : {sound}.",
+  "On relit ensemble, tout doucement, {name}.",
+  "Regarde : la réponse était cachée dans la phrase.",
+  "Voilà. La prochaine fois, tu la reconnaîtras.",
+  "Écoute la différence, {name}. Ces deux sons se ressemblent.",
+  "Regarde le début du mot. Il commence par {sound}.",
+  "On compte ensemble, un objet à la fois.",
+  "Voici comment on fait. Tu réessaieras bientôt.",
+  "Regarde : ce mot se lit en deux morceaux."
+ ],
+ "hint_offer": [
+  "Tu veux un petit indice, {name} ?",
+  "{name}, je peux t'aider si tu veux.",
+  "Si tu veux, je te donne une piste.",
+  "Touche mon étoile pour avoir un indice.",
+  "Besoin d'un coup de pouce ?"
+ ],
+ "hint_given": [
+  "{name}, voici un indice : écoute le premier son.",
+  "Regarde bien la première lettre, {name}.",
+  "Pense à ce qui s'est passé au début de l'histoire.",
+  "Essaie de lire le mot doucement, morceau par morceau.",
+  "{name}, compte avec ton doigt, un par un.",
+  "Écoute encore une fois, puis choisis."
+ ],
+ "encourage_effort": [
+  "Tu fais de gros efforts, {name}, ça se voit.",
+  "Tu réfléchis bien, {name}.",
+  "Je vois que tu t'appliques, {name}.",
+  "Continue comme ça, tu progresses.",
+  "Chaque essai te fait avancer.",
+  "Tu as pris ton temps. C'est très bien.",
+  "Tu n'abandonnes pas. Bravo, {name}.",
+  "Apprendre, c'est essayer encore. Tu le fais très bien.",
+  "Tu as bien regardé chaque lettre.",
+  "J'aime comme tu écoutes attentivement.",
+  "Même les grands lecteurs se trompent. Tu continues, c'est ça l'important.",
+  "{name}, ton travail aide tout le royaume.",
+  "Ce n'était pas facile, et tu as essayé."
+ ],
+ "idk_response": [
+  "Ce n'est pas grave de ne pas savoir. On regarde ensemble.",
+  "Merci de me le dire, {name}. Je t'aide.",
+  "D'accord, {name}. On va chercher ensemble.",
+  "Pas de souci. Je te montre une piste.",
+  "Tu as le droit de ne pas savoir encore."
+ ],
+ "repeat_request": [
+  "Bien sûr, {name}, je répète.",
+  "Je le redis, plus doucement.",
+  "D'accord {name}, écoute encore.",
+  "Pas de problème, je recommence.",
+  "Je répète autant de fois que tu veux."
+ ],
+ "reward_star": [
+  "Une nouvelle étoile pour toi, {name} !",
+  "{name}, tu as gagné une étoile.",
+  "Une étoile retourne dans le ciel du royaume.",
+  "Regarde, ton étoile brille.",
+  "Encore une étoile. Le ciel s'éclaire."
+ ],
+ "reward_trophy": [
+  "Un trophée pour ton beau travail, {name} !",
+  "Tu as gagné un trophée, {name}. Il est rangé au château.",
+  "Voici un trophée tout doré pour tes efforts.",
+  "Un trophée ! Les lutins vont l'admirer.",
+  "Bravo, ce trophée récompense tous tes essais."
+ ],
+ "reward_decoration": [
+  "Tu peux choisir une décoration pour ta chambre, {name}.",
+  "Une nouvelle décoration pour le château !",
+  "{name}, où veux-tu poser cette décoration ?",
+  "Regarde ce joli cadeau pour ton château.",
+  "Cette décoration t'attendait. À toi de jouer."
+ ],
+ "castle_progress": [
+  "Le château brille un peu plus, {name}.",
+  "Une nouvelle tour s'est illuminée.",
+  "{name}, regarde : le château se répare.",
+  "Grâce à toi, une fenêtre du château s'allume.",
+  "Le royaume retrouve ses couleurs, petit à petit."
+ ],
+ "world_unlocked": [
+  "Un nouveau monde s'ouvre : {world} !",
+  "{name}, le chemin vers {world} est ouvert.",
+  "Regarde, on peut maintenant visiter {world}.",
+  "Le pont vers {world} vient d'apparaître.",
+  "{world} t'attend. On ira quand tu voudras."
+ ],
+ "theme_changed": [
+  "Oh, quel joli décor, {name} !",
+  "Le château a changé de couleurs.",
+  "{name}, j'aime beaucoup ce nouveau décor.",
+  "Nouveau décor, nouvelle aventure.",
+  "C'est joli comme ça. Bon choix."
+ ],
+ "pause_suggest": [
+  "Et si on faisait une petite pause, {name} ?",
+  "{name}, on se repose un moment ?",
+  "Tu as bien travaillé, {name}. Une pause ?",
+  "Tes yeux méritent un petit repos, {name}.",
+  "On s'étire un peu, comme le petit dragon ?",
+  "Une pause, et on reprend après ?",
+  "Je propose une pause. Tu bois un peu d'eau ?",
+  "On fait une pause pour respirer tranquillement ?",
+  "Le cerveau aime les petites pauses. On en fait une ?",
+  "{name}, tu veux te reposer quelques minutes ?",
+  "Même les licornes font des pauses. On s'arrête un instant ?",
+  "On ferme les yeux et on respire trois fois ?",
+  "Petite pause ? Les lutins font la même chose."
+ ],
+ "pause_start": [
+  "C'est l'heure de la pause, {name}. Respire doucement.",
+  "On s'étire vers le ciel, puis vers le sol.",
+  "Pause ! Je t'attends ici.",
+  "{name}, repose-toi. Je garde le château.",
+  "Pendant la pause, regarde au loin par la fenêtre."
+ ],
+ "pause_end": [
+  "Me revoilà, {name} ! On reprend ?",
+  "La pause est finie. Prête, {name} ?",
+  "Bien reposée ? On continue doucement.",
+  "On reprend l'aventure là où on l'avait laissée.",
+  "Re-bonjour ! J'ai hâte de continuer avec toi."
+ ],
+ "session_end_summary": [
+  "Aujourd'hui, tu as gagné {stars} étoiles.",
+  "{name}, tu as fait {count} activités aujourd'hui.",
+  "Tu as fait {count} activités et gagné {stars} étoiles. Bravo.",
+  "Le ciel compte {stars} étoiles de plus grâce à toi.",
+  "Quel beau travail : {count} activités terminées.",
+  "{stars} étoiles brillent ce soir grâce à toi, {name}.",
+  "Tu as essayé {count} activités. J'ai vu tous tes efforts.",
+  "Bilan du jour : {count} activités et {stars} étoiles.",
+  "Merci pour cette séance, {name}. Tu as gagné {stars} étoiles.",
+  "Tu as beaucoup appris aujourd'hui, {name}. On en reparle demain ?",
+  "Le château est fier de toi. {count} activités terminées.",
+  "Aujourd'hui, tu as lu, écouté et réfléchi, {name}. Bravo.",
+  "{stars} étoiles de plus dans le ciel. Le royaume te remercie."
+ ],
+ "session_cap_warning": [
+  "Encore une activité, puis on se dit au revoir.",
+  "{name}, il nous reste un tout petit moment.",
+  "Bientôt l'heure de se reposer, {name}. Une dernière activité ?",
+  "On termine celle-ci, puis on fait une pause jusqu'à demain.",
+  "Plus qu'une petite aventure pour aujourd'hui."
+ ],
+ "session_cap_reached": [
+  "C'est fini pour aujourd'hui, {name}. Tu as bien travaillé.",
+  "Le temps de jeu est terminé. À demain, {name}.",
+  "On s'arrête ici. Ton cerveau va ranger tout ce que tu as appris.",
+  "C'est l'heure de faire autre chose. Je t'attends demain.",
+  "Le royaume se repose maintenant. Toi aussi ?"
+ ],
+ "goodbye": [
+  "Au revoir {name}, à bientôt.",
+  "À demain ! Je garde le château.",
+  "Bisous de licorne. À bientôt.",
+  "Merci pour ton aide. Au revoir !",
+  "Fais de beaux rêves, {name}."
+ ],
+ "parent_validation_wait": [
+  "Un adulte va regarder ton travail, {name}.",
+  "{name}, on attend qu'un grand vérifie.",
+  "Pendant qu'on attend, tu peux te reposer.",
+  "Ton travail est envoyé. Un adulte va le regarder.",
+  "On attend la réponse d'un adulte. Patience."
+ ],
+ "speech_listening": [
+  "Je t'écoute, {name}.",
+  "Vas-y, {name}, je t'écoute.",
+  "Parle doucement et clairement.",
+  "J'ouvre mes oreilles de licorne.",
+  "Dis-le quand tu es prête."
+ ],
+ "speech_not_understood": [
+  "Je n'ai pas bien entendu, {name}. Tu peux répéter ?",
+  "Pardon, mes oreilles n'ont pas tout compris. Encore une fois ?",
+  "{name}, tu peux le redire un peu plus fort ?",
+  "Il y avait du bruit. On réessaie ?",
+  "Je n'ai pas compris. Ce n'est pas grave, recommence."
+ ],
+ "quest_offer": [
+  "{name}, j'ai une mission pour toi : retrouver trois étoiles.",
+  "{name}, une fée a besoin d'aide. Tu veux l'aider ?",
+  "Une nouvelle quête t'attend au jardin.",
+  "Le petit dragon a perdu des lettres. On les cherche ?",
+  "Veux-tu partir en mission avec moi ?"
+ ],
+ "quest_done": [
+  "Mission accomplie ! Merci, {name}.",
+  "Tu as terminé la quête, {name}. Le royaume est ravi.",
+  "Quête réussie. Une nouvelle surprise t'attend.",
+  "Bravo, tu es allée jusqu'au bout de la mission.",
+  "La fée te remercie. Tu as tout retrouvé."
+ ],
+ "story_intro": [
+  "Installe-toi bien, {name}, je vais te raconter une histoire.",
+  "{name}, écoute cette histoire jusqu'au bout.",
+  "Il était une fois… Tu es prête ?",
+  "Voici une histoire du royaume. Ouvre grand tes oreilles.",
+  "Après l'histoire, je te poserai quelques questions."
+ ],
+ "story_end": [
+  "Et voilà, c'est la fin de l'histoire, {name}.",
+  "Tu as aimé cette histoire, {name} ?",
+  "Fin ! Maintenant, voyons ce dont tu te souviens.",
+  "C'était une belle histoire, tu ne trouves pas ?",
+  "L'histoire est finie. Quel moment as-tu préféré ?"
+ ],
+ "tracing_intro": [
+  "Pose ton doigt sur le point vert, puis suis le chemin.",
+  "{name}, on trace cette lettre ensemble.",
+  "Regarde d'abord comment je la trace, {name}.",
+  "Trace doucement, sans te presser.",
+  "Suis les flèches avec ton doigt."
+ ],
+ "tracing_good": [
+  "Joli tracé, {name} !",
+  "Tu as bien suivi le chemin, {name}.",
+  "Ton trait est bien régulier.",
+  "Bravo, tu as pris ton temps pour tracer.",
+  "Cette lettre est très bien formée."
+ ],
+ "math_intro": [
+  "On va compter ensemble, {name}.",
+  "{name}, les nombres du royaume ont besoin de toi.",
+  "Prête à compter les trésors ?",
+  "Aujourd'hui, on joue avec les nombres.",
+  "Compte avec ton doigt, un par un."
+ ],
+ "reading_intro": [
+  "À toi de lire, {name}. Prends ton temps.",
+  "Lis doucement, son par son, {name}.",
+  "On va lire des mots du royaume.",
+  "Montre chaque lettre avec ton doigt en lisant.",
+  "Tu peux lire à voix haute, je t'écoute."
+ ],
+ "writing_intro": [
+  "On va écrire un mot ensemble, {name}.",
+  "{name}, écoute le mot, puis choisis les lettres.",
+  "Dis le mot tout doucement pour entendre chaque son.",
+  "À toi d'écrire. Je t'aide si tu veux.",
+  "Écoute bien chaque son avant d'écrire."
+ ],
+ "comprehension_intro": [
+  "Écoute bien, puis réponds à ma question, {name}.",
+  "{name}, on va voir ce que tu as compris.",
+  "Lis la phrase, puis regarde les images.",
+  "Pense à ce qui se passe dans l'histoire.",
+  "Prends ton temps pour bien comprendre."
+ ],
+ "quest_today_0": [
+  "{name}, la quête du jour : finir trois jeux. Chaque jeu allume une étoile.",
+  "Quête du jour : trois jeux, et les trois étoiles s'allument !"
+ ],
+ "quest_today_1": [
+  "Une étoile de la quête brille déjà. Encore deux jeux !",
+  "Un jeu de fini ! Il en reste deux pour la quête."
+ ],
+ "quest_today_2": [
+  "Plus qu'un jeu, et la quête du jour est réussie !",
+  "Deux étoiles brillent ! Encore un jeu."
+ ],
+ "quest_today_done": [
+  "Quête du jour réussie ! Les trois étoiles brillent.",
+  "Bravo {name}, tu as réussi la quête du jour !"
+ ],
+ "bedtime_question": [
+  "Où est-ce que je dors ce soir ? Choisis pour moi !"
+ ],
+ "bedtime_castle": [
+  "Bonne nuit ! Je dors au château, bien au chaud."
+ ],
+ "bedtime_forest": [
+  "Bonne nuit ! Je dors dans la forêt, avec les lucioles."
+ ],
+ "bedtime_tower": [
+  "Bonne nuit ! Je dors dans la tour, près de Zakaria."
+ ]
 }

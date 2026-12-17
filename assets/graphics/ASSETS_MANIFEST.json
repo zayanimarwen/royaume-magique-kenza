@@ -1352,6 +1352,225 @@
     206
    ]
   },
+  "worlds/tour_zakaria/tour_zakaria_etape_0": {
+   "path": "assets/graphics/worlds/tour_zakaria/tour_zakaria_etape_0.webp",
+   "size": [
+    900,
+    1348
+   ],
+   "alpha": true,
+   "bytes": 161312,
+   "anchor": [
+    0.5,
+    0.95
+   ],
+   "lot": "lot_03b",
+   "sha1": "bccae0e551d4c52bdb01424a9a00fe8017a9aa5a"
+  },
+  "worlds/tour_zakaria/tour_zakaria_etape_1": {
+   "path": "assets/graphics/worlds/tour_zakaria/tour_zakaria_etape_1.webp",
+   "size": [
+    900,
+    1348
+   ],
+   "alpha": true,
+   "bytes": 130368,
+   "anchor": [
+    0.5,
+    0.95
+   ],
+   "lot": "lot_03b",
+   "sha1": "abce5da2dc4f464a69cf922c88803e296d727af6"
+  },
+  "worlds/tour_zakaria/tour_zakaria_etape_4": {
+   "path": "assets/graphics/worlds/tour_zakaria/tour_zakaria_etape_4.webp",
+   "size": [
+    900,
+    1348
+   ],
+   "alpha": true,
+   "bytes": 124932,
+   "anchor": [
+    0.5,
+    0.95
+   ],
+   "lot": "lot_03b",
+   "sha1": "14e190c03c3eabd64050cdc3aa361dfc4cfad657"
+  },
+  "worlds/tour_zakaria/tour_zakaria_fenetres": {
+   "path": "assets/graphics/worlds/tour_zakaria/tour_zakaria_fenetres.webp",
+   "size": [
+    541,
+    706
+   ],
+   "alpha": true,
+   "bytes": 14202,
+   "anchor": [
+    0.5,
+    0.95
+   ],
+   "lot": "lot_03b",
+   "sha1": "baa75951ebb68088711a3bd8f93a588241e93631",
+   "canvasRect": [
+    134,
+    553,
+    541,
+    706
+   ]
+  },
+  "worlds/tour_zakaria/tour_zakaria_fanions": {
+   "path": "assets/graphics/worlds/tour_zakaria/tour_zakaria_fanions.webp",
+   "size": [
+    445,
+    61
+   ],
+   "alpha": true,
+   "bytes": 4054,
+   "anchor": [
+    0.5,
+    0.95
+   ],
+   "lot": "lot_03b",
+   "sha1": "db76755924c9cbe3c3fcca4f1e0c5bd031a901df",
+   "canvasRect": [
+    244,
+    308,
+    445,
+    61
+   ]
+  },
+  "worlds/tour_zakaria/bulle_arriere": {
+   "path": "assets/graphics/worlds/tour_zakaria/bulle_arriere.webp",
+   "size": [
+    768,
+    768
+   ],
+   "alpha": true,
+   "bytes": 144236,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_03b",
+   "sha1": "0c400d2bf9525173ba733313a8a9de1d4d7e1cf8"
+  },
+  "worlds/tour_zakaria/bulle_avant": {
+   "path": "assets/graphics/worlds/tour_zakaria/bulle_avant.webp",
+   "size": [
+    768,
+    768
+   ],
+   "alpha": true,
+   "bytes": 113500,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_03b",
+   "sha1": "ec0795ef4426791b69b0fd571a2ce344ba23bcb4"
+  },
+  "worlds/tour_zakaria/bulle_voile": {
+   "path": "assets/graphics/worlds/tour_zakaria/bulle_voile.webp",
+   "size": [
+    768,
+    768
+   ],
+   "alpha": true,
+   "bytes": 111198,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_03b",
+   "sha1": "adb49bbf9dc8a5c018a26593f6a8e62a4996096b"
+  },
+  "worlds/tour_zakaria/bulle_coussin_nuage": {
+   "path": "assets/graphics/worlds/tour_zakaria/bulle_coussin_nuage.webp",
+   "size": [
+    768,
+    768
+   ],
+   "alpha": true,
+   "bytes": 26324,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_03b",
+   "sha1": "b7101f22608509dcd29910afc763f54b3337c660"
+  },
+  "worlds/tour_zakaria/tour_zakaria_brume": {
+   "path": "assets/graphics/worlds/tour_zakaria/tour_zakaria_brume.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 61804,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_03b",
+   "sha1": "23a57e117c919835e06414786a8e63a2311067d2"
+  },
+  "worlds/tour_zakaria_sommet/sommet_bg": {
+   "path": "assets/graphics/worlds/tour_zakaria_sommet/sommet_bg.webp",
+   "size": [
+    1536,
+    1024
+   ],
+   "alpha": false,
+   "bytes": 131938,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_03b",
+   "sha1": "75cb40ceef94117ff4205b2a40b77206560c0f3d"
+  },
+  "worlds/tour_zakaria_sommet/sommet_mid": {
+   "path": "assets/graphics/worlds/tour_zakaria_sommet/sommet_mid.webp",
+   "size": [
+    1484,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 286146,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_03b",
+   "sha1": "fc0e00f5a5dbb6dabc8470d1fd9e384af31ba956",
+   "canvasRect": [
+    27,
+    0,
+    1484,
+    1024
+   ]
+  },
+  "worlds/tour_zakaria_sommet/sommet_near": {
+   "path": "assets/graphics/worlds/tour_zakaria_sommet/sommet_near.webp",
+   "size": [
+    1536,
+    1013
+   ],
+   "alpha": true,
+   "bytes": 139506,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_03b",
+   "sha1": "535c24aba2d9ea032f3d885f7c8af20b7f4b76f3",
+   "canvasRect": [
+    0,
+    0,
+    1536,
+    1013
+   ]
+  },
   "characters/zakaria/zakaria_tq_avant_bras_d": {
    "path": "assets/graphics/characters/zakaria/zakaria_tq_avant_bras_d.webp",
    "size": [
@@ -1397,22 +1616,22 @@
   "characters/zakaria/zakaria_tq_bouche_a": {
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bouche_a.webp",
    "size": [
-    129,
-    92
+    121,
+    103
    ],
    "alpha": true,
-   "bytes": 4546,
+   "bytes": 4628,
    "anchor": [
     0.5,
     0.968
    ],
-   "lot": "lot_03",
-   "sha1": "48adf5172e04340aa032e0d3b15e171823504b6f",
+   "lot": "lot_03c",
+   "sha1": "f7fb2023920243a1dd185e1c1c41bb08e64bd548",
    "canvasRect": [
-    498,
-    268,
-    129,
-    92
+    511,
+    257,
+    121,
+    103
    ]
   },
   "characters/zakaria/zakaria_tq_bouche_ch": {
@@ -1460,22 +1679,22 @@
   "characters/zakaria/zakaria_tq_bouche_f": {
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bouche_f.webp",
    "size": [
-    113,
-    94
+    110,
+    92
    ],
    "alpha": true,
-   "bytes": 4354,
+   "bytes": 3882,
    "anchor": [
     0.5,
     0.968
    ],
-   "lot": "lot_03",
-   "sha1": "66f56840fe369c9f75215b187be08b5c4c81481a",
+   "lot": "lot_03c",
+   "sha1": "7198745a3cfeb24c887e77ef4db3085a23eedb08",
    "canvasRect": [
-    521,
-    260,
-    113,
-    94
+    522,
+    262,
+    110,
+    92
    ]
   },
   "characters/zakaria/zakaria_tq_bouche_i": {
@@ -1667,6 +1886,27 @@
     1167
    ]
   },
+  "characters/zakaria/zakaria_tq_mains_jointes": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_mains_jointes.webp",
+   "size": [
+    367,
+    285
+   ],
+   "alpha": true,
+   "bytes": 24504,
+   "anchor": [
+    0.5,
+    0.968
+   ],
+   "lot": "lot_03c",
+   "sha1": "389a5232835156fff90eabaf1a195317e5ab3eeb",
+   "canvasRect": [
+    364,
+    407,
+    367,
+    285
+   ]
+  },
   "characters/zakaria/zakaria_tq_manche_d": {
    "path": "assets/graphics/characters/zakaria/zakaria_tq_manche_d.webp",
    "size": [
@@ -1771,12 +2011,120 @@
     165,
     78
    ]
+  },
+  "characters/zakaria/zakaria_dort_corps": {
+   "path": "assets/graphics/characters/zakaria/zakaria_dort_corps.webp",
+   "size": [
+    1383,
+    803
+   ],
+   "alpha": true,
+   "bytes": 212990,
+   "anchor": [
+    0.5,
+    0.905
+   ],
+   "lot": "lot_03b",
+   "sha1": "113f08859afb95d65de5e207b20533d810031a90",
+   "canvasRect": [
+    75,
+    128,
+    1383,
+    803
+   ]
+  },
+  "characters/zakaria/zakaria_dort_murmure": {
+   "path": "assets/graphics/characters/zakaria/zakaria_dort_murmure.webp",
+   "size": [
+    114,
+    89
+   ],
+   "alpha": true,
+   "bytes": 2978,
+   "anchor": [
+    0.5,
+    0.905
+   ],
+   "lot": "lot_03b",
+   "sha1": "6b1dbf25316eb3ef56bb4d1a446adde029c583a4",
+   "canvasRect": [
+    358,
+    403,
+    114,
+    89
+   ]
+  },
+  "characters/zakaria/zakaria_dort_sourire": {
+   "path": "assets/graphics/characters/zakaria/zakaria_dort_sourire.webp",
+   "size": [
+    111,
+    92
+   ],
+   "alpha": true,
+   "bytes": 2856,
+   "anchor": [
+    0.5,
+    0.905
+   ],
+   "lot": "lot_03b",
+   "sha1": "94c2a3e14ba31e686fb7f309ea3d0a2805c5a065",
+   "canvasRect": [
+    355,
+    403,
+    111,
+    92
+   ]
+  },
+  "characters/zakaria/zakaria_dort_baille": {
+   "path": "assets/graphics/characters/zakaria/zakaria_dort_baille.webp",
+   "size": [
+    271,
+    279
+   ],
+   "alpha": true,
+   "bytes": 21190,
+   "anchor": [
+    0.5,
+    0.905
+   ],
+   "lot": "lot_03b",
+   "sha1": "bebf4eed0ac1e9a28d3b61469897e703e1eded37",
+   "canvasRect": [
+    213,
+    255,
+    271,
+    279
+   ]
+  },
+  "characters/zakaria/zakaria_dort_oeil_ouvert": {
+   "path": "assets/graphics/characters/zakaria/zakaria_dort_oeil_ouvert.webp",
+   "size": [
+    309,
+    293
+   ],
+   "alpha": true,
+   "bytes": 23566,
+   "anchor": [
+    0.5,
+    0.905
+   ],
+   "lot": "lot_03b",
+   "sha1": "9561d2c8cb2edc8a45c52ff86796ce006565a7ec",
+   "canvasRect": [
+    191,
+    246,
+    309,
+    293
+   ]
   }
  },
- "scenes": [],
+ "scenes": [
+  "worlds/tour_zakaria_sommet"
+ ],
  "rigs": [
   "characters/kenza/kenza_tq",
   "characters/luna/luna_tq",
-  "characters/zakaria/zakaria_tq"
+  "characters/zakaria/zakaria_tq",
+  "characters/zakaria/zakaria_dort"
  ]
 }

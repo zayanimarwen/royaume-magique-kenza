@@ -106,6 +106,7 @@ class RigPainter extends CustomPainter {
     this.flip = false,
     this.tints = const {},
     this.choices = const {},
+    this.expression,
   }) : super(repaint: time);
 
   final RigDef rig;
@@ -131,6 +132,9 @@ class RigPainter extends CustomPainter {
   final Map<String, Color> tints;
   final Map<String, String> choices;
 
+  /// Expression imposée (nom d'expression du rig), ou null.
+  final String? expression;
+
   @override
   void paint(Canvas canvas, Size size) {
     final level = mouthLevel?.value;
@@ -148,6 +152,7 @@ class RigPainter extends CustomPainter {
       mouthBlend: a,
       reduceMotion: reduceMotion,
       choices: choices,
+      expression: expression,
       fromMood: moodChange?.$1,
       moodBlend: moodChange == null ? 1 : ((time.value - moodChange!.$2) / kMoodTransition).clamp(0.0, 1.0),
     );
@@ -211,6 +216,7 @@ class RigPainter extends CustomPainter {
       old.mood != mood ||
       old.moodChange != moodChange ||
       old.talking != talking ||
+      old.expression != expression ||
       old.flip != flip ||
       old.reduceMotion != reduceMotion ||
       !mapEquals(old.tints, tints) ||

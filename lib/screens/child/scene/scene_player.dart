@@ -1,0 +1,687 @@
+/// Lecteur de scènes narratives (`assets/story/scenes.json`).
+///
+/// Chaque réplique est dite par la voix de son personnage ; seule la bouche
+/// de celui qui parle suit la piste phonétique. Un appui passe à la réplique
+/// suivante. Le décor « tour » est la chambre du sommet (lot 03B), avec la
+/// bulle de cristal qui s'éclaircit et, au réveil, se dissout en lumières.
+library;
+
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/app_controller.dart';
+import '../../../app/providers.dart';
+import '../../../core/audio/audio_manager.dart';
+import '../../../core/story/scene_script.dart';
+import '../../../core/story/story.dart';
+import '../../../ui/art/luna.dart';
+import '../../../ui/art/princess.dart';
+import '../../../ui/art/props.dart';
+import '../../../ui/art/scenery.dart';
+import '../../../ui/design/fairy.dart';
+import '../../../ui/graphics/layered_scene.dart';
+import '../../../ui/graphics/rig/character_view.dart';
+import '../../../ui/graphics/rig/rig_animator.dart';
+import '../../../ui/graphics/zakaria/crystal_bubble.dart';
+import '../widgets/child_kit.dart';
+
+/// Scène à jouer quand la tour change d'étape.
+String? sceneForStage(TowerStage s) => switch (s) {
+  TowerStage.t0 => null,
+  TowerStage.t1 => 'S12',
+  TowerStage.t2 => 'S13',
+  TowerStage.t3 => 'S14',
+  TowerStage.awake => 'S16',
+};
+
+/// Étape montée dans une scène (rejouée plus tard, elle garde son étape).
+TowerStage? _stageOfScene(String id) => switch (id) {
+  'S00' => TowerStage.t0,
+  'S12' => TowerStage.t1,
+  'S13' => TowerStage.t2,
+  'S14' || 'S16' => TowerStage.t3,
+  _ => null,
+};
+
+/// Visite libre de la tour : une seule réplique de Luna, selon l'étape.
+SceneScript visitScript(TowerStage stage) => SceneScript(
+  id: 'visite',
+  title: 'La tour de Zakaria',
+  plans: [
+    ScenePlan(
+      decor: 'tour',
+      cast: [
+        const SceneCast(who: 'kenza', x: 0.22, mood: 'listening'),
+        SceneCast(
+          who: 'zakaria',
+          x: 0.55,
+          state: stage == TowerStage.awake ? 'eveille' : 'bulle',
+          mood: stage == TowerStage.awake ? 'happy' : null,
+        ),
+        const SceneCast(who: 'luna', x: 0.83, mood: 'happy'),
+      ],
+      lines: [SceneLine(who: 'luna', text: towerStageLabel(stage))],
+    ),
+  ],
+);
+
+const Map<String, Color> _speakerColor = {
+  'kenza': Color(0xFFF49AC2),
+  'luna': Color(0xFFB49AEB),
+  'zakaria': Color(0xFF6C8BE0),
+  'narrateur': Color(0xFFE0A93B),
+};
+
+const Map<String, String> _speakerName = {
+  'kenza': 'Kenza',
+  'luna': 'Luna',
+  'zakaria': 'Zakaria',
+  'narrateur': 'Il était une fois',
+};
+
+class ScenePlayerScreen extends ConsumerStatefulWidget {
+  const ScenePlayerScreen({super.key, required this.sceneId, this.world});
+  final String sceneId;
+  final String? world;
+
+  @override
+  ConsumerState<ScenePlayerScreen> createState() => _ScenePlayerScreenState();
+}
+
+class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
+  late final AppController app = ref.read(appProvider);
+  SceneScript? _script;
+  int _plan = 0;
+  int _line = -1;
+  bool _finished = false;
+  bool _closing = false;
+
+  /// Expressions imposées (personnage → expression).
+  final Map<String, String> _expr = {};
+
+  late TowerStage _bubbleStage;
+  bool _popped = false;
+  bool _awakeShown = false;
+
+  /// La bulle a fini de se dissoudre.
+  bool _bubbleGone = false;
+  // Le dormeur disparaît avant que Zakaria debout n'apparaisse : jamais deux
+  // Zakaria visibles en même temps.
+  bool _sleeperGone = false;
+  Completer<void>? _wait;
+  int _run = 0;
+
+  bool get _reduce => app.parent.reduceMotion;
+
+  @override
+  void initState() {
+    super.initState();
+    final current = app.rewards.story.stage;
+    final target = _stageOfScene(widget.sceneId) ?? current;
+    // S12–S14 : la bulle part de l'étape précédente et s'éclaircit sous nos
+    // yeux.
+    final growing = {'S12', 'S13', 'S14'}.contains(widget.sceneId);
+    _bubbleStage = growing ? TowerStage.values[math.max(0, target.index - 1)] : target;
+    _load(target);
+  }
+
+  Future<void> _load(TowerStage target) async {
+    SceneScript? s;
+    if (widget.sceneId == 'visite') {
+      s = visitScript(app.rewards.story.stage);
+    } else {
+      final lib = await SceneLibrary.load();
+      s = lib.script(widget.sceneId, world: widget.world);
+    }
+    if (!mounted) return;
+    if (s == null || s.plans.isEmpty) {
+      _exit();
+      return;
+    }
+    setState(() {
+      _script = s;
+      _awakeShown = s!.plans.first.cast.any((c) => c.who == 'zakaria' && c.state == 'eveille');
+      _popped = _awakeShown;
+      _bubbleGone = _awakeShown;
+      _sleeperGone = _awakeShown;
+    });
+    unawaited(_play(target));
+  }
+
+  Future<void> _play(TowerStage target) async {
+    final run = ++_run;
+    final s = _script!;
+    for (var p = 0; p < s.plans.length; p++) {
+      if (!mounted || run != _run) return;
+      final plan = s.plans[p];
+      final wasBubble = p > 0 && s.plans[p - 1].cast.any((c) => c.who == 'zakaria' && c.state == 'bulle');
+      final nowAwake = plan.cast.any((c) => c.who == 'zakaria' && c.state == 'eveille');
+      setState(() {
+        _plan = p;
+        _line = -1;
+      });
+      if (wasBubble && nowAwake) {
+        // Réveil : la bulle se dissout en lumières, puis Zakaria apparaît.
+        setState(() => _popped = true);
+        await _pause(_reduce ? 100 : 700);
+        if (!mounted || run != _run) return;
+        setState(() => _sleeperGone = true);
+        await _pause(_reduce ? 100 : 400);
+        if (!mounted || run != _run) return;
+        setState(() => _awakeShown = true);
+        await _pause(_reduce ? 200 : 900);
+        if (!mounted || run != _run) return;
+        setState(() => _bubbleGone = true);
+      } else if (p == 0) {
+        await _pause(_reduce ? 150 : 600);
+      }
+      for (var l = 0; l < plan.lines.length; l++) {
+        if (!mounted || run != _run) return;
+        final line = plan.lines[l];
+        setState(() {
+          _line = l;
+          _expr.addAll(line.expressions);
+        });
+        // La bulle s'éclaircit pendant la première réplique.
+        if (p == 0 && l == 0 && _bubbleStage != target && target != TowerStage.awake) {
+          Future<void>.delayed(const Duration(milliseconds: 500), () {
+            if (mounted) setState(() => _bubbleStage = target);
+          });
+        }
+        await _say(line);
+      }
+    }
+    if (!mounted || run != _run) return;
+    _finish();
+  }
+
+  Future<void> _pause(int ms) async {
+    final c = _wait = Completer<void>();
+    final timer = Timer(Duration(milliseconds: ms), () {
+      if (!c.isCompleted) c.complete();
+    });
+    await c.future;
+    timer.cancel();
+  }
+
+  /// Dit une réplique ; attend au moins le temps de la lire, interrompue par
+  /// un appui.
+  Future<void> _say(SceneLine line) async {
+    final sw = Stopwatch()..start();
+    final c = _wait = Completer<void>();
+    unawaited(
+      app.audio.sayAs(line.who, line.text).whenComplete(() async {
+        final min = (line.text.length * 55).clamp(1400, 5500);
+        final rest = min - sw.elapsedMilliseconds;
+        if (rest > 0) await Future<void>.delayed(Duration(milliseconds: rest));
+        await Future<void>.delayed(const Duration(milliseconds: 350));
+        if (!c.isCompleted) c.complete();
+      }),
+    );
+    await c.future;
+  }
+
+  void _next() {
+    if (_finished) {
+      _exit();
+      return;
+    }
+    final c = _wait;
+    if (c != null && !c.isCompleted) {
+      unawaited(app.audio.stopVoice());
+      c.complete();
+    }
+  }
+
+  void _finish() {
+    final id = widget.sceneId;
+    if (id != 'visite' && !app.rewards.story.scenes.contains(id)) {
+      app.rewards.story.scenes.add(id);
+      app.scheduleSave();
+    }
+    setState(() => _finished = true);
+  }
+
+  void _skipAll() {
+    _run++;
+    unawaited(app.audio.stopVoice());
+    final c = _wait;
+    if (c != null && !c.isCompleted) c.complete();
+    _finish();
+    _exit();
+  }
+
+  void _exit() {
+    if (_closing) return;
+    _closing = true;
+    _run++;
+    unawaited(app.audio.stopVoice());
+    if (!mounted) return;
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/');
+    }
+  }
+
+  @override
+  void dispose() {
+    _run++;
+    final c = _wait;
+    if (c != null && !c.isCompleted) c.complete();
+    super.dispose();
+  }
+
+  // ------------------------------------------------------------ rendu
+
+  SceneLine? get _current {
+    final s = _script;
+    if (s == null || _line < 0) return null;
+    final lines = s.plans[_plan].lines;
+    return _line < lines.length ? lines[_line] : null;
+  }
+
+  String? _moodOf(SceneCast c) {
+    final line = _current;
+    if (line != null && line.who == c.who && line.mood != null) return line.mood;
+    if (line != null && line.who == c.who && c.mood == null) return 'talking';
+    return c.mood;
+  }
+
+  CharacterMood _charMood(String? m) => CharacterMood.values.asNameMap()[m] ?? CharacterMood.idle;
+
+  LunaMood _lunaMood(String? m) =>
+      LunaMood.values.asNameMap()[m] ??
+      switch (m) {
+        'dancing' => LunaMood.celebrating,
+        'waving' => LunaMood.happy,
+        _ => LunaMood.idle,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final t = app.theme;
+    final s = _script;
+    final plan = s?.plans[_plan];
+    final decor = plan?.decor ?? 'tour';
+    final background = decor == 'tour'
+        ? LayeredScene(
+            scene: 'worlds/tour_zakaria_sommet',
+            reduceMotion: _reduce,
+            fallback: SceneryBackground.themed(kind: t.scene, animate: !_reduce),
+          )
+        : SceneryBackground.themed(kind: t.scene, animate: !_reduce);
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (did, _) {
+        if (!did) _exit();
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xFF39245D),
+        body: GestureDetector(
+          key: const ValueKey('scene_tap'),
+          behavior: HitTestBehavior.opaque,
+          onTap: _next,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned.fill(child: background),
+              if (plan != null) Positioned.fill(child: _stage(plan, decor == 'tour')),
+              SafeArea(child: _hud(decor == 'tour')),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _stage(ScenePlan plan, bool tower) => LayoutBuilder(
+    builder: (context, c) {
+      final w = c.maxWidth, h = c.maxHeight;
+      final portrait = h > w;
+      final panelH = portrait ? math.max(110.0, h * 0.17) : math.max(84.0, h * 0.24);
+      final ground = h - panelH - (portrait ? 18 : 6);
+      // À trois personnages debout en portrait, on réduit et on écarte
+      // pour qu'aucun ne cache les autres.
+      final standing = plan.cast.where((c) => c.who != 'zakaria' || (c.state == 'eveille' && _awakeShown)).length;
+      final crowded = portrait && standing >= 3;
+      final charH = (portrait ? math.min(h * 0.27, w * 0.62) : math.min(h * 0.52, w * 0.3)) * (crowded ? 0.8 : 1);
+      final children = <Widget>[];
+      final speaker = _current?.who;
+      for (final cast in plan.cast) {
+        final cx = portrait ? (crowded ? 0.06 + 0.86 * cast.x : 0.14 + 0.72 * cast.x) * w : cast.x * w;
+        Widget? body;
+        double bw = 0, bh = 0, bottomY = ground;
+        switch (cast.who) {
+          case 'kenza':
+            bh = charH;
+            bw = charH * 200 / 280;
+            body = PrincessAvatar(
+              look: app.profile.avatarLook,
+              size: charH,
+              animate: !_reduce,
+              mood: _charMood(_moodOf(cast)),
+              talking: speaker == 'kenza',
+            );
+          case 'luna':
+            bh = bw = charH * 0.92;
+            body = Transform.flip(
+              flipX: true,
+              child: LunaWidget(
+                look: app.profile.lunaLook,
+                size: bw,
+                mood: _lunaMood(_moodOf(cast)),
+                talking: speaker == 'luna',
+                reduceMotion: _reduce,
+              ),
+            );
+          case 'zakaria':
+            if (cast.state == 'eveille' && _awakeShown) {
+              bh = charH * 1.12;
+              bw = bh * 0.667;
+              body = TweenAnimationBuilder<double>(
+                key: const ValueKey('zakaria_awake'),
+                tween: Tween(begin: _reduce ? 1 : 0, end: 1),
+                duration: const Duration(milliseconds: 700),
+                curve: Curves.easeOutBack,
+                builder: (_, k, child) => Opacity(
+                  opacity: k.clamp(0.0, 1.0),
+                  child: Transform.scale(scale: 0.85 + 0.15 * k, alignment: Alignment.bottomCenter, child: child),
+                ),
+                child: CharacterView(
+                  rig: 'zakaria_tq',
+                  width: bw,
+                  height: bh,
+                  mood: _charMood(_moodOf(cast)),
+                  talking: speaker == 'zakaria',
+                  viseme: speaker == 'zakaria' ? AudioManager.viseme : null,
+                  reduceMotion: _reduce,
+                  fallback: (_) => SizedBox(width: bw, height: bh),
+                ),
+              );
+            }
+            // La bulle reste le temps de se dissoudre.
+            if (cast.state == 'bulle' || !_bubbleGone) {
+              final size = portrait ? math.min(w * 0.92, ground - charH - 70) : math.min(h * 0.72, w * 0.36);
+              final bx = portrait ? w / 2 : cx;
+              final by = portrait ? ground - charH + size * 0.06 : ground + size * 0.07;
+              children.add(
+                Positioned(
+                  key: const ValueKey('scene_bulle'),
+                  left: bx - size / 2,
+                  top: by - size,
+                  width: size,
+                  height: size,
+                  child: IgnorePointer(
+                    ignoring: true,
+                    // Au réveil, le prince couché s'efface quand Zakaria
+                    // debout apparaît.
+                    child: AnimatedOpacity(
+                      opacity: _sleeperGone && cast.state == 'eveille' ? 0 : 1,
+                      duration: Duration(milliseconds: _reduce ? 0 : 350),
+                      child: CrystalBubble(
+                        size: size,
+                        stage: _bubbleStage,
+                        expression: _expr['zakaria'],
+                        talking: speaker == 'zakaria' && cast.state == 'bulle',
+                        popped: _popped,
+                        reduceMotion: _reduce,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            }
+          default:
+            break;
+        }
+        if (body == null) continue;
+        final enter = cast.enter;
+        Widget placed = body;
+        if (enter != null && !_reduce) {
+          placed = TweenAnimationBuilder<double>(
+            key: ValueKey('enter_${_plan}_${cast.who}'),
+            tween: Tween(begin: 1, end: 0),
+            duration: const Duration(milliseconds: 900),
+            curve: Curves.easeOutCubic,
+            builder: (_, k, child) =>
+                Transform.translate(offset: Offset((enter == 'gauche' ? -1 : 1) * k * w * 0.5, 0), child: child),
+            child: body,
+          );
+        }
+        children.add(
+          Positioned(
+            key: ValueKey('scene_${cast.who}'),
+            left: cx - bw / 2,
+            top: bottomY - bh,
+            width: bw,
+            height: bh,
+            child: IgnorePointer(child: placed),
+          ),
+        );
+      }
+      // Les personnages au premier plan sont dessinés après la bulle.
+      if (plan.effect == 'cle_vole' && tower) {
+        children.add(
+          Positioned.fill(
+            child: IgnorePointer(
+              child: _FlyingKey(key: ValueKey('cle_$_plan'), reduce: _reduce),
+            ),
+          ),
+        );
+      }
+      if (plan.effect == 'bulles' && !_reduce) {
+        children.add(Positioned.fill(child: const IgnorePointer(child: _SoapBubbles())));
+      }
+      children.add(Positioned(left: 12, right: 12, bottom: 10, height: panelH - 14, child: _subtitle(portrait)));
+      return Stack(clipBehavior: Clip.none, children: children);
+    },
+  );
+
+  Widget _subtitle(bool portrait) {
+    final line = _current;
+    final color = _speakerColor[line?.who] ?? const Color(0xFFB49AEB);
+    return AnimatedSwitcher(
+      duration: Duration(milliseconds: _reduce ? 0 : 250),
+      child: line == null && !_finished
+          ? const SizedBox.shrink()
+          : Container(
+              key: ValueKey('sub_${_plan}_${_line}_$_finished'),
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              decoration: BoxDecoration(
+                color: const Color(0xF2FFF5E3),
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: color, width: 3),
+                boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 12, offset: Offset(0, 4))],
+              ),
+              child: _finished
+                  ? Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.touch_app_rounded, color: Color(0xFF8E7CF0), size: 34),
+                        const SizedBox(width: 10),
+                        Flexible(child: Text('Fin', style: kidText(26, const Color(0xFF39245D)))),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          _speakerName[line!.who] ?? line.who,
+                          key: ValueKey('scene_speaker_${line.who}'),
+                          style: kidText(16, color),
+                        ),
+                        const SizedBox(height: 2),
+                        // Texte posé à la largeur du panneau (retour à la
+                        // ligne), réduit seulement s'il dépasse en hauteur.
+                        Flexible(
+                          child: LayoutBuilder(
+                            builder: (context, box) => FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: SizedBox(
+                                width: box.maxWidth,
+                                child: Text(
+                                  line.text,
+                                  key: const ValueKey('scene_line'),
+                                  style: kidText(
+                                    portrait ? 20 : 22,
+                                    const Color(0xFF39245D),
+                                    bold: false,
+                                  ).copyWith(fontStyle: line.who == 'narrateur' ? FontStyle.italic : FontStyle.normal),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
+    );
+  }
+
+  Widget _hud(bool tower) {
+    final keys = app.rewards.story.keys;
+    return Padding(
+      padding: const EdgeInsets.all(10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          FairyRoundButton(
+            key: const ValueKey('scene_back'),
+            size: 54,
+            color: const Color(0xFFB49AEB),
+            semanticLabel: 'Retour',
+            onTap: _exit,
+            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 30),
+          ),
+          const Spacer(),
+          if (tower)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(color: const Color(0xCCFFF5E3), borderRadius: BorderRadius.circular(20)),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (var i = 0; i < storyWorlds.length; i++)
+                    Opacity(
+                      opacity: i < keys ? 1 : 0.25,
+                      child: const Prop(kind: PropKind.key, size: 24),
+                    ),
+                ],
+              ),
+            ),
+          const Spacer(),
+          FairyRoundButton(
+            key: const ValueKey('scene_skip'),
+            size: 54,
+            color: const Color(0xFFF49AC2),
+            semanticLabel: 'Passer l’histoire',
+            onTap: _skipAll,
+            icon: const Icon(Icons.fast_forward_rounded, color: Colors.white, size: 30),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Clé de cristal qui vole jusqu'à la bulle.
+class _FlyingKey extends StatelessWidget {
+  const _FlyingKey({super.key, required this.reduce});
+  final bool reduce;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, c) => TweenAnimationBuilder<double>(
+      tween: Tween(begin: reduce ? 1 : 0, end: 1),
+      duration: const Duration(milliseconds: 1800),
+      curve: Curves.easeInOutCubic,
+      builder: (_, k, _) {
+        final from = Offset(c.maxWidth * 0.2, c.maxHeight * 0.75);
+        final to = Offset(c.maxWidth * 0.55, c.maxHeight * 0.42);
+        final p = Offset.lerp(from, to, k)! + Offset(0, -math.sin(k * math.pi) * c.maxHeight * 0.18);
+        final glow = k > 0.85 ? (1 - (k - 0.85) / 0.15) : 1.0;
+        return Stack(
+          children: [
+            Positioned(
+              left: p.dx - 28,
+              top: p.dy - 28,
+              child: Opacity(
+                opacity: glow.clamp(0.0, 1.0),
+                child: Transform.rotate(
+                  angle: k * math.pi * 2,
+                  child: const Prop(kind: PropKind.key, size: 56),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+/// Petites bulles de savon qui montent doucement (fête du réveil).
+class _SoapBubbles extends StatefulWidget {
+  const _SoapBubbles();
+  @override
+  State<_SoapBubbles> createState() => _SoapBubblesState();
+}
+
+class _SoapBubblesState extends State<_SoapBubbles> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 8))..repeat();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _c,
+    builder: (_, _) => CustomPaint(painter: _BubblesPainter(_c.value)),
+  );
+}
+
+class _BubblesPainter extends CustomPainter {
+  _BubblesPainter(this.t);
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rnd = math.Random(11);
+    for (var i = 0; i < 22; i++) {
+      final speed = 0.6 + rnd.nextDouble() * 0.8;
+      final phase = rnd.nextDouble();
+      final k = (t * speed + phase) % 1.0;
+      final x = size.width * rnd.nextDouble() + math.sin((k + phase) * 6) * 14;
+      final y = size.height * (1.05 - k * 1.1);
+      final r = 6 + rnd.nextDouble() * 16;
+      final a = math.sin(k * math.pi) * 0.75;
+      canvas.drawCircle(
+        Offset(x, y),
+        r,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.8
+          ..color = Colors.white.withValues(alpha: a),
+      );
+      canvas.drawCircle(
+        Offset(x - r * 0.35, y - r * 0.35),
+        r * 0.22,
+        Paint()..color = Colors.white.withValues(alpha: a * 0.8),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BubblesPainter o) => o.t != t;
+}

@@ -19,15 +19,26 @@ const sceneSpeakers = {'kenza', 'zakaria', 'luna', 'narrateur'};
 
 @immutable
 class SceneLine {
-  const SceneLine({required this.who, required this.text, this.mood});
+  const SceneLine({required this.who, required this.text, this.mood, this.expressions = const {}});
   final String who;
   final String text;
 
   /// Humeur du personnage pendant la réplique (null : celle du plan).
   final String? mood;
 
-  factory SceneLine.fromJson(Map<String, dynamic> j) =>
-      SceneLine(who: '${j['qui']}', text: '${j['texte']}', mood: j['humeur'] as String?);
+  /// Expressions imposées à partir de cette réplique (`{"zakaria":
+  /// "oeil_ouvert"}`), gardées jusqu'au prochain changement dans la scène.
+  final Map<String, String> expressions;
+
+  factory SceneLine.fromJson(Map<String, dynamic> j) => SceneLine(
+    who: '${j['qui']}',
+    text: '${j['texte']}',
+    mood: j['humeur'] as String?,
+    expressions: {
+      for (final e in ((j['expressions'] as Map?) ?? const {}).entries)
+        if (e.key is String && e.value is String) e.key as String: e.value as String,
+    },
+  );
 }
 
 @immutable

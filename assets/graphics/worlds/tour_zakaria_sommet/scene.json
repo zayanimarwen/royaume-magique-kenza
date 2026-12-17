@@ -1,0 +1,26 @@
+{
+ "format": "royaume-scene/1",
+ "note": "Chambre au sommet de la tour (lot 03B). bg fixe, mid (étagères, tapis) et near (rideaux, coussins) en parallaxe. Les 8 clés de cristal se posent sur les 4 tablettes visibles (2 par tablette) ; les tablettes du milieu sont cachées par les rideaux. La bulle repose au-dessus du tapis.",
+ "design": [1536, 1024],
+ "focus": [0.5, 0.55],
+ "extend": {"top": "#C9B4F2", "bottom": "#F3D9E6"},
+ "layers": [
+  {"img": "worlds/tour_zakaria_sommet/sommet_bg", "role": "bg", "required": true},
+  {"img": "worlds/tour_zakaria_sommet/sommet_mid", "role": "mid", "parallax": 0.4, "required": true},
+  {"img": "worlds/tour_zakaria_sommet/sommet_near", "role": "near", "parallax": 1.0}
+ ],
+ "anchors": {
+  "bulle": {"pos": [768, 950], "size": 560},
+  "kenza": {"pos": [380, 990], "size": 430},
+  "zakaria": {"pos": [800, 990], "size": 470},
+  "luna": {"pos": [1180, 990], "size": 400},
+  "cle_1": {"pos": [310, 342], "size": 70},
+  "cle_2": {"pos": [395, 342], "size": 70},
+  "cle_3": {"pos": [1140, 342], "size": 70},
+  "cle_4": {"pos": [1228, 342], "size": 70},
+  "cle_5": {"pos": [310, 732], "size": 70},
+  "cle_6": {"pos": [395, 732], "size": 70},
+  "cle_7": {"pos": [1140, 732], "size": 70},
+  "cle_8": {"pos": [1228, 732], "size": 70}
+ }
+}

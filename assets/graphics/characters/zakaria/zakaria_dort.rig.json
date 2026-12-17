@@ -1,0 +1,94 @@
+{
+ "format": "royaume-rig/1",
+ "id": "zakaria_dort",
+ "personnage": "zakaria",
+ "canvas": [
+  1536,
+  1024
+ ],
+ "sol": [
+  0.5,
+  0.905
+ ],
+ "cadre": [
+  0.05,
+  0.125,
+  0.95,
+  0.91
+ ],
+ "retournable": false,
+ "note": "Lot 03B (17/12). Pose zakaria_dort_pose inchangée (corps). Expressions = zones de bouche (et d'yeux pour bâillement et œil ouvert) des patchs ChatGPT, recalées (< 0,2 px), raccord en domaine gradient ; monture des lunettes de la pose conservée au-dessus (masque = calque lunettes). Tête et corps séparés de ChatGPT non utilisés (tête à une autre échelle). Respiration = gonflement vertical de 0,8 %.",
+ "pieces": [
+  {
+   "id": "corps",
+   "img": "characters/zakaria/zakaria_dort_corps",
+   "pivot": [
+    0.5,
+    0.905
+   ],
+   "z": 1
+  },
+  {
+   "id": "bouche",
+   "emplacement": "bouche",
+   "parent": "corps",
+   "pivot": [
+    0.5,
+    0.905
+   ],
+   "z": 2
+  }
+ ],
+ "emplacements": {
+  "bouche": {
+   "defaut": "fermee",
+   "images": {
+    "fermee": "",
+    "murmure": "characters/zakaria/zakaria_dort_murmure",
+    "sourire": "characters/zakaria/zakaria_dort_sourire",
+    "baille": "characters/zakaria/zakaria_dort_baille",
+    "oeil_ouvert": "characters/zakaria/zakaria_dort_oeil_ouvert"
+   }
+  }
+ },
+ "visemes": {
+  "X": "fermee",
+  "M": "fermee",
+  "F": "murmure",
+  "A": "murmure",
+  "E": "murmure",
+  "I": "murmure",
+  "O": "murmure",
+  "U": "murmure",
+  "C": "murmure",
+  "S": "murmure"
+ },
+ "expressions": {
+  "neutre": {
+   "bouche": "fermee"
+  },
+  "sommeil": {
+   "bouche": "fermee"
+  },
+  "sourire": {
+   "bouche": "sourire"
+  },
+  "murmure": {
+   "bouche": "murmure"
+  },
+  "baille": {
+   "bouche": "baille"
+  },
+  "oeil_ouvert": {
+   "bouche": "oeil_ouvert"
+  }
+ },
+ "clips": {
+  "remplace": {
+   "respiration_sommeil": "respiration_sommeil_dort"
+  }
+ },
+ "obligatoires": [
+  "corps"
+ ]
+}

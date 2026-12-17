@@ -18,6 +18,7 @@ import '../core/pedagogy/generators/comprehension_generators.dart';
 import '../core/speech/closed_set.dart';
 import '../core/story/story.dart';
 import '../screens/child/map/map_data.dart';
+import '../screens/child/scene/scene_player.dart';
 import '../ui/art/luna.dart';
 import '../ui/art/props.dart';
 import '../ui/design/fairy.dart';
@@ -669,6 +670,10 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
   Widget _results(KingdomTheme t) {
     final res = result!;
     final castle = res.castlePartsAfter > res.castlePartsBefore;
+    final towerScene = [
+      for (final e in res.story)
+        if (e case TowerStageChanged(:final stage)) sceneForStage(stage),
+    ].nonNulls.lastOrNull;
     // Téléphone couché : étoiles plus petites, gains côte à côte et boutons
     // à droite, pour tout voir sans défiler.
     final flat = MediaQuery.sizeOf(context).height < 500;
@@ -693,7 +698,8 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
         label: 'La carte',
         color: t.primary,
         icon: Icons.castle_rounded,
-        onTap: () => context.go('/'),
+        // Zakaria s'est réveillé un peu : on monte d'abord dans la tour.
+        onTap: () => context.go(towerScene == null ? '/' : '/scene/$towerScene'),
       ),
     ];
     return Stack(

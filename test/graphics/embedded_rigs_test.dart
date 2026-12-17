@@ -19,7 +19,7 @@ void main() {
     },
   );
 
-  for (final id in ['kenza_tq', 'luna_tq', 'zakaria_tq']) {
+  for (final id in ['kenza_tq', 'luna_tq', 'zakaria_tq', 'zakaria_dort']) {
     test('rig $id complet', () {
       final rig = reg.rig(id);
       expect(rig, isNotNull, reason: '${reg.report.fallbacks}');
@@ -39,5 +39,20 @@ void main() {
     expect(ids.containsAll(['bras_leve', 'manche_d', 'bras_d', 'avant_bras_d']), isTrue);
     expect(rig.visemes.keys.toSet(), 'XMFAEIOUCS'.split('').toSet());
     expect(rig.flippable, isTrue);
+  });
+
+  test('Zakaria : applaudissements avec l\'illustration « mains jointes », sans fondu', () {
+    final rig = reg.rig('zakaria_tq')!;
+    final mains = rig.pieces.firstWhere((p) => p.id == 'mains_jointes');
+    expect(mains.hidden, isTrue);
+    final clip = builtinClips[rig.clipOverrides['celebration']!]!;
+    final props = {for (final t in clip.tracks) '${t.piece}.${t.prop.name}'};
+    expect(props, containsAll(['mains_jointes.show', 'bras_g.opacity', 'bras_d.opacity', 'manche_g.opacity']));
+  });
+
+  test('Zakaria endormi : expressions du réveil et respiration propre', () {
+    final rig = reg.rig('zakaria_dort')!;
+    expect(rig.expressions.keys, containsAll(['sommeil', 'sourire', 'murmure', 'baille', 'oeil_ouvert']));
+    expect(builtinClips.containsKey(rig.clipOverrides['respiration_sommeil']), isTrue);
   });
 }

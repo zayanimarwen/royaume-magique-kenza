@@ -30,6 +30,7 @@ class CharacterView extends StatefulWidget {
     this.tints = const {},
     this.choices = const {},
     this.registry,
+    this.expression,
   });
 
   /// Identifiant du rig (`luna_tq`, `kenza_tq`…).
@@ -54,6 +55,10 @@ class CharacterView extends StatefulWidget {
 
   /// Registre explicite (tests) ; sinon [AssetRegistry.instance].
   final AssetRegistry? registry;
+
+  /// Expression imposée (`baille`, `oeil_ouvert`…), prioritaire sur celle
+  /// de l'humeur quand le rig la connaît.
+  final String? expression;
 
   /// Le rig est-il utilisable (toutes les pièces obligatoires livrées) ?
   static bool available(String rig, {AssetRegistry? registry}) => (registry ?? AssetRegistry.instance).rig(rig) != null;
@@ -153,6 +158,7 @@ class _CharacterViewState extends State<CharacterView> with SingleTickerProvider
             flip: widget.flip,
             tints: widget.tints,
             choices: widget.choices,
+            expression: widget.expression,
           ),
         ),
       ),

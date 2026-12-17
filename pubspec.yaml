@@ -89,6 +89,7 @@ flutter:
     - assets/graphics/worlds/carte/
     - assets/graphics/worlds/commun/
     - assets/graphics/worlds/tour_zakaria/
+    - assets/graphics/worlds/tour_zakaria_sommet/
     # graphics:end
   fonts:
     - family: Andika

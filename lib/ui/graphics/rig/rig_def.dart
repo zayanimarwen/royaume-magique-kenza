@@ -432,6 +432,10 @@ final Map<String, RigClip> builtinClips = {
   'respiration_sommeil': _clip('respiration_sommeil', 4.2, [
     _tr('corps', RigProp.scaleY, [(0, 1), (0.5, 1.018), (1, 1)]),
   ]),
+  // Zakaria couché (lot 03B) : gonflement très léger, la tête reste posée.
+  'respiration_sommeil_dort': _clip('respiration_sommeil_dort', 4.6, [
+    _tr('corps', RigProp.scaleY, [(0, 1), (0.45, 1.008), (1, 1)]),
+  ]),
   'parole': _clip('parole', 1.4, [
     _tr('tete', RigProp.rotation, [(0, 0), (0.25, 1.5), (0.75, -1.5), (1, 0)]),
   ]),
@@ -496,20 +500,35 @@ final Map<String, RigClip> builtinClips = {
     _tr('bras_leve', RigProp.rotation, [(0, 0), (0.25, 5), (0.5, 0), (0.75, 5), (1, 0)]),
     _tr('tete', RigProp.rotation, [(0, 1.5), (0.5, 2.2), (1, 1.5)]),
   ]),
-  // Célébration : petit saut et grand salut joyeux (pas d'applaudissements :
-  // il faudrait une illustration « mains jointes », demandée à ChatGPT).
+  // Célébration : petit saut et applaudissements. Pendant la transition, les
+  // bras articulés se plient vers la poitrine ; l'illustration « mains
+  // jointes » (lot 03C) les remplace ensuite sans fondu, manches courtes
+  // comprises. Les mains « frappent » deux fois par saut : poussée vers le bas
+  // depuis la ligne des coudes (pas d'illustration « mains écartées »).
   'celebration_zakaria': _clip('celebration_zakaria', 0.9, [
-    _tr('racine', RigProp.dy, [(0, 0), (0.45, -0.045), (0.9, 0), (1, 0)]),
-    _tr('racine', RigProp.scaleY, [(0, 0.97), (0.15, 1.03), (0.85, 1.0), (0.95, 0.97), (1, 0.97)]),
-    _tr('bras_d', RigProp.rotation, [(0, -70), (1, -70)]),
-    _tr('avant_bras_d', RigProp.rotation, [(0, -93), (1, -93)]),
+    _tr('racine', RigProp.dy, [(0, 0), (0.45, -0.035), (0.9, 0), (1, 0)]),
+    _tr('racine', RigProp.scaleY, [(0, 0.98), (0.15, 1.02), (0.85, 1.0), (0.95, 0.98), (1, 0.98)]),
+    _tr('bras_g', RigProp.rotation, [(0, -10), (1, -10)]),
+    _tr('avant_bras_g', RigProp.rotation, [(0, -72), (1, -72)]),
+    _tr('bras_d', RigProp.rotation, [(0, 10), (1, 10)]),
+    _tr('avant_bras_d', RigProp.rotation, [(0, 72), (1, 72)]),
+    _tr('bras_g', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('avant_bras_g', RigProp.opacity, [(0, 0), (1, 0)]),
     _tr('bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
     _tr('avant_bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('manche_g', RigProp.opacity, [(0, 0), (1, 0)]),
     _tr('manche_d', RigProp.opacity, [(0, 0), (1, 0)]),
-    _tr('bras_leve', RigProp.show, [(0, 1), (1, 1)]),
-    _tr('bras_leve', RigProp.rotation, [(0, -3), (0.5, 7), (1, -3)]),
-    _tr('bras_g', RigProp.rotation, [(0, 4), (0.5, 12), (1, 4)]),
-    _tr('avant_bras_g', RigProp.rotation, [(0, -6), (0.5, -18), (1, -6)]),
+    _tr('mains_jointes', RigProp.show, [(0, 1), (1, 1)]),
+    _tr('mains_jointes', RigProp.scaleY, [
+      (0, 1),
+      (0.12, 0.965),
+      (0.25, 1),
+      (0.5, 1),
+      (0.62, 0.965),
+      (0.75, 1),
+      (1, 1),
+    ]),
+    _tr('tete', RigProp.rotation, [(0, 0), (0.5, 1.5), (1, 0)]),
   ]),
   'danse_zakaria': _clip('danse_zakaria', 1.0, [
     _tr('racine', RigProp.rotation, [(0, -4), (0.5, 4), (1, -4)]),

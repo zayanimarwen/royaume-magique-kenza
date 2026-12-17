@@ -53,18 +53,17 @@ class AvatarLook {
     WandStyle? wand,
     Color? wandColor,
     Color? eyes,
-  }) =>
-      AvatarLook(
-        skin: skin ?? this.skin,
-        hair: hair ?? this.hair,
-        dress: dress ?? this.dress,
-        dressAccent: dressAccent ?? this.dressAccent,
-        hairStyle: hairStyle ?? this.hairStyle,
-        crown: crown ?? this.crown,
-        wand: wand ?? this.wand,
-        wandColor: wandColor ?? this.wandColor,
-        eyes: eyes ?? this.eyes,
-      );
+  }) => AvatarLook(
+    skin: skin ?? this.skin,
+    hair: hair ?? this.hair,
+    dress: dress ?? this.dress,
+    dressAccent: dressAccent ?? this.dressAccent,
+    hairStyle: hairStyle ?? this.hairStyle,
+    crown: crown ?? this.crown,
+    wand: wand ?? this.wand,
+    wandColor: wandColor ?? this.wandColor,
+    eyes: eyes ?? this.eyes,
+  );
 
   /// Diverse skin tones.
   static const List<Color> skinPresets = [
@@ -130,12 +129,20 @@ class PrincessAvatar extends StatefulWidget {
     this.size = 280,
     this.waving = false,
     this.animate = true,
+    this.mood,
+    this.talking = false,
   });
 
   final AvatarLook look;
   final double size;
   final bool waving;
   final bool animate;
+
+  /// Humeur imposée (scènes) ; sinon repos ou salut.
+  final CharacterMood? mood;
+
+  /// Kenza parle : la bouche suit la piste phonétique de sa voix.
+  final bool talking;
 
   @override
   State<PrincessAvatar> createState() => _PrincessAvatarState();
@@ -165,19 +172,17 @@ class _PrincessAvatarState extends State<PrincessAvatar> with SingleTickerProvid
       rig: kKenzaRig,
       width: widget.size * 200 / 280,
       height: widget.size,
-      mood: widget.waving ? CharacterMood.waving : CharacterMood.idle,
+      mood: widget.mood ?? (widget.waving ? CharacterMood.waving : CharacterMood.idle),
+      talking: widget.talking,
       mouthLevel: AudioManager.voiceLevel,
+      viseme: widget.talking ? AudioManager.viseme : null,
       reduceMotion: !widget.animate,
       // Teint et cheveux de Kenza ne sont pas modifiables (décision du
       // 17/12) : seule la robe se teinte.
       // La « Robe rose » de départ (F48FB1) garde la robe illustrée d'origine :
       // la teinter la rendrait mauve terne.
       tints: {if (l.dress != d.dress && l.dress != const Color(0xFFF48FB1)) 'look.dress': l.dress},
-      choices: {
-        'look.hairStyle': l.hairStyle.name,
-        'look.crown': l.crown.name,
-        'look.wand': l.wand.name,
-      },
+      choices: {'look.hairStyle': l.hairStyle.name, 'look.crown': l.crown.name, 'look.wand': l.wand.name},
       fallback: _painted,
     );
   }
@@ -215,8 +220,7 @@ class PrincessPainter extends CustomPainter {
   static const _head = Offset(100, 86);
   static const _headR = 46.0;
 
-  double _wave(double period, [double phase = 0]) =>
-      t == null ? 0 : math.sin(2 * math.pi * (t! / period) + phase);
+  double _wave(double period, [double phase = 0]) => t == null ? 0 : math.sin(2 * math.pi * (t! / period) + phase);
 
   Color get _skinLine => Color.lerp(artDarken(look.skin, 0.25), const Color(0xFF8A5A4A), 0.3)!;
   Color get _hairLine => Color.lerp(artDarken(look.hair, 0.2), const Color(0xFF4A2A3A), 0.25)!;
@@ -229,8 +233,10 @@ class PrincessPainter extends CustomPainter {
     canvas.translate((size.width - 200 * s) / 2, (size.height - 280 * s) / 2);
     canvas.scale(s);
 
-    canvas.drawOval(Rect.fromCenter(center: const Offset(100, 272), width: 140, height: 12),
-        artFillPaint(artAlpha(const Color(0xFF6B4C8C), 0.15)));
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(100, 272), width: 140, height: 12),
+      artFillPaint(artAlpha(const Color(0xFF6B4C8C), 0.15)),
+    );
 
     // idle sway around the feet
     canvas.save();
@@ -255,10 +261,10 @@ class PrincessPainter extends CustomPainter {
 
   // --------------------------------------------------------------------------
   Shader _hairShader(Rect r) => LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [artLighten(look.hair, 0.08), look.hair, artDarken(look.hair, 0.04)],
-      ).createShader(r);
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [artLighten(look.hair, 0.08), look.hair, artDarken(look.hair, 0.04)],
+  ).createShader(r);
 
   void _hairFill(Canvas canvas, Path p, {double stroke = 2.6}) {
     artFillStroke(canvas, p, look.hair, outline: _hairLine, stroke: stroke, shader: _hairShader(p.getBounds()));
@@ -283,19 +289,27 @@ class PrincessPainter extends CustomPainter {
         _hairFill(canvas, p);
         final strand = artStrokePaint(artAlpha(artDarken(look.hair, 0.1), 0.6), 2);
         canvas.drawPath(
-            Path()
-              ..moveTo(52, 120)
-              ..quadraticBezierTo(46, 160, 50 + sway, 188),
-            strand);
+          Path()
+            ..moveTo(52, 120)
+            ..quadraticBezierTo(46, 160, 50 + sway, 188),
+          strand,
+        );
         canvas.drawPath(
-            Path()
-              ..moveTo(148, 120)
-              ..quadraticBezierTo(154, 160, 150 + sway, 188),
-            strand);
+          Path()
+            ..moveTo(148, 120)
+            ..quadraticBezierTo(154, 160, 150 + sway, 188),
+          strand,
+        );
       case HairStyle.bun:
         final bun = Rect.fromCircle(center: const Offset(100, 36), radius: 20);
         _hairFill(canvas, Path()..addOval(bun));
-        canvas.drawArc(bun.deflate(6), math.pi * 1.1, math.pi * 0.7, false, artStrokePaint(artAlpha(artLighten(look.hair, 0.2), 0.8), 2));
+        canvas.drawArc(
+          bun.deflate(6),
+          math.pi * 1.1,
+          math.pi * 0.7,
+          false,
+          artStrokePaint(artAlpha(artLighten(look.hair, 0.2), 0.8), 2),
+        );
         _hairFill(canvas, Path()..addOval(Rect.fromCircle(center: _head + const Offset(0, -2), radius: _headR + 4)));
       case HairStyle.braids:
         _hairFill(canvas, Path()..addOval(Rect.fromCircle(center: _head + const Offset(0, -2), radius: _headR + 4)));
@@ -304,7 +318,11 @@ class PrincessPainter extends CustomPainter {
         for (var i = 0; i < 13; i++) {
           final a = -math.pi * 0.1 + i * math.pi * 1.2 / 12;
           final c = _head + Offset(math.cos(a) * 54, math.sin(a) * 50 + 12) + Offset(0, a > 0.4 && a < 2.7 ? 18 : 0);
-          p = Path.combine(PathOperation.union, p, Path()..addOval(Rect.fromCircle(center: c + Offset(sway * 0.5, 0), radius: 17)));
+          p = Path.combine(
+            PathOperation.union,
+            p,
+            Path()..addOval(Rect.fromCircle(center: c + Offset(sway * 0.5, 0), radius: 17)),
+          );
         }
         for (var i = 0; i < 7; i++) {
           final a = math.pi + i * math.pi / 6;
@@ -362,31 +380,37 @@ class PrincessPainter extends CustomPainter {
       ..cubicTo(160 + swing, 220, 138, 196, 120, 166)
       ..close();
     final r = skirt.getBounds();
-    artFillStroke(canvas, skirt, d,
-        outline: line,
-        stroke: 2.6,
-        shader: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [artLighten(d, 0.08), d, artDarken(d, 0.06)],
-        ).createShader(r));
+    artFillStroke(
+      canvas,
+      skirt,
+      d,
+      outline: line,
+      stroke: 2.6,
+      shader: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [artLighten(d, 0.08), d, artDarken(d, 0.06)],
+      ).createShader(r),
+    );
     canvas.save();
     canvas.clipPath(skirt);
     // folds
     final fold = artStrokePaint(artAlpha(artDarken(d, 0.14), 0.45), 2.2);
     for (final f in [-34.0, -12.0, 12.0, 34.0]) {
       canvas.drawPath(
-          Path()
-            ..moveTo(100 + f * 0.25, 176)
-            ..quadraticBezierTo(100 + f * 0.8, 210, 100 + f * 1.3 + swing, 250),
-          fold);
+        Path()
+          ..moveTo(100 + f * 0.25, 176)
+          ..quadraticBezierTo(100 + f * 0.8, 210, 100 + f * 1.3 + swing, 250),
+        fold,
+      );
     }
     // shine
     canvas.drawPath(
-        Path()
-          ..moveTo(78, 180)
-          ..quadraticBezierTo(62, 206, 52 + swing, 232),
-        artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.45), 4));
+      Path()
+        ..moveTo(78, 180)
+        ..quadraticBezierTo(62, 206, 52 + swing, 232),
+      artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.45), 4),
+    );
     // trim band at hem
     final band = Path()..moveTo(20, 232 + 0);
     band.quadraticBezierTo(100 + swing, 246, 180, 232);
@@ -414,8 +438,21 @@ class PrincessPainter extends CustomPainter {
     // sleeves (behind bodice)
     for (final dx in [-1.0, 1.0]) {
       final r = Rect.fromCircle(center: Offset(100 + dx * 22, 148), radius: 12.5);
-      artFillStroke(canvas, Path()..addOval(r), d, outline: line, stroke: 2.4, shader: artBallGrad(r, artLighten(d, 0.04)));
-      canvas.drawArc(r.deflate(4), math.pi * 1.1, 0.9, false, artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.6), 2));
+      artFillStroke(
+        canvas,
+        Path()..addOval(r),
+        d,
+        outline: line,
+        stroke: 2.4,
+        shader: artBallGrad(r, artLighten(d, 0.04)),
+      );
+      canvas.drawArc(
+        r.deflate(4),
+        math.pi * 1.1,
+        0.9,
+        false,
+        artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.6), 2),
+      );
     }
     final b = Path()
       ..moveTo(84, 140)
@@ -467,14 +504,20 @@ class PrincessPainter extends CustomPainter {
     canvas.drawLine(hand + const Offset(5, 10), top, artStrokePaint(stickLine, 6));
     canvas.drawLine(hand + const Offset(5, 10), top, artStrokePaint(const Color(0xFFFFF6FF), 3.2));
     // curled fingers over the stick
-    final fingers = RRect.fromRectAndRadius(Rect.fromCenter(center: hand + const Offset(0.5, 1.5), width: 11, height: 9), const Radius.circular(4.5));
+    final fingers = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: hand + const Offset(0.5, 1.5), width: 11, height: 9),
+      const Radius.circular(4.5),
+    );
     artFillStroke(canvas, Path()..addRRect(fingers), look.skin, outline: _skinLine, stroke: 2);
     _wandTopper(canvas, top, wc);
     // magic sparkles
     for (var i = 0; i < 3; i++) {
       final ph = t == null ? 0.6 : (0.5 + 0.5 * math.sin(t! * 3 + i * 2.1));
       final pos = top + [const Offset(-16, -14), const Offset(14, -18), const Offset(-20, 10)][i];
-      canvas.drawPath(artSparklePath(pos, 2.5 + 3.5 * ph), artFillPaint(artAlpha(i.isEven ? wc : look.dressAccent, 0.4 + 0.6 * ph)));
+      canvas.drawPath(
+        artSparklePath(pos, 2.5 + 3.5 * ph),
+        artFillPaint(artAlpha(i.isEven ? wc : look.dressAccent, 0.4 + 0.6 * ph)),
+      );
     }
   }
 
@@ -521,9 +564,15 @@ class PrincessPainter extends CustomPainter {
     canvas.save();
     canvas.translate(hand.dx, hand.dy);
     canvas.rotate(ang);
-    final palm = RRect.fromRectAndRadius(Rect.fromCenter(center: const Offset(0, -4), width: 14, height: 15), const Radius.circular(7));
+    final palm = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: const Offset(0, -4), width: 14, height: 15),
+      const Radius.circular(7),
+    );
     artFillStroke(canvas, Path()..addRRect(palm), look.skin, outline: _skinLine, stroke: 2.2);
-    final thumb = RRect.fromRectAndRadius(Rect.fromCenter(center: const Offset(-8, -1), width: 5, height: 10), const Radius.circular(2.5));
+    final thumb = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: const Offset(-8, -1), width: 5, height: 10),
+      const Radius.circular(2.5),
+    );
     canvas.save();
     canvas.translate(-8, -1);
     canvas.rotate(-0.6);
@@ -535,7 +584,14 @@ class PrincessPainter extends CustomPainter {
     canvas.restore();
     // sleeve on top of the raised arm
     final sr = Rect.fromCircle(center: const Offset(122, 148), radius: 12.5);
-    artFillStroke(canvas, Path()..addOval(sr), look.dress, outline: _dressLine, stroke: 2.4, shader: artBallGrad(sr, artLighten(look.dress, 0.04)));
+    artFillStroke(
+      canvas,
+      Path()..addOval(sr),
+      look.dress,
+      outline: _dressLine,
+      stroke: 2.4,
+      shader: artBallGrad(sr, artLighten(look.dress, 0.04)),
+    );
     canvas.drawArc(sr.deflate(4), math.pi * 1.1, 0.9, false, artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.6), 2));
     // motion lines
     if (t != null) {
@@ -565,14 +621,18 @@ class PrincessPainter extends CustomPainter {
       ..cubicTo(74, 134, 54, 116, 54, 88)
       ..cubicTo(54, 60, 70, 40, 100, 40)
       ..close();
-    artFillStroke(canvas, face, skin,
-        outline: line,
-        stroke: 2.6,
-        shader: RadialGradient(
-          center: const Alignment(0, -0.2),
-          radius: 0.8,
-          colors: [artLighten(skin, 0.04), skin, artDarken(skin, 0.03)],
-        ).createShader(face.getBounds()));
+    artFillStroke(
+      canvas,
+      face,
+      skin,
+      outline: line,
+      stroke: 2.6,
+      shader: RadialGradient(
+        center: const Alignment(0, -0.2),
+        radius: 0.8,
+        colors: [artLighten(skin, 0.04), skin, artDarken(skin, 0.03)],
+      ).createShader(face.getBounds()),
+    );
 
     // earrings
     for (final dx in [-1.0, 1.0]) {
@@ -587,10 +647,11 @@ class PrincessPainter extends CustomPainter {
     _eyes(canvas);
     // nose
     canvas.drawPath(
-        Path()
-          ..moveTo(98, 106)
-          ..quadraticBezierTo(100, 108.5, 102, 106),
-        artStrokePaint(artAlpha(line, 0.8), 2));
+      Path()
+        ..moveTo(98, 106)
+        ..quadraticBezierTo(100, 108.5, 102, 106),
+      artStrokePaint(artAlpha(line, 0.8), 2),
+    );
     // mouth: open smile
     final m = Path()
       ..moveTo(92, 114)
@@ -601,25 +662,31 @@ class PrincessPainter extends CustomPainter {
     artFillStroke(canvas, m, const Color(0xFFC2456A), outline: _ink, stroke: 2.2);
     canvas.save();
     canvas.clipPath(m);
-    canvas.drawOval(Rect.fromCenter(center: const Offset(100, 123), width: 10, height: 7), artFillPaint(const Color(0xFFFF8FA8)));
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(100, 123), width: 10, height: 7),
+      artFillPaint(const Color(0xFFFF8FA8)),
+    );
     canvas.restore();
 
     _bangs(canvas);
   }
 
   void _eyes(Canvas canvas) {
-    final blink = t == null ? 1.0 : (() {
-      final ph = t! % 4.1;
-      return ph < 0.16 ? (ph / 0.16 * 2 - 1).abs() : 1.0;
-    })();
+    final blink = t == null
+        ? 1.0
+        : (() {
+            final ph = t! % 4.1;
+            return ph < 0.16 ? (ph / 0.16 * 2 - 1).abs() : 1.0;
+          })();
     for (final dx in [-1.0, 1.0]) {
       final c = Offset(100 + dx * 19, 96);
       if (blink < 0.25) {
         canvas.drawPath(
-            Path()
-              ..moveTo(c.dx - 8, c.dy)
-              ..quadraticBezierTo(c.dx, c.dy + 6, c.dx + 8, c.dy),
-            artStrokePaint(_ink, 3));
+          Path()
+            ..moveTo(c.dx - 8, c.dy)
+            ..quadraticBezierTo(c.dx, c.dy + 6, c.dx + 8, c.dy),
+          artStrokePaint(_ink, 3),
+        );
         continue;
       }
       canvas.save();
@@ -627,14 +694,15 @@ class PrincessPainter extends CustomPainter {
       canvas.scale(1, blink);
       final r = Rect.fromCenter(center: Offset.zero, width: 17, height: 22);
       canvas.drawOval(
-          r,
-          Paint()
-            ..shader = LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [const Color(0xFF241521), look.eyes, artLighten(look.eyes, 0.2)],
-              stops: const [0.2, 0.65, 1],
-            ).createShader(r));
+        r,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [const Color(0xFF241521), look.eyes, artLighten(look.eyes, 0.2)],
+            stops: const [0.2, 0.65, 1],
+          ).createShader(r),
+      );
       canvas.drawOval(r, artStrokePaint(_ink, 2));
       canvas.drawCircle(const Offset(3.2, -4.5), 4, artFillPaint(const Color(0xFFFFFFFF)));
       canvas.drawCircle(const Offset(-3.5, 5), 1.8, artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.9)));
@@ -646,10 +714,11 @@ class PrincessPainter extends CustomPainter {
       canvas.drawLine(Offset(lx - dx * 1.5, ly - 4 * blink), Offset(lx + dx * 3, ly - 8), artStrokePaint(_ink, 2.2));
       // brows
       canvas.drawPath(
-          Path()
-            ..moveTo(c.dx - 6, c.dy - 19)
-            ..quadraticBezierTo(c.dx, c.dy - 22, c.dx + 6, c.dy - 19),
-          artStrokePaint(artAlpha(_hairLine, 0.8), 2.2));
+        Path()
+          ..moveTo(c.dx - 6, c.dy - 19)
+          ..quadraticBezierTo(c.dx, c.dy - 22, c.dx + 6, c.dy - 19),
+        artStrokePaint(artAlpha(_hairLine, 0.8), 2.2),
+      );
     }
   }
 
@@ -662,8 +731,11 @@ class PrincessPainter extends CustomPainter {
         final c = _head + Offset(math.cos(a) * 38, math.sin(a) * 36 + 2);
         p = Path.combine(PathOperation.union, p, Path()..addOval(Rect.fromCircle(center: c, radius: 13)));
       }
-      p = Path.combine(PathOperation.union, p,
-          Path()..addArc(Rect.fromCircle(center: _head, radius: 48), math.pi * 1.02, math.pi * 0.96));
+      p = Path.combine(
+        PathOperation.union,
+        p,
+        Path()..addArc(Rect.fromCircle(center: _head, radius: 48), math.pi * 1.02, math.pi * 0.96),
+      );
       _hairFill(canvas, p);
       return;
     }
@@ -693,10 +765,20 @@ class PrincessPainter extends CustomPainter {
     // shine band
     canvas.save();
     canvas.clipPath(p);
-    canvas.drawArc(Rect.fromCircle(center: _head + const Offset(0, 4), radius: 40), math.pi * 1.2, math.pi * 0.25, false,
-        artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.4), 4));
-    canvas.drawArc(Rect.fromCircle(center: _head + const Offset(0, 4), radius: 40), math.pi * 1.55, math.pi * 0.2, false,
-        artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.4), 4));
+    canvas.drawArc(
+      Rect.fromCircle(center: _head + const Offset(0, 4), radius: 40),
+      math.pi * 1.2,
+      math.pi * 0.25,
+      false,
+      artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.4), 4),
+    );
+    canvas.drawArc(
+      Rect.fromCircle(center: _head + const Offset(0, 4), radius: 40),
+      math.pi * 1.55,
+      math.pi * 0.2,
+      false,
+      artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.4), 4),
+    );
     canvas.restore();
   }
 
@@ -707,7 +789,13 @@ class PrincessPainter extends CustomPainter {
         final c = Offset(100 + dx * (47 + i * 1.2) + sway * i / 5, 112 + i * 13.0);
         final r = Rect.fromCenter(center: c, width: 17 - i * 0.6, height: 15);
         _hairFill(canvas, Path()..addOval(r), stroke: 2.2);
-        canvas.drawArc(r.deflate(3), math.pi * 1.1, 1.2, false, artStrokePaint(artAlpha(artLighten(look.hair, 0.2), 0.7), 1.6));
+        canvas.drawArc(
+          r.deflate(3),
+          math.pi * 1.1,
+          1.2,
+          false,
+          artStrokePaint(artAlpha(artLighten(look.hair, 0.2), 0.7), 1.6),
+        );
       }
       final end = Offset(100 + dx * 54 + sway, 190);
       // tuft
@@ -778,7 +866,10 @@ class PrincessPainter extends CustomPainter {
           final ang = math.pi * 1.12 + i * math.pi * 0.76 / 6;
           final c = _head + Offset(math.cos(ang) * 47, math.sin(ang) * 45);
           // leaf
-          canvas.drawOval(Rect.fromCenter(center: c + const Offset(6, 4), width: 9, height: 5), artFillPaint(const Color(0xFF8FD6A0)));
+          canvas.drawOval(
+            Rect.fromCenter(center: c + const Offset(6, 4), width: 9, height: 5),
+            artFillPaint(const Color(0xFF8FD6A0)),
+          );
           for (var k = 0; k < 5; k++) {
             final pa = k * 2 * math.pi / 5 + i;
             final pr = Rect.fromCircle(center: c + Offset(math.cos(pa), math.sin(pa)) * 4.5, radius: 4);
@@ -788,8 +879,13 @@ class PrincessPainter extends CustomPainter {
           canvas.drawCircle(c, 2.6, artFillPaint(const Color(0xFFFFC94A)));
         }
       case CrownStyle.star:
-        artFillStroke(canvas, artStarPath(const Offset(130, 46), 14, rotation: 0.25), gold, stroke: 2.4,
-            shader: artBallGrad(const Rect.fromLTWH(116, 32, 28, 28), gold));
+        artFillStroke(
+          canvas,
+          artStarPath(const Offset(130, 46), 14, rotation: 0.25),
+          gold,
+          stroke: 2.4,
+          shader: artBallGrad(const Rect.fromLTWH(116, 32, 28, 28), gold),
+        );
         canvas.drawPath(artSparklePath(const Offset(126, 42), 3), artFillPaint(const Color(0xFFFFFFFF)));
         artFillStroke(canvas, artStarPath(const Offset(112, 38), 6, rotation: -0.2), a, stroke: 1.6);
     }

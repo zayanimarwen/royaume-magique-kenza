@@ -19,6 +19,7 @@ import '../../../ui/art/props.dart';
 import '../../../ui/design/fairy.dart';
 import '../../../ui/graphics/asset_registry.dart';
 import '../../../ui/graphics/graphic_image.dart';
+import '../../../ui/graphics/zakaria/zakaria_tower.dart';
 import 'map_art.dart';
 import 'map_data.dart';
 
@@ -504,6 +505,10 @@ class _PlaceArt extends StatelessWidget {
     }
     if (place.kind == PlaceKind.tower) {
       final stage = app.rewards.story.stage;
+      // Lot 03B : tour en calques (étapes recalées, bulle qui s'éclaircit).
+      if (towerLayersAvailable()) {
+        return ZakariaTowerArt(stage: stage, reduceMotion: app.parent.reduceMotion);
+      }
       return GraphicImage(
         'worlds/tour_zakaria/tour_zakaria_t${stage.index}',
         fit: BoxFit.contain,

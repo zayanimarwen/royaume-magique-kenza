@@ -15,6 +15,7 @@ import '../screens/child/castle_screen.dart';
 import '../screens/child/garden_screen.dart';
 import '../screens/child/home_screen.dart';
 import '../screens/child/onboarding_screen.dart';
+import '../screens/child/scene/scene_player.dart';
 import '../screens/child/trophies_screen.dart';
 import '../screens/child/wardrobe_screen.dart';
 import '../screens/parents/parent_gate.dart';
@@ -29,12 +30,12 @@ String? parentsGuard(BuildContext context, GoRouterState s) =>
 
 /// Page avec la transition magique du design system.
 Page<void> _page(GoRouterState s, Widget child) => CustomTransitionPage<void>(
-      key: s.pageKey,
-      child: child,
-      transitionDuration: const Duration(milliseconds: 380),
-      reverseTransitionDuration: const Duration(milliseconds: 260),
-      transitionsBuilder: (c, a, sec, w) => fairyTransition(c, a, sec, w, reduced: MediaQuery.of(c).disableAnimations),
-    );
+  key: s.pageKey,
+  child: child,
+  transitionDuration: const Duration(milliseconds: 380),
+  reverseTransitionDuration: const Duration(milliseconds: 260),
+  transitionsBuilder: (c, a, sec, w) => fairyTransition(c, a, sec, w, reduced: MediaQuery.of(c).disableAnimations),
+);
 
 List<RouteBase> appRoutes() => [
   GoRoute(
@@ -43,12 +44,24 @@ List<RouteBase> appRoutes() => [
     routes: [
       GoRoute(
         path: 'play/:id',
-        pageBuilder: (_, s) => _page(s, GameScreen(key: ValueKey(s.uri.toString()), activityId: s.pathParameters['id']!)),
+        pageBuilder: (_, s) =>
+            _page(s, GameScreen(key: ValueKey(s.uri.toString()), activityId: s.pathParameters['id']!)),
       ),
       GoRoute(path: 'castle', pageBuilder: (_, s) => _page(s, const CastleScreen())),
       GoRoute(path: 'garden', pageBuilder: (_, s) => _page(s, const GardenScreen())),
       GoRoute(path: 'wardrobe', pageBuilder: (_, s) => _page(s, const WardrobeScreen())),
       GoRoute(path: 'trophies', pageBuilder: (_, s) => _page(s, const TrophiesScreen())),
+      GoRoute(
+        path: 'scene/:id',
+        pageBuilder: (_, s) => _page(
+          s,
+          ScenePlayerScreen(
+            key: ValueKey(s.uri.toString()),
+            sceneId: s.pathParameters['id']!,
+            world: s.uri.queryParameters['monde'],
+          ),
+        ),
+      ),
       GoRoute(
         path: 'parents',
         pageBuilder: (_, s) => _page(s, const ParentGateScreen()),

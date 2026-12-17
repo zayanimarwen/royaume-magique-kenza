@@ -137,7 +137,14 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
       return Verdict.correct;
     }
     app.recordAnswer(
-        run: run!, ex: ex, correct: false, attemptNumber: attemptNo, hints: hints, confusedWith: confusedWith, response: response);
+      run: run!,
+      ex: ex,
+      correct: false,
+      attemptNumber: attemptNo,
+      hints: hints,
+      confusedWith: confusedWith,
+      response: response,
+    );
     attemptNo++;
     sfx('soft_retry');
     if (attemptNo <= 2) {
@@ -175,10 +182,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     if (ex is StoryExercise) {
       // Les questions et la remise en ordre suivent l'histoire.
       final ctx = app.genContext('story${ex.storyId}');
-      final follow = <Exercise>[
-        ...storyQuestions(ctx, ex.storyId, run!.pick.difficulty),
-        chronology(ctx, ex.storyId),
-      ];
+      final follow = <Exercise>[...storyQuestions(ctx, ex.storyId, run!.pick.difficulty), chronology(ctx, ex.storyId)];
       run!.exercises.insertAll(run!.index + 1, follow);
       app.recordAnswer(run: run!, ex: ex, correct: true, attemptNumber: 1, assisted: assisted);
       _next(delay: 300);
@@ -186,7 +190,13 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     }
     final total = errors > _mistakes ? errors : _mistakes;
     app.recordAnswer(
-        run: run!, ex: ex, correct: true, attemptNumber: total == 0 ? 1 : 2, hints: hints, assisted: assisted || hints > 0);
+      run: run!,
+      ex: ex,
+      correct: true,
+      attemptNumber: total == 0 ? 1 : 2,
+      hints: hints,
+      assisted: assisted || hints > 0,
+    );
     sfx('great_success');
     setState(() => mood = LunaMood.celebrating);
     busy = true;
@@ -390,10 +400,16 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('Signaler cet exercice (adulte)'),
-        content: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(current.prompt),
-          TextField(controller: noteCtl, decoration: const InputDecoration(labelText: 'Qu’est-ce qui ne va pas ?')),
-        ]),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(current.prompt),
+            TextField(
+              controller: noteCtl,
+              decoration: const InputDecoration(labelText: 'Qu’est-ce qui ne va pas ?'),
+            ),
+          ],
+        ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annuler')),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Signaler')),
@@ -402,7 +418,11 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     );
     if (ok == true) {
       app.reportExercise(
-          activityId: run!.def.id, itemId: current.itemId, prompt: current.prompt, note: noteCtl.text.trim().isEmpty ? null : noteCtl.text.trim());
+        activityId: run!.def.id,
+        itemId: current.itemId,
+        prompt: current.prompt,
+        note: noteCtl.text.trim().isEmpty ? null : noteCtl.text.trim(),
+      );
     }
   }
 
@@ -413,49 +433,63 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     final t = app.theme;
     if (error != null) return _errorView(t);
     final r = run!;
+    // Retour Android : met d'abord le jeu en pause ; en pause (ou à la fin),
+    // revient à la carte. Ne ferme jamais l'application.
     return PopScope(
-      canPop: true,
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (finished || paused) {
+          context.go('/');
+        } else {
+          _pause();
+        }
+      },
       child: Scaffold(
         body: SceneryBackground.themed(
           kind: t.scene,
           animate: !reduceMotion,
           child: SafeArea(
-            child: Stack(children: [
-              Column(children: [
-                _topBar(t, r),
-                Expanded(
-                  child: finished
-                      ? _results(t)
-                      : KeyedSubtree(
-                          key: ValueKey('ex$_exerciseKey'),
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
-                            child: (current is StoryExercise && !_introDone)
-                                ? const SizedBox.expand()
-                                : buildMechanic(this),
-                          ),
-                        ),
+            child: Stack(
+              children: [
+                Column(
+                  children: [
+                    _topBar(t, r),
+                    Expanded(
+                      child: finished
+                          ? _results(t)
+                          : KeyedSubtree(
+                              key: ValueKey('ex$_exerciseKey'),
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+                                child: (current is StoryExercise && !_introDone)
+                                    ? const SizedBox.expand()
+                                    : buildMechanic(this),
+                              ),
+                            ),
+                    ),
+                  ],
                 ),
-              ]),
-              Positioned(
-                left: 6,
-                bottom: 6,
-                child: IgnorePointer(
-                  child: ValueListenableBuilder<bool>(
-                    valueListenable: app.audio.speaking,
-                    builder: (_, talking, _) => LunaWidget(
-                      mood: talking ? LunaMood.talking : mood,
-                      talking: talking,
-                      look: app.profile.lunaLook,
-                      size: MediaQuery.sizeOf(context).shortestSide < 500 ? 92 : 130,
-                      reduceMotion: reduceMotion,
+                Positioned(
+                  left: 6,
+                  bottom: 6,
+                  child: IgnorePointer(
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: app.audio.speaking,
+                      builder: (_, talking, _) => LunaWidget(
+                        mood: talking ? LunaMood.talking : mood,
+                        talking: talking,
+                        look: app.profile.lunaLook,
+                        size: MediaQuery.sizeOf(context).shortestSide < 500 ? 92 : 130,
+                        reduceMotion: reduceMotion,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              if (paused) _pauseOverlay(t),
-              if (_isParentCheck && !finished) _parentBanner(t),
-            ]),
+                if (paused) _pauseOverlay(t),
+                if (_isParentCheck && !finished) _parentBanner(t),
+              ],
+            ),
           ),
         ),
       ),
@@ -463,176 +497,234 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
   }
 
   Widget _topBar(KingdomTheme t, ActivityRun r) => Padding(
-        padding: const EdgeInsets.fromLTRB(10, 8, 10, 4),
-        child: Row(children: [
+    padding: const EdgeInsets.fromLTRB(10, 8, 10, 4),
+    child: Row(
+      children: [
+        RoundIconButton(
+          semanticLabel: 'Pause',
+          color: t.primary,
+          size: 60,
+          icon: const Icon(Icons.pause_rounded, color: Colors.white, size: 34),
+          onTap: finished ? null : _pause,
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: GestureDetector(onLongPress: finished ? null : _reportDialog, child: _progressDots(t, r)),
+        ),
+        if (app.audioSettings.microphoneOn && !finished) ...[
           RoundIconButton(
-            semanticLabel: 'Pause',
-            color: t.primary,
+            semanticLabel: 'Parler',
+            color: _listening ? const Color(0xFFE85A71) : t.secondary,
             size: 60,
-            icon: const Icon(Icons.pause_rounded, color: Colors.white, size: 34),
-            onTap: finished ? null : _pause,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: GestureDetector(
-              onLongPress: finished ? null : _reportDialog,
-              child: _progressDots(t, r),
-            ),
-          ),
-          if (app.audioSettings.microphoneOn && !finished) ...[
-            RoundIconButton(
-              semanticLabel: 'Parler',
-              color: _listening ? const Color(0xFFE85A71) : t.secondary,
-              size: 60,
-              icon: Icon(_listening ? Icons.hearing_rounded : Icons.mic_rounded, color: Colors.white, size: 32),
-              onTap: _listen,
-            ),
-            const SizedBox(width: 8),
-          ],
-          RoundIconButton(
-            semanticLabel: 'Indice',
-            color: t.accent,
-            size: 60,
-            icon: const Prop(kind: PropKind.magnifier, size: 36),
-            onTap: finished ? null : _giveHint,
+            icon: Icon(_listening ? Icons.hearing_rounded : Icons.mic_rounded, color: Colors.white, size: 32),
+            onTap: _listen,
           ),
           const SizedBox(width: 8),
-          RoundIconButton(
-            semanticLabel: 'Réécouter',
-            color: t.secondary,
-            size: 60,
-            icon: const SpeakerIcon(),
-            onTap: finished ? null : _repeat,
-          ),
-        ]),
-      );
+        ],
+        RoundIconButton(
+          semanticLabel: 'Indice',
+          color: t.accent,
+          size: 60,
+          icon: const Prop(kind: PropKind.magnifier, size: 36),
+          onTap: finished ? null : _giveHint,
+        ),
+        const SizedBox(width: 8),
+        RoundIconButton(
+          semanticLabel: 'Réécouter',
+          color: t.secondary,
+          size: 60,
+          icon: const SpeakerIcon(),
+          onTap: finished ? null : _repeat,
+        ),
+      ],
+    ),
+  );
 
   Widget _progressDots(KingdomTheme t, ActivityRun r) => Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 6,
-        runSpacing: 4,
-        children: [
-          for (var i = 0; i < r.exercises.length; i++)
-            Container(
-              width: 18,
-              height: 18,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: i < r.index || finished ? t.accent : (i == r.index ? Colors.white : Colors.white54),
-                border: Border.all(color: t.primary, width: 2),
-              ),
-            ),
-        ],
-      );
+    alignment: WrapAlignment.center,
+    spacing: 6,
+    runSpacing: 4,
+    children: [
+      for (var i = 0; i < r.exercises.length; i++)
+        Container(
+          width: 18,
+          height: 18,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: i < r.index || finished ? t.accent : (i == r.index ? Colors.white : Colors.white54),
+            border: Border.all(color: t.primary, width: 2),
+          ),
+        ),
+    ],
+  );
 
   Widget _results(KingdomTheme t) {
     final res = result!;
     return Center(
       child: SingleChildScrollView(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Row(mainAxisSize: MainAxisSize.min, children: [
-            for (var i = 0; i < res.stars; i++)
-              Padding(padding: const EdgeInsets.all(6), child: Prop(kind: PropKind.star, size: reduceMotion ? 70 : 84)),
-          ]),
-          const SizedBox(height: 8),
-          Text('+${res.stars} étoile${res.stars > 1 ? 's' : ''}',
-              style: TextStyle(fontFamily: 'Andika', fontSize: 34, fontWeight: FontWeight.w700, color: t.ink)),
-          if (res.castlePartsAfter > res.castlePartsBefore)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                const Prop(kind: PropKind.castleSmall, size: 48),
-                const SizedBox(width: 8),
-                Text('Le château se répare !', style: TextStyle(fontFamily: 'Andika', fontSize: 24, color: t.ink)),
-              ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 0; i < res.stars; i++)
+                  Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: Prop(kind: PropKind.star, size: reduceMotion ? 70 : 84),
+                  ),
+              ],
             ),
-          for (final tr in res.trophies)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                const Prop(kind: PropKind.crown, size: 44),
-                const SizedBox(width: 8),
-                Text(tr.label, style: TextStyle(fontFamily: 'Andika', fontSize: 22, color: t.ink)),
-              ]),
+            const SizedBox(height: 8),
+            Text(
+              '+${res.stars} étoile${res.stars > 1 ? 's' : ''}',
+              style: TextStyle(fontFamily: 'Andika', fontSize: 34, fontWeight: FontWeight.w700, color: t.ink),
             ),
-          const SizedBox(height: 24),
-          Wrap(spacing: 16, runSpacing: 12, alignment: WrapAlignment.center, children: [
-            PillButton(
-              label: 'Encore',
-              color: t.secondary,
-              leading: const Icon(Icons.replay_rounded, color: Colors.white),
-              onTap: app.dailyCapReached
-                  ? null
-                  : () => context.pushReplacement('/play/${widget.activityId}?n=${DateTime.now().millisecondsSinceEpoch}'),
+            if (res.castlePartsAfter > res.castlePartsBefore)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Prop(kind: PropKind.castleSmall, size: 48),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Le château se répare !',
+                      style: TextStyle(fontFamily: 'Andika', fontSize: 24, color: t.ink),
+                    ),
+                  ],
+                ),
+              ),
+            for (final tr in res.trophies)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Prop(kind: PropKind.crown, size: 44),
+                    const SizedBox(width: 8),
+                    Text(
+                      tr.label,
+                      style: TextStyle(fontFamily: 'Andika', fontSize: 22, color: t.ink),
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 24),
+            Wrap(
+              spacing: 16,
+              runSpacing: 12,
+              alignment: WrapAlignment.center,
+              children: [
+                PillButton(
+                  label: 'Encore',
+                  color: t.secondary,
+                  leading: const Icon(Icons.replay_rounded, color: Colors.white),
+                  onTap: app.dailyCapReached
+                      ? null
+                      : () => context.pushReplacement(
+                          '/play/${widget.activityId}?n=${DateTime.now().millisecondsSinceEpoch}',
+                        ),
+                ),
+                PillButton(
+                  label: 'Retour au royaume',
+                  color: t.primary,
+                  leading: const Icon(Icons.castle_rounded, color: Colors.white),
+                  onTap: () => context.go('/'),
+                ),
+              ],
             ),
-            PillButton(
-              label: 'Retour au royaume',
-              color: t.primary,
-              leading: const Icon(Icons.castle_rounded, color: Colors.white),
-              onTap: () => context.go('/'),
-            ),
-          ]),
-        ]),
+          ],
+        ),
       ),
     );
   }
 
   Widget _pauseOverlay(KingdomTheme t) => Positioned.fill(
-        child: Container(
-          color: const Color(0xCC1E1433),
-          child: Center(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              LunaWidget(mood: LunaMood.sleeping, look: app.profile.lunaLook, size: 160, reduceMotion: reduceMotion),
-              const SizedBox(height: 16),
-              const Text('Pause', style: TextStyle(fontFamily: 'Andika', fontSize: 40, color: Colors.white)),
-              const SizedBox(height: 20),
-              Wrap(spacing: 16, runSpacing: 12, alignment: WrapAlignment.center, children: [
-                PillButton(label: 'Reprendre', color: t.secondary, onTap: _resume, leading: const Icon(Icons.play_arrow_rounded, color: Colors.white)),
-                PillButton(label: 'Retour au royaume', color: t.primary, onTap: () => context.go('/'), leading: const Icon(Icons.castle_rounded, color: Colors.white)),
-              ]),
-            ]),
-          ),
+    child: Container(
+      color: const Color(0xCC1E1433),
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            LunaWidget(mood: LunaMood.sleeping, look: app.profile.lunaLook, size: 160, reduceMotion: reduceMotion),
+            const SizedBox(height: 16),
+            const Text(
+              'Pause',
+              style: TextStyle(fontFamily: 'Andika', fontSize: 40, color: Colors.white),
+            ),
+            const SizedBox(height: 20),
+            Wrap(
+              spacing: 16,
+              runSpacing: 12,
+              alignment: WrapAlignment.center,
+              children: [
+                PillButton(
+                  label: 'Reprendre',
+                  color: t.secondary,
+                  onTap: _resume,
+                  leading: const Icon(Icons.play_arrow_rounded, color: Colors.white),
+                ),
+                PillButton(
+                  label: 'Retour au royaume',
+                  color: t.primary,
+                  onTap: () => context.go('/'),
+                  leading: const Icon(Icons.castle_rounded, color: Colors.white),
+                ),
+              ],
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 
   Widget _parentBanner(KingdomTheme t) => Positioned(
-        top: 78,
-        left: 20,
-        right: 20,
-        child: IgnorePointer(
-          child: Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(14)),
-            child: Text('Pour l’adulte : écoutez la lecture, puis touchez « Bien lu » ou « À retravailler ».',
-                textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: t.ink)),
-          ),
+    top: 78,
+    left: 20,
+    right: 20,
+    child: IgnorePointer(
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(14)),
+        child: Text(
+          'Pour l’adulte : écoutez la lecture, puis touchez « Bien lu » ou « À retravailler ».',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 15, color: t.ink),
         ),
-      );
+      ),
+    ),
+  );
 
   Widget _errorView(KingdomTheme t) => Scaffold(
-        body: SceneryBackground.themed(
-          kind: t.scene,
-          animate: false,
-          child: SafeArea(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  LunaWidget(mood: error == 'cap' ? LunaMood.sleeping : LunaMood.thinking, look: app.profile.lunaLook, size: 170),
-                  const SizedBox(height: 16),
-                  Text(
-                    error == 'cap'
-                        ? 'Luna est fatiguée : c’est l’heure de se reposer. À demain !'
-                        : error!,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontFamily: 'Andika', fontSize: 26, color: t.ink),
-                  ),
-                  const SizedBox(height: 20),
-                  PillButton(label: 'Retour au royaume', color: t.primary, onTap: () => context.go('/')),
-                ]),
-              ),
+    body: SceneryBackground.themed(
+      kind: t.scene,
+      animate: false,
+      child: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LunaWidget(
+                  mood: error == 'cap' ? LunaMood.sleeping : LunaMood.thinking,
+                  look: app.profile.lunaLook,
+                  size: 170,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  error == 'cap' ? 'Luna est fatiguée : c’est l’heure de se reposer. À demain !' : error!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontFamily: 'Andika', fontSize: 26, color: t.ink),
+                ),
+                const SizedBox(height: 20),
+                PillButton(label: 'Retour au royaume', color: t.primary, onTap: () => context.go('/')),
+              ],
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }

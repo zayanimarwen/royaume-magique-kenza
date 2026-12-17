@@ -48,7 +48,7 @@ class ParentsHome extends ConsumerStatefulWidget {
   ConsumerState<ParentsHome> createState() => _ParentsHomeState();
 }
 
-class _ParentsHomeState extends ConsumerState<ParentsHome> {
+class _ParentsHomeState extends ConsumerState<ParentsHome> with WidgetsBindingObserver {
   late ParentSection _section = widget.initial;
   String? _validationQuery;
   int _validationKey = 0;
@@ -57,11 +57,30 @@ class _ParentsHomeState extends ConsumerState<ParentsHome> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     if (!ParentAccess.granted) {
       // Accès direct sans passer par la porte : retour à la porte.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) context.go('/parents');
       });
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    // Quitter l'espace parents, par n'importe quel chemin, le referme.
+    ParentAccess.revoke();
+    super.dispose();
+  }
+
+  /// L'application passe en arrière-plan : l'espace parents se referme et
+  /// l'enfant retrouve le jeu au retour.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden || state == AppLifecycleState.paused) {
+      ParentAccess.revoke();
+      if (mounted) context.go('/');
     }
   }
 
@@ -86,19 +105,21 @@ class _ParentsHomeState extends ConsumerState<ParentsHome> {
   Widget _body() => KeyedSubtree(key: const ValueKey('section_body'), child: _sectionWidget());
 
   Widget _sectionWidget() => switch (_section) {
-        ParentSection.dashboard => const DashboardSection(),
-        ParentSection.skills => const SkillsSection(),
-        ParentSection.history => const HistorySection(),
-        ParentSection.validation =>
-          ValidationSection(key: ValueKey('validation_$_validationKey'), initialQuery: _validationQuery),
-        ParentSection.reports => ReportsSection(onOpenItem: _openInValidation),
-        ParentSection.pedagogy => const PedagogySection(),
-        ParentSection.playtime => const PlaytimeSection(),
-        ParentSection.audio => const AudioSection(),
-        ParentSection.display => const DisplaySection(),
-        ParentSection.exports => const ExportsSection(),
-        ParentSection.data => const DataSection(),
-      };
+    ParentSection.dashboard => const DashboardSection(),
+    ParentSection.skills => const SkillsSection(),
+    ParentSection.history => const HistorySection(),
+    ParentSection.validation => ValidationSection(
+      key: ValueKey('validation_$_validationKey'),
+      initialQuery: _validationQuery,
+    ),
+    ParentSection.reports => ReportsSection(onOpenItem: _openInValidation),
+    ParentSection.pedagogy => const PedagogySection(),
+    ParentSection.playtime => const PlaytimeSection(),
+    ParentSection.audio => const AudioSection(),
+    ParentSection.display => const DisplaySection(),
+    ParentSection.exports => const ExportsSection(),
+    ParentSection.data => const DataSection(),
+  };
 
   Widget _menu({required bool inDrawer}) {
     final app = ref.watch(appProvider);
@@ -155,22 +176,34 @@ class _ParentsHomeState extends ConsumerState<ParentsHome> {
       colorSchemeSeed: const Color(0xFF5B3C88),
       fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
     );
-    return Theme(
-      data: theme,
-      child: Builder(builder: (context) {
-        if (wide) {
-          return Scaffold(
-            key: _scaffoldKey,
-            appBar: appBar,
-            body: Row(children: [
-              SizedBox(width: 300, child: _menu(inDrawer: false)),
-              const VerticalDivider(width: 1),
-              Expanded(child: _body()),
-            ]),
-          );
-        }
-        return Scaffold(key: _scaffoldKey, appBar: appBar, drawer: _menu(inDrawer: true), body: _body());
-      }),
+    // Retour Android : ferme d'abord le menu (géré par Flutter), puis
+    // ressort de l'espace parents vers le jeu (jamais vers la porte).
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _backToGame();
+      },
+      child: Theme(
+        data: theme,
+        child: Builder(
+          builder: (context) {
+            if (wide) {
+              return Scaffold(
+                key: _scaffoldKey,
+                appBar: appBar,
+                body: Row(
+                  children: [
+                    SizedBox(width: 300, child: _menu(inDrawer: false)),
+                    const VerticalDivider(width: 1),
+                    Expanded(child: _body()),
+                  ],
+                ),
+              );
+            }
+            return Scaffold(key: _scaffoldKey, appBar: appBar, drawer: _menu(inDrawer: true), body: _body());
+          },
+        ),
+      ),
     );
   }
 }

@@ -16,6 +16,7 @@ import '../../ui/art/princess.dart';
 import '../../ui/art/props.dart';
 import '../../ui/art/scenery.dart';
 import '../../ui/widgets/common.dart';
+import '../../ui/widgets/quit_dialog.dart';
 import 'widgets/child_kit.dart';
 
 /// Un lieu du royaume par domaine.
@@ -122,18 +123,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final app = ref.watch(appProvider);
     final t = app.theme;
     final blocked = _blocked(app);
-    return Scaffold(
-      body: SceneryBackground.themed(
-        kind: t.scene,
-        animate: !app.parent.reduceMotion,
-        child: SafeArea(
-          child: LayoutBuilder(builder: (context, c) {
-            final wide = c.maxWidth >= 840 && c.maxWidth > c.maxHeight;
-            return Column(children: [
-              _TopBar(app: app),
-              Expanded(child: blocked ? _restView(app, wide) : _mapView(app, wide)),
-            ]);
-          }),
+    // Retour Android depuis l'accueil : confirmation avant de quitter.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        if (await confirmQuit(context, color: t.primary)) await quitApp();
+      },
+      child: Scaffold(
+        body: SceneryBackground.themed(
+          kind: t.scene,
+          animate: !app.parent.reduceMotion,
+          child: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final wide = c.maxWidth >= 840 && c.maxWidth > c.maxHeight;
+                return Column(
+                  children: [
+                    _TopBar(app: app),
+                    Expanded(child: blocked ? _restView(app, wide) : _mapView(app, wide)),
+                  ],
+                );
+              },
+            ),
+          ),
         ),
       ),
     );
@@ -153,7 +166,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           _PlaceCard(
             place: p,
             theme: t,
-            activities: [for (final a in avail) if (a.domain == p.domain) a],
+            activities: [
+              for (final a in avail)
+                if (a.domain == p.domain) a,
+            ],
             introduced: _introduced,
             onTap: _tapActivity,
           ),
@@ -164,45 +180,51 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         : null;
     final extras = _ExtrasRow(app: app, introduced: _introduced, onTap: _tapPlace);
     if (wide) {
-      return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SizedBox(
-          width: 400,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 8, 24),
-            child: Column(children: [
-              ?pause,
-              suggestionCard,
-              const SizedBox(height: 16),
-              extras,
-            ]),
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 400,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 4, 8, 24),
+              child: Column(children: [?pause, suggestionCard, const SizedBox(height: 16), extras]),
+            ),
           ),
-        ),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(8, 4, 16, 24),
-            child: LayoutBuilder(builder: (context, c) {
-              final cols = c.maxWidth >= 760 ? 2 : 1;
-              final w = (c.maxWidth - (cols - 1) * 14) / cols;
-              return Wrap(spacing: 14, runSpacing: 14, children: [
-                for (final p in places) SizedBox(width: w, child: p),
-                if (places.isEmpty) _NoActivities(theme: t),
-              ]);
-            }),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(8, 4, 16, 24),
+              child: LayoutBuilder(
+                builder: (context, c) {
+                  final cols = c.maxWidth >= 760 ? 2 : 1;
+                  final w = (c.maxWidth - (cols - 1) * 14) / cols;
+                  return Wrap(
+                    spacing: 14,
+                    runSpacing: 14,
+                    children: [
+                      for (final p in places) SizedBox(width: w, child: p),
+                      if (places.isEmpty) _NoActivities(theme: t),
+                    ],
+                  );
+                },
+              ),
+            ),
           ),
-        ),
-      ]);
+        ],
+      );
     }
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-      child: Column(children: [
-        ?pause,
-        suggestionCard,
-        const SizedBox(height: 14),
-        extras,
-        const SizedBox(height: 14),
-        for (final p in places) Padding(padding: const EdgeInsets.only(bottom: 14), child: p),
-        if (places.isEmpty) _NoActivities(theme: t),
-      ]),
+      child: Column(
+        children: [
+          ?pause,
+          suggestionCard,
+          const SizedBox(height: 14),
+          extras,
+          const SizedBox(height: 14),
+          for (final p in places) Padding(padding: const EdgeInsets.only(bottom: 14), child: p),
+          if (places.isEmpty) _NoActivities(theme: t),
+        ],
+      ),
     );
   }
 
@@ -218,16 +240,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 700),
-          child: Column(children: [
-            LunaWidget(look: app.profile.lunaLook, size: wide ? 220 : 170, mood: LunaMood.sleeping),
-            const SizedBox(height: 12),
-            Text(daily ? 'À demain !' : 'C’est l’heure de la pause',
-                textAlign: TextAlign.center, style: kidText(34, t.ink)),
-            const SizedBox(height: 10),
-            if (line != null) SpeechBubble(text: line, theme: t),
-            const SizedBox(height: 18),
-            _ExtrasRow(app: app, introduced: _introduced, onTap: _tapPlace),
-          ]),
+          child: Column(
+            children: [
+              LunaWidget(look: app.profile.lunaLook, size: wide ? 220 : 170, mood: LunaMood.sleeping),
+              const SizedBox(height: 12),
+              Text(
+                daily ? 'À demain !' : 'C’est l’heure de la pause',
+                textAlign: TextAlign.center,
+                style: kidText(34, t.ink),
+              ),
+              const SizedBox(height: 10),
+              if (line != null) SpeechBubble(text: line, theme: t),
+              const SizedBox(height: 18),
+              _ExtrasRow(app: app, introduced: _introduced, onTap: _tapPlace),
+            ],
+          ),
         ),
       ),
     );
@@ -245,39 +272,41 @@ class _TopBar extends StatelessWidget {
     final t = app.theme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 6, 10, 4),
-      child: Row(children: [
-        const ParentsDoor(),
-        const Spacer(),
-        StarCounter(stars: app.rewards.stars, theme: t),
-        const SizedBox(width: 10),
-        Semantics(
-          button: true,
-          label: 'Ma garde-robe',
-          child: GestureDetector(
-            key: const ValueKey('avatar_button'),
-            onTap: () => context.go('/wardrobe'),
-            child: Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: t.surface,
-                shape: BoxShape.circle,
-                border: Border.all(color: t.accent, width: 4),
-                boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 3))],
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: ClipOval(
-                child: OverflowBox(
-                  maxHeight: 120,
-                  maxWidth: 120 * 200 / 280,
-                  alignment: Alignment.topCenter,
-                  child: PrincessAvatar(look: app.profile.avatarLook, size: 120, animate: false),
+      child: Row(
+        children: [
+          const ParentsDoor(),
+          const Spacer(),
+          StarCounter(stars: app.rewards.stars, theme: t),
+          const SizedBox(width: 10),
+          Semantics(
+            button: true,
+            label: 'Ma garde-robe',
+            child: GestureDetector(
+              key: const ValueKey('avatar_button'),
+              onTap: () => context.go('/wardrobe'),
+              child: Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: t.surface,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: t.accent, width: 4),
+                  boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 3))],
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: ClipOval(
+                  child: OverflowBox(
+                    maxHeight: 120,
+                    maxWidth: 120 * 200 / 280,
+                    alignment: Alignment.topCenter,
+                    child: PrincessAvatar(look: app.profile.avatarLook, size: 120, animate: false),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -290,14 +319,13 @@ class ParentsDoor extends StatefulWidget {
 }
 
 class _ParentsDoorState extends State<ParentsDoor> with SingleTickerProviderStateMixin {
-  late final AnimationController _hold =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1500))
-        ..addStatusListener((s) {
-          if (s == AnimationStatus.completed && mounted) {
-            _hold.reset();
-            context.go('/parents');
-          }
-        });
+  late final AnimationController _hold = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500))
+    ..addStatusListener((s) {
+      if (s == AnimationStatus.completed && mounted) {
+        _hold.reset();
+        context.go('/parents');
+      }
+    });
 
   @override
   void dispose() {
@@ -323,25 +351,31 @@ class _ParentsDoorState extends State<ParentsDoor> with SingleTickerProviderStat
         onPointerCancel: (_) => _cancel(),
         child: SizedBox(
           width: 56,
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            SizedBox(
-              width: 40,
-              height: 40,
-              child: Stack(alignment: Alignment.center, children: [
-                AnimatedBuilder(
-                  animation: _hold,
-                  builder: (_, _) => CircularProgressIndicator(
-                    value: _hold.value,
-                    strokeWidth: 3,
-                    color: ink.withValues(alpha: 0.7),
-                    backgroundColor: Colors.transparent,
-                  ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 40,
+                height: 40,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    AnimatedBuilder(
+                      animation: _hold,
+                      builder: (_, _) => CircularProgressIndicator(
+                        value: _hold.value,
+                        strokeWidth: 3,
+                        color: ink.withValues(alpha: 0.7),
+                        backgroundColor: Colors.transparent,
+                      ),
+                    ),
+                    Icon(Icons.lock_rounded, size: 20, color: ink.withValues(alpha: 0.75)),
+                  ],
                 ),
-                Icon(Icons.lock_rounded, size: 20, color: ink.withValues(alpha: 0.75)),
-              ]),
-            ),
-            Text('appui long', style: TextStyle(fontSize: 9, color: ink.withValues(alpha: 0.8))),
-          ]),
+              ),
+              Text('appui long', style: TextStyle(fontSize: 9, color: ink.withValues(alpha: 0.8))),
+            ],
+          ),
         ),
       ),
     );
@@ -360,8 +394,7 @@ class _SuggestionCard extends StatefulWidget {
 }
 
 class _SuggestionCardState extends State<_SuggestionCard> with SingleTickerProviderStateMixin {
-  late final AnimationController _glow =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
+  late final AnimationController _glow = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
 
   @override
   void initState() {
@@ -396,39 +429,54 @@ class _SuggestionCardState extends State<_SuggestionCard> with SingleTickerProvi
               border: Border.all(color: t.accent, width: 5),
               boxShadow: [
                 BoxShadow(
-                    color: t.accent.withValues(alpha: 0.35 + 0.4 * _glow.value), blurRadius: 14 + 16 * _glow.value),
+                  color: t.accent.withValues(alpha: 0.35 + 0.4 * _glow.value),
+                  blurRadius: 14 + 16 * _glow.value,
+                ),
               ],
             ),
             child: child,
           ),
-          child: Row(children: [
-            SpeakingLuna(app: app, size: 112, mood: d == null ? LunaMood.thinking : LunaMood.happy),
-            const SizedBox(width: 6),
-            Expanded(
-              child: d == null
-                  ? Text('Demande à un parent de choisir des activités.', style: kidText(18, t.ink, bold: false))
-                  : Column(mainAxisSize: MainAxisSize.min, children: [
-                      Text('${app.profile.companionName} te propose :',
-                          textAlign: TextAlign.center, style: kidText(15, t.ink, bold: false)),
-                      const SizedBox(height: 4),
-                      Prop(kind: propOf(d.icon), size: 64),
-                      const SizedBox(height: 4),
-                      Text(d.title,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: kidText(19, t.ink)),
-                    ]),
-            ),
-            if (d != null)
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                    color: t.primary, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 3)),
-                child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 44),
+          child: Row(
+            children: [
+              SpeakingLuna(app: app, size: 112, mood: d == null ? LunaMood.thinking : LunaMood.happy),
+              const SizedBox(width: 6),
+              Expanded(
+                child: d == null
+                    ? Text('Demande à un parent de choisir des activités.', style: kidText(18, t.ink, bold: false))
+                    : Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${app.profile.companionName} te propose :',
+                            textAlign: TextAlign.center,
+                            style: kidText(15, t.ink, bold: false),
+                          ),
+                          const SizedBox(height: 4),
+                          Prop(kind: propOf(d.icon), size: 64),
+                          const SizedBox(height: 4),
+                          Text(
+                            d.title,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: kidText(19, t.ink),
+                          ),
+                        ],
+                      ),
               ),
-          ]),
+              if (d != null)
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: t.primary,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 3),
+                  ),
+                  child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 44),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -458,12 +506,14 @@ class _PauseBanner extends StatelessWidget {
             borderRadius: BorderRadius.circular(24),
             border: Border.all(color: t.secondary, width: 3),
           ),
-          child: Row(children: [
-            LunaWidget(look: app.profile.lunaLook, size: 64, mood: LunaMood.encouraging, reduceMotion: true),
-            const SizedBox(width: 8),
-            Expanded(child: Text(text, style: kidText(17, t.ink, bold: false))),
-            const SpeakerIcon(size: 28, color: Color(0xFF6B5B7A)),
-          ]),
+          child: Row(
+            children: [
+              LunaWidget(look: app.profile.lunaLook, size: 64, mood: LunaMood.encouraging, reduceMotion: true),
+              const SizedBox(width: 8),
+              Expanded(child: Text(text, style: kidText(17, t.ink, bold: false))),
+              const SpeakerIcon(size: 28, color: Color(0xFF6B5B7A)),
+            ],
+          ),
         ),
       ),
     );
@@ -488,21 +538,28 @@ class _PlaceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.82),
-          borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: place.color, width: 4),
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
+    width: double.infinity,
+    padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: 0.82),
+      borderRadius: BorderRadius.circular(28),
+      border: Border.all(color: place.color, width: 4),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
             Prop(kind: place.icon, size: 36),
             const SizedBox(width: 8),
             Expanded(child: Text(place.name, style: kidText(20, theme.ink))),
-          ]),
-          const SizedBox(height: 8),
-          Wrap(spacing: 6, runSpacing: 10, children: [
+          ],
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 6,
+          runSpacing: 10,
+          children: [
             for (final a in activities)
               _ActivityButton(
                 def: a,
@@ -511,9 +568,11 @@ class _PlaceCard extends StatelessWidget {
                 introduced: introduced.contains(a.id),
                 onTap: () => onTap(a),
               ),
-          ]),
-        ]),
-      );
+          ],
+        ),
+      ],
+    ),
+  );
 }
 
 class _ActivityButton extends StatelessWidget {
@@ -532,31 +591,35 @@ class _ActivityButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        button: true,
-        label: def.title,
-        child: GestureDetector(
-          key: ValueKey('act_${def.id}'),
-          onTap: onTap,
-          child: SizedBox(
-            width: 100,
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                width: 84,
-                height: 84,
-                decoration: BoxDecoration(
-                  color: Color.lerp(Colors.white, color, 0.35),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: introduced ? theme.accent : Colors.white, width: introduced ? 6 : 4),
-                  boxShadow: [
-                    BoxShadow(
-                      color: introduced ? theme.accent.withValues(alpha: 0.7) : const Color(0x33000000),
-                      blurRadius: introduced ? 16 : 6,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
-                ),
-                child: Stack(alignment: Alignment.center, children: [
+    button: true,
+    label: def.title,
+    child: GestureDetector(
+      key: ValueKey('act_${def.id}'),
+      onTap: onTap,
+      child: SizedBox(
+        width: 100,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              width: 84,
+              height: 84,
+              decoration: BoxDecoration(
+                color: Color.lerp(Colors.white, color, 0.35),
+                shape: BoxShape.circle,
+                border: Border.all(color: introduced ? theme.accent : Colors.white, width: introduced ? 6 : 4),
+                boxShadow: [
+                  BoxShadow(
+                    color: introduced ? theme.accent.withValues(alpha: 0.7) : const Color(0x33000000),
+                    blurRadius: introduced ? 16 : 6,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
                   Prop(kind: propOf(def.icon), size: 54),
                   if (introduced)
                     Positioned(
@@ -567,18 +630,22 @@ class _ActivityButton extends StatelessWidget {
                         child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 26),
                       ),
                     ),
-                ]),
+                ],
               ),
-              const SizedBox(height: 4),
-              Text(def.title,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: kidText(13, theme.ink, bold: false)),
-            ]),
-          ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              def.title,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: kidText(13, theme.ink, bold: false),
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _NoActivities extends StatelessWidget {
@@ -586,11 +653,13 @@ class _NoActivities extends StatelessWidget {
   const _NoActivities({required this.theme});
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(20)),
-        child: Text('Aucune activité n’est ouverte pour l’instant. Un parent peut les choisir dans l’espace parents.',
-            style: kidText(16, theme.ink, bold: false)),
-      );
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(20)),
+    child: Text(
+      'Aucune activité n’est ouverte pour l’instant. Un parent peut les choisir dans l’espace parents.',
+      style: kidText(16, theme.ink, bold: false),
+    ),
+  );
 }
 
 // ------------------------------------------------------------------ château, jardin, trophées
@@ -615,30 +684,38 @@ class _ExtrasRow extends StatelessWidget {
           onTap: () => onTap(k, label, route),
           child: SizedBox(
             width: 100,
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Container(
-                width: 88,
-                height: 88,
-                decoration: BoxDecoration(
-                  color: color,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: on ? t.accent : Colors.white, width: on ? 6 : 4),
-                  boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 8, offset: Offset(0, 4))],
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 88,
+                  height: 88,
+                  decoration: BoxDecoration(
+                    color: color,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: on ? t.accent : Colors.white, width: on ? 6 : 4),
+                    boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 8, offset: Offset(0, 4))],
+                  ),
+                  child: Center(child: Prop(kind: icon, size: 58)),
                 ),
-                child: Center(child: Prop(kind: icon, size: 58)),
-              ),
-              const SizedBox(height: 4),
-              Text(label, textAlign: TextAlign.center, style: kidText(16, t.ink)),
-            ]),
+                const SizedBox(height: 4),
+                Text(label, textAlign: TextAlign.center, style: kidText(16, t.ink)),
+              ],
+            ),
           ),
         ),
       );
     }
 
-    return Wrap(alignment: WrapAlignment.center, spacing: 10, runSpacing: 10, children: [
-      btn('castle', 'Château', PropKind.castleSmall, '/castle', Color.lerp(Colors.white, t.primary, 0.45)!),
-      btn('garden', 'Jardin', PropKind.flower, '/garden', Color.lerp(Colors.white, const Color(0xFF5DBB7E), 0.5)!),
-      btn('trophies', 'Trophées', PropKind.crown, '/trophies', Color.lerp(Colors.white, t.accent, 0.5)!),
-    ]);
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 10,
+      runSpacing: 10,
+      children: [
+        btn('castle', 'Château', PropKind.castleSmall, '/castle', Color.lerp(Colors.white, t.primary, 0.45)!),
+        btn('garden', 'Jardin', PropKind.flower, '/garden', Color.lerp(Colors.white, const Color(0xFF5DBB7E), 0.5)!),
+        btn('trophies', 'Trophées', PropKind.crown, '/trophies', Color.lerp(Colors.white, t.accent, 0.5)!),
+      ],
+    );
   }
 }

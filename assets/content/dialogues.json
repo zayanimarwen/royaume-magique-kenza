@@ -387,5 +387,21 @@
     "Lis la phrase, puis regarde les images.",
     "Pense à ce qui se passe dans l'histoire.",
     "Prends ton temps pour bien comprendre."
+  ],
+  "quest_today_0": [
+    "{name}, la quête du jour : finir trois jeux. Chaque jeu allume une étoile.",
+    "Quête du jour : trois jeux, et les trois étoiles s'allument !"
+  ],
+  "quest_today_1": [
+    "Une étoile de la quête brille déjà. Encore deux jeux !",
+    "Un jeu de fini ! Il en reste deux pour la quête."
+  ],
+  "quest_today_2": [
+    "Plus qu'un jeu, et la quête du jour est réussie !",
+    "Deux étoiles brillent ! Encore un jeu."
+  ],
+  "quest_today_done": [
+    "Quête du jour réussie ! Les trois étoiles brillent.",
+    "Bravo {name}, tu as réussi la quête du jour !"
   ]
 }

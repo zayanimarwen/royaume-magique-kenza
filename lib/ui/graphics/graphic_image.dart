@@ -16,6 +16,7 @@ class GraphicImage extends StatelessWidget {
     this.height,
     this.theme,
     this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
     this.tint,
     this.semanticLabel,
     this.registry,
@@ -29,6 +30,9 @@ class GraphicImage extends StatelessWidget {
   final double? width, height;
   final String? theme;
   final BoxFit fit;
+
+  /// Partie de l'image gardée quand [fit] la recadre.
+  final Alignment alignment;
 
   /// Couleur appliquée en modulation (calques neutres teintés).
   final Color? tint;
@@ -50,6 +54,7 @@ class GraphicImage extends StatelessWidget {
       width: w,
       height: h,
       fit: fit,
+      alignment: alignment,
       gaplessPlayback: true,
       centerSlice: asset.centerSlice,
       color: tint,

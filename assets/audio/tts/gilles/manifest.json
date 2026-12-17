@@ -774,6 +774,13 @@
    "dur": 0.71,
    "src": "e1214edced50"
   },
+  "0a20966a8daf62ac": {
+   "file": "0a20966a8daf62ac.mp3",
+   "text": "Bravo Kénza, tu as réussi la quête du jour !",
+   "kind": "dialogue",
+   "dur": 2.71,
+   "src": "b299187886be"
+  },
   "0a252a060d34a140": {
    "file": "0a252a060d34a140.mp3",
    "text": "Le papillon butine une fleur.",
@@ -1032,6 +1039,13 @@
    "kind": "word",
    "dur": 0.42,
    "src": "60d2d2019b70"
+  },
+  "0d946ff41fe0a0dd": {
+   "file": "0d946ff41fe0a0dd.mp3",
+   "text": "Deux étoiles brillent ! Encore un jeu.",
+   "kind": "dialogue",
+   "dur": 2.37,
+   "src": "76675700848a"
   },
   "0dab726e576d34c0": {
    "file": "0dab726e576d34c0.mp3",
@@ -5639,6 +5653,13 @@
    "dur": 1.62,
    "src": "3ee2a1286422"
   },
+  "53ab5b679e15e49a": {
+   "file": "53ab5b679e15e49a.mp3",
+   "text": "Quête du jour : trois jeux, et les trois étoiles s'allument !",
+   "kind": "dialogue",
+   "dur": 3.59,
+   "src": "21d0ecd4ee86"
+  },
   "53c1d6afa31aaad8": {
    "file": "53c1d6afa31aaad8.mp3",
    "text": "il",
@@ -6562,6 +6583,13 @@
    "kind": "sentence",
    "dur": 1.0,
    "src": "b9a15e87a7ab"
+  },
+  "639aa83fde762222": {
+   "file": "639aa83fde762222.mp3",
+   "text": "Quête du jour réussie ! Les trois étoiles brillent.",
+   "kind": "dialogue",
+   "dur": 3.01,
+   "src": "6b8b2d4cb404"
   },
   "63af993f1e60ba50": {
    "file": "63af993f1e60ba50.mp3",
@@ -8579,6 +8607,13 @@
    "dur": 0.58,
    "src": "17159126c742"
   },
+  "81f5cc735d88de80": {
+   "file": "81f5cc735d88de80.mp3",
+   "text": "Kénza, la quête du jour : finir trois jeux. Chaque jeu allume une étoile.",
+   "kind": "dialogue",
+   "dur": 5.05,
+   "src": "e7f0200e61cd"
+  },
   "822ecf14f8e7eda5": {
    "file": "822ecf14f8e7eda5.mp3",
    "text": "Kénza a perdu son ruban, mais un oiseau le rapporte.",
@@ -9425,6 +9460,13 @@
    "kind": "word",
    "dur": 0.38,
    "src": "bc94009d184d"
+  },
+  "8fb057651e9b8f96": {
+   "file": "8fb057651e9b8f96.mp3",
+   "text": "Plus qu'un jeu, et la quête du jour est réussie !",
+   "kind": "dialogue",
+   "dur": 2.53,
+   "src": "21053f84ecd2"
   },
   "8ffb5b93a03e8c63": {
    "file": "8ffb5b93a03e8c63.mp3",
@@ -12317,6 +12359,13 @@
    "dur": 0.93,
    "src": "40ca21f1fd88"
   },
+  "ba578901376ecee9": {
+   "file": "ba578901376ecee9.mp3",
+   "text": "Une étoile de la quête brille déjà. Encore deux jeux !",
+   "kind": "dialogue",
+   "dur": 3.57,
+   "src": "9bbe22066ad1"
+  },
   "baaf10f1b4838977": {
    "file": "baaf10f1b4838977.mp3",
    "text": "Luna",
@@ -12414,6 +12463,13 @@
    "kind": "word",
    "dur": 1.11,
    "src": "83c0fbb07da4"
+  },
+  "bbfaa8df4cc7c0af": {
+   "file": "bbfaa8df4cc7c0af.mp3",
+   "text": "Un jeu de fini ! Il en reste deux pour la quête.",
+   "kind": "dialogue",
+   "dur": 3.11,
+   "src": "5765aa2bbc80"
   },
   "bc02855ebadf98aa": {
    "file": "bc02855ebadf98aa.mp3",

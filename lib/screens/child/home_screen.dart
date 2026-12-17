@@ -26,6 +26,7 @@ import '../../ui/widgets/quit_dialog.dart';
 import 'map/kingdom_map.dart';
 import 'map/map_data.dart';
 import 'widgets/child_kit.dart';
+import 'widgets/quest_badge.dart';
 
 PropKind propOf(String name) => PropKind.values.asNameMap()[name] ?? PropKind.star;
 
@@ -251,6 +252,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
             ),
+            if (!_catalogue && _open == null && !(showPause && _pauseText != null))
+              Positioned(
+                top: pad.top + (compact || c.maxWidth < 520 ? 62 : 74),
+                left: 10 + pad.left,
+                child: QuestBadge(app: app, compact: compact || c.maxWidth < 520),
+              ),
             if (showPause && _pauseText != null && !_catalogue)
               Positioned(
                 top: pad.top + 74,

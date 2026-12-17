@@ -109,6 +109,23 @@ void main() {
         // les jeux encore fermés sur un profil neuf.
         const intro = int.fromEnvironment('INTRO');
         if (intro > 0) app.engine.model.introducedReadingCount = intro;
+        // QUEST=n : jeux finis aujourd'hui (quête du jour) ; AWAKE=true :
+        // Zakaria réveillé (il lance alors le défi).
+        const quest = int.fromEnvironment('QUEST');
+        if (quest > 0) {
+          final now = DateTime.now();
+          app.rewards.counters['quest_day'] = now.year * 10000 + now.month * 100 + now.day;
+          app.rewards.counters['quest_today'] = quest;
+        }
+        if (const bool.fromEnvironment('AWAKE')) {
+          app.rewards.story.gifted.addAll(storyWorlds.map((w) => w.id));
+          app.refreshStory();
+        }
+        await tester.runAsync(
+          () => Future.wait(
+            ['characters/luna/luna_tq_tete', 'characters/zakaria/zakaria_tq_tete'].where(reg.has).map(reg.decode),
+          ),
+        );
         ParentAccess.grant();
         tester.view.physicalSize = s.value;
         tester.view.devicePixelRatio = 1;

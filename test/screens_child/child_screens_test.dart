@@ -151,6 +151,23 @@ void main() {
       await finish(tester);
     });
 
+    testWidgets('quête du jour : une étoile par jeu fini aujourd’hui, Zakaria après son réveil', (tester) async {
+      final app = await makeApp();
+      final now = DateTime.now();
+      // Compteur d'un autre jour : la quête repart de zéro.
+      app.rewards.counters['quest_day'] = 20000101;
+      app.rewards.counters['quest_today'] = 2;
+      expect(app.questProgress, 0);
+      app.rewards.counters['quest_day'] = now.year * 10000 + now.month * 100 + now.day;
+      expect(app.questProgress, 2);
+      await pumpScreen(tester, app, '/', const HomeScreen());
+      expect(find.byKey(const ValueKey('quest_star_on_1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('quest_star_off_2')), findsOneWidget);
+      expect(find.byKey(const ValueKey('quest_head_luna')), findsOneWidget);
+      await tapKey(tester, 'quest_badge');
+      await finish(tester);
+    });
+
     testWidgets('avatar → garde-robe, château', (tester) async {
       final app = await makeApp();
       await pumpScreen(tester, app, '/', const HomeScreen());

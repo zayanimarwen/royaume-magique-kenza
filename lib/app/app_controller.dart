@@ -588,6 +588,13 @@ class AppController extends ChangeNotifier {
     return events;
   }
 
+  /// Jeux terminés aujourd'hui pour la quête du jour (0 à 3).
+  int get questProgress {
+    final now = DateTime.now();
+    final today = now.year * 10000 + now.month * 100 + now.day;
+    return rewards.count('quest_day') == today ? math.min(3, rewards.count('quest_today')) : 0;
+  }
+
   /// Quête du jour : 3 activités terminées dans la même journée.
   void _dailyQuest() {
     final now = DateTime.now();

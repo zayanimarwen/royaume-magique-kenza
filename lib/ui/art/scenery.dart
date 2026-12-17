@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../graphics/asset_registry.dart';
+import '../graphics/graphic_image.dart';
 import 'art_common.dart';
 
 enum SceneKind { princess, unicorn, forest, mermaid, snow, candy }
@@ -26,11 +28,25 @@ class SceneryBackground extends StatefulWidget {
     this.ground = const Color(0xFFA6E3A1),
     this.animate = true,
     this.child,
+    this.illustration,
   });
 
   /// Convenience constructor using the default colors of [kind].
-  SceneryBackground.themed({Key? key, required SceneKind kind, bool animate = true, Widget? child})
-    : this(key: key, kind: kind, sky: defaultSky(kind), ground: defaultGround(kind), animate: animate, child: child);
+  SceneryBackground.themed({
+    Key? key,
+    required SceneKind kind,
+    bool animate = true,
+    Widget? child,
+    String? illustration,
+  }) : this(
+         key: key,
+         kind: kind,
+         sky: defaultSky(kind),
+         ground: defaultGround(kind),
+         animate: animate,
+         child: child,
+         illustration: illustration,
+       );
 
   final SceneKind kind;
 
@@ -39,6 +55,11 @@ class SceneryBackground extends StatefulWidget {
   final Color ground;
   final bool animate;
   final Widget? child;
+
+  /// Décor illustré (identifiant du registre) utilisé avec le thème des
+  /// princesses, le seul pour lequel les illustrations existent ; les autres
+  /// thèmes gardent leur décor dessiné.
+  final String? illustration;
 
   static List<Color> defaultSky(SceneKind kind) => switch (kind) {
     SceneKind.princess => const [Color(0xFFBFD9FF), Color(0xFFF6DDF6), Color(0xFFFFEDE6)],
@@ -79,6 +100,16 @@ class _SceneryBackgroundState extends State<SceneryBackground> with SingleTicker
 
   @override
   Widget build(BuildContext context) {
+    final ill = widget.illustration;
+    if (ill != null && widget.kind == SceneKind.princess && AssetRegistry.instance.has(ill)) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          GraphicImage(ill, fit: BoxFit.cover, fallback: (_) => const SizedBox()),
+          if (widget.child != null) widget.child!,
+        ],
+      );
+    }
     return Stack(
       fit: StackFit.expand,
       children: [

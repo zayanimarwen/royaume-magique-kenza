@@ -109,6 +109,7 @@ class _WardrobeScreenState extends ConsumerState<WardrobeScreen> {
       body: SceneryBackground.themed(
         kind: t.scene,
         animate: !app.parent.reduceMotion,
+        illustration: 'games/memory_mots/memory_mots_fond',
         child: SafeArea(
           child: Column(
             children: [

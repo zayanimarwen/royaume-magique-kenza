@@ -81,6 +81,7 @@ class _TrophiesScreenState extends ConsumerState<TrophiesScreen> {
       body: SceneryBackground.themed(
         kind: t.scene,
         animate: !app.parent.reduceMotion,
+        illustration: 'games/mot_disparu/mot_disparu_fond',
         child: SafeArea(
           child: Column(
             children: [

@@ -49,11 +49,14 @@ class _ValidationSectionState extends ConsumerState<ValidationSection> {
   Future<void> _validateIds(AppController app, List<String> ids, {required bool ask}) async {
     if (ids.isEmpty) return;
     if (ask) {
-      final ok = await confirmDialog(context,
-          title: 'Valider ${ids.length} élément(s) ?',
-          message: '${ids.length} contenu(s) passeront au statut « Validé manuellement » et compteront pour la '
-              'maîtrise. Ne validez que des contenus que vous avez vérifiés (orthographe, découpage, son).',
-          confirmLabel: 'Valider ${ids.length} élément(s)');
+      final ok = await confirmDialog(
+        context,
+        title: 'Valider ${ids.length} élément(s) ?',
+        message:
+            '${ids.length} contenu(s) passeront au statut « Validé manuellement » et compteront pour la '
+            'maîtrise. Ne validez que des contenus que vous avez vérifiés (orthographe, découpage, son).',
+        confirmLabel: 'Valider ${ids.length} élément(s)',
+      );
       if (!ok) return;
     }
     app.setContentStatus(ids, ContentStatus.valide);
@@ -67,11 +70,18 @@ class _ValidationSectionState extends ConsumerState<ValidationSection> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Refuser « ${e.text} »'),
-        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Le contenu passera « À corriger » et ne sera plus proposé à l’enfant.'),
-          const SizedBox(height: 12),
-          TextField(controller: ctrl, decoration: const InputDecoration(labelText: 'Commentaire (facultatif)')),
-        ]),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Le contenu passera « À corriger » et ne sera plus proposé à l’enfant.'),
+            const SizedBox(height: 12),
+            TextField(
+              controller: ctrl,
+              decoration: const InputDecoration(labelText: 'Commentaire (facultatif)'),
+            ),
+          ],
+        ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler')),
           FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Refuser')),
@@ -112,7 +122,10 @@ class _ValidationSectionState extends ConsumerState<ValidationSection> {
       case _EntryAction.refuse:
         await _refuse(app, e);
       case _EntryAction.correct:
-        await showDialog<void>(context: context, builder: (_) => CorrectionDialog(app: app, entry: e));
+        await showDialog<void>(
+          context: context,
+          builder: (_) => CorrectionDialog(app: app, entry: e),
+        );
       case _EntryAction.replaceAudio:
         await _replaceAudio(app, e);
       case _EntryAction.removeAudio:
@@ -160,84 +173,100 @@ class _ValidationSectionState extends ConsumerState<ValidationSection> {
         icon: Icons.verified_outlined,
       ),
       const SizedBox(height: 8),
-      Wrap(spacing: 8, runSpacing: 6, children: [
-        ChoiceChip(
-          key: const ValueKey('status_all'),
-          label: Text('Tous : ${entries.length}'),
-          selected: _status == null,
-          onSelected: (_) => setState(() => _status = null),
-        ),
-        for (final s in ContentStatus.values)
+      Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        children: [
           ChoiceChip(
-            key: ValueKey('status_${s.name}'),
-            avatar: CircleAvatar(backgroundColor: contentStatusColor(s), radius: 6),
-            label: Text('${s.label} : ${counts[s]}'),
-            selected: _status == s,
-            onSelected: (_) => setState(() => _status = _status == s ? null : s),
+            key: const ValueKey('status_all'),
+            label: Text('Tous : ${entries.length}'),
+            selected: _status == null,
+            onSelected: (_) => setState(() => _status = null),
           ),
-      ]),
-      const SizedBox(height: 8),
-      Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        SizedBox(
-          width: 280,
-          child: TextField(
-            key: const ValueKey('validation_search'),
-            controller: _search,
-            decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search),
-              hintText: 'Rechercher un texte…',
-              isDense: true,
-              border: const OutlineInputBorder(),
-              suffixIcon: _search.text.isEmpty
-                  ? null
-                  : IconButton(
-                      tooltip: 'Effacer',
-                      icon: const Icon(Icons.clear),
-                      onPressed: () => setState(_search.clear),
-                    ),
+          for (final s in ContentStatus.values)
+            ChoiceChip(
+              key: ValueKey('status_${s.name}'),
+              avatar: CircleAvatar(backgroundColor: contentStatusColor(s), radius: 6),
+              label: Text('${s.label} : ${counts[s]}'),
+              selected: _status == s,
+              onSelected: (_) => setState(() => _status = _status == s ? null : s),
             ),
-            onChanged: (_) => setState(() {}),
-          ),
-        ),
-        DropdownButton<ContentKind?>(
-          key: const ValueKey('validation_kind'),
-          value: _kind,
-          items: [
-            const DropdownMenuItem(value: null, child: Text('Tous les types')),
-            for (final k in ContentKind.values) DropdownMenuItem(value: k, child: Text(contentKindLabel(k))),
-          ],
-          onChanged: (k) => setState(() => _kind = k),
-        ),
-        FilterChip(
-          key: const ValueKey('validation_anomalies'),
-          label: Text('Avec anomalies (${anomalies.length})'),
-          selected: _onlyAnomalies,
-          onSelected: (v) => setState(() => _onlyAnomalies = v),
-        ),
-      ]),
+        ],
+      ),
       const SizedBox(height: 8),
-      Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        Text('${filtered.length} élément(s) affiché(s)', style: theme.textTheme.bodyMedium),
-        TextButton.icon(
-          onPressed: filtered.isEmpty
-              ? null
-              : () => setState(() {
+      Wrap(
+        spacing: 12,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          SizedBox(
+            width: 280,
+            child: TextField(
+              key: const ValueKey('validation_search'),
+              controller: _search,
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                hintText: 'Rechercher un texte…',
+                isDense: true,
+                border: const OutlineInputBorder(),
+                suffixIcon: _search.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Effacer',
+                        icon: const Icon(Icons.clear),
+                        onPressed: () => setState(_search.clear),
+                      ),
+              ),
+              onChanged: (_) => setState(() {}),
+            ),
+          ),
+          DropdownButton<ContentKind?>(
+            key: const ValueKey('validation_kind'),
+            value: _kind,
+            items: [
+              const DropdownMenuItem(value: null, child: Text('Tous les types')),
+              for (final k in ContentKind.values) DropdownMenuItem(value: k, child: Text(contentKindLabel(k))),
+            ],
+            onChanged: (k) => setState(() => _kind = k),
+          ),
+          FilterChip(
+            key: const ValueKey('validation_anomalies'),
+            label: Text('Avec anomalies (${anomalies.length})'),
+            selected: _onlyAnomalies,
+            onSelected: (v) => setState(() => _onlyAnomalies = v),
+          ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text('${filtered.length} élément(s) affiché(s)', style: theme.textTheme.bodyMedium),
+          TextButton.icon(
+            onPressed: filtered.isEmpty
+                ? null
+                : () => setState(() {
                     if (allFilteredSelected) {
                       _selected.removeAll(filteredIds);
                     } else {
                       _selected.addAll(filteredIds);
                     }
                   }),
-          icon: Icon(allFilteredSelected ? Icons.deselect : Icons.select_all),
-          label: Text(allFilteredSelected ? 'Désélectionner les éléments affichés' : 'Sélectionner les éléments affichés'),
-        ),
-        FilledButton.tonalIcon(
-          key: const ValueKey('validate_filtered'),
-          onPressed: filtered.isEmpty ? null : () => _validateIds(app, filteredIds, ask: true),
-          icon: const Icon(Icons.done_all),
-          label: Text('Valider tous les éléments filtrés (${filtered.length})'),
-        ),
-      ]),
+            icon: Icon(allFilteredSelected ? Icons.deselect : Icons.select_all),
+            label: Text(
+              allFilteredSelected ? 'Désélectionner les éléments affichés' : 'Sélectionner les éléments affichés',
+            ),
+          ),
+          FilledButton.tonalIcon(
+            key: const ValueKey('validate_filtered'),
+            onPressed: filtered.isEmpty ? null : () => _validateIds(app, filteredIds, ask: true),
+            icon: const Icon(Icons.done_all),
+            label: Text('Valider tous les éléments filtrés (${filtered.length})'),
+          ),
+        ],
+      ),
       const SizedBox(height: 8),
     ];
 
@@ -264,34 +293,43 @@ class _ValidationSectionState extends ConsumerState<ValidationSection> {
             onAction: (a) => _onAction(app, e, a),
           );
         }
-        return Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 960), child: child));
+        return Center(
+          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 960), child: child),
+        );
       },
     );
 
-    return Column(children: [
-      if (_selected.isNotEmpty)
-        Material(
-          elevation: 2,
-          color: theme.colorScheme.surfaceContainerHigh,
-          child: SafeArea(
-            bottom: false,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                Text('${_selected.length} élément(s) sélectionné(s)'),
-                TextButton(onPressed: () => setState(_selected.clear), child: const Text('Annuler')),
-                FilledButton.icon(
-                  key: const ValueKey('validate_selection'),
-                  onPressed: () => _validateIds(app, _selected.toList(), ask: _selected.length > 20),
-                  icon: const Icon(Icons.check),
-                  label: const Text('Valider la sélection'),
+    return Column(
+      children: [
+        if (_selected.isNotEmpty)
+          Material(
+            elevation: 2,
+            color: theme.colorScheme.surfaceContainerHigh,
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text('${_selected.length} élément(s) sélectionné(s)'),
+                    TextButton(onPressed: () => setState(_selected.clear), child: const Text('Annuler')),
+                    FilledButton.icon(
+                      key: const ValueKey('validate_selection'),
+                      onPressed: () => _validateIds(app, _selected.toList(), ask: _selected.length > 20),
+                      icon: const Icon(Icons.check),
+                      label: const Text('Valider la sélection'),
+                    ),
+                  ],
                 ),
-              ]),
+              ),
             ),
           ),
-        ),
-      Expanded(child: list),
-    ]);
+        Expanded(child: list),
+      ],
+    );
   }
 }
 
@@ -327,74 +365,91 @@ class _EntryTile extends StatelessWidget {
       key: ValueKey('entry_${entry.id}'),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Checkbox(
-            key: ValueKey('select_${entry.id}'),
-            value: selected,
-            onChanged: (v) => onSelect(v ?? false),
-          ),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                Text(entry.text, style: theme.textTheme.titleMedium),
-                Text(contentKindLabel(entry.kind), style: theme.textTheme.bodySmall),
-                StatusChip(status.label, contentStatusColor(status)),
-                if (hasAudio) const StatusChip('Audio personnalisé', Color(0xFF00695C)),
-              ]),
-              if (entry.detail != null && entry.detail!.trim().isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(entry.detail!, style: theme.textTheme.bodySmall),
-                ),
-              for (final a in anomalies)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Icon(a.blocking ? Icons.error_outline : Icons.info_outline,
-                        size: 16, color: a.blocking ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text('${a.blocking ? 'Bloquant' : 'Information'} : ${a.message}',
-                          style: theme.textTheme.bodySmall
-                              ?.copyWith(color: a.blocking ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant)),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Checkbox(key: ValueKey('select_${entry.id}'), value: selected, onChanged: (v) => onSelect(v ?? false)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(entry.text, style: theme.textTheme.titleMedium),
+                      Text(contentKindLabel(entry.kind), style: theme.textTheme.bodySmall),
+                      StatusChip(status.label, contentStatusColor(status)),
+                      if (hasAudio) const StatusChip('Audio personnalisé', Color(0xFF00695C)),
+                    ],
+                  ),
+                  if (entry.detail != null && entry.detail!.trim().isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(entry.detail!, style: theme.textTheme.bodySmall),
                     ),
-                  ]),
-                ),
-              if (ov?.comment != null && ov!.comment!.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text('Commentaire : ${ov!.comment}', style: theme.textTheme.bodySmall),
-                ),
-            ]),
-          ),
-          IconButton(
-            key: ValueKey('play_${entry.id}'),
-            tooltip: 'Écouter',
-            icon: const Icon(Icons.volume_up_outlined),
-            onPressed: onPlay,
-          ),
-          if (status != ContentStatus.valide)
-            IconButton(
-              key: ValueKey('validate_${entry.id}'),
-              tooltip: 'Valider',
-              icon: const Icon(Icons.check_circle_outline),
-              onPressed: () => onAction(_EntryAction.validate),
+                  for (final a in anomalies)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            a.blocking ? Icons.error_outline : Icons.info_outline,
+                            size: 16,
+                            color: a.blocking ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant,
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              '${a.blocking ? 'Bloquant' : 'Information'} : ${a.message}',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: a.blocking ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  if (ov?.comment != null && ov!.comment!.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text('Commentaire : ${ov!.comment}', style: theme.textTheme.bodySmall),
+                    ),
+                ],
+              ),
             ),
-          PopupMenuButton<_EntryAction>(
-            key: ValueKey('menu_${entry.id}'),
-            tooltip: 'Actions',
-            onSelected: onAction,
-            itemBuilder: (_) => [
-              if (status != ContentStatus.valide) const PopupMenuItem(value: _EntryAction.validate, child: Text('Valider')),
-              if (status != ContentStatus.aCorriger)
-                const PopupMenuItem(value: _EntryAction.refuse, child: Text('Refuser (à corriger)…')),
-              if (_correctable) const PopupMenuItem(value: _EntryAction.correct, child: Text('Corriger…')),
-              const PopupMenuItem(value: _EntryAction.replaceAudio, child: Text('Remplacer l’audio…')),
-              if (hasAudio)
-                const PopupMenuItem(value: _EntryAction.removeAudio, child: Text('Supprimer l’audio personnalisé')),
-            ],
-          ),
-        ]),
+            IconButton(
+              key: ValueKey('play_${entry.id}'),
+              tooltip: 'Écouter',
+              icon: const Icon(Icons.volume_up_outlined),
+              onPressed: onPlay,
+            ),
+            if (status != ContentStatus.valide)
+              IconButton(
+                key: ValueKey('validate_${entry.id}'),
+                tooltip: 'Valider',
+                icon: const Icon(Icons.check_circle_outline),
+                onPressed: () => onAction(_EntryAction.validate),
+              ),
+            PopupMenuButton<_EntryAction>(
+              key: ValueKey('menu_${entry.id}'),
+              tooltip: 'Actions',
+              onSelected: onAction,
+              itemBuilder: (_) => [
+                if (status != ContentStatus.valide)
+                  const PopupMenuItem(value: _EntryAction.validate, child: Text('Valider')),
+                if (status != ContentStatus.aCorriger)
+                  const PopupMenuItem(value: _EntryAction.refuse, child: Text('Refuser (à corriger)…')),
+                if (_correctable) const PopupMenuItem(value: _EntryAction.correct, child: Text('Corriger…')),
+                const PopupMenuItem(value: _EntryAction.replaceAudio, child: Text('Remplacer l’audio…')),
+                if (hasAudio)
+                  const PopupMenuItem(value: _EntryAction.removeAudio, child: Text('Supprimer l’audio personnalisé')),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -433,7 +488,9 @@ class _CorrectionDialogState extends State<CorrectionDialog> {
       if (dec.units.isEmpty) return ('La décomposition est vide.', null, null);
       final letters = dec.units.map((u) => u.letters).join();
       final expected = _text.text.trim().toLowerCase().replaceAll(RegExp(r"[ '\-]"), '');
-      final warn = letters == expected ? null : 'Les lettres « $letters » ne correspondent pas au texte « ${_text.text.trim()} ».';
+      final warn = letters == expected
+          ? null
+          : 'Les lettres « $letters » ne correspondent pas au texte « ${_text.text.trim()} ».';
       return (null, warn, 'Syllabes : ${dec.writtenSyllables.join(' - ')}');
     } on FormatException catch (e) {
       return (e.message, null, null);
@@ -476,61 +533,73 @@ class _CorrectionDialogState extends State<CorrectionDialog> {
       content: SizedBox(
         width: 520,
         child: SingleChildScrollView(
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            TextField(
-              key: const ValueKey('correct_text'),
-              controller: _text,
-              decoration: const InputDecoration(labelText: 'Texte'),
-              onChanged: (_) => setState(() => _saveError = null),
-            ),
-            if (_editGpcs) ...[
-              const SizedBox(height: 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               TextField(
-                key: const ValueKey('correct_gpcs'),
-                controller: _gpcs,
-                decoration: InputDecoration(
-                  labelText: 'Décomposition (unités séparées par « . », syllabes par « / »)',
-                  errorText: err,
-                  helperText: preview,
-                  helperMaxLines: 2,
-                  errorMaxLines: 3,
-                ),
+                key: const ValueKey('correct_text'),
+                controller: _text,
+                decoration: const InputDecoration(labelText: 'Texte'),
                 onChanged: (_) => setState(() => _saveError = null),
               ),
-              if (warn != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(warn, style: theme.textTheme.bodySmall?.copyWith(color: const Color(0xFFE65100))),
+              if (_editGpcs) ...[
+                const SizedBox(height: 12),
+                TextField(
+                  key: const ValueKey('correct_gpcs'),
+                  controller: _gpcs,
+                  decoration: InputDecoration(
+                    labelText: 'Décomposition (unités séparées par « . », syllabes par « / »)',
+                    errorText: err,
+                    helperText: preview,
+                    helperMaxLines: 2,
+                    errorMaxLines: 3,
+                  ),
+                  onChanged: (_) => setState(() => _saveError = null),
                 ),
-              const SizedBox(height: 8),
-              ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                title: Text('Unités autorisées (${units.length}) — toucher pour insérer'),
-                children: [
-                  Wrap(spacing: 4, runSpacing: 4, children: [
-                    for (final u in units)
-                      ActionChip(
-                        visualDensity: VisualDensity.compact,
-                        tooltip: '${u.letters} — ${widget.app.curriculum.skills[u.skill]?.label ?? u.skill}'
-                            '${u.type.name == 'silent' ? ' (muette)' : ''}',
-                        label: Text(u.token),
-                        onPressed: () => _insert(u.token),
-                      ),
-                  ]),
-                ],
-              ),
-            ] else
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text('Pour les syllabes, seul le texte peut être corrigé.', style: theme.textTheme.bodySmall),
-              ),
-            if (_saveError != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(_saveError!,
-                    key: const ValueKey('correct_error'), style: TextStyle(color: theme.colorScheme.error)),
-              ),
-          ]),
+                if (warn != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(warn, style: theme.textTheme.bodySmall?.copyWith(color: const Color(0xFFE65100))),
+                  ),
+                const SizedBox(height: 8),
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text('Unités autorisées (${units.length}) — toucher pour insérer'),
+                  children: [
+                    Wrap(
+                      spacing: 4,
+                      runSpacing: 4,
+                      children: [
+                        for (final u in units)
+                          ActionChip(
+                            visualDensity: VisualDensity.compact,
+                            tooltip:
+                                '${u.letters} — ${widget.app.curriculum.skills[u.skill]?.label ?? u.skill}'
+                                '${u.type.name == 'silent' ? ' (muette)' : ''}',
+                            label: Text(u.token),
+                            onPressed: () => _insert(u.token),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ] else
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text('Pour les syllabes, seul le texte peut être corrigé.', style: theme.textTheme.bodySmall),
+                ),
+              if (_saveError != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(
+                    _saveError!,
+                    key: const ValueKey('correct_error'),
+                    style: TextStyle(color: theme.colorScheme.error),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
       actions: [

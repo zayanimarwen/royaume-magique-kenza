@@ -8,12 +8,7 @@ import 'art_common.dart';
 /// Colors of the castle (recolorable by theme).
 @immutable
 class CastlePalette {
-  const CastlePalette({
-    required this.stone,
-    required this.roof,
-    required this.accent,
-    required this.window,
-  });
+  const CastlePalette({required this.stone, required this.roof, required this.accent, required this.window});
 
   final Color stone;
   final Color roof;
@@ -55,7 +50,11 @@ class CastlePalette {
 
   @override
   bool operator ==(Object other) =>
-      other is CastlePalette && other.stone == stone && other.roof == roof && other.accent == accent && other.window == window;
+      other is CastlePalette &&
+      other.stone == stone &&
+      other.roof == roof &&
+      other.accent == accent &&
+      other.window == window;
 
   @override
   int get hashCode => Object.hash(stone, roof, accent, window);
@@ -240,15 +239,19 @@ class CastlePainter extends CustomPainter {
   void _stoneFill(Canvas canvas, Path p, bool ok, {int seed = 0, bool cracks = false}) {
     final c = _stone(ok);
     final r = p.getBounds();
-    artFillStroke(canvas, p, c,
-        outline: ok ? Color.lerp(artOutline(palette.stone), const Color(0xFF8A7AA0), 0.5)! : const Color(0xFF7C7486),
-        stroke: 2.6,
-        shader: LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: [artLighten(c, 0.04), c, artDarken(c, 0.08)],
-          stops: const [0, 0.55, 1],
-        ).createShader(r));
+    artFillStroke(
+      canvas,
+      p,
+      c,
+      outline: ok ? Color.lerp(artOutline(palette.stone), const Color(0xFF8A7AA0), 0.5)! : const Color(0xFF7C7486),
+      stroke: 2.6,
+      shader: LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+        colors: [artLighten(c, 0.04), c, artDarken(c, 0.08)],
+        stops: const [0, 0.55, 1],
+      ).createShader(r),
+    );
     canvas.save();
     canvas.clipPath(p);
     // bricks
@@ -309,10 +312,11 @@ class CastlePainter extends CustomPainter {
       ..close();
     artFillStroke(canvas, hill, g, stroke: 0, shader: artVGrad(hill.getBounds(), g, light: 0.06, dark: 0.08));
     canvas.drawPath(
-        Path()
-          ..moveTo(0, 252)
-          ..quadraticBezierTo(200, 232, 400, 252),
-        artStrokePaint(artDarken(g, 0.12), 2.4));
+      Path()
+        ..moveTo(0, 252)
+        ..quadraticBezierTo(200, 232, 400, 252),
+      artStrokePaint(artDarken(g, 0.12), 2.4),
+    );
     // grass tufts / tiny flowers
     for (var i = 0; i < 14; i++) {
       final x = 12 + i * 28.0 + artRand(i) * 10;
@@ -322,7 +326,11 @@ class CastlePainter extends CustomPainter {
       canvas.drawLine(Offset(x, y), Offset(x - 3, y - 6), tuft);
       canvas.drawLine(Offset(x, y), Offset(x + 3, y - 6), tuft);
       if (lush && i.isEven) {
-        canvas.drawCircle(Offset(x + 6, y - 4), 2.6, artFillPaint(i % 4 == 0 ? palette.accent : const Color(0xFFFFFFFF)));
+        canvas.drawCircle(
+          Offset(x + 6, y - 4),
+          2.6,
+          artFillPaint(i % 4 == 0 ? palette.accent : const Color(0xFFFFFFFF)),
+        );
         canvas.drawCircle(Offset(x + 6, y - 4), 1, artFillPaint(const Color(0xFFFFD34D)));
       }
     }
@@ -389,9 +397,16 @@ class CastlePainter extends CustomPainter {
       ..quadraticBezierTo(cx, baseY + 6, cx - width / 2, baseY)
       ..close();
     final r = roof.getBounds();
-    artFillStroke(canvas, roof, c,
-        stroke: 2.6,
-        shader: LinearGradient(colors: [artLighten(c, 0.1), c, artDarken(c, 0.1)], stops: const [0, 0.45, 1]).createShader(r));
+    artFillStroke(
+      canvas,
+      roof,
+      c,
+      stroke: 2.6,
+      shader: LinearGradient(
+        colors: [artLighten(c, 0.1), c, artDarken(c, 0.1)],
+        stops: const [0, 0.45, 1],
+      ).createShader(r),
+    );
     canvas.save();
     canvas.clipPath(roof);
     final sh = artStrokePaint(artAlpha(artDarken(c, 0.15), 0.5), 1.6);
@@ -403,10 +418,11 @@ class CastlePainter extends CustomPainter {
       }
     }
     canvas.drawPath(
-        Path()
-          ..moveTo(cx - width * 0.28, baseY - 4)
-          ..quadraticBezierTo(cx - width * 0.08, baseY - height * 0.4, cx - 2, baseY - height + 8),
-        artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.45), 3));
+      Path()
+        ..moveTo(cx - width * 0.28, baseY - 4)
+        ..quadraticBezierTo(cx - width * 0.08, baseY - height * 0.4, cx - 2, baseY - height + 8),
+      artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.45), 3),
+    );
     canvas.restore();
     // golden ball on top
     canvas.drawCircle(Offset(cx, baseY - height), 3.5, artFillPaint(_roofsColored ? const Color(0xFFFFD34D) : _grey));
@@ -439,16 +455,29 @@ class CastlePainter extends CustomPainter {
     final p = round
         ? (Path()..addOval(Rect.fromCircle(center: c, radius: w / 2)))
         : (Path()
-          ..moveTo(c.dx - w / 2, c.dy + h / 2)
-          ..lineTo(c.dx - w / 2, c.dy - h / 2 + w / 2)
-          ..arcToPoint(Offset(c.dx + w / 2, c.dy - h / 2 + w / 2), radius: Radius.circular(w / 2))
-          ..lineTo(c.dx + w / 2, c.dy + h / 2)
-          ..close());
+            ..moveTo(c.dx - w / 2, c.dy + h / 2)
+            ..lineTo(c.dx - w / 2, c.dy - h / 2 + w / 2)
+            ..arcToPoint(Offset(c.dx + w / 2, c.dy - h / 2 + w / 2), radius: Radius.circular(w / 2))
+            ..lineTo(c.dx + w / 2, c.dy + h / 2)
+            ..close());
     if (lit) {
       final flick = t == null ? 1.0 : 0.85 + 0.15 * math.sin(_t * 3 + seed * 1.7);
-      canvas.drawCircle(c, w * 1.3, Paint()..shader = RadialGradient(colors: [artAlpha(glow, 0.45 * flick), artAlpha(glow, 0)]).createShader(Rect.fromCircle(center: c, radius: w * 1.3)));
-      artFillStroke(canvas, p, glow, outline: const Color(0xFF7A6A8A), stroke: 2.2,
-          shader: RadialGradient(colors: [artLighten(glow, 0.12), glow, artDarken(glow, 0.08)]).createShader(p.getBounds()));
+      canvas.drawCircle(
+        c,
+        w * 1.3,
+        Paint()
+          ..shader = RadialGradient(colors: [artAlpha(glow, 0.45 * flick), artAlpha(glow, 0)])
+              .createShader(Rect.fromCircle(center: c, radius: w * 1.3)),
+      );
+      artFillStroke(
+        canvas,
+        p,
+        glow,
+        outline: const Color(0xFF7A6A8A),
+        stroke: 2.2,
+        shader: RadialGradient(colors: [artLighten(glow, 0.12), glow, artDarken(glow, 0.08)])
+            .createShader(p.getBounds()),
+      );
     } else {
       artFillStroke(canvas, p, _darkWindow, outline: const Color(0xFF6A6078), stroke: 2.2);
     }
@@ -459,7 +488,11 @@ class CastlePainter extends CustomPainter {
     } else {
       for (var i = 0; i < 4; i++) {
         final a = i * math.pi / 4;
-        canvas.drawLine(c + Offset(math.cos(a), math.sin(a)) * (w / 2), c - Offset(math.cos(a), math.sin(a)) * (w / 2), bar);
+        canvas.drawLine(
+          c + Offset(math.cos(a), math.sin(a)) * (w / 2),
+          c - Offset(math.cos(a), math.sin(a)) * (w / 2),
+          bar,
+        );
       }
     }
   }
@@ -520,7 +553,10 @@ class CastlePainter extends CustomPainter {
     const x0 = 150.0, x1 = 250.0, top = 112.0, base = 252.0;
     if (ok) {
       _stoneFill(canvas, Path()..addRect(const Rect.fromLTRB(x0, top, x1, base)), true, seed: 9);
-      final ledge = RRect.fromRectAndRadius(const Rect.fromLTRB(x0 - 8, top - 6, x1 + 8, top + 6), const Radius.circular(3));
+      final ledge = RRect.fromRectAndRadius(
+        const Rect.fromLTRB(x0 - 8, top - 6, x1 + 8, top + 6),
+        const Radius.circular(3),
+      );
       _stoneFill(canvas, Path()..addRRect(ledge), true, seed: 59);
       _towerRoof(canvas, 200, top - 6, 128, 74);
       _flagPole(canvas, const Offset(200, top - 6 - 74), 3);
@@ -648,7 +684,10 @@ class CastlePainter extends CustomPainter {
       final x = 110 + i * 30.0 + artRand(i + 5) * 12;
       if (x > 168 && x < 232) continue;
       final r = 4 + artRand(i + 9) * 4;
-      final rr = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, 256 - r / 2), width: r * 2.2, height: r * 1.5), Radius.circular(r * 0.5));
+      final rr = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset(x, 256 - r / 2), width: r * 2.2, height: r * 1.5),
+        Radius.circular(r * 0.5),
+      );
       artFillStroke(canvas, Path()..addRRect(rr), _grey, stroke: 1.8, outline: const Color(0xFF7C7486));
     }
   }
@@ -665,12 +704,21 @@ class CastlePainter extends CustomPainter {
       ..quadraticBezierTo(c.dx - 30, c.dy + 10, c.dx - 30, c.dy - 8)
       ..close();
     artFillStroke(canvas, basin, _grey, stroke: 2.2, outline: const Color(0xFF7C7486));
-    final piece = RRect.fromRectAndRadius(Rect.fromCenter(center: c + const Offset(-12, -16), width: 8, height: 16), const Radius.circular(2));
+    final piece = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: c + const Offset(-12, -16), width: 8, height: 16),
+      const Radius.circular(2),
+    );
     canvas.save();
     canvas.translate(c.dx + 22, c.dy + 2);
     canvas.rotate(1.2);
     canvas.translate(-(c.dx + 22), -(c.dy + 2));
-    artFillStroke(canvas, Path()..addRRect(piece.shift(const Offset(34, 18))), _grey, stroke: 1.8, outline: const Color(0xFF7C7486));
+    artFillStroke(
+      canvas,
+      Path()..addRRect(piece.shift(const Offset(34, 18))),
+      _grey,
+      stroke: 1.8,
+      outline: const Color(0xFF7C7486),
+    );
     canvas.restore();
   }
 
@@ -682,19 +730,29 @@ class CastlePainter extends CustomPainter {
     final ph = t == null ? 0.0 : (_t % 1.0);
     for (final s in [-1.0, 1.0]) {
       canvas.drawPath(
-          Path()
-            ..moveTo(c.dx, c.dy - 34)
-            ..quadraticBezierTo(c.dx + s * 14, c.dy - 50, c.dx + s * 22, c.dy - 12),
-          jet);
+        Path()
+          ..moveTo(c.dx, c.dy - 34)
+          ..quadraticBezierTo(c.dx + s * 14, c.dy - 50, c.dx + s * 22, c.dy - 12),
+        jet,
+      );
     }
     canvas.drawLine(Offset(c.dx, c.dy - 34), Offset(c.dx, c.dy - 46), jet);
     for (var i = 0; i < 4; i++) {
       final p = (ph + i / 4) % 1.0;
       final s = i.isEven ? 1.0 : -1.0;
-      canvas.drawCircle(Offset(c.dx + s * (4 + p * 18), c.dy - 44 + p * 32 - math.sin(p * math.pi) * 8), 2, artFillPaint(artAlpha(_water, 1 - p * 0.6)));
+      canvas.drawCircle(
+        Offset(c.dx + s * (4 + p * 18), c.dy - 44 + p * 32 - math.sin(p * math.pi) * 8),
+        2,
+        artFillPaint(artAlpha(_water, 1 - p * 0.6)),
+      );
     }
     // pillar + top bowl
-    artFillStroke(canvas, Path()..addRect(Rect.fromCenter(center: c + const Offset(0, -18), width: 8, height: 22)), stone, stroke: 2);
+    artFillStroke(
+      canvas,
+      Path()..addRect(Rect.fromCenter(center: c + const Offset(0, -18), width: 8, height: 22)),
+      stone,
+      stroke: 2,
+    );
     final top = Path()
       ..moveTo(c.dx - 12, c.dy - 34)
       ..lineTo(c.dx + 12, c.dy - 34)
@@ -711,7 +769,10 @@ class CastlePainter extends CustomPainter {
       ..close();
     _stoneFill(canvas, basin, true, seed: 34);
     canvas.drawOval(Rect.fromCenter(center: c + const Offset(0, -8), width: 60, height: 8), artFillPaint(_water));
-    canvas.drawOval(Rect.fromCenter(center: c + const Offset(0, -8), width: 60, height: 8), artStrokePaint(artOutline(stone), 1.6));
+    canvas.drawOval(
+      Rect.fromCenter(center: c + const Offset(0, -8), width: 60, height: 8),
+      artStrokePaint(artOutline(stone), 1.6),
+    );
   }
 
   // --------------------------------------------------------------------------
@@ -727,11 +788,23 @@ class CastlePainter extends CustomPainter {
     const c = Offset(200, 262);
     for (var i = 0; i < colors.length; i++) {
       final r = 236.0 - i * 11;
-      canvas.drawArc(Rect.fromCircle(center: c, radius: r), math.pi, math.pi, false, artStrokePaint(artAlpha(colors[i], 0.75), 11.5)..strokeCap = StrokeCap.butt);
+      canvas.drawArc(
+        Rect.fromCircle(center: c, radius: r),
+        math.pi,
+        math.pi,
+        false,
+        artStrokePaint(artAlpha(colors[i], 0.75), 11.5)..strokeCap = StrokeCap.butt,
+      );
     }
     // cloud feet
     for (final x in [-30.0, 346.0]) {
-      artFillStroke(canvas, artCloudPath(Offset(x, 262), 90), const Color(0xFFFFFFFF), outline: const Color(0xFFD9D0EE), stroke: 2);
+      artFillStroke(
+        canvas,
+        artCloudPath(Offset(x, 262), 90),
+        const Color(0xFFFFFFFF),
+        outline: const Color(0xFFD9D0EE),
+        stroke: 2,
+      );
     }
   }
 
@@ -760,10 +833,11 @@ class CastlePainter extends CustomPainter {
       final a = seg.$1, b = seg.$2;
       final mid = Offset((a.dx + b.dx) / 2, math.max(a.dy, b.dy) + 18);
       canvas.drawPath(
-          Path()
-            ..moveTo(a.dx, a.dy)
-            ..quadraticBezierTo(mid.dx, mid.dy, b.dx, b.dy),
-          artStrokePaint(const Color(0xFF9A88B0), 1.4));
+        Path()
+          ..moveTo(a.dx, a.dy)
+          ..quadraticBezierTo(mid.dx, mid.dy, b.dx, b.dy),
+        artStrokePaint(const Color(0xFF9A88B0), 1.4),
+      );
       for (var i = 1; i < 6; i++) {
         final tt = i / 6;
         final x = (1 - tt) * (1 - tt) * a.dx + 2 * (1 - tt) * tt * mid.dx + tt * tt * b.dx;
@@ -781,13 +855,29 @@ class CastlePainter extends CustomPainter {
   void _lanterns(Canvas canvas) {
     for (final x in const [162.0, 238.0]) {
       const y = 214.0;
-      canvas.drawLine(Offset(x, y - 14), Offset(x + (x < 200 ? 10 : -10), y - 14), artStrokePaint(const Color(0xFF6A5A78), 2));
+      canvas.drawLine(
+        Offset(x, y - 14),
+        Offset(x + (x < 200 ? 10 : -10), y - 14),
+        artStrokePaint(const Color(0xFF6A5A78), 2),
+      );
       canvas.drawLine(Offset(x, y - 14), Offset(x, y - 8), artStrokePaint(const Color(0xFF6A5A78), 1.6));
       final flick = t == null ? 1.0 : 0.8 + 0.2 * math.sin(_t * 5 + x);
-      canvas.drawCircle(Offset(x, y), 16, Paint()..shader = RadialGradient(colors: [artAlpha(palette.window, 0.55 * flick), artAlpha(palette.window, 0)]).createShader(Rect.fromCircle(center: Offset(x, y), radius: 16)));
-      final body = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, y), width: 10, height: 14), const Radius.circular(4));
+      canvas.drawCircle(
+        Offset(x, y),
+        16,
+        Paint()
+          ..shader = RadialGradient(colors: [artAlpha(palette.window, 0.55 * flick), artAlpha(palette.window, 0)])
+              .createShader(Rect.fromCircle(center: Offset(x, y), radius: 16)),
+      );
+      final body = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset(x, y), width: 10, height: 14),
+        const Radius.circular(4),
+      );
       artFillStroke(canvas, Path()..addRRect(body), palette.window, outline: const Color(0xFF6A5A78), stroke: 1.6);
-      canvas.drawRect(Rect.fromCenter(center: Offset(x, y - 8), width: 12, height: 3), artFillPaint(const Color(0xFF6A5A78)));
+      canvas.drawRect(
+        Rect.fromCenter(center: Offset(x, y - 8), width: 12, height: 3),
+        artFillPaint(const Color(0xFF6A5A78)),
+      );
     }
   }
 
@@ -824,7 +914,12 @@ class CastlePainter extends CustomPainter {
     const m = Color(0xFFF4F0FA);
     // tiny unicorn silhouette (side view)
     final body = Path()
-      ..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: c + const Offset(-1, -15), width: 16, height: 9), const Radius.circular(4.5)));
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: c + const Offset(-1, -15), width: 16, height: 9),
+          const Radius.circular(4.5),
+        ),
+      );
     final head = Path()
       ..moveTo(c.dx + 4, c.dy - 18)
       ..lineTo(c.dx + 8, c.dy - 28)
@@ -836,7 +931,11 @@ class CastlePainter extends CustomPainter {
       all.addRect(Rect.fromLTWH(c.dx + lx - 1, c.dy - 12, 2.4, 5));
     }
     artFillStroke(canvas, all, m, outline: const Color(0xFFA89CBE), stroke: 1.6);
-    canvas.drawLine(Offset(c.dx + 10, c.dy - 28), Offset(c.dx + 13, c.dy - 35), artStrokePaint(const Color(0xFFFFD34D), 2));
+    canvas.drawLine(
+      Offset(c.dx + 10, c.dy - 28),
+      Offset(c.dx + 13, c.dy - 35),
+      artStrokePaint(const Color(0xFFFFD34D), 2),
+    );
     canvas.drawLine(Offset(c.dx - 9, c.dy - 16), Offset(c.dx - 13, c.dy - 10), artStrokePaint(palette.accent, 2.4));
   }
 
@@ -858,7 +957,11 @@ class CastlePainter extends CustomPainter {
         ..quadraticBezierTo(x + 8 * dir, y + 1, x - 9 * dir, y)
         ..close();
       artFillStroke(canvas, swan, const Color(0xFFFFFFFF), outline: const Color(0xFFA9A0C0), stroke: 1.5);
-      canvas.drawLine(Offset(x + 9 * dir, y - 17.5), Offset(x + 12.5 * dir, y - 16.5), artStrokePaint(const Color(0xFFFFA64D), 2));
+      canvas.drawLine(
+        Offset(x + 9 * dir, y - 17.5),
+        Offset(x + 12.5 * dir, y - 16.5),
+        artStrokePaint(const Color(0xFFFFA64D), 2),
+      );
       canvas.drawCircle(Offset(x + 6.8 * dir, y - 17.5), 0.9, artFillPaint(const Color(0xFF3A2A4A)));
     }
   }
@@ -869,13 +972,17 @@ class CastlePainter extends CustomPainter {
     for (var i = 0; i < 4; i++) {
       final b = Offset(356 + i * 11.0 + _wave(3, i.toDouble()) * 2, 172 - (i.isEven ? 0 : 18) - i * 3.0);
       canvas.drawPath(
-          Path()
-            ..moveTo(anchor.dx, anchor.dy)
-            ..quadraticBezierTo(anchor.dx + (b.dx - anchor.dx) * 0.3 - 6, (anchor.dy + b.dy) / 2, b.dx, b.dy + 13),
-          artStrokePaint(const Color(0xFF8A7A9A), 1.1));
+        Path()
+          ..moveTo(anchor.dx, anchor.dy)
+          ..quadraticBezierTo(anchor.dx + (b.dx - anchor.dx) * 0.3 - 6, (anchor.dy + b.dy) / 2, b.dx, b.dy + 13),
+        artStrokePaint(const Color(0xFF8A7A9A), 1.1),
+      );
       final r = Rect.fromCenter(center: b, width: 18, height: 23);
       artFillStroke(canvas, Path()..addOval(r), cols[i], stroke: 1.8, shader: artBallGrad(r, cols[i]));
-      canvas.drawOval(Rect.fromCenter(center: b + const Offset(-3.5, -5), width: 4, height: 6), artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.7)));
+      canvas.drawOval(
+        Rect.fromCenter(center: b + const Offset(-3.5, -5), width: 4, height: 6),
+        artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.7)),
+      );
     }
   }
 

@@ -23,10 +23,12 @@ import '../../../ui/art/princess.dart';
 import '../../../ui/art/props.dart';
 import '../../../ui/art/scenery.dart';
 import '../../../ui/design/fairy.dart';
+import '../../../ui/graphics/graphic_image.dart';
 import '../../../ui/graphics/layered_scene.dart';
 import '../../../ui/graphics/rig/character_view.dart';
 import '../../../ui/graphics/rig/rig_animator.dart';
 import '../../../ui/graphics/zakaria/crystal_bubble.dart';
+import '../map/map_data.dart';
 import '../widgets/child_kit.dart';
 
 /// Scène à jouer quand la tour change d'étape.
@@ -95,6 +97,9 @@ class ScenePlayerScreen extends ConsumerStatefulWidget {
 class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
   late final AppController app = ref.read(appProvider);
   SceneScript? _script;
+
+  /// Monde de la scène (arrivée, morceau du sort, clé), pour le gardien.
+  String? _world;
   int _plan = 0;
   int _line = -1;
   bool _finished = false;
@@ -117,6 +122,15 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
 
   bool get _reduce => app.parent.reduceMotion;
 
+  MapPlace? get _guardianPlace {
+    final w = _world;
+    if (w == null) return null;
+    for (final p in mapPlaces) {
+      if (p.world == w) return p;
+    }
+    return null;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -136,6 +150,7 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
     } else {
       final lib = await SceneLibrary.load();
       s = lib.script(widget.sceneId, world: widget.world);
+      _world = lib.worldOfArrival(widget.sceneId) ?? widget.world;
     }
     if (!mounted) return;
     if (s == null || s.plans.isEmpty) {
@@ -239,10 +254,7 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
 
   void _finish() {
     final id = widget.sceneId;
-    if (id != 'visite' && !app.rewards.story.scenes.contains(id)) {
-      app.rewards.story.scenes.add(id);
-      app.scheduleSave();
-    }
+    app.markSceneSeen(id);
     setState(() => _finished = true);
   }
 
@@ -347,7 +359,15 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
       final ground = h - panelH - (portrait ? 18 : 6);
       // À trois personnages debout en portrait, on réduit et on écarte
       // pour qu'aucun ne cache les autres.
-      final standing = plan.cast.where((c) => c.who != 'zakaria' || (c.state == 'eveille' && _awakeShown)).length;
+      final standing = plan.cast
+          .where(
+            (c) =>
+                c.who == 'kenza' ||
+                c.who == 'luna' ||
+                (c.who == 'gardien' && _guardianPlace != null) ||
+                (c.who == 'zakaria' && c.state == 'eveille' && _awakeShown),
+          )
+          .length;
       final crowded = portrait && standing >= 3;
       final charH = (portrait ? math.min(h * 0.27, w * 0.62) : math.min(h * 0.52, w * 0.3)) * (crowded ? 0.8 : 1);
       final children = <Widget>[];
@@ -436,6 +456,21 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
                 ),
               );
             }
+          case 'gardien':
+            // En attendant les gardiens illustrés (REQ-07) : le lieu du monde
+            // flotte doucement entre Kenza et Luna.
+            final place = _guardianPlace;
+            if (place == null) break;
+            bw = bh = charH * 0.8;
+            bottomY = ground - charH * 0.12;
+            body = _Floating(
+              reduce: _reduce,
+              child: GraphicImage(
+                place.assetId,
+                size: bw,
+                fallback: (_) => Prop(kind: place.icon, size: bw),
+              ),
+            );
           default:
             break;
         }
@@ -684,4 +719,38 @@ class _BubblesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BubblesPainter o) => o.t != t;
+}
+
+/// Lente oscillation verticale (lieu-gardien provisoire).
+class _Floating extends StatefulWidget {
+  const _Floating({required this.child, required this.reduce});
+  final Widget child;
+  final bool reduce;
+
+  @override
+  State<_Floating> createState() => _FloatingState();
+}
+
+class _FloatingState extends State<_Floating> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.reduce) _c.repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _c,
+    builder: (_, child) =>
+        Transform.translate(offset: Offset(0, -6 * Curves.easeInOut.transform(_c.value)), child: child),
+    child: widget.child,
+  );
 }

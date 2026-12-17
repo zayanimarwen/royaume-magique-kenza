@@ -683,10 +683,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
   Widget _results(KingdomTheme t) {
     final res = result!;
     final castle = res.castlePartsAfter > res.castlePartsBefore;
-    final towerScene = [
-      for (final e in res.story)
-        if (e case TowerStageChanged(:final stage)) sceneForStage(stage),
-    ].nonNulls.lastOrNull;
+    final storyRoute = app.storySceneRoute(res.story, sceneForStage);
     // Téléphone couché : étoiles plus petites, gains côte à côte et boutons
     // à droite, pour tout voir sans défiler.
     final flat = MediaQuery.sizeOf(context).height < 500;
@@ -711,8 +708,9 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
         label: 'La carte',
         color: t.primary,
         icon: Icons.castle_rounded,
-        // Zakaria s'est réveillé un peu : on monte d'abord dans la tour.
-        onTap: () => context.go(towerScene == null ? '/' : '/scene/$towerScene'),
+        // L'histoire a avancé (tour, clé, morceau du sort) : on la raconte
+        // avant de revenir à la carte.
+        onTap: () => context.go(storyRoute ?? '/'),
       ),
     ];
     return Stack(

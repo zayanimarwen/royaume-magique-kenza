@@ -70,80 +70,89 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
         kind: SceneKind.forest,
         animate: !app.parent.reduceMotion,
         child: SafeArea(
-          child: Column(children: [
-            ChildTopBar(app: app, title: 'Mon jardin'),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Row(children: [
-                GestureDetector(
-                  onTap: () => lunaSay(app, _hint),
-                  child: SpeakingLuna(app: app, size: 64, mood: LunaMood.happy),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    _selected == null
-                        ? _hint
-                        : 'Touche le jardin pour planter : ${_selected!.label}',
-                    style: kidText(16, t.ink, bold: false),
-                  ),
-                ),
-                const Prop(kind: PropKind.flower, size: 28),
-                Text('${app.rewards.garden.length}', style: kidText(18, t.ink)),
-              ]),
-            ),
-            Expanded(
-              child: LayoutBuilder(builder: (context, c) {
-                final size = Size(c.maxWidth, c.maxHeight);
-                final propSize = (c.maxWidth / 7).clamp(44.0, 84.0);
-                return GestureDetector(
-                  key: const ValueKey('garden_area'),
-                  behavior: HitTestBehavior.opaque,
-                  onTapUp: (d) => _plant(app, d.localPosition, size),
-                  child: Stack(clipBehavior: Clip.hardEdge, children: [
-                    for (final g in app.rewards.garden)
-                      Positioned(
-                        left: g.x * size.width - propSize / 2,
-                        top: g.y * size.height - propSize / 2,
-                        child: IgnorePointer(child: Prop(kind: _prop(g.prop), size: propSize)),
-                      ),
-                    if (app.rewards.garden.isEmpty)
-                      Center(
-                        child: Container(
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.7),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text('Ton jardin t’attend !', style: kidText(22, t.ink)),
-                        ),
-                      ),
-                  ]),
-                );
-              }),
-            ),
-            Container(
-              color: Colors.white.withValues(alpha: 0.85),
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              height: 150,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                children: [
-                  for (final i in items)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 5),
-                      child: _PaletteItem(
-                        app: app,
-                        item: i,
-                        selected: _selected?.id == i.id,
-                        onTap: () => _choose(app, i),
+          child: Column(
+            children: [
+              ChildTopBar(app: app, title: 'Mon jardin'),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () => lunaSay(app, _hint),
+                      child: SpeakingLuna(app: app, size: 64, mood: LunaMood.happy),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _selected == null ? _hint : 'Touche le jardin pour planter : ${_selected!.label}',
+                        style: kidText(16, t.ink, bold: false),
                       ),
                     ),
-                ],
+                    const Prop(kind: PropKind.flower, size: 28),
+                    Text('${app.rewards.garden.length}', style: kidText(18, t.ink)),
+                  ],
+                ),
               ),
-            ),
-          ]),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, c) {
+                    final size = Size(c.maxWidth, c.maxHeight);
+                    final propSize = (c.maxWidth / 7).clamp(44.0, 84.0);
+                    return GestureDetector(
+                      key: const ValueKey('garden_area'),
+                      behavior: HitTestBehavior.opaque,
+                      onTapUp: (d) => _plant(app, d.localPosition, size),
+                      child: Stack(
+                        clipBehavior: Clip.hardEdge,
+                        children: [
+                          for (final g in app.rewards.garden)
+                            Positioned(
+                              left: g.x * size.width - propSize / 2,
+                              top: g.y * size.height - propSize / 2,
+                              child: IgnorePointer(
+                                child: Prop(kind: _prop(g.prop), size: propSize),
+                              ),
+                            ),
+                          if (app.rewards.garden.isEmpty)
+                            Center(
+                              child: Container(
+                                padding: const EdgeInsets.all(14),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.7),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text('Ton jardin t’attend !', style: kidText(22, t.ink)),
+                              ),
+                            ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+              Container(
+                color: Colors.white.withValues(alpha: 0.85),
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                height: 150,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  children: [
+                    for (final i in items)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        child: _PaletteItem(
+                          app: app,
+                          item: i,
+                          selected: _selected?.id == i.id,
+                          onTap: () => _choose(app, i),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -178,15 +187,21 @@ class _PaletteItem extends StatelessWidget {
           ),
           child: Opacity(
             opacity: affordable ? 1 : 0.55,
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Prop(kind: _prop(item.value), size: 52),
-              Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: kidText(13, t.ink, bold: false)),
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                const Prop(kind: PropKind.star, size: 20),
-                const SizedBox(width: 2),
-                Text('${item.cost}', style: kidText(16, t.ink)),
-              ]),
-            ]),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Prop(kind: _prop(item.value), size: 52),
+                Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: kidText(13, t.ink, bold: false)),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Prop(kind: PropKind.star, size: 20),
+                    const SizedBox(width: 2),
+                    Text('${item.cost}', style: kidText(16, t.ink)),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -44,7 +44,8 @@ class TracingOutcome {
   });
 
   @override
-  String toString() => 'TracingOutcome($letter, ${style.name}, '
+  String toString() =>
+      'TracingOutcome($letter, ${style.name}, '
       'attempts: $attempts, strokes: $strokes, assisted: $assisted, '
       'meanAccuracy: ${meanAccuracy.toStringAsFixed(2)})';
 }
@@ -89,8 +90,7 @@ class TracingBoard extends StatefulWidget {
   TracingBoardState createState() => TracingBoardState();
 }
 
-class TracingBoardState extends State<TracingBoard>
-    with TickerProviderStateMixin {
+class TracingBoardState extends State<TracingBoard> with TickerProviderStateMixin {
   static const Color _gold = Color(0xFFFFB300);
   static const Color _green = Color(0xFF2E9E44);
   static const Color _magic = Color(0xFFE040FB);
@@ -113,12 +113,15 @@ class TracingBoardState extends State<TracingBoard>
   int _successStroke = -1;
 
   late final AnimationController _demo = AnimationController(vsync: this);
-  late final AnimationController _fade = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 600));
+  late final AnimationController _fade = AnimationController(vsync: this, duration: const Duration(milliseconds: 600));
   late final AnimationController _pulse = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 1800));
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  );
   late final AnimationController _success = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 700));
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
 
   /// Index of the stroke the child must trace now.
   int get currentStroke => _current;
@@ -204,10 +207,7 @@ class TracingBoardState extends State<TracingBoard>
     }
   }
 
-  P _toBox(Offset local) => P(
-        (local.dx / _side).clamp(0.0, 1.0),
-        (local.dy / _side).clamp(0.0, 1.0),
-      );
+  P _toBox(Offset local) => P((local.dx / _side).clamp(0.0, 1.0), (local.dy / _side).clamp(0.0, 1.0));
 
   void _onPanDown(DragDownDetails d) {
     if (_finished) return;
@@ -255,17 +255,17 @@ class TracingBoardState extends State<TracingBoard>
 
   void _onSuccessStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed && _finished && mounted) {
-      final mean = _accuracies.isEmpty
-          ? 0.0
-          : _accuracies.reduce((a, b) => a + b) / _accuracies.length;
-      widget.onFinished(TracingOutcome(
-        letter: widget.letter,
-        style: widget.style,
-        attempts: _attempts,
-        strokes: _strokes.length,
-        assisted: _assisted,
-        meanAccuracy: mean,
-      ));
+      final mean = _accuracies.isEmpty ? 0.0 : _accuracies.reduce((a, b) => a + b) / _accuracies.length;
+      widget.onFinished(
+        TracingOutcome(
+          letter: widget.letter,
+          style: widget.style,
+          attempts: _attempts,
+          strokes: _strokes.length,
+          assisted: _assisted,
+          meanAccuracy: mean,
+        ),
+      );
     }
   }
 
@@ -291,46 +291,42 @@ class TracingBoardState extends State<TracingBoard>
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      var side = math.min(c.maxWidth, c.maxHeight);
-      if (!side.isFinite) {
-        side = c.maxWidth.isFinite
-            ? c.maxWidth
-            : (c.maxHeight.isFinite ? c.maxHeight : 400);
-      }
-      _side = math.max(side, 1);
-      return Center(
-        child: SizedBox.square(
-          dimension: _side,
-          child: Semantics(
-            label: 'Trace la lettre ${widget.letter}',
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              dragStartBehavior: DragStartBehavior.down,
-              onPanDown: _onPanDown,
-              onPanUpdate: _onPanUpdate,
-              onPanEnd: _onPanEnd,
-              onPanCancel: _onPanEnd,
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  size: Size.square(_side),
-                  painter: _BoardPainter(
-                    state: this,
-                    repaint: Listenable.merge([_demo, _fade, _pulse, _success]),
+    return LayoutBuilder(
+      builder: (context, c) {
+        var side = math.min(c.maxWidth, c.maxHeight);
+        if (!side.isFinite) {
+          side = c.maxWidth.isFinite ? c.maxWidth : (c.maxHeight.isFinite ? c.maxHeight : 400);
+        }
+        _side = math.max(side, 1);
+        return Center(
+          child: SizedBox.square(
+            dimension: _side,
+            child: Semantics(
+              label: 'Trace la lettre ${widget.letter}',
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                dragStartBehavior: DragStartBehavior.down,
+                onPanDown: _onPanDown,
+                onPanUpdate: _onPanUpdate,
+                onPanEnd: _onPanEnd,
+                onPanCancel: _onPanEnd,
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    size: Size.square(_side),
+                    painter: _BoardPainter(state: this, repaint: Listenable.merge([_demo, _fade, _pulse, _success])),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }
 
 class _BoardPainter extends CustomPainter {
-  _BoardPainter({required this.state, required Listenable repaint})
-      : super(repaint: repaint);
+  _BoardPainter({required this.state, required Listenable repaint}) : super(repaint: repaint);
 
   final TracingBoardState state;
 
@@ -343,19 +339,19 @@ class _BoardPainter extends CustomPainter {
     Offset o(P p) => Offset(p.x * s, p.y * s);
 
     // Paper.
-    final rrect = RRect.fromRectAndRadius(
-        Offset.zero & size, Radius.circular(s * 0.04));
+    final rrect = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(s * 0.04));
     canvas.drawRRect(rrect, Paint()..color = const Color(0xFFFFFCF2));
     canvas.save();
     canvas.clipRRect(rrect);
 
     // Ruled lines (simplified seyes): ascender, x-height, baseline, descender.
     void hLine(double y, Color c, double width) => canvas.drawLine(
-        Offset(0, y * s),
-        Offset(s, y * s),
-        Paint()
-          ..color = c
-          ..strokeWidth = width);
+      Offset(0, y * s),
+      Offset(s, y * s),
+      Paint()
+        ..color = c
+        ..strokeWidth = width,
+    );
     const faint = Color(0x33607D8B);
     hLine(kAscenderY, faint, 1);
     hLine(kDescenderY, faint, 1);
@@ -395,13 +391,10 @@ class _BoardPainter extends CustomPainter {
     for (var i = 0; i < strokes.length; i++) {
       final done = i < state._current;
       final current = i == state._current;
-      final c = done
-          ? TracingBoardState._gold
-          : widget.guideColor.withValues(alpha: current ? 0.55 : 0.3);
+      final c = done ? TracingBoardState._gold : widget.guideColor.withValues(alpha: current ? 0.55 : 0.3);
       drawStroke(strokes[i], c, w);
       if (current && !strokes[i].isDot) {
-        canvas.drawPath(pathOf(strokes[i].points),
-            strokePaint(const Color(0xCCFFFFFF), w * 0.12));
+        canvas.drawPath(pathOf(strokes[i].points), strokePaint(const Color(0xCCFFFFFF), w * 0.12));
       }
     }
 
@@ -410,11 +403,10 @@ class _BoardPainter extends CustomPainter {
     if (state._successStroke >= 0 && sv > 0 && sv < 1) {
       final st = strokes[state._successStroke];
       canvas.drawPath(
-          pathOf(st.points),
-          strokePaint(const Color(0xFFFFF59D).withValues(alpha: 1 - sv),
-              w * (1 + 0.6 * sv)));
-      _sparkle(canvas, o(st.end), w * (0.8 + 1.6 * sv), 1 - sv,
-          TracingBoardState._gold);
+        pathOf(st.points),
+        strokePaint(const Color(0xFFFFF59D).withValues(alpha: 1 - sv), w * (1 + 0.6 * sv)),
+      );
+      _sparkle(canvas, o(st.end), w * (0.8 + 1.6 * sv), 1 - sv, TracingBoardState._gold);
       drawStroke(st, TracingBoardState._gold, w);
     }
 
@@ -426,22 +418,18 @@ class _BoardPainter extends CustomPainter {
       final current = i == state._current;
       if (current) {
         if (pv > 0 && pv < 1) {
-          final k = widget.reduceMotion
-              ? 1.0
-              : 1 + 0.7 * math.sin(pv * math.pi * 3).abs();
+          final k = widget.reduceMotion ? 1.0 : 1 + 0.7 * math.sin(pv * math.pi * 3).abs();
           canvas.drawCircle(
-              p,
-              w * 0.85 * k,
-              strokePaint(
-                  TracingBoardState._green.withValues(alpha: 0.8 * (1 - pv)),
-                  w * 0.25));
+            p,
+            w * 0.85 * k,
+            strokePaint(TracingBoardState._green.withValues(alpha: 0.8 * (1 - pv)), w * 0.25),
+          );
         }
         if (!st.isDot) _arrow(canvas, st, s, w);
         canvas.drawCircle(p, w * 0.62, Paint()..color = TracingBoardState._green);
         _number(canvas, p, '${i + 1}', w * 0.75, const Color(0xFFFFFFFF));
       } else {
-        canvas.drawCircle(p, w * 0.45,
-            Paint()..color = widget.guideColor.withValues(alpha: 0.8));
+        canvas.drawCircle(p, w * 0.45, Paint()..color = widget.guideColor.withValues(alpha: 0.8));
         _number(canvas, p, '${i + 1}', w * 0.55, const Color(0xFFFFFFFF));
       }
     }
@@ -453,8 +441,7 @@ class _BoardPainter extends CustomPainter {
       if (widget.reduceMotion) {
         final alpha = dv < 0.8 ? 1.0 : (1 - dv) / 0.2;
         for (var i = from; i < to; i++) {
-          drawStroke(
-              strokes[i], _magicColor.withValues(alpha: 0.7 * alpha), w * 0.45);
+          drawStroke(strokes[i], _magicColor.withValues(alpha: 0.7 * alpha), w * 0.45);
         }
       } else {
         final progress = dv * (to - from);
@@ -464,11 +451,9 @@ class _BoardPainter extends CustomPainter {
           final pts = strokes[i].points;
           final n = math.max(1, (local * pts.length).ceil());
           if (strokes[i].isDot) {
-            canvas.drawCircle(o(pts.first), w * 0.3,
-                Paint()..color = _magicColor.withValues(alpha: 0.7));
+            canvas.drawCircle(o(pts.first), w * 0.3, Paint()..color = _magicColor.withValues(alpha: 0.7));
           } else {
-            canvas.drawPath(pathOf(pts, n),
-                strokePaint(_magicColor.withValues(alpha: 0.65), w * 0.4));
+            canvas.drawPath(pathOf(pts, n), strokePaint(_magicColor.withValues(alpha: 0.65), w * 0.4));
           }
           if (local < 1) {
             _sparkle(canvas, o(pts[n - 1]), w * 0.9, 1, _magicColor);
@@ -480,8 +465,7 @@ class _BoardPainter extends CustomPainter {
     // Rejected ink fading away.
     final fv = state._fade.value;
     if (state._fadingInk.isNotEmpty && fv < 1 && state._fade.isAnimating) {
-      _ink(canvas, state._fadingInk, s, w,
-          widget.inkColor.withValues(alpha: 0.85 * (1 - fv)));
+      _ink(canvas, state._fadingInk, s, w, widget.inkColor.withValues(alpha: 0.85 * (1 - fv)));
     }
     // Child's ink.
     if (state._ink.isNotEmpty) {
@@ -500,8 +484,7 @@ class _BoardPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     if (pts.length == 1) {
-      canvas.drawCircle(Offset(pts.first.x * s, pts.first.y * s), w * 0.25,
-          Paint()..color = c);
+      canvas.drawCircle(Offset(pts.first.x * s, pts.first.y * s), w * 0.25, Paint()..color = c);
       return;
     }
     final path = Path()..moveTo(pts.first.x * s, pts.first.y * s);
@@ -540,21 +523,17 @@ class _BoardPainter extends CustomPainter {
     final normal = Offset(-dir.dy, dir.dx);
     final head = Path()
       ..moveTo(tip.dx + dir.dx * w * 0.45, tip.dy + dir.dy * w * 0.45)
-      ..lineTo(tip.dx - dir.dx * w * 0.3 + normal.dx * w * 0.45,
-          tip.dy - dir.dy * w * 0.3 + normal.dy * w * 0.45)
-      ..lineTo(tip.dx - dir.dx * w * 0.3 - normal.dx * w * 0.45,
-          tip.dy - dir.dy * w * 0.3 - normal.dy * w * 0.45)
+      ..lineTo(tip.dx - dir.dx * w * 0.3 + normal.dx * w * 0.45, tip.dy - dir.dy * w * 0.3 + normal.dy * w * 0.45)
+      ..lineTo(tip.dx - dir.dx * w * 0.3 - normal.dx * w * 0.45, tip.dy - dir.dy * w * 0.3 - normal.dy * w * 0.45)
       ..close();
     canvas.drawPath(head, Paint()..color = TracingBoardState._green);
   }
 
-  void _number(Canvas canvas, Offset center, String text, double size,
-      Color color) {
+  void _number(Canvas canvas, Offset center, String text, double size, Color color) {
     final tp = TextPainter(
       text: TextSpan(
         text: text,
-        style: TextStyle(
-            color: color, fontSize: size, fontWeight: FontWeight.bold),
+        style: TextStyle(color: color, fontSize: size, fontWeight: FontWeight.bold),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -566,13 +545,16 @@ class _BoardPainter extends CustomPainter {
   void _sparkle(Canvas canvas, Offset c, double r, double alpha, Color color) {
     if (alpha <= 0) return;
     canvas.drawCircle(
-        c,
-        r * 0.9,
-        Paint()
-          ..shader = RadialGradient(colors: [
+      c,
+      r * 0.9,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
             color.withValues(alpha: 0.55 * alpha),
             color.withValues(alpha: 0),
-          ]).createShader(Rect.fromCircle(center: c, radius: r * 0.9)));
+          ],
+        ).createShader(Rect.fromCircle(center: c, radius: r * 0.9)),
+    );
     final star = Path();
     for (var i = 0; i < 8; i++) {
       final a = i * math.pi / 4;
@@ -585,14 +567,14 @@ class _BoardPainter extends CustomPainter {
       }
     }
     star.close();
+    canvas.drawPath(star, Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: alpha));
     canvas.drawPath(
-        star, Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: alpha));
-    canvas.drawPath(
-        star,
-        Paint()
-          ..color = color.withValues(alpha: alpha)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = math.max(1, r * 0.08));
+      star,
+      Paint()
+        ..color = color.withValues(alpha: alpha)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1, r * 0.08),
+    );
   }
 
   @override

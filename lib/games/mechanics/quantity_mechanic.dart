@@ -29,9 +29,7 @@ class _Move {
   final bool fromBasket;
   final int index;
   final int value;
-  const _Move.add(this.value)
-      : fromBasket = false,
-        index = -1;
+  const _Move.add(this.value) : fromBasket = false, index = -1;
   const _Move.remove(this.index, this.value) : fromBasket = true;
 }
 
@@ -52,7 +50,11 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
     return t.isEmpty ? const [1] : t;
   }
 
-  static PropKind _coinKind(int v) => switch (v) { 5 => PropKind.coin5, 2 => PropKind.coin2, _ => PropKind.coin1 };
+  static PropKind _coinKind(int v) => switch (v) {
+    5 => PropKind.coin5,
+    2 => PropKind.coin2,
+    _ => PropKind.coin1,
+  };
 
   @override
   void initState() {
@@ -139,41 +141,53 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
   @override
   Widget build(BuildContext context) {
     final t = widget.bridge.theme;
-    return LayoutBuilder(builder: (context, box) {
-      final landscape = box.maxWidth > box.maxHeight * 1.1;
-      final stimH = math.min(160.0, box.maxHeight * 0.22);
-      final source = _merchant ? _purse() : _reservoir();
-      final target = _Shake(tick: _shake, enabled: !widget.bridge.reduceMotion, child: _merchant ? _counter() : _basket());
-      return Column(children: [
-        StimulusArea(bridge: widget.bridge, maxHeight: stimH),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            child: landscape
-                ? Row(children: [
-                    Expanded(child: source),
-                    const SizedBox(width: 16),
-                    Expanded(child: target),
-                  ])
-                : Column(children: [
-                    Expanded(flex: _merchant ? 2 : 1, child: source),
-                    const SizedBox(height: 10),
-                    Expanded(flex: _merchant ? 3 : 1, child: target),
-                  ]),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 4, bottom: 6),
-          child: PillButton(
-            key: const ValueKey('quantity_validate'),
-            label: 'Valider',
-            color: t.primary,
-            leading: const Icon(Icons.check_circle_rounded, color: Colors.white, size: 32),
-            onTap: _locked ? null : _validate,
-          ),
-        ),
-      ]);
-    });
+    return LayoutBuilder(
+      builder: (context, box) {
+        final landscape = box.maxWidth > box.maxHeight * 1.1;
+        final stimH = math.min(160.0, box.maxHeight * 0.22);
+        final source = _merchant ? _purse() : _reservoir();
+        final target = _Shake(
+          tick: _shake,
+          enabled: !widget.bridge.reduceMotion,
+          child: _merchant ? _counter() : _basket(),
+        );
+        return Column(
+          children: [
+            StimulusArea(bridge: widget.bridge, maxHeight: stimH),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                child: landscape
+                    ? Row(
+                        children: [
+                          Expanded(child: source),
+                          const SizedBox(width: 16),
+                          Expanded(child: target),
+                        ],
+                      )
+                    : Column(
+                        children: [
+                          Expanded(flex: _merchant ? 2 : 1, child: source),
+                          const SizedBox(height: 10),
+                          Expanded(flex: _merchant ? 3 : 1, child: target),
+                        ],
+                      ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 4, bottom: 6),
+              child: PillButton(
+                key: const ValueKey('quantity_validate'),
+                label: 'Valider',
+                color: t.primary,
+                leading: const Icon(Icons.check_circle_rounded, color: Colors.white, size: 32),
+                onTap: _locked ? null : _validate,
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   // ------------------------------------------------------------ panier
@@ -190,39 +204,47 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
     return DragTarget<_Move>(
       onWillAcceptWithDetails: (d) => d.data.fromBasket && !_locked,
       onAcceptWithDetails: (d) => _remove(d.data.index),
-      builder: (context, cand, _) => LayoutBuilder(builder: (context, b) {
-        final side = _itemSide(b.biggest, _capacity);
-        return Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFFE6F6DF).withValues(alpha: cand.isEmpty ? 0.85 : 1),
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: const Color(0xFF7FCF84), width: 4),
-          ),
-          child: Stack(alignment: Alignment.center, children: [
-            Opacity(opacity: 0.35, child: Prop(kind: PropKind.tree, size: math.min(b.maxWidth, b.maxHeight) * 0.9)),
-            Padding(
-              padding: const EdgeInsets.all(10),
-              child: Center(
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (var i = 0; i < left; i++)
-                      _item(
-                        key: ValueKey('reserve_$i'),
-                        side: side,
-                        data: const _Move.add(1),
-                        onTap: () => _add(1),
-                        child: Prop(kind: _kind, size: side),
-                      ),
-                  ],
-                ),
-              ),
+      builder: (context, cand, _) => LayoutBuilder(
+        builder: (context, b) {
+          final side = _itemSide(b.biggest, _capacity);
+          return Container(
+            decoration: BoxDecoration(
+              color: const Color(0xFFE6F6DF).withValues(alpha: cand.isEmpty ? 0.85 : 1),
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(color: const Color(0xFF7FCF84), width: 4),
             ),
-          ]),
-        );
-      }),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Opacity(
+                  opacity: 0.35,
+                  child: Prop(kind: PropKind.tree, size: math.min(b.maxWidth, b.maxHeight) * 0.9),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Center(
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (var i = 0; i < left; i++)
+                          _item(
+                            key: ValueKey('reserve_$i'),
+                            side: side,
+                            data: const _Move.add(1),
+                            onTap: () => _add(1),
+                            child: Prop(kind: _kind, size: side),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -230,57 +252,79 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
     return DragTarget<_Move>(
       onWillAcceptWithDetails: (d) => !d.data.fromBasket && !_locked,
       onAcceptWithDetails: (d) => _add(d.data.value),
-      builder: (context, cand, _) => LayoutBuilder(builder: (context, b) {
-        final basketH = math.min(b.maxHeight * 0.3, 90.0);
-        final side = _itemSide(b.biggest, _capacity, reserved: basketH);
-        final rows = <List<int>>[];
-        for (var i = 0; i < _placed.length; i += 5) {
-          rows.add([for (var j = i; j < math.min(i + 5, _placed.length); j++) j]);
-        }
-        return Container(
-          decoration: BoxDecoration(
-            color: cand.isEmpty ? const Color(0xFFFFF6E5) : const Color(0xFFFFEBC2),
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: _done ? const Color(0xFFFFC94D) : const Color(0xFFD9A066), width: _done ? 6 : 4),
-          ),
-          padding: const EdgeInsets.all(8),
-          child: Column(children: [
-            Expanded(
-              child: Center(
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  for (final r in rows)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 3),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        for (final i in r)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 3),
-                            child: _item(
-                              key: ValueKey('basket_$i'),
-                              side: side,
-                              data: _Move.remove(i, 1),
-                              onTap: () => _remove(i),
-                              child: Prop(kind: _kind, size: side),
-                            ),
-                          ),
-                      ]),
-                    ),
-                ]),
+      builder: (context, cand, _) => LayoutBuilder(
+        builder: (context, b) {
+          final basketH = math.min(b.maxHeight * 0.3, 90.0);
+          final side = _itemSide(b.biggest, _capacity, reserved: basketH);
+          final rows = <List<int>>[];
+          for (var i = 0; i < _placed.length; i += 5) {
+            rows.add([for (var j = i; j < math.min(i + 5, _placed.length); j++) j]);
+          }
+          return Container(
+            decoration: BoxDecoration(
+              color: cand.isEmpty ? const Color(0xFFFFF6E5) : const Color(0xFFFFEBC2),
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(
+                color: _done ? const Color(0xFFFFC94D) : const Color(0xFFD9A066),
+                width: _done ? 6 : 4,
               ),
             ),
-            Prop(kind: PropKind.basket, size: basketH),
-          ]),
-        );
-      }),
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final r in rows)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 3),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                for (final i in r)
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                                    child: _item(
+                                      key: ValueKey('basket_$i'),
+                                      side: side,
+                                      data: _Move.remove(i, 1),
+                                      onTap: () => _remove(i),
+                                      child: Prop(kind: _kind, size: side),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                Prop(kind: PropKind.basket, size: basketH),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 
-  Widget _item({required Key key, required double side, required _Move data, required VoidCallback onTap, required Widget child}) {
+  Widget _item({
+    required Key key,
+    required double side,
+    required _Move data,
+    required VoidCallback onTap,
+    required Widget child,
+  }) {
     return Draggable<_Move>(
       key: key,
       data: data,
       maxSimultaneousDrags: _locked ? 0 : 1,
-      feedback: SizedBox.square(dimension: side * 1.15, child: FittedBox(child: child)),
+      feedback: SizedBox.square(
+        dimension: side * 1.15,
+        child: FittedBox(child: child),
+      ),
       childWhenDragging: Opacity(opacity: 0.25, child: child),
       child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: child),
     );
@@ -292,35 +336,40 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
     return DragTarget<_Move>(
       onWillAcceptWithDetails: (d) => d.data.fromBasket && !_locked,
       onAcceptWithDetails: (d) => _remove(d.data.index),
-      builder: (context, cand, _) => LayoutBuilder(builder: (context, b) {
-        final n = _tokens.length;
-        final side = math.min((b.maxWidth - 40) / n - 16, b.maxHeight - 40).clamp(56.0, 120.0);
-        return Container(
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-                begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFE0A86E), Color(0xFFB87A48)]),
-            borderRadius: BorderRadius.circular(36),
-            border: Border.all(color: cand.isEmpty ? const Color(0xFF8A5A33) : const Color(0xFFFFC94D), width: 4),
-          ),
-          child: Center(
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 16,
-              runSpacing: 8,
-              children: [
-                for (final v in _tokens)
-                  _item(
-                    key: ValueKey('purse_$v'),
-                    side: side,
-                    data: _Move.add(v),
-                    onTap: () => _add(v),
-                    child: Prop(kind: _coinKind(v), size: side),
-                  ),
-              ],
+      builder: (context, cand, _) => LayoutBuilder(
+        builder: (context, b) {
+          final n = _tokens.length;
+          final side = math.min((b.maxWidth - 40) / n - 16, b.maxHeight - 40).clamp(56.0, 120.0);
+          return Container(
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFE0A86E), Color(0xFFB87A48)],
+              ),
+              borderRadius: BorderRadius.circular(36),
+              border: Border.all(color: cand.isEmpty ? const Color(0xFF8A5A33) : const Color(0xFFFFC94D), width: 4),
             ),
-          ),
-        );
-      }),
+            child: Center(
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 16,
+                runSpacing: 8,
+                children: [
+                  for (final v in _tokens)
+                    _item(
+                      key: ValueKey('purse_$v'),
+                      side: side,
+                      data: _Move.add(v),
+                      onTap: () => _add(v),
+                      child: Prop(kind: _coinKind(v), size: side),
+                    ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -329,53 +378,62 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
     return DragTarget<_Move>(
       onWillAcceptWithDetails: (d) => !d.data.fromBasket && !_locked,
       onAcceptWithDetails: (d) => _add(d.data.value),
-      builder: (context, cand, _) => LayoutBuilder(builder: (context, b) {
-        final awningH = math.min(36.0, b.maxHeight * 0.14);
-        final itemSide = math.min(90.0, b.maxHeight * 0.3);
-        final coinSide = math.min((b.maxWidth - 40) / 5 - 8, (b.maxHeight - awningH - itemSide - 40) / 2 - 8).clamp(30.0, 72.0);
-        return Container(
-          decoration: BoxDecoration(
-            color: cand.isEmpty ? const Color(0xFFFFF6E5) : const Color(0xFFFFEBC2),
-            borderRadius: BorderRadius.circular(26),
-            border: Border.all(color: _done ? const Color(0xFFFFC94D) : t.secondary, width: _done ? 6 : 4),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Column(children: [
-            SizedBox(
-              height: awningH,
-              child: Row(children: [
-                for (var i = 0; i < 8; i++) Expanded(child: ColoredBox(color: i.isEven ? t.primary : Colors.white)),
-              ]),
+      builder: (context, cand, _) => LayoutBuilder(
+        builder: (context, b) {
+          final awningH = math.min(36.0, b.maxHeight * 0.14);
+          final itemSide = math.min(90.0, b.maxHeight * 0.3);
+          final coinSide = math
+              .min((b.maxWidth - 40) / 5 - 8, (b.maxHeight - awningH - itemSide - 40) / 2 - 8)
+              .clamp(30.0, 72.0);
+          return Container(
+            decoration: BoxDecoration(
+              color: cand.isEmpty ? const Color(0xFFFFF6E5) : const Color(0xFFFFEBC2),
+              borderRadius: BorderRadius.circular(26),
+              border: Border.all(color: _done ? const Color(0xFFFFC94D) : t.secondary, width: _done ? 6 : 4),
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Prop(kind: PropKind.gift, size: itemSide),
-            ),
-            Expanded(
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 6,
-                    runSpacing: 6,
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                SizedBox(
+                  height: awningH,
+                  child: Row(
                     children: [
-                      for (var i = 0; i < _placed.length; i++)
-                        _item(
-                          key: ValueKey('counter_$i'),
-                          side: coinSide,
-                          data: _Move.remove(i, _placed[i]),
-                          onTap: () => _remove(i),
-                          child: Prop(kind: _coinKind(_placed[i]), size: coinSide),
-                        ),
+                      for (var i = 0; i < 8; i++)
+                        Expanded(child: ColoredBox(color: i.isEven ? t.primary : Colors.white)),
                     ],
                   ),
                 ),
-              ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Prop(kind: PropKind.gift, size: itemSide),
+                ),
+                Expanded(
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          for (var i = 0; i < _placed.length; i++)
+                            _item(
+                              key: ValueKey('counter_$i'),
+                              side: coinSide,
+                              data: _Move.remove(i, _placed[i]),
+                              onTap: () => _remove(i),
+                              child: Prop(kind: _coinKind(_placed[i]), size: coinSide),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ]),
-        );
-      }),
+          );
+        },
+      ),
     );
   }
 }

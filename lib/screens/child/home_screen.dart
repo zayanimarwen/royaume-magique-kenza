@@ -74,6 +74,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       if (!mounted) return;
       safeAudio(() => app.audio.playMusic(app.theme.music));
       if (!greet) return;
+      // L'histoire d'abord : ouverture, repos ou retour de Luna.
+      final scene = app.launchScene(DateTime.now(), resting: _blocked(app));
+      if (scene != null) {
+        app.markSceneSeen(scene);
+        context.push('/scene/$scene');
+        return;
+      }
       if (_blocked(app)) {
         lunaSay(app, _restLine(app));
       } else {
@@ -149,11 +156,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       );
     }
     setState(() => _open = p);
+    // Premier passage dans un monde : Luna et le gardien accueillent Kenza.
+    final w = p.world;
+    final scene = w == null ? null : app.arrivalScene(w);
+    if (scene != null) {
+      app.markSceneSeen(scene);
+      safeAudio(() => app.audio.stopVoice());
+      context.push('/scene/$scene');
+    }
   }
 
   Set<String> _disabledPlaces() => {
     for (final p in mapPlaces)
-      if (p.kind == PlaceKind.world && _activitiesOf(p).isEmpty) p.id,
+      if (p.kind == PlaceKind.world && _activitiesOf(p).isEmpty && _lockedOf(p).isEmpty) p.id,
   };
 
   @override

@@ -1,7 +1,6 @@
 /// Exports : CSV (historique, compétences), bilan PDF, fiches imprimables.
 library;
 
-
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,10 +15,10 @@ import '../../../games/activities.dart';
 import '../parents_common.dart';
 
 Future<ReportFonts> loadReportFonts() async => ReportFonts.fromBytes(
-      regular: await rootBundle.load('assets/fonts/Andika-Regular.ttf'),
-      bold: await rootBundle.load('assets/fonts/Andika-Bold.ttf'),
-      cursive: await rootBundle.load('assets/fonts/PlaywriteFRModerne.ttf'),
-    );
+  regular: await rootBundle.load('assets/fonts/Andika-Regular.ttf'),
+  bold: await rootBundle.load('assets/fonts/Andika-Bold.ttf'),
+  cursive: await rootBundle.load('assets/fonts/PlaywriteFRModerne.ttf'),
+);
 
 /// Lettres (graphèmes) déjà introduites, dans l'ordre de lecture.
 List<String> introducedLetters(AppController app) {
@@ -88,84 +87,127 @@ class _ExportsSectionState extends ConsumerState<ExportsSection> {
     final letters = introducedLetters(app);
     final (words, pseudo) = decodableWords(app);
 
-    Widget action(String id, IconData icon, String title, String subtitle, Future<(Uint8List, String, String)?> Function() f) =>
-        Card(
-          child: ListTile(
-            key: ValueKey('export_$id'),
-            leading: Icon(icon),
-            title: Text(title),
-            subtitle: Text(subtitle),
-            trailing: _busy == id
-                ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Icon(Icons.ios_share),
-            onTap: _busy == null ? () => _run(id, f) : null,
-          ),
-        );
+    Widget action(
+      String id,
+      IconData icon,
+      String title,
+      String subtitle,
+      Future<(Uint8List, String, String)?> Function() f,
+    ) => Card(
+      child: ListTile(
+        key: ValueKey('export_$id'),
+        leading: Icon(icon),
+        title: Text(title),
+        subtitle: Text(subtitle),
+        trailing: _busy == id
+            ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
+            : const Icon(Icons.ios_share),
+        onTap: _busy == null ? () => _run(id, f) : null,
+      ),
+    );
 
-    return SectionPage(children: [
-      const InfoBanner('Les fichiers sont créés sur l’appareil puis partagés (ou téléchargés sur le web). '
-          'Rien n’est envoyé automatiquement.'),
-      const SectionTitle('Tableurs (CSV)'),
-      action('csv_history', Icons.table_chart_outlined, 'Historique des réponses',
-          app.model.history.isEmpty ? 'Pas encore de données.' : '${app.model.history.length} réponse(s) — séparateur « ; », compatible Excel',
+    return SectionPage(
+      children: [
+        const InfoBanner(
+          'Les fichiers sont créés sur l’appareil puis partagés (ou téléchargés sur le web). '
+          'Rien n’est envoyé automatiquement.',
+        ),
+        const SectionTitle('Tableurs (CSV)'),
+        action(
+          'csv_history',
+          Icons.table_chart_outlined,
+          'Historique des réponses',
+          app.model.history.isEmpty
+              ? 'Pas encore de données.'
+              : '${app.model.history.length} réponse(s) — séparateur « ; », compatible Excel',
           () async {
-        if (app.model.history.isEmpty) {
-          showSnack(context, 'Pas encore de données à exporter.');
-          return null;
-        }
-        final csv = attemptsCsv(
-          app.model.history,
-          app.curriculum,
-          activityTitle: activityTitle,
-          activityDomain: (id) {
-            final d = activityById(id)?.domain;
-            return d == null ? '' : domainLabels[d]!;
+            if (app.model.history.isEmpty) {
+              showSnack(context, 'Pas encore de données à exporter.');
+              return null;
+            }
+            final csv = attemptsCsv(
+              app.model.history,
+              app.curriculum,
+              activityTitle: activityTitle,
+              activityDomain: (id) {
+                final d = activityById(id)?.domain;
+                return d == null ? '' : domainLabels[d]!;
+              },
+              itemText: (id) =>
+                  app.bank.readingItem(id)?.text ?? app.bank.sentence(id)?.text ?? app.bank.story(id)?.title,
+            );
+            return (csvBytes(csv), 'historique_${name}_$_stamp.csv', 'text/csv');
           },
-          itemText: (id) => app.bank.readingItem(id)?.text ?? app.bank.sentence(id)?.text ?? app.bank.story(id)?.title,
-        );
-        return (csvBytes(csv), 'historique_${name}_$_stamp.csv', 'text/csv');
-      }),
-      action('csv_skills', Icons.grid_on, 'État des compétences',
-          '${app.curriculum.skills.length} compétences — statut, entraînement, preuves', () async {
-        return (csvBytes(skillsCsv(app.model, app.curriculum)), 'competences_${name}_$_stamp.csv', 'text/csv');
-      }),
-      const SectionTitle('Bilan PDF'),
-      action('pdf_report', Icons.picture_as_pdf_outlined, 'Bilan de progrès',
-          'Résumé, tableau par domaine, compétences, confusions, temps de jeu, recommandations', () async {
-        final fonts = await loadReportFonts();
-        final bytes = await buildProgressReportPdf(
-          summary: ProgressSummary(app.curriculum, app.model),
-          childName: name,
-          recommendations: app.engine.recommendations(),
-          fonts: fonts,
-        );
-        return (bytes, 'bilan_${name}_$_stamp.pdf', 'application/pdf');
-      }),
-      const SectionTitle('Fiches imprimables'),
-      action('pdf_tracing', Icons.draw_outlined, 'Fiche de tracé des lettres',
+        ),
+        action(
+          'csv_skills',
+          Icons.grid_on,
+          'État des compétences',
+          '${app.curriculum.skills.length} compétences — statut, entraînement, preuves',
+          () async {
+            return (csvBytes(skillsCsv(app.model, app.curriculum)), 'competences_${name}_$_stamp.csv', 'text/csv');
+          },
+        ),
+        const SectionTitle('Bilan PDF'),
+        action(
+          'pdf_report',
+          Icons.picture_as_pdf_outlined,
+          'Bilan de progrès',
+          'Résumé, tableau par domaine, compétences, confusions, temps de jeu, recommandations',
+          () async {
+            final fonts = await loadReportFonts();
+            final bytes = await buildProgressReportPdf(
+              summary: ProgressSummary(app.curriculum, app.model),
+              childName: name,
+              recommendations: app.engine.recommendations(),
+              fonts: fonts,
+            );
+            return (bytes, 'bilan_${name}_$_stamp.pdf', 'application/pdf');
+          },
+        ),
+        const SectionTitle('Fiches imprimables'),
+        action(
+          'pdf_tracing',
+          Icons.draw_outlined,
+          'Fiche de tracé des lettres',
           letters.isEmpty
               ? 'Pas encore de lettres introduites.'
-              : 'Lettres découvertes (script et cursive) : ${letters.join(', ')}', () async {
-        if (letters.isEmpty) {
-          showSnack(context, 'Pas encore de lettres introduites.');
-          return null;
-        }
-        final bytes = await buildTracingWorksheetPdf(letters: letters, childName: name, fonts: await loadReportFonts());
-        return (bytes, 'fiche_trace_${name}_$_stamp.pdf', 'application/pdf');
-      }),
-      action('pdf_reading', Icons.menu_book_outlined, 'Fiche de lecture',
+              : 'Lettres découvertes (script et cursive) : ${letters.join(', ')}',
+          () async {
+            if (letters.isEmpty) {
+              showSnack(context, 'Pas encore de lettres introduites.');
+              return null;
+            }
+            final bytes = await buildTracingWorksheetPdf(
+              letters: letters,
+              childName: name,
+              fonts: await loadReportFonts(),
+            );
+            return (bytes, 'fiche_trace_${name}_$_stamp.pdf', 'application/pdf');
+          },
+        ),
+        action(
+          'pdf_reading',
+          Icons.menu_book_outlined,
+          'Fiche de lecture',
           words.isEmpty && pseudo.isEmpty
               ? 'Pas encore de mots déchiffrables avec les sons découverts.'
               : '${words.length} mot(s) et ${pseudo.length} pseudo-mot(s) déchiffrables avec les sons découverts',
           () async {
-        if (words.isEmpty && pseudo.isEmpty) {
-          showSnack(context, 'Pas encore de mots déchiffrables.');
-          return null;
-        }
-        final bytes = await buildReadingWorksheetPdf(
-            words: words, pseudoWords: pseudo, childName: name, fonts: await loadReportFonts());
-        return (bytes, 'fiche_lecture_${name}_$_stamp.pdf', 'application/pdf');
-      }),
-    ]);
+            if (words.isEmpty && pseudo.isEmpty) {
+              showSnack(context, 'Pas encore de mots déchiffrables.');
+              return null;
+            }
+            final bytes = await buildReadingWorksheetPdf(
+              words: words,
+              pseudoWords: pseudo,
+              childName: name,
+              fonts: await loadReportFonts(),
+            );
+            return (bytes, 'fiche_lecture_${name}_$_stamp.pdf', 'application/pdf');
+          },
+        ),
+      ],
+    );
   }
 }

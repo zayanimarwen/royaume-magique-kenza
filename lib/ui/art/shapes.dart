@@ -32,7 +32,12 @@ Path geoShapePath(GeoShape shape, Size size) {
     case GeoShape.circle:
       return Path()..addOval(Rect.fromCircle(center: c, radius: m / 2));
     case GeoShape.square:
-      return Path()..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: c, width: m * 0.92, height: m * 0.92), Radius.circular(m * 0.06)));
+      return Path()..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: c, width: m * 0.92, height: m * 0.92),
+          Radius.circular(m * 0.06),
+        ),
+      );
     case GeoShape.triangle:
       final side = m;
       final th = side * math.sqrt(3) / 2;
@@ -45,7 +50,9 @@ Path geoShapePath(GeoShape shape, Size size) {
     case GeoShape.rectangle:
       final rw = math.min(w, h * 1.6);
       final rh = rw / 1.6;
-      return Path()..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: c, width: rw, height: rh), Radius.circular(m * 0.05)));
+      return Path()..addRRect(
+        RRect.fromRectAndRadius(Rect.fromCenter(center: c, width: rw, height: rh), Radius.circular(m * 0.05)),
+      );
     case GeoShape.star:
       return artStarPath(c + Offset(0, m * 0.04), m * 0.52, innerRatio: 0.46);
     case GeoShape.heart:
@@ -116,7 +123,13 @@ class GeoShapePainter extends CustomPainter {
     }
     // soft drop shadow
     canvas.drawPath(path.shift(Offset(0, stroke * 0.8)), artFillPaint(artAlpha(artDarken(color, 0.35), 0.25)));
-    artFillStroke(canvas, path, color, stroke: stroke, shader: artBallGrad(path.getBounds(), color, light: 0.18, dark: 0.06));
+    artFillStroke(
+      canvas,
+      path,
+      color,
+      stroke: stroke,
+      shader: artBallGrad(path.getBounds(), color, light: 0.18, dark: 0.06),
+    );
     // glossy highlight
     final b = path.getBounds();
     canvas.save();
@@ -140,5 +153,6 @@ class GeoShapePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant GeoShapePainter old) => old.shape != shape || old.color != color || old.outlineOnly != outlineOnly;
+  bool shouldRepaint(covariant GeoShapePainter old) =>
+      old.shape != shape || old.color != color || old.outlineOnly != outlineOnly;
 }

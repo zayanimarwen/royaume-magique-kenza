@@ -48,38 +48,37 @@ class Profile {
     String? lunaAccessoire,
     String? themeId,
     bool? onboarded,
-  }) =>
-      Profile(
-        childName: childName ?? this.childName,
-        namePronunciation: namePronunciation ?? this.namePronunciation,
-        companionName: companionName ?? this.companionName,
-        skinIndex: skinIndex ?? this.skinIndex,
-        hairColorIndex: hairColorIndex ?? this.hairColorIndex,
-        robe: robe ?? this.robe,
-        couronne: couronne ?? this.couronne,
-        baguette: baguette ?? this.baguette,
-        coiffure: coiffure ?? this.coiffure,
-        lunaCouleur: lunaCouleur ?? this.lunaCouleur,
-        lunaAccessoire: lunaAccessoire ?? this.lunaAccessoire,
-        themeId: themeId ?? this.themeId,
-        onboarded: onboarded ?? this.onboarded,
-      );
+  }) => Profile(
+    childName: childName ?? this.childName,
+    namePronunciation: namePronunciation ?? this.namePronunciation,
+    companionName: companionName ?? this.companionName,
+    skinIndex: skinIndex ?? this.skinIndex,
+    hairColorIndex: hairColorIndex ?? this.hairColorIndex,
+    robe: robe ?? this.robe,
+    couronne: couronne ?? this.couronne,
+    baguette: baguette ?? this.baguette,
+    coiffure: coiffure ?? this.coiffure,
+    lunaCouleur: lunaCouleur ?? this.lunaCouleur,
+    lunaAccessoire: lunaAccessoire ?? this.lunaAccessoire,
+    themeId: themeId ?? this.themeId,
+    onboarded: onboarded ?? this.onboarded,
+  );
 
   Map<String, dynamic> toJson() => {
-        'name': childName,
-        'pron': namePronunciation,
-        'comp': companionName,
-        'skin': skinIndex,
-        'hair': hairColorIndex,
-        'robe': robe,
-        'cour': couronne,
-        'bag': baguette,
-        'coif': coiffure,
-        'lc': lunaCouleur,
-        'la': lunaAccessoire,
-        'theme': themeId,
-        'ok': onboarded,
-      };
+    'name': childName,
+    'pron': namePronunciation,
+    'comp': companionName,
+    'skin': skinIndex,
+    'hair': hairColorIndex,
+    'robe': robe,
+    'cour': couronne,
+    'bag': baguette,
+    'coif': coiffure,
+    'lc': lunaCouleur,
+    'la': lunaAccessoire,
+    'theme': themeId,
+    'ok': onboarded,
+  };
 
   factory Profile.fromJson(Map<String, dynamic> j) {
     const d = Profile();

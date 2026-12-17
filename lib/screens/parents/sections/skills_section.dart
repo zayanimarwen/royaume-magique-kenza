@@ -35,12 +35,15 @@ class _SkillsSectionState extends ConsumerState<SkillsSection> {
         if (!d.remove(sk.id)) d.add(sk.id);
         app.updateParent(p.copyWith(disabledSkills: d));
       case _SkillAction.reset:
-        final ok = await confirmDialog(context,
-            title: 'Réinitialiser « ${sk.label} » ?',
-            message: 'Les réponses, preuves de maîtrise et confusions de cette compétence seront effacées. '
-                'L’historique des réponses reste consultable.',
-            confirmLabel: 'Réinitialiser',
-            destructive: true);
+        final ok = await confirmDialog(
+          context,
+          title: 'Réinitialiser « ${sk.label} » ?',
+          message:
+              'Les réponses, preuves de maîtrise et confusions de cette compétence seront effacées. '
+              'L’historique des réponses reste consultable.',
+          confirmLabel: 'Réinitialiser',
+          destructive: true,
+        );
         if (ok) app.resetSkill(sk.id);
     }
   }
@@ -64,12 +67,23 @@ class _SkillsSectionState extends ConsumerState<SkillsSection> {
         icon: Icons.rule,
       ),
       const SizedBox(height: 8),
-      Wrap(spacing: 8, runSpacing: 4, children: [
-        ChoiceChip(label: const Text('Tous'), selected: _domain == null, onSelected: (_) => setState(() => _domain = null)),
-        for (final d in Domain.values)
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
           ChoiceChip(
-              label: Text(domainLabels[d]!), selected: _domain == d, onSelected: (_) => setState(() => _domain = d)),
-      ]),
+            label: const Text('Tous'),
+            selected: _domain == null,
+            onSelected: (_) => setState(() => _domain = null),
+          ),
+          for (final d in Domain.values)
+            ChoiceChip(
+              label: Text(domainLabels[d]!),
+              selected: _domain == d,
+              onSelected: (_) => setState(() => _domain = d),
+            ),
+        ],
+      ),
       const SizedBox(height: 8),
     ];
     return ListView.builder(
@@ -87,49 +101,64 @@ class _SkillsSectionState extends ConsumerState<SkillsSection> {
           final focus = app.parent.focusSkills.contains(sk.id);
           final disabled = app.parent.disabledSkills.contains(sk.id);
           final first = i == header.length || skills[i - header.length - 1].domain != sk.domain;
-          child = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if (first) SectionTitle(domainLabels[sk.domain]!),
-            Card(
-              key: ValueKey('skill_${sk.id}'),
-              child: ListTile(
-                title: Text(sk.label, style: disabled ? const TextStyle(decoration: TextDecoration.lineThrough) : null),
-                subtitle: Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                    StatusChip(skillStatusShort(status), skillStatusColor(status)),
-                    Text('Niveau ${sk.level}'),
-                    if (st == null || st.attempts == 0)
-                      const Text('Pas encore de données')
-                    else ...[
-                      Text('Entraînement ${(st.practice * 100).round()} %'),
-                      Text('${st.attempts} réponse(s)'),
-                      Text('${st.evidence.length} preuve(s) validée(s)'),
+          child = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (first) SectionTitle(domainLabels[sk.domain]!),
+              Card(
+                key: ValueKey('skill_${sk.id}'),
+                child: ListTile(
+                  title: Text(
+                    sk.label,
+                    style: disabled ? const TextStyle(decoration: TextDecoration.lineThrough) : null,
+                  ),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        StatusChip(skillStatusShort(status), skillStatusColor(status)),
+                        Text('Niveau ${sk.level}'),
+                        if (st == null || st.attempts == 0)
+                          const Text('Pas encore de données')
+                        else ...[
+                          Text('Entraînement ${(st.practice * 100).round()} %'),
+                          Text('${st.attempts} réponse(s)'),
+                          Text('${st.evidence.length} preuve(s) validée(s)'),
+                        ],
+                        if (known) const StatusChip('Déjà connu', Color(0xFF00695C)),
+                        if (focus) const StatusChip('Prioritaire', Color(0xFFAD1457)),
+                        if (disabled) const StatusChip('Désactivée', Color(0xFF616161)),
+                      ],
+                    ),
+                  ),
+                  trailing: PopupMenuButton<_SkillAction>(
+                    tooltip: 'Actions',
+                    onSelected: (a) => _act(app, sk, a),
+                    itemBuilder: (_) => [
+                      CheckedPopupMenuItem(value: _SkillAction.known, checked: known, child: const Text('Déjà connu')),
+                      CheckedPopupMenuItem(
+                        value: _SkillAction.focus,
+                        checked: focus,
+                        child: const Text('À travailler en priorité'),
+                      ),
+                      CheckedPopupMenuItem(
+                        value: _SkillAction.disable,
+                        checked: disabled,
+                        child: const Text('Désactiver'),
+                      ),
+                      const PopupMenuItem(value: _SkillAction.reset, child: Text('Réinitialiser…')),
                     ],
-                    if (known) const StatusChip('Déjà connu', Color(0xFF00695C)),
-                    if (focus) const StatusChip('Prioritaire', Color(0xFFAD1457)),
-                    if (disabled) const StatusChip('Désactivée', Color(0xFF616161)),
-                  ]),
-                ),
-                trailing: PopupMenuButton<_SkillAction>(
-                  tooltip: 'Actions',
-                  onSelected: (a) => _act(app, sk, a),
-                  itemBuilder: (_) => [
-                    CheckedPopupMenuItem(value: _SkillAction.known, checked: known, child: const Text('Déjà connu')),
-                    CheckedPopupMenuItem(
-                        value: _SkillAction.focus, checked: focus, child: const Text('À travailler en priorité')),
-                    CheckedPopupMenuItem(value: _SkillAction.disable, checked: disabled, child: const Text('Désactiver')),
-                    const PopupMenuItem(value: _SkillAction.reset, child: Text('Réinitialiser…')),
-                  ],
+                  ),
                 ),
               ),
-            ),
-          ]);
+            ],
+          );
         }
         return Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 900),
-            child: child,
-          ),
+          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 900), child: child),
         );
       },
     );

@@ -20,9 +20,9 @@ enum TraceDifficulty {
 
   /// One level more forgiving (stays [easy] at the bottom).
   TraceDifficulty get easier => switch (this) {
-        TraceDifficulty.precise => TraceDifficulty.normal,
-        _ => TraceDifficulty.easy,
-      };
+    TraceDifficulty.precise => TraceDifficulty.normal,
+    _ => TraceDifficulty.easy,
+  };
 }
 
 /// Feedback keys returned in [TraceResult.feedbackKey].
@@ -57,7 +57,8 @@ class TraceResult {
   });
 
   @override
-  String toString() => 'TraceResult(accepted: $accepted, '
+  String toString() =>
+      'TraceResult(accepted: $accepted, '
       'coverage: ${coverage.toStringAsFixed(2)}, '
       'accuracy: ${accuracy.toStringAsFixed(2)}, directionOk: $directionOk, '
       'feedbackKey: $feedbackKey)';
@@ -167,11 +168,8 @@ class TraceEvaluator {
         // The trace is expected to begin near the stroke start: look there
         // first (important for closed shapes like "o" where start == end).
         final headEnd = (startRadius / _targetSpacing).ceil();
-        final head =
-            _nearestIndex(q, tgt, 0, math.min(headEnd, tgt.length - 1));
-        idx = q.distanceTo(tgt[head]) <= tol
-            ? head
-            : _nearestIndex(q, tgt, 0, tgt.length - 1);
+        final head = _nearestIndex(q, tgt, 0, math.min(headEnd, tgt.length - 1));
+        idx = q.distanceTo(tgt[head]) <= tol ? head : _nearestIndex(q, tgt, 0, tgt.length - 1);
       } else {
         var best = -1;
         var bestScore = double.infinity;
@@ -214,8 +212,7 @@ class TraceEvaluator {
     var last = prev!;
     var bestScore = double.infinity;
     for (var j = 0; j < tgt.length; j++) {
-      final score =
-          q.distanceTo(tgt[j]) + 0.5 * (j - prev).abs() * _targetSpacing;
+      final score = q.distanceTo(tgt[j]) + 0.5 * (j - prev).abs() * _targetSpacing;
       if (score < bestScore) {
         bestScore = score;
         last = j;
@@ -257,9 +254,5 @@ class TraceEvaluator {
 }
 
 /// Convenience wrapper around [TraceEvaluator.evaluate].
-TraceResult evaluateTrace(
-  List<P> drawn,
-  Stroke target, {
-  TraceDifficulty difficulty = TraceDifficulty.normal,
-}) =>
+TraceResult evaluateTrace(List<P> drawn, Stroke target, {TraceDifficulty difficulty = TraceDifficulty.normal}) =>
     TraceEvaluator(difficulty: difficulty).evaluate(drawn, target);

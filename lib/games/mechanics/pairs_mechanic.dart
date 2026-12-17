@@ -133,39 +133,49 @@ class _PairsMechanicState extends State<PairsMechanic> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      StimulusArea(bridge: b, maxHeight: 120),
-      Expanded(
-        child: LayoutBuilder(builder: (context, box) {
-          final c = _cards.length;
-          const gap = 12.0;
-          var bestCols = 1;
-          var bestSide = 0.0;
-          for (var cols = 1; cols <= c; cols++) {
-            final rows = (c / cols).ceil();
-            final side = math.min((box.maxWidth - 24) / cols - gap, ((box.maxHeight - 16) / rows - gap) / 1.15);
-            if (side > bestSide) {
-              bestSide = side;
-              bestCols = cols;
-            }
-          }
-          final side = bestSide.clamp(56.0, 220.0);
-          final rows = (c / bestCols).ceil();
-          return Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                for (var r = 0; r < rows; r++)
-                  Row(mainAxisSize: MainAxisSize.min, children: [
-                    for (var k = r * bestCols; k < math.min(c, (r + 1) * bestCols); k++)
-                      Padding(padding: const EdgeInsets.all(gap / 2), child: _card(k, side)),
-                  ]),
-              ]),
-            ),
-          );
-        }),
-      ),
-    ]);
+    return Column(
+      children: [
+        StimulusArea(bridge: b, maxHeight: 120),
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final c = _cards.length;
+              const gap = 12.0;
+              var bestCols = 1;
+              var bestSide = 0.0;
+              for (var cols = 1; cols <= c; cols++) {
+                final rows = (c / cols).ceil();
+                final side = math.min((box.maxWidth - 24) / cols - gap, ((box.maxHeight - 16) / rows - gap) / 1.15);
+                if (side > bestSide) {
+                  bestSide = side;
+                  bestCols = cols;
+                }
+              }
+              final side = bestSide.clamp(56.0, 220.0);
+              final rows = (c / bestCols).ceil();
+              return Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var r = 0; r < rows; r++)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (var k = r * bestCols; k < math.min(c, (r + 1) * bestCols); k++)
+                              Padding(padding: const EdgeInsets.all(gap / 2), child: _card(k, side)),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _card(int i, double w) {
@@ -203,25 +213,36 @@ class _PairsMechanicState extends State<PairsMechanic> {
   }
 
   Widget _back(double w, double h) => Container(
-        width: w,
-        height: h,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [t.primary, t.secondary]),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: Colors.white, width: 4),
-          boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 10, offset: Offset(0, 5))],
+    width: w,
+    height: h,
+    decoration: BoxDecoration(
+      gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [t.primary, t.secondary]),
+      borderRadius: BorderRadius.circular(22),
+      border: Border.all(color: Colors.white, width: 4),
+      boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 10, offset: Offset(0, 5))],
+    ),
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        Container(
+          width: w * 0.66,
+          height: w * 0.66,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.22)),
         ),
-        child: Stack(alignment: Alignment.center, children: [
-          Container(
-            width: w * 0.66,
-            height: w * 0.66,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.22)),
-          ),
-          Prop(kind: PropKind.crown, size: w * 0.42),
-          Positioned(top: 8, left: 8, child: Prop(kind: PropKind.star, size: w * 0.16)),
-          Positioned(bottom: 8, right: 8, child: Prop(kind: PropKind.star, size: w * 0.16)),
-        ]),
-      );
+        Prop(kind: PropKind.crown, size: w * 0.42),
+        Positioned(
+          top: 8,
+          left: 8,
+          child: Prop(kind: PropKind.star, size: w * 0.16),
+        ),
+        Positioned(
+          bottom: 8,
+          right: 8,
+          child: Prop(kind: PropKind.star, size: w * 0.16),
+        ),
+      ],
+    ),
+  );
 
   Widget _front(int i, double w, double h) {
     final card = _cards[i];
@@ -243,26 +264,33 @@ class _PairsMechanicState extends State<PairsMechanic> {
             if (matched) BoxShadow(color: t.accent.withValues(alpha: 0.6), blurRadius: 16, spreadRadius: 2),
           ],
         ),
-        child: Stack(alignment: Alignment.center, children: [
-          if (soundOnly)
-            Icon(Icons.volume_up_rounded, size: w * 0.5, color: t.primary)
-          else
-            FaceView(f, size: w * 0.8, textColor: t.ink),
-          if (f.speak != null && !soundOnly && ex.mode != ReadingMode.autonomous)
-            Positioned(right: 6, bottom: 6, child: Icon(Icons.volume_up_rounded, size: w * 0.16, color: t.primary)),
-          if (_sparkle.contains(i))
-            Positioned(
-              top: 4,
-              right: 4,
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: b.reduceMotion ? 1 : 0.2, end: 1),
-                duration: const Duration(milliseconds: 500),
-                curve: Curves.elasticOut,
-                builder: (_, s, child) => Transform.scale(scale: s, child: child),
-                child: Prop(kind: PropKind.star, size: w * 0.22),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            if (soundOnly)
+              Icon(Icons.volume_up_rounded, size: w * 0.5, color: t.primary)
+            else
+              FaceView(f, size: w * 0.8, textColor: t.ink),
+            if (f.speak != null && !soundOnly && ex.mode != ReadingMode.autonomous)
+              Positioned(
+                right: 6,
+                bottom: 6,
+                child: Icon(Icons.volume_up_rounded, size: w * 0.16, color: t.primary),
               ),
-            ),
-        ]),
+            if (_sparkle.contains(i))
+              Positioned(
+                top: 4,
+                right: 4,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: b.reduceMotion ? 1 : 0.2, end: 1),
+                  duration: const Duration(milliseconds: 500),
+                  curve: Curves.elasticOut,
+                  builder: (_, s, child) => Transform.scale(scale: s, child: child),
+                  child: Prop(kind: PropKind.star, size: w * 0.22),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

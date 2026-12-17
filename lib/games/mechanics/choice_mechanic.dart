@@ -88,8 +88,11 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
       return;
     }
     final correctSkill = ex.choices.firstWhere((x) => x.correct, orElse: () => c).skill;
-    final v = await widget.bridge.submit(c.correct,
-        confusedWith: c.correct || c.skill == correctSkill ? null : c.skill, response: c.face.text ?? c.itemId);
+    final v = await widget.bridge.submit(
+      c.correct,
+      confusedWith: c.correct || c.skill == correctSkill ? null : c.skill,
+      response: c.face.text ?? c.itemId,
+    );
     if (!mounted) return;
     setState(() {
       _selected = null;
@@ -112,40 +115,44 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     final t = widget.bridge.theme;
-    return LayoutBuilder(builder: (context, box) {
-      final n = ex.choices.length;
-      final stimH = math.min(200.0, box.maxHeight * 0.32);
-      final areaH = box.maxHeight - stimH - (_needsConfirm ? 90 : 20);
-      final perRow = n <= 3 ? n : (box.maxWidth > box.maxHeight * 1.2 ? n : 2);
-      final rows = (n / perRow).ceil();
-      final cardSide = math.min((box.maxWidth - 40) / perRow - 16, areaH / rows - 20).clamp(70.0, 220.0);
-      return Column(children: [
-        StimulusArea(bridge: widget.bridge, maxHeight: stimH),
-        Expanded(
-          child: Center(
-            child: AnimatedBuilder(
-              animation: _anim,
-              builder: (_, _) => Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 16,
-                runSpacing: 16,
-                children: [for (var i = 0; i < n; i++) _choice(i, cardSide, t)],
+    return LayoutBuilder(
+      builder: (context, box) {
+        final n = ex.choices.length;
+        final stimH = math.min(200.0, box.maxHeight * 0.32);
+        final areaH = box.maxHeight - stimH - (_needsConfirm ? 90 : 20);
+        final perRow = n <= 3 ? n : (box.maxWidth > box.maxHeight * 1.2 ? n : 2);
+        final rows = (n / perRow).ceil();
+        final cardSide = math.min((box.maxWidth - 40) / perRow - 16, areaH / rows - 20).clamp(70.0, 220.0);
+        return Column(
+          children: [
+            StimulusArea(bridge: widget.bridge, maxHeight: stimH),
+            Expanded(
+              child: Center(
+                child: AnimatedBuilder(
+                  animation: _anim,
+                  builder: (_, _) => Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 16,
+                    runSpacing: 16,
+                    children: [for (var i = 0; i < n; i++) _choice(i, cardSide, t)],
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
-        if (_needsConfirm)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: PillButton(
-              label: 'C’est celui-là !',
-              color: t.primary,
-              leading: const Icon(Icons.check_circle_rounded, color: Colors.white, size: 30),
-              onTap: _selected == null || _done ? null : () => _answer(_selected!),
-            ),
-          ),
-      ]);
-    });
+            if (_needsConfirm)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: PillButton(
+                  label: 'C’est celui-là !',
+                  color: t.primary,
+                  leading: const Icon(Icons.check_circle_rounded, color: Colors.white, size: 30),
+                  onTap: _selected == null || _done ? null : () => _answer(_selected!),
+                ),
+              ),
+          ],
+        );
+      },
+    );
   }
 
   Widget _choice(int i, double side, dynamic t) {
@@ -164,13 +171,42 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
       case Skin.bubbles:
         card = _bubble(side, content, isWrong, isFound, selected);
       case Skin.chests:
-        card = _decorated(i, side, content, isFound ? PropKind.chestOpen : PropKind.chestClosed, t, isWrong, isFound, selected,
-            propBehind: false);
+        card = _decorated(
+          i,
+          side,
+          content,
+          isFound ? PropKind.chestOpen : PropKind.chestClosed,
+          t,
+          isWrong,
+          isFound,
+          selected,
+          propBehind: false,
+        );
       case Skin.bells:
-        card = _decorated(i, side, Column(mainAxisSize: MainAxisSize.min, children: [
-          Prop(kind: PropKind.bell, size: side * 0.5),
-          Text('${i + 1}', style: TextStyle(fontFamily: 'Andika', fontSize: side * 0.2, fontWeight: FontWeight.w700, color: t.ink as Color)),
-        ]), null, t, isWrong, isFound, selected);
+        card = _decorated(
+          i,
+          side,
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Prop(kind: PropKind.bell, size: side * 0.5),
+              Text(
+                '${i + 1}',
+                style: TextStyle(
+                  fontFamily: 'Andika',
+                  fontSize: side * 0.2,
+                  fontWeight: FontWeight.w700,
+                  color: t.ink as Color,
+                ),
+              ),
+            ],
+          ),
+          null,
+          t,
+          isWrong,
+          isFound,
+          selected,
+        );
       case Skin.bridge:
         card = _decorated(i, side, content, PropKind.bridgePlank, t, isWrong, isFound, selected, propBehind: true);
       case Skin.forest:
@@ -191,8 +227,17 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
     );
   }
 
-  Widget _decorated(int i, double side, Widget content, PropKind? prop, dynamic t, bool wrong, bool found, bool selected,
-      {bool propBehind = false}) {
+  Widget _decorated(
+    int i,
+    double side,
+    Widget content,
+    PropKind? prop,
+    dynamic t,
+    bool wrong,
+    bool found,
+    bool selected, {
+    bool propBehind = false,
+  }) {
     final base = ChoiceCard(
       onTap: null,
       width: side,
@@ -204,38 +249,43 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
       child: content,
     );
     if (prop == null) return base;
-    return Stack(clipBehavior: Clip.none, children: [
-      base,
-      Positioned(
-        right: propBehind ? -side * 0.08 : side * 0.02,
-        top: propBehind ? -side * 0.14 : -side * 0.18,
-        child: IgnorePointer(child: Prop(kind: prop, size: side * 0.34)),
-      ),
-    ]);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        base,
+        Positioned(
+          right: propBehind ? -side * 0.08 : side * 0.02,
+          top: propBehind ? -side * 0.14 : -side * 0.18,
+          child: IgnorePointer(
+            child: Prop(kind: prop, size: side * 0.34),
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _bubble(double side, Widget content, bool wrong, bool found, bool selected) => AnimatedOpacity(
-        duration: const Duration(milliseconds: 300),
-        opacity: wrong ? 0.3 : 1,
-        child: AnimatedScale(
-          duration: const Duration(milliseconds: 300),
-          scale: found ? 1.15 : (selected ? 1.06 : 1),
-          child: Container(
-            width: side,
-            height: side,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                center: const Alignment(-0.35, -0.4),
-                colors: found
-                    ? const [Color(0xFFFFFDE7), Color(0xFFFFE082)]
-                    : const [Color(0xFFFFFFFF), Color(0xCCB3E5FC), Color(0x998EC5FC)],
-              ),
-              border: Border.all(color: selected ? const Color(0xFFB45BC9) : Colors.white, width: 4),
-              boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 10)],
-            ),
-            child: Center(child: content),
+    duration: const Duration(milliseconds: 300),
+    opacity: wrong ? 0.3 : 1,
+    child: AnimatedScale(
+      duration: const Duration(milliseconds: 300),
+      scale: found ? 1.15 : (selected ? 1.06 : 1),
+      child: Container(
+        width: side,
+        height: side,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            center: const Alignment(-0.35, -0.4),
+            colors: found
+                ? const [Color(0xFFFFFDE7), Color(0xFFFFE082)]
+                : const [Color(0xFFFFFFFF), Color(0xCCB3E5FC), Color(0x998EC5FC)],
           ),
+          border: Border.all(color: selected ? const Color(0xFFB45BC9) : Colors.white, width: 4),
+          boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 10)],
         ),
-      );
+        child: Center(child: content),
+      ),
+    ),
+  );
 }

@@ -27,28 +27,28 @@ import '../bridge.dart';
 
 /// Décor de chaque scène d'histoire.
 SceneKind storySceneKind(String scene) => switch (scene) {
-      'forest' || 'cave' => SceneKind.forest,
-      'sea' => SceneKind.mermaid,
-      'snow' => SceneKind.snow,
-      'candy' => SceneKind.candy,
-      'sky' || 'library' => SceneKind.unicorn,
-      _ => SceneKind.princess, // castle, garden, village
-    };
+  'forest' || 'cave' => SceneKind.forest,
+  'sea' => SceneKind.mermaid,
+  'snow' => SceneKind.snow,
+  'candy' => SceneKind.candy,
+  'sky' || 'library' => SceneKind.unicorn,
+  _ => SceneKind.princess, // castle, garden, village
+};
 
 /// Petits objets qui habillent chaque scène.
 List<PropKind> storySceneProps(String scene) => switch (scene) {
-      'castle' => const [PropKind.castleSmall, PropKind.crown],
-      'forest' => const [PropKind.mushroom, PropKind.butterfly],
-      'sea' => const [PropKind.shell, PropKind.fish],
-      'snow' => const [PropKind.snowflake, PropKind.snowflake],
-      'candy' => const [PropKind.candy, PropKind.heart],
-      'garden' => const [PropKind.flower, PropKind.butterfly],
-      'sky' => const [PropKind.cloud, PropKind.star],
-      'village' => const [PropKind.lantern, PropKind.door],
-      'cave' => const [PropKind.lantern, PropKind.chestClosed],
-      'library' => const [PropKind.book, PropKind.feather],
-      _ => const [PropKind.star, PropKind.flower],
-    };
+  'castle' => const [PropKind.castleSmall, PropKind.crown],
+  'forest' => const [PropKind.mushroom, PropKind.butterfly],
+  'sea' => const [PropKind.shell, PropKind.fish],
+  'snow' => const [PropKind.snowflake, PropKind.snowflake],
+  'candy' => const [PropKind.candy, PropKind.heart],
+  'garden' => const [PropKind.flower, PropKind.butterfly],
+  'sky' => const [PropKind.cloud, PropKind.star],
+  'village' => const [PropKind.lantern, PropKind.door],
+  'cave' => const [PropKind.lantern, PropKind.chestClosed],
+  'library' => const [PropKind.book, PropKind.feather],
+  _ => const [PropKind.star, PropKind.flower],
+};
 
 class StoryMechanic extends ConsumerStatefulWidget {
   final GameBridge bridge;
@@ -154,91 +154,96 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
     final t = widget.bridge.theme;
     final story = _story;
     if (story == null) {
-      return Center(
-        child: ReadingText('Cette histoire est introuvable.', size: 28, color: t.ink),
-      );
+      return Center(child: ReadingText('Cette histoire est introuvable.', size: 28, color: t.ink));
     }
     final reduce = widget.bridge.reduceMotion;
-    return LayoutBuilder(builder: (context, box) {
-      final landscape = box.maxWidth > box.maxHeight * 1.1;
-      final Widget content;
-      if (_page < 0) {
-        content = _cover(story, landscape);
-      } else if (_page >= _count) {
-        content = _theEnd();
-      } else {
-        content = _pageView(story.pages[_page], landscape);
-      }
-      return Column(children: [
-        Expanded(
-          child: AnimatedSwitcher(
-            duration: Duration(milliseconds: reduce ? 0 : 420),
-            // L'ancienne page s'efface avant que la nouvelle n'apparaisse :
-            // jamais deux textes superposés.
-            switchInCurve: const Interval(0.5, 1, curve: Curves.easeOut),
-            switchOutCurve: const Interval(0.5, 1, curve: Curves.easeIn),
-            child: KeyedSubtree(key: ValueKey('page$_page'), child: content),
-          ),
-        ),
-        if (!_finished) _controls(),
-      ]);
-    });
+    return LayoutBuilder(
+      builder: (context, box) {
+        final landscape = box.maxWidth > box.maxHeight * 1.1;
+        final Widget content;
+        if (_page < 0) {
+          content = _cover(story, landscape);
+        } else if (_page >= _count) {
+          content = _theEnd();
+        } else {
+          content = _pageView(story.pages[_page], landscape);
+        }
+        return Column(
+          children: [
+            Expanded(
+              child: AnimatedSwitcher(
+                duration: Duration(milliseconds: reduce ? 0 : 420),
+                // L'ancienne page s'efface avant que la nouvelle n'apparaisse :
+                // jamais deux textes superposés.
+                switchInCurve: const Interval(0.5, 1, curve: Curves.easeOut),
+                switchOutCurve: const Interval(0.5, 1, curve: Curves.easeIn),
+                child: KeyedSubtree(key: ValueKey('page$_page'), child: content),
+              ),
+            ),
+            if (!_finished) _controls(),
+          ],
+        );
+      },
+    );
   }
 
   Widget _controls() {
     final t = widget.bridge.theme;
     return Padding(
       padding: const EdgeInsets.only(top: 8, bottom: 4),
-      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        RoundIconButton(
-          key: const ValueKey('story_prev'),
-          semanticLabel: 'Page précédente',
-          color: t.secondary,
-          size: 72,
-          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 40),
-          onTap: _page <= -1 ? null : () => _manualTurn(-1),
-        ),
-        const SizedBox(width: 18),
-        if (_narrated)
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
           RoundIconButton(
-            key: const ValueKey('story_pause'),
-            semanticLabel: _playing ? 'Pause' : 'Continuer',
-            color: t.accent,
+            key: const ValueKey('story_prev'),
+            semanticLabel: 'Page précédente',
+            color: t.secondary,
             size: 72,
-            icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded, color: Colors.white, size: 40),
-            onTap: _togglePlay,
-          )
-        else
-          Flexible(
-            child: PillButton(
-              key: const ValueKey('story_listen'),
-              label: 'Écouter la page',
-              color: t.accent,
-              leading: const Icon(Icons.hearing_rounded, color: Colors.white, size: 30),
-              onTap: _listenPage,
-            ),
+            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 40),
+            onTap: _page <= -1 ? null : () => _manualTurn(-1),
           ),
-        const SizedBox(width: 18),
-        RoundIconButton(
-          key: const ValueKey('story_next'),
-          semanticLabel: 'Page suivante',
-          color: t.primary,
-          size: 72,
-          icon: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 40),
-          onTap: () => _manualTurn(1),
-        ),
-      ]),
+          const SizedBox(width: 18),
+          if (_narrated)
+            RoundIconButton(
+              key: const ValueKey('story_pause'),
+              semanticLabel: _playing ? 'Pause' : 'Continuer',
+              color: t.accent,
+              size: 72,
+              icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded, color: Colors.white, size: 40),
+              onTap: _togglePlay,
+            )
+          else
+            Flexible(
+              child: PillButton(
+                key: const ValueKey('story_listen'),
+                label: 'Écouter la page',
+                color: t.accent,
+                leading: const Icon(Icons.hearing_rounded, color: Colors.white, size: 30),
+                onTap: _listenPage,
+              ),
+            ),
+          const SizedBox(width: 18),
+          RoundIconButton(
+            key: const ValueKey('story_next'),
+            semanticLabel: 'Page suivante',
+            color: t.primary,
+            size: 72,
+            icon: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 40),
+            onTap: () => _manualTurn(1),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _frame({required Widget child, Color? border}) => Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(30),
-          border: Border.all(color: border ?? Colors.white, width: 5),
-          boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 12, offset: Offset(0, 5))],
-        ),
-        child: ClipRRect(borderRadius: BorderRadius.circular(25), child: child),
-      );
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(30),
+      border: Border.all(color: border ?? Colors.white, width: 5),
+      boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 12, offset: Offset(0, 5))],
+    ),
+    child: ClipRRect(borderRadius: BorderRadius.circular(25), child: child),
+  );
 
   Widget _illustration(String scene) {
     final story = _story!;
@@ -249,26 +254,42 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
       child: SceneryBackground.themed(
         kind: storySceneKind(scene),
         animate: !reduce,
-        child: LayoutBuilder(builder: (context, b) {
-          final h = b.maxHeight;
-          final w = b.maxWidth;
-          final p = math.min(w, h) * 0.2;
-          return Stack(children: [
-            Positioned(left: w * 0.06, top: h * 0.06, child: Prop(kind: props[0], size: p)),
-            Positioned(right: w * 0.06, top: h * 0.1, child: Prop(kind: props[1], size: p * 0.8)),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: h * 0.04,
-              child: Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                if (ids.contains('kenza'))
-                  PrincessAvatar(look: _avatarLook, size: math.min(h * 0.62, w * 0.5), animate: !reduce),
-                if (ids.contains('luna'))
-                  LunaWidget(look: _lunaLook, size: math.min(h * 0.5, w * 0.42), reduceMotion: reduce),
-              ]),
-            ),
-          ]);
-        }),
+        child: LayoutBuilder(
+          builder: (context, b) {
+            final h = b.maxHeight;
+            final w = b.maxWidth;
+            final p = math.min(w, h) * 0.2;
+            return Stack(
+              children: [
+                Positioned(
+                  left: w * 0.06,
+                  top: h * 0.06,
+                  child: Prop(kind: props[0], size: p),
+                ),
+                Positioned(
+                  right: w * 0.06,
+                  top: h * 0.1,
+                  child: Prop(kind: props[1], size: p * 0.8),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: h * 0.04,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      if (ids.contains('kenza'))
+                        PrincessAvatar(look: _avatarLook, size: math.min(h * 0.62, w * 0.5), animate: !reduce),
+                      if (ids.contains('luna'))
+                        LunaWidget(look: _lunaLook, size: math.min(h * 0.5, w * 0.42), reduceMotion: reduce),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -293,7 +314,12 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
       ),
       child: Center(
         child: SingleChildScrollView(
-          child: ReadingText(text, size: _fontFor(text, landscape), color: t.ink, weight: _narrated ? FontWeight.w500 : FontWeight.w700),
+          child: ReadingText(
+            text,
+            size: _fontFor(text, landscape),
+            color: t.ink,
+            weight: _narrated ? FontWeight.w500 : FontWeight.w700,
+          ),
         ),
       ),
     );
@@ -301,17 +327,21 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
 
   Widget _pageView(StoryPage page, bool landscape) {
     if (landscape) {
-      return Row(children: [
-        Expanded(flex: 5, child: _illustration(page.scene)),
-        const SizedBox(width: 14),
-        Expanded(flex: 4, child: _textCard(page.text, true)),
-      ]);
+      return Row(
+        children: [
+          Expanded(flex: 5, child: _illustration(page.scene)),
+          const SizedBox(width: 14),
+          Expanded(flex: 4, child: _textCard(page.text, true)),
+        ],
+      );
     }
-    return Column(children: [
-      Expanded(flex: 5, child: _illustration(page.scene)),
-      const SizedBox(height: 10),
-      Expanded(flex: _narrated ? 2 : 3, child: _textCard(page.text, false)),
-    ]);
+    return Column(
+      children: [
+        Expanded(flex: 5, child: _illustration(page.scene)),
+        const SizedBox(height: 10),
+        Expanded(flex: _narrated ? 2 : 3, child: _textCard(page.text, false)),
+      ],
+    );
   }
 
   Widget _cover(Story story, bool landscape) {
@@ -325,26 +355,33 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
       ),
       child: Center(
         child: SingleChildScrollView(
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Prop(kind: PropKind.book, size: landscape ? 80 : 48),
-          const SizedBox(height: 8),
-          ReadingText(story.title, size: landscape ? 46 : 32, color: t.ink),
-          ]),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Prop(kind: PropKind.book, size: landscape ? 80 : 48),
+              const SizedBox(height: 8),
+              ReadingText(story.title, size: landscape ? 46 : 32, color: t.ink),
+            ],
+          ),
         ),
       ),
     );
     if (landscape) {
-      return Row(children: [
-        Expanded(flex: 5, child: _illustration(story.scene)),
-        const SizedBox(width: 14),
-        Expanded(flex: 4, child: title),
-      ]);
+      return Row(
+        children: [
+          Expanded(flex: 5, child: _illustration(story.scene)),
+          const SizedBox(width: 14),
+          Expanded(flex: 4, child: title),
+        ],
+      );
     }
-    return Column(children: [
-      Expanded(flex: 5, child: _illustration(story.scene)),
-      const SizedBox(height: 10),
-      Expanded(flex: 3, child: title),
-    ]);
+    return Column(
+      children: [
+        Expanded(flex: 5, child: _illustration(story.scene)),
+        const SizedBox(height: 10),
+        Expanded(flex: 3, child: title),
+      ],
+    );
   }
 
   Widget _theEnd() {
@@ -352,17 +389,23 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
     return Center(
       child: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Row(mainAxisSize: MainAxisSize.min, children: const [
-            Prop(kind: PropKind.star, size: 70),
-            SizedBox(width: 10),
-            Prop(kind: PropKind.star, size: 100),
-            SizedBox(width: 10),
-            Prop(kind: PropKind.star, size: 70),
-          ]),
-          const SizedBox(height: 10),
-          ReadingText('Fin', size: 96, color: t.primary),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: const [
+                Prop(kind: PropKind.star, size: 70),
+                SizedBox(width: 10),
+                Prop(kind: PropKind.star, size: 100),
+                SizedBox(width: 10),
+                Prop(kind: PropKind.star, size: 70),
+              ],
+            ),
+            const SizedBox(height: 10),
+            ReadingText('Fin', size: 96, color: t.primary),
+          ],
+        ),
       ),
     );
   }

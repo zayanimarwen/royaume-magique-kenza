@@ -57,13 +57,15 @@ class _HistorySectionState extends ConsumerState<HistorySection> {
   }
 
   Widget _sessionTile(SessionRecord s) => Card(
-        child: ListTile(
-          leading: const Icon(Icons.event_note),
-          title: Text('Séance ${s.index} — ${formatDateTime(s.start)}'),
-          subtitle: Text('Durée ${formatDuration(s.duration)} · ${s.activities} activité(s) · ${s.stars} étoile(s) · '
-              '${s.correct}/${s.answers} réponse(s) réussie(s)'),
-        ),
-      );
+    child: ListTile(
+      leading: const Icon(Icons.event_note),
+      title: Text('Séance ${s.index} — ${formatDateTime(s.start)}'),
+      subtitle: Text(
+        'Durée ${formatDuration(s.duration)} · ${s.activities} activité(s) · ${s.stars} étoile(s) · '
+        '${s.correct}/${s.answers} réponse(s) réussie(s)',
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -72,39 +74,46 @@ class _HistorySectionState extends ConsumerState<HistorySection> {
     if (_day != null && !days.contains(_day)) _day = null;
     final attempts = [
       for (final a in app.model.history.reversed)
-        if ((_domain == null || activityById(a.activityId)?.domain == _domain) && (_day == null || _dayOf(a.at) == _day)) a,
+        if ((_domain == null || activityById(a.activityId)?.domain == _domain) &&
+            (_day == null || _dayOf(a.at) == _day))
+          a,
     ];
     final sessions = app.model.sessions.reversed.toList();
 
-    final filters = Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-      SegmentedButton<bool>(
-        segments: const [
-          ButtonSegment(value: false, label: Text('Réponses'), icon: Icon(Icons.list)),
-          ButtonSegment(value: true, label: Text('Séances'), icon: Icon(Icons.event_note)),
+    final filters = Wrap(
+      spacing: 12,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        SegmentedButton<bool>(
+          segments: const [
+            ButtonSegment(value: false, label: Text('Réponses'), icon: Icon(Icons.list)),
+            ButtonSegment(value: true, label: Text('Séances'), icon: Icon(Icons.event_note)),
+          ],
+          selected: {_sessions},
+          onSelectionChanged: (s) => setState(() => _sessions = s.first),
+        ),
+        if (!_sessions) ...[
+          DropdownButton<Domain?>(
+            value: _domain,
+            hint: const Text('Domaine'),
+            items: [
+              const DropdownMenuItem(value: null, child: Text('Tous les domaines')),
+              for (final d in Domain.values) DropdownMenuItem(value: d, child: Text(domainLabels[d]!)),
+            ],
+            onChanged: (d) => setState(() => _domain = d),
+          ),
+          DropdownButton<DateTime?>(
+            value: _day,
+            items: [
+              const DropdownMenuItem(value: null, child: Text('Tous les jours')),
+              for (final d in days) DropdownMenuItem(value: d, child: Text(formatDate(d))),
+            ],
+            onChanged: (d) => setState(() => _day = d),
+          ),
         ],
-        selected: {_sessions},
-        onSelectionChanged: (s) => setState(() => _sessions = s.first),
-      ),
-      if (!_sessions) ...[
-        DropdownButton<Domain?>(
-          value: _domain,
-          hint: const Text('Domaine'),
-          items: [
-            const DropdownMenuItem(value: null, child: Text('Tous les domaines')),
-            for (final d in Domain.values) DropdownMenuItem(value: d, child: Text(domainLabels[d]!)),
-          ],
-          onChanged: (d) => setState(() => _domain = d),
-        ),
-        DropdownButton<DateTime?>(
-          value: _day,
-          items: [
-            const DropdownMenuItem(value: null, child: Text('Tous les jours')),
-            for (final d in days) DropdownMenuItem(value: d, child: Text(formatDate(d))),
-          ],
-          onChanged: (d) => setState(() => _day = d),
-        ),
       ],
-    ]);
+    );
 
     final count = _sessions ? sessions.length : attempts.length;
     return ListView.builder(
@@ -117,16 +126,20 @@ class _HistorySectionState extends ConsumerState<HistorySection> {
         } else if (i == 1) {
           child = Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(_sessions
-                ? '${sessions.length} séance(s) enregistrée(s), de la plus récente à la plus ancienne.'
-                : '${attempts.length} réponse(s), de la plus récente à la plus ancienne.'),
+            child: Text(
+              _sessions
+                  ? '${sessions.length} séance(s) enregistrée(s), de la plus récente à la plus ancienne.'
+                  : '${attempts.length} réponse(s), de la plus récente à la plus ancienne.',
+            ),
           );
         } else if (count == 0) {
           child = const NoData();
         } else {
           child = _sessions ? _sessionTile(sessions[i - 2]) : _attemptTile(app, attempts[i - 2]);
         }
-        return Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 900), child: child));
+        return Center(
+          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 900), child: child),
+        );
       },
     );
   }

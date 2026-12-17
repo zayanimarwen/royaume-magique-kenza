@@ -50,18 +50,11 @@ const _specs = <String, _Spec>{
 /// Clés de repli (tests : deux jeux n'ont jamais la même).
 String activityIconSignature(String id) {
   final s = _specs[id];
-  return s == null
-      ? id
-      : '${s.main.name}+${s.badge?.name}+${s.color?.toARGB32()}';
+  return s == null ? id : '${s.main.name}+${s.badge?.name}+${s.color?.toARGB32()}';
 }
 
 class ActivityIcon extends StatelessWidget {
-  const ActivityIcon({
-    super.key,
-    required this.id,
-    required this.size,
-    required this.color,
-  });
+  const ActivityIcon({super.key, required this.id, required this.size, required this.color});
   final String id;
   final double size;
 
@@ -69,12 +62,8 @@ class ActivityIcon extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) => GraphicImage(
-    'icons/activites/$id',
-    size: size,
-    semanticLabel: null,
-    fallback: (_) => _fallback(),
-  );
+  Widget build(BuildContext context) =>
+      GraphicImage('icons/activites/$id', size: size, semanticLabel: null, fallback: (_) => _fallback());
 
   Widget _fallback() {
     final spec = _specs[id] ?? const _Spec(PropKind.star, null);
@@ -89,11 +78,7 @@ class ActivityIcon extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   center: const Alignment(-0.3, -0.4),
-                  colors: [
-                    Colors.white,
-                    Color.lerp(Colors.white, color, 0.45)!,
-                    Color.lerp(Colors.white, color, 0.7)!,
-                  ],
+                  colors: [Colors.white, Color.lerp(Colors.white, color, 0.45)!, Color.lerp(Colors.white, color, 0.7)!],
                   stops: const [0, 0.6, 1],
                 ),
               ),

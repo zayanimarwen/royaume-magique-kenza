@@ -55,9 +55,7 @@ class ProgressSummary {
 
   StatusCounts get global => countsFor(curriculum.skills.values);
 
-  Map<Domain, StatusCounts> get byDomain => {
-        for (final d in Domain.values) d: countsFor(curriculum.byDomain(d)),
-      };
+  Map<Domain, StatusCounts> get byDomain => {for (final d in Domain.values) d: countsFor(curriculum.byDomain(d))};
 
   /// Pratique moyenne (0..1) des compétences rencontrées d'un domaine, ou null.
   double? averagePractice(Domain d) {
@@ -87,12 +85,12 @@ class ProgressSummary {
 
   /// Temps de jeu par jour sur les 7 derniers jours (du plus ancien au plus récent).
   List<(DateTime, Duration)> get last7Days => [
-        for (var i = 6; i >= 0; i--)
-          () {
-            final d = DateTime(now.year, now.month, now.day).subtract(Duration(days: i));
-            return (d, playedOn(d));
-          }(),
-      ];
+    for (var i = 6; i >= 0; i--)
+      () {
+        final d = DateTime(now.year, now.month, now.day).subtract(Duration(days: i));
+        return (d, playedOn(d));
+      }(),
+  ];
 
   /// Réponses comptées (hors incertitudes de reconnaissance vocale).
   Iterable<Attempt> get _answers => model.history.where((a) => !a.speechUncertain);

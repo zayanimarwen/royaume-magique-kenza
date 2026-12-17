@@ -9,28 +9,19 @@ import 'package:flutter/widgets.dart';
 /// Darkens a color (HSL lightness) by [amount] (0..1).
 Color artDarken(Color c, [double amount = 0.18]) {
   final hsl = HSLColor.fromColor(c);
-  return hsl
-      .withLightness((hsl.lightness - amount).clamp(0.0, 1.0))
-      .toColor()
-      .withValues(alpha: c.a);
+  return hsl.withLightness((hsl.lightness - amount).clamp(0.0, 1.0)).toColor().withValues(alpha: c.a);
 }
 
 /// Lightens a color (HSL lightness) by [amount] (0..1).
 Color artLighten(Color c, [double amount = 0.18]) {
   final hsl = HSLColor.fromColor(c);
-  return hsl
-      .withLightness((hsl.lightness + amount).clamp(0.0, 1.0))
-      .toColor()
-      .withValues(alpha: c.a);
+  return hsl.withLightness((hsl.lightness + amount).clamp(0.0, 1.0)).toColor().withValues(alpha: c.a);
 }
 
 /// Desaturates a color toward grey by [amount] (0..1).
 Color artDesaturate(Color c, [double amount = 0.85]) {
   final hsl = HSLColor.fromColor(c);
-  return hsl
-      .withSaturation((hsl.saturation * (1 - amount)).clamp(0.0, 1.0))
-      .toColor()
-      .withValues(alpha: c.a);
+  return hsl.withSaturation((hsl.saturation * (1 - amount)).clamp(0.0, 1.0)).toColor().withValues(alpha: c.a);
 }
 
 /// Returns [c] with the given opacity.
@@ -47,14 +38,7 @@ Color artOutline(Color fill) {
 }
 
 /// Fills a path then strokes it with a darker outline.
-void artFillStroke(
-  Canvas canvas,
-  Path path,
-  Color fill, {
-  double stroke = 2.5,
-  Color? outline,
-  Shader? shader,
-}) {
+void artFillStroke(Canvas canvas, Path path, Color fill, {double stroke = 2.5, Color? outline, Shader? shader}) {
   final p = Paint()
     ..isAntiAlias = true
     ..style = PaintingStyle.fill;
@@ -110,8 +94,14 @@ Paint artFillPaint(Color c) => Paint()
   ..color = c;
 
 /// A five (or n) pointed star path centered at [c].
-Path artStarPath(Offset c, double outer,
-    {double innerRatio = 0.48, int points = 5, double rotation = 0, bool rounded = true}) {
+Path artStarPath(
+  Offset c,
+  double outer, {
+  double innerRatio = 0.48,
+  int points = 5,
+  double rotation = 0,
+  bool rounded = true,
+}) {
   final path = Path();
   final inner = outer * innerRatio;
   final pts = <Offset>[];
@@ -240,8 +230,9 @@ Path artCloudPath(Offset origin, double w) {
     ..addOval(Rect.fromCircle(center: Offset(x + w * 0.25, y - h * 0.35), radius: h * 0.35))
     ..addOval(Rect.fromCircle(center: Offset(x + w * 0.48, y - h * 0.58), radius: h * 0.48))
     ..addOval(Rect.fromCircle(center: Offset(x + w * 0.74, y - h * 0.4), radius: h * 0.38))
-    ..addRRect(RRect.fromRectAndRadius(
-        Rect.fromLTWH(x + w * 0.05, y - h * 0.42, w * 0.9, h * 0.42), Radius.circular(h * 0.21)));
+    ..addRRect(
+      RRect.fromRectAndRadius(Rect.fromLTWH(x + w * 0.05, y - h * 0.42, w * 0.9, h * 0.42), Radius.circular(h * 0.21)),
+    );
   return Path.combine(PathOperation.union, p, Path());
 }
 
@@ -252,8 +243,16 @@ double artRand(int seed) {
 }
 
 /// Draws a text label centered at [c] (used for coin numbers, "z", etc).
-void artText(Canvas canvas, String text, Offset c, double fontSize, Color color,
-    {FontWeight weight = FontWeight.w900, Color? outline, double outlineWidth = 0}) {
+void artText(
+  Canvas canvas,
+  String text,
+  Offset c,
+  double fontSize,
+  Color color, {
+  FontWeight weight = FontWeight.w900,
+  Color? outline,
+  double outlineWidth = 0,
+}) {
   if (outline != null && outlineWidth > 0) {
     final tpO = TextPainter(
       text: TextSpan(
@@ -297,10 +296,7 @@ Path artZPath(Offset c, double s) {
 /// single long AnimationController. Returns 0 when not animating.
 class ArtClock {
   ArtClock(TickerProvider vsync, {required bool running})
-      : controller = AnimationController(
-          vsync: vsync,
-          duration: const Duration(seconds: 3600),
-        ) {
+    : controller = AnimationController(vsync: vsync, duration: const Duration(seconds: 3600)) {
     if (running) controller.repeat();
   }
 

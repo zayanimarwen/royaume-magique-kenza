@@ -19,16 +19,22 @@ class SyllableText extends StatelessWidget {
   const SyllableText(this.syllables, {super.key, this.size = 56});
   @override
   Widget build(BuildContext context) => RichText(
-        textAlign: TextAlign.center,
-        text: TextSpan(children: [
-          for (var i = 0; i < syllables.length; i++)
-            TextSpan(
-              text: syllables[i],
-              style: TextStyle(
-                  fontFamily: 'Andika', fontSize: size, fontWeight: FontWeight.w700, color: syllableColors[i % syllableColors.length]),
+    textAlign: TextAlign.center,
+    text: TextSpan(
+      children: [
+        for (var i = 0; i < syllables.length; i++)
+          TextSpan(
+            text: syllables[i],
+            style: TextStyle(
+              fontFamily: 'Andika',
+              fontSize: size,
+              fontWeight: FontWeight.w700,
+              color: syllableColors[i % syllableColors.length],
             ),
-        ]),
-      );
+          ),
+      ],
+    ),
+  );
 }
 
 /// Suite logique encodée : « prop:star shape:circle:red ? ».
@@ -57,7 +63,12 @@ class PatternRow extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: const Color(0xFFFFC94D), width: 4),
         ),
-        child: Center(child: Text('?', style: TextStyle(fontSize: size * 0.6, fontWeight: FontWeight.w700, color: const Color(0xFFB45BC9)))),
+        child: Center(
+          child: Text(
+            '?',
+            style: TextStyle(fontSize: size * 0.6, fontWeight: FontWeight.w700, color: const Color(0xFFB45BC9)),
+          ),
+        ),
       );
     }
     final p = t.split(':');
@@ -67,7 +78,9 @@ class PatternRow extends StatelessWidget {
     }
     if (p[0] == 'shape') {
       final s = shapeByName(p[1]);
-      return s == null ? const SizedBox() : GeoShapeWidget(s, namedColors[p.length > 2 ? p[2] : ''] ?? const Color(0xFF9B6BD8), size);
+      return s == null
+          ? const SizedBox()
+          : GeoShapeWidget(s, namedColors[p.length > 2 ? p[2] : ''] ?? const Color(0xFF9B6BD8), size);
     }
     return Text(t, style: TextStyle(fontSize: size * 0.5));
   }
@@ -97,18 +110,33 @@ class StimulusArea extends StatelessWidget {
         valueListenable: bridge.hintLevel,
         builder: (_, hint, _) {
           final syl = bridge.syllablesOf(ex.itemId);
-          final showSyl = st.text != null && syl != null && syl.length > 1 && (hint > 0 || bridge.coloredSyllables) &&
+          final showSyl =
+              st.text != null &&
+              syl != null &&
+              syl.length > 1 &&
+              (hint > 0 || bridge.coloredSyllables) &&
               syl.join() == st.text!.replaceAll(' ', '');
-          return Row(mainAxisSize: MainAxisSize.min, children: [
-            if (st.picture != null) Padding(padding: const EdgeInsets.only(right: 12), child: WordPicture(st.picture!, size: maxHeight * 0.7)),
-            if (st.count != null) FaceView(Face(count: st.count, prop: st.prop), size: maxHeight * 0.8),
-            if (st.text != null)
-              Flexible(
-                child: showSyl
-                    ? SyllableText(syl, size: _fontFor(st.text!))
-                    : ReadingText(st.text!, size: _fontFor(st.text!), color: t.ink),
-              ),
-          ]);
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (st.picture != null)
+                Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: WordPicture(st.picture!, size: maxHeight * 0.7),
+                ),
+              if (st.count != null)
+                FaceView(
+                  Face(count: st.count, prop: st.prop),
+                  size: maxHeight * 0.8,
+                ),
+              if (st.text != null)
+                Flexible(
+                  child: showSyl
+                      ? SyllableText(syl, size: _fontFor(st.text!))
+                      : ReadingText(st.text!, size: _fontFor(st.text!), color: t.ink),
+                ),
+            ],
+          );
         },
       );
     }
@@ -121,17 +149,26 @@ class StimulusArea extends StatelessWidget {
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: t.secondary, width: 4),
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: content)),
-        if (canListen)
-          Padding(
-            padding: const EdgeInsets.only(left: 10),
-            child: GestureDetector(
-              onTap: () => bridge.speak(ex.stimulusSpeak ?? st!.speak!),
-              child: CircleAvatar(radius: 30, backgroundColor: t.primary, child: const Icon(Icons.hearing_rounded, color: Colors.white, size: 32)),
-            ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: FittedBox(fit: BoxFit.scaleDown, child: content),
           ),
-      ]),
+          if (canListen)
+            Padding(
+              padding: const EdgeInsets.only(left: 10),
+              child: GestureDetector(
+                onTap: () => bridge.speak(ex.stimulusSpeak ?? st!.speak!),
+                child: CircleAvatar(
+                  radius: 30,
+                  backgroundColor: t.primary,
+                  child: const Icon(Icons.hearing_rounded, color: Colors.white, size: 32),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 

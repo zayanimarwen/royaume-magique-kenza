@@ -80,25 +80,24 @@ class _InstructionMechanicState extends State<InstructionMechanic> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, box) {
-      final n = ex.objects.length;
-      final landscape = box.maxWidth > box.maxHeight * 1.1;
-      final cols = landscape ? math.min(n, 4) : math.min(n, n <= 4 ? 2 : 3);
-      final rows = (n / math.max(1, cols)).ceil();
-      final cellW = box.maxWidth / math.max(1, cols);
-      final cellH = box.maxHeight / math.max(1, rows);
-      final side = (math.min(cellW, cellH) * 0.72).clamp(64.0, 170.0);
-      return ValueListenableBuilder<int>(
-        valueListenable: widget.bridge.hintLevel,
-        builder: (context, hint, _) {
-          final glow = hint > 0 ? _expected : null;
-          return Stack(children: [
-            for (var i = 0; i < n; i++)
-              _placed(i, cols, cellW, cellH, side, glow == i),
-          ]);
-        },
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, box) {
+        final n = ex.objects.length;
+        final landscape = box.maxWidth > box.maxHeight * 1.1;
+        final cols = landscape ? math.min(n, 4) : math.min(n, n <= 4 ? 2 : 3);
+        final rows = (n / math.max(1, cols)).ceil();
+        final cellW = box.maxWidth / math.max(1, cols);
+        final cellH = box.maxHeight / math.max(1, rows);
+        final side = (math.min(cellW, cellH) * 0.72).clamp(64.0, 170.0);
+        return ValueListenableBuilder<int>(
+          valueListenable: widget.bridge.hintLevel,
+          builder: (context, hint, _) {
+            final glow = hint > 0 ? _expected : null;
+            return Stack(children: [for (var i = 0; i < n; i++) _placed(i, cols, cellW, cellH, side, glow == i)]);
+          },
+        );
+      },
+    );
   }
 
   /// Disposition déterministe : grille légèrement décalée (aspect « éparpillé »).
@@ -115,11 +114,7 @@ class _InstructionMechanicState extends State<InstructionMechanic> {
       top: top,
       width: side,
       height: side,
-      child: _Shake(
-        tick: _shakes[i] ?? 0,
-        enabled: !widget.bridge.reduceMotion,
-        child: _object(i, side, glow),
-      ),
+      child: _Shake(tick: _shakes[i] ?? 0, enabled: !widget.bridge.reduceMotion, child: _object(i, side, glow)),
     );
   }
 
@@ -131,38 +126,54 @@ class _InstructionMechanicState extends State<InstructionMechanic> {
       key: ValueKey('instr_$i'),
       behavior: HitTestBehavior.opaque,
       onTap: () => _tap(i),
-      child: Stack(clipBehavior: Clip.none, children: [
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
-          width: side,
-          height: side,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: lit ? const Color(0xFFFFF3C4) : Colors.white.withValues(alpha: 0.9),
-            border: Border.all(color: lit ? const Color(0xFFFFC94D) : t.secondary, width: lit ? 6 : 4),
-            boxShadow: [
-              if (lit || glow) const BoxShadow(color: Color(0xAAFFD54F), blurRadius: 24, spreadRadius: 6),
-              const BoxShadow(color: Color(0x22000000), blurRadius: 8, offset: Offset(0, 4)),
-            ],
-          ),
-          child: Center(child: Prop(kind: instructionProp(ex.objects[i]), size: side * 0.66)),
-        ),
-        if (lit)
-          Positioned(
-            right: -4,
-            top: -4,
-            child: Container(
-              constraints: BoxConstraints(minWidth: side * 0.32, minHeight: side * 0.32),
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(side), border: Border.all(color: Colors.white, width: 3)),
-              child: Center(
-                widthFactor: 1,
-                child: Text(orders.join(' · '),
-                    style: TextStyle(fontFamily: 'Andika', fontSize: side * 0.2, fontWeight: FontWeight.w700, color: Colors.white)),
-              ),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 300),
+            width: side,
+            height: side,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: lit ? const Color(0xFFFFF3C4) : Colors.white.withValues(alpha: 0.9),
+              border: Border.all(color: lit ? const Color(0xFFFFC94D) : t.secondary, width: lit ? 6 : 4),
+              boxShadow: [
+                if (lit || glow) const BoxShadow(color: Color(0xAAFFD54F), blurRadius: 24, spreadRadius: 6),
+                const BoxShadow(color: Color(0x22000000), blurRadius: 8, offset: Offset(0, 4)),
+              ],
+            ),
+            child: Center(
+              child: Prop(kind: instructionProp(ex.objects[i]), size: side * 0.66),
             ),
           ),
-      ]),
+          if (lit)
+            Positioned(
+              right: -4,
+              top: -4,
+              child: Container(
+                constraints: BoxConstraints(minWidth: side * 0.32, minHeight: side * 0.32),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                decoration: BoxDecoration(
+                  color: t.primary,
+                  borderRadius: BorderRadius.circular(side),
+                  border: Border.all(color: Colors.white, width: 3),
+                ),
+                child: Center(
+                  widthFactor: 1,
+                  child: Text(
+                    orders.join(' · '),
+                    style: TextStyle(
+                      fontFamily: 'Andika',
+                      fontSize: side * 0.2,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

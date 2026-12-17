@@ -39,11 +39,7 @@ abstract final class Fairy {
 
   /// Ombre douce d'un volume posé.
   static List<BoxShadow> softShadow({double depth = 6, double a = 0.22}) => [
-    BoxShadow(
-      color: shadow(a),
-      blurRadius: depth * 2.2,
-      offset: Offset(0, depth * 0.9),
-    ),
+    BoxShadow(color: shadow(a), blurRadius: depth * 2.2, offset: Offset(0, depth * 0.9)),
   ];
 
   /// Éclaircit / assombrit en gardant la teinte (lumière haut gauche).
@@ -65,27 +61,18 @@ abstract final class Fairy {
 
 /// Titres : Fredoka, ronde et joyeuse, avec un liseré crème lisible sur
 /// n'importe quel décor.
-TextStyle fairyTitle(double size, Color color, {double weight = 600}) =>
-    TextStyle(
-      fontFamily: 'Fredoka',
-      fontSize: size,
-      fontVariations: [FontVariation('wght', weight)],
-      fontWeight: weight >= 600 ? FontWeight.w600 : FontWeight.w400,
-      color: color,
-      height: 1.1,
-      shadows: [
-        Shadow(
-          color: Fairy.creme.withValues(alpha: 0.95),
-          blurRadius: 0,
-          offset: const Offset(0, 2),
-        ),
-        Shadow(
-          color: Fairy.shadow(0.18),
-          blurRadius: 6,
-          offset: const Offset(0, 3),
-        ),
-      ],
-    );
+TextStyle fairyTitle(double size, Color color, {double weight = 600}) => TextStyle(
+  fontFamily: 'Fredoka',
+  fontSize: size,
+  fontVariations: [FontVariation('wght', weight)],
+  fontWeight: weight >= 600 ? FontWeight.w600 : FontWeight.w400,
+  color: color,
+  height: 1.1,
+  shadows: [
+    Shadow(color: Fairy.creme.withValues(alpha: 0.95), blurRadius: 0, offset: const Offset(0, 2)),
+    Shadow(color: Fairy.shadow(0.18), blurRadius: 6, offset: const Offset(0, 3)),
+  ],
+);
 
 /// Nombres (compteurs, prix) : Fredoka grasse.
 TextStyle fairyNumber(double size, Color color) => TextStyle(
@@ -156,18 +143,10 @@ class _FairyRoundButtonState extends State<FairyRoundButton> {
             width: s,
             height: s + depth,
             child: CustomPaint(
-              painter: _BubblePainter(
-                color: widget.color,
-                ring: widget.ring,
-                pressed: _down,
-                depth: depth,
-              ),
+              painter: _BubblePainter(color: widget.color, ring: widget.ring, pressed: _down, depth: depth),
               child: AnimatedPadding(
                 duration: Fairy.fast,
-                padding: EdgeInsets.only(
-                  top: _down ? depth * 0.75 : 0,
-                  bottom: _down ? 0 : depth * 0.75,
-                ),
+                padding: EdgeInsets.only(top: _down ? depth * 0.75 : 0, bottom: _down ? 0 : depth * 0.75),
                 child: Center(child: widget.icon),
               ),
             ),
@@ -179,12 +158,7 @@ class _FairyRoundButtonState extends State<FairyRoundButton> {
 }
 
 class _BubblePainter extends CustomPainter {
-  _BubblePainter({
-    required this.color,
-    required this.ring,
-    required this.pressed,
-    required this.depth,
-  });
+  _BubblePainter({required this.color, required this.ring, required this.pressed, required this.depth});
   final Color color;
   final bool ring, pressed;
   final double depth;
@@ -198,11 +172,7 @@ class _BubblePainter extends CustomPainter {
     final face = Offset(r, r + press);
     // Ombre douce au sol.
     canvas.drawOval(
-      Rect.fromCenter(
-        center: base + Offset(0, r * 0.62),
-        width: d * 0.86,
-        height: d * 0.22,
-      ),
+      Rect.fromCenter(center: base + Offset(0, r * 0.62), width: d * 0.86, height: d * 0.22),
       Paint()
         ..color = Fairy.shadow(0.20)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
@@ -240,21 +210,14 @@ class _BubblePainter extends CustomPainter {
         ).createShader(faceRect),
     );
     // Reflet brillant en haut à gauche.
-    final hl = Rect.fromCenter(
-      center: face + Offset(-fr * 0.18, -fr * 0.48),
-      width: fr * 1.15,
-      height: fr * 0.62,
-    );
+    final hl = Rect.fromCenter(center: face + Offset(-fr * 0.18, -fr * 0.48), width: fr * 1.15, height: fr * 0.62);
     canvas.drawOval(
       hl,
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            Colors.white.withValues(alpha: 0.55),
-            Colors.white.withValues(alpha: 0),
-          ],
+          colors: [Colors.white.withValues(alpha: 0.55), Colors.white.withValues(alpha: 0)],
         ).createShader(hl),
     );
     // Liseré lavande sur le bord droit (lumière d'ambiance).
@@ -271,8 +234,7 @@ class _BubblePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_BubblePainter o) =>
-      o.color != color || o.ring != ring || o.pressed != pressed;
+  bool shouldRepaint(_BubblePainter o) => o.color != color || o.ring != ring || o.pressed != pressed;
 }
 
 // ------------------------------------------------------------------ bouton pilule
@@ -303,9 +265,7 @@ class _FairyPillButtonState extends State<FairyPillButton> {
   @override
   Widget build(BuildContext context) {
     final enabled = widget.onTap != null;
-    final c = enabled
-        ? widget.color
-        : Color.lerp(widget.color, const Color(0xFFCFC7D9), 0.6)!;
+    final c = enabled ? widget.color : Color.lerp(widget.color, const Color(0xFFCFC7D9), 0.6)!;
     const depth = 6.0;
     return Semantics(
       button: true,
@@ -318,10 +278,7 @@ class _FairyPillButtonState extends State<FairyPillButton> {
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: Fairy.fast,
-          margin: EdgeInsets.only(
-            top: _down ? depth : 0,
-            bottom: _down ? 0 : depth,
-          ),
+          margin: EdgeInsets.only(top: _down ? depth : 0, bottom: _down ? 0 : depth),
           constraints: BoxConstraints(minHeight: widget.minHeight - depth),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
           decoration: BoxDecoration(
@@ -334,10 +291,7 @@ class _FairyPillButtonState extends State<FairyPillButton> {
             ),
             border: Border.all(color: Fairy.orClair, width: 3),
             boxShadow: [
-              BoxShadow(
-                color: Fairy.dark(c, 0.22),
-                offset: Offset(0, _down ? 0 : depth),
-              ),
+              BoxShadow(color: Fairy.dark(c, 0.22), offset: Offset(0, _down ? 0 : depth)),
               ...Fairy.softShadow(depth: _down ? 2 : 6, a: 0.18),
             ],
           ),
@@ -355,10 +309,7 @@ class _FairyPillButtonState extends State<FairyPillButton> {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.white.withValues(alpha: 0.45),
-                        Colors.white.withValues(alpha: 0),
-                      ],
+                      colors: [Colors.white.withValues(alpha: 0.45), Colors.white.withValues(alpha: 0)],
                     ),
                   ),
                 ),
@@ -400,9 +351,7 @@ class FairyPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final top = Color.lerp(Colors.white, Fairy.creme, 0.35)!;
-    final bottom = tint == null
-        ? Fairy.creme
-        : Color.lerp(Fairy.creme, tint, 0.18)!;
+    final bottom = tint == null ? Fairy.creme : Color.lerp(Fairy.creme, tint, 0.18)!;
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
@@ -420,15 +369,8 @@ class FairyPanel extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(radius - borderWidth),
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [top, bottom],
-          ),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.85),
-            width: 1.5,
-          ),
+          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [top, bottom]),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.85), width: 1.5),
         ),
         padding: padding,
         child: child,
@@ -442,13 +384,7 @@ class FairyPanel extends StatelessWidget {
 /// Ruban de titre aux extrémités repliées (sans texte incrusté : le texte
 /// est toujours dessiné par Flutter).
 class FairyRibbon extends StatelessWidget {
-  const FairyRibbon({
-    super.key,
-    required this.text,
-    required this.color,
-    this.fontSize = 24,
-    this.maxWidth,
-  });
+  const FairyRibbon({super.key, required this.text, required this.color, this.fontSize = 24, this.maxWidth});
   final String text;
   final Color color;
   final double fontSize;
@@ -462,10 +398,7 @@ class FairyRibbon extends StatelessWidget {
       child: CustomPaint(
         painter: _RibbonPainter(color),
         child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: h * 0.95,
-            vertical: h * 0.16,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: h * 0.95, vertical: h * 0.16),
           child: SizedBox(
             height: h * 0.62,
             child: FittedBox(
@@ -479,12 +412,7 @@ class FairyRibbon extends StatelessWidget {
                   fontVariations: const [FontVariation('wght', 600)],
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
-                  shadows: [
-                    Shadow(
-                      color: Fairy.dark(color, 0.30),
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
+                  shadows: [Shadow(color: Fairy.dark(color, 0.30), offset: const Offset(0, 2))],
                 ),
               ),
             ),
@@ -515,10 +443,7 @@ class _RibbonPainter extends CustomPainter {
         ..lineTo(x0, h * 1.05)
         ..lineTo(x0 + dir * tail * 0.45, h * 0.66)
         ..close();
-      canvas.drawPath(
-        p.shift(const Offset(0, 3)),
-        Paint()..color = Fairy.shadow(0.16),
-      );
+      canvas.drawPath(p.shift(const Offset(0, 3)), Paint()..color = Fairy.shadow(0.16));
       canvas.drawPath(p, Paint()..color = dark);
       // Pli.
       final fold = Path()
@@ -536,10 +461,7 @@ class _RibbonPainter extends CustomPainter {
       ..lineTo(x2, h * 0.80)
       ..quadraticBezierTo(s.width / 2, h * 0.62, x1, h * 0.80)
       ..close();
-    canvas.drawPath(
-      band.shift(const Offset(0, 4)),
-      Paint()..color = Fairy.shadow(0.18),
-    );
+    canvas.drawPath(band.shift(const Offset(0, 4)), Paint()..color = Fairy.shadow(0.18));
     final rect = Rect.fromLTRB(x1, 0, x2, h);
     canvas.drawPath(
       band,
@@ -581,19 +503,13 @@ class FairyBubble extends StatelessWidget {
   Widget build(BuildContext context) => CustomPaint(
     painter: _BubbleTailPainter(tailLeft: tailLeft, tailDown: tailDown),
     child: Padding(
-      padding: EdgeInsets.only(
-        bottom: tailDown ? 14 : 0,
-        top: tailDown ? 0 : 14,
-      ),
+      padding: EdgeInsets.only(bottom: tailDown ? 14 : 0, top: tailDown ? 0 : 14),
       child: Container(
         padding: padding,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(26),
-          border: Border.all(
-            color: Fairy.lavande.withValues(alpha: 0.75),
-            width: 3,
-          ),
+          border: Border.all(color: Fairy.lavande.withValues(alpha: 0.75), width: 3),
           boxShadow: Fairy.softShadow(depth: 5, a: 0.16),
         ),
         child: child,
@@ -627,19 +543,13 @@ class _BubbleTailPainter extends CustomPainter {
     );
     // Recouvre le trait du raccord avec la bulle.
     canvas.drawRect(
-      Rect.fromLTRB(
-        x - 10.5,
-        tailDown ? y0 - 4 : y0,
-        x + 10.5,
-        tailDown ? y0 + 1.5 : y0 + 4,
-      ),
+      Rect.fromLTRB(x - 10.5, tailDown ? y0 - 4 : y0, x + 10.5, tailDown ? y0 + 1.5 : y0 + 4),
       Paint()..color = Colors.white,
     );
   }
 
   @override
-  bool shouldRepaint(_BubbleTailPainter o) =>
-      o.tailLeft != tailLeft || o.tailDown != tailDown;
+  bool shouldRepaint(_BubbleTailPainter o) => o.tailLeft != tailLeft || o.tailDown != tailDown;
 }
 
 // ------------------------------------------------------------------ compteur
@@ -671,10 +581,7 @@ class FairyCounter extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            Colors.white,
-            Color.lerp(Fairy.creme, theme.secondary, 0.12)!,
-          ],
+          colors: [Colors.white, Color.lerp(Fairy.creme, theme.secondary, 0.12)!],
         ),
         border: Border.all(color: Fairy.or, width: 3),
         boxShadow: Fairy.softShadow(depth: 4, a: 0.18),
@@ -687,12 +594,7 @@ class FairyCounter extends StatelessWidget {
             height: compact ? 34 : 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  Colors.white,
-                  Color.lerp(Fairy.orClair, theme.accent, 0.3)!,
-                ],
-              ),
+              gradient: RadialGradient(colors: [Colors.white, Color.lerp(Fairy.orClair, theme.accent, 0.3)!]),
             ),
             alignment: Alignment.center,
             child: FittedBox(child: icon),
@@ -716,17 +618,10 @@ Widget fairyTransition(
   Widget child, {
   bool reduced = false,
 }) {
-  final curved = CurvedAnimation(
-    parent: a,
-    curve: Curves.easeOutCubic,
-    reverseCurve: Curves.easeInCubic,
-  );
+  final curved = CurvedAnimation(parent: a, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
   if (reduced) return FadeTransition(opacity: curved, child: child);
   return FadeTransition(
     opacity: curved,
-    child: ScaleTransition(
-      scale: Tween(begin: 0.94, end: 1.0).animate(curved),
-      child: child,
-    ),
+    child: ScaleTransition(scale: Tween(begin: 0.94, end: 1.0).animate(curved), child: child),
   );
 }

@@ -31,8 +31,31 @@ enum Mechanic {
 
 /// Habillage visuel d'une mécanique.
 enum Skin {
-  plain, fishing, bubbles, chests, treasure, bells, forest, bridge, detective, garden, book,
-  train, letters, sentence, stairs, events, basket, merchant, dragon, cards, wand, maze, puzzle, story, queen,
+  plain,
+  fishing,
+  bubbles,
+  chests,
+  treasure,
+  bells,
+  forest,
+  bridge,
+  detective,
+  garden,
+  book,
+  train,
+  letters,
+  sentence,
+  stairs,
+  events,
+  basket,
+  merchant,
+  dragon,
+  cards,
+  wand,
+  maze,
+  puzzle,
+  story,
+  queen,
 }
 
 class ActivityDef {
@@ -68,10 +91,11 @@ class ActivityDef {
 // ------------------------------------------------------------- candidats
 
 List<String> _readingSkills(AdaptiveEngine e, {bool vowelsOk = true, bool needIpa = true}) => [
-      for (final s in e.unlockedSkills(kinds: {SkillKind.gpc, SkillKind.rule}))
-        if ((!needIpa || s.ipa.isNotEmpty) && (vowelsOk || !e.curriculum.units.values.any((u) => u.skill == s.id && u.type.name == 'vowel')))
-          s.id,
-    ];
+  for (final s in e.unlockedSkills(kinds: {SkillKind.gpc, SkillKind.rule}))
+    if ((!needIpa || s.ipa.isNotEmpty) &&
+        (vowelsOk || !e.curriculum.units.values.any((u) => u.skill == s.id && u.type.name == 'vowel')))
+      s.id,
+];
 
 List<String> _soundSkills(AdaptiveEngine e) {
   // Sons qu'on peut entendre (pas les règles muettes), avec des mots illustrés.
@@ -85,7 +109,10 @@ List<String> _soundSkills(AdaptiveEngine e) {
 }
 
 List<String> Function(AdaptiveEngine, {required bool parentReadAloud}) _fixed(List<String> ids) =>
-    (e, {required parentReadAloud}) => [for (final id in ids) if (e.unlockedSkills().any((s) => s.id == id)) id];
+    (e, {required parentReadAloud}) => [
+      for (final id in ids)
+        if (e.unlockedSkills().any((s) => s.id == id)) id,
+    ];
 
 List<String> _mathFor(AdaptiveEngine e, Set<String> mechanics) {
   final unlocked = e.unlockedSkills(kinds: {SkillKind.math}).map((s) => s.id).toSet();
@@ -127,8 +154,10 @@ final List<ActivityDef> activities = [
     intro: 'Des bulles s’envolent. Écoute la syllabe et éclate la bulle qui l’écrit.',
     scene: 'sky',
     icon: 'bubble',
-    candidates: (e, {required parentReadAloud}) =>
-        [for (final s in _readingSkills(e)) if (e.bank.syllables.any((y) => y.decomposition.requiredSkills.contains(s))) s],
+    candidates: (e, {required parentReadAloud}) => [
+      for (final s in _readingSkills(e))
+        if (e.bank.syllables.any((y) => y.decomposition.requiredSkills.contains(s))) s,
+    ],
     generate: (ctx, s, d, {required parentReadAloud}) => syllableHeard(ctx, s, d),
   ),
   ActivityDef(
@@ -373,7 +402,16 @@ final List<ActivityDef> activities = [
     scene: 'river',
     icon: 'bridgePlank',
     candidates: (e, {required parentReadAloud}) => _mathFor(e, {'bridge'}).isNotEmpty
-        ? [..._mathFor(e, {'bridge'}), ..._mathFor(e, {'choice'}).where((s) => s.contains('addition') || s.contains('soustraction') || s.contains('complements') || s.contains('doubles'))]
+        ? [
+            ..._mathFor(e, {'bridge'}),
+            ..._mathFor(e, {'choice'}).where(
+              (s) =>
+                  s.contains('addition') ||
+                  s.contains('soustraction') ||
+                  s.contains('complements') ||
+                  s.contains('doubles'),
+            ),
+          ]
         : _mathFor(e, {'choice'}).where((s) => s.contains('addition') || s.contains('decomposer')).toList(),
     generate: (ctx, s, d, {required parentReadAloud}) {
       final hasBridge = mathTemplates.any((t) => t.skill == s && t.mechanics.contains('bridge'));
@@ -495,8 +533,7 @@ final List<ActivityDef> activities = [
     icon: 'feather',
     rounds: 3,
     candidates: _fixed(['comp.chronologie', 'comp.personnages']),
-    generate: (ctx, s, d, {required parentReadAloud}) =>
-        s == 'comp.personnages' ? characters(ctx) : chronology(ctx),
+    generate: (ctx, s, d, {required parentReadAloud}) => s == 'comp.personnages' ? characters(ctx) : chronology(ctx),
   ),
 ];
 

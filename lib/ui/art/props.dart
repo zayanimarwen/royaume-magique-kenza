@@ -106,61 +106,63 @@ class Prop extends StatelessWidget {
 
   /// Default main color for each prop.
   static Color defaultColor(PropKind kind) => switch (kind) {
-        PropKind.star || PropKind.crown || PropKind.coin5 || PropKind.key || PropKind.bell || PropKind.sun => const Color(0xFFFFCF45),
-        PropKind.heart => const Color(0xFFFF6F9F),
-        PropKind.flower => const Color(0xFFFF9FCB),
-        PropKind.apple => const Color(0xFFFF5D6C),
-        PropKind.basket || PropKind.bridgePlank || PropKind.door => const Color(0xFFD9A066),
-        PropKind.coin1 => const Color(0xFFFFCF45),
-        PropKind.coin2 => const Color(0xFFD8DCE6),
-        PropKind.fish => const Color(0xFFFFA45C),
-        PropKind.bubble => const Color(0xFF9FE3F5),
-        PropKind.wagon => const Color(0xFF8FC8FF),
-        PropKind.locomotive => const Color(0xFFFF7E9D),
-        PropKind.chestClosed || PropKind.chestOpen => const Color(0xFFC98A55),
-        PropKind.dragon => const Color(0xFF7FD6A8),
-        PropKind.tree || PropKind.leaf => const Color(0xFF7FCF84),
-        PropKind.mushroom => const Color(0xFFFF6F7F),
-        PropKind.moon => const Color(0xFFFFE27A),
-        PropKind.cloud => const Color(0xFFFFFFFF),
-        PropKind.butterfly => const Color(0xFFB794F6),
-        PropKind.shell => const Color(0xFFFFC2CF),
-        PropKind.snowflake => const Color(0xFF8FD0FF),
-        PropKind.candy => const Color(0xFFFF8FC0),
-        PropKind.wand => const Color(0xFFFFCF45),
-        PropKind.mapPin => const Color(0xFFFF5D8A),
-        PropKind.lock => const Color(0xFFFFC94A),
-        PropKind.gift => const Color(0xFF9F86FF),
-        PropKind.stairStep => const Color(0xFFD7CFE6),
-        PropKind.magnifier => const Color(0xFF9F86FF),
-        PropKind.book => const Color(0xFF6FC7D6),
-        PropKind.feather => const Color(0xFFB794F6),
-        PropKind.egg => const Color(0xFFFFF3DC),
-        PropKind.castleSmall => const Color(0xFFFBE3F0),
-        PropKind.lantern => const Color(0xFFFFD86B),
-      };
+    PropKind.star ||
+    PropKind.crown ||
+    PropKind.coin5 ||
+    PropKind.key ||
+    PropKind.bell ||
+    PropKind.sun => const Color(0xFFFFCF45),
+    PropKind.heart => const Color(0xFFFF6F9F),
+    PropKind.flower => const Color(0xFFFF9FCB),
+    PropKind.apple => const Color(0xFFFF5D6C),
+    PropKind.basket || PropKind.bridgePlank || PropKind.door => const Color(0xFFD9A066),
+    PropKind.coin1 => const Color(0xFFFFCF45),
+    PropKind.coin2 => const Color(0xFFD8DCE6),
+    PropKind.fish => const Color(0xFFFFA45C),
+    PropKind.bubble => const Color(0xFF9FE3F5),
+    PropKind.wagon => const Color(0xFF8FC8FF),
+    PropKind.locomotive => const Color(0xFFFF7E9D),
+    PropKind.chestClosed || PropKind.chestOpen => const Color(0xFFC98A55),
+    PropKind.dragon => const Color(0xFF7FD6A8),
+    PropKind.tree || PropKind.leaf => const Color(0xFF7FCF84),
+    PropKind.mushroom => const Color(0xFFFF6F7F),
+    PropKind.moon => const Color(0xFFFFE27A),
+    PropKind.cloud => const Color(0xFFFFFFFF),
+    PropKind.butterfly => const Color(0xFFB794F6),
+    PropKind.shell => const Color(0xFFFFC2CF),
+    PropKind.snowflake => const Color(0xFF8FD0FF),
+    PropKind.candy => const Color(0xFFFF8FC0),
+    PropKind.wand => const Color(0xFFFFCF45),
+    PropKind.mapPin => const Color(0xFFFF5D8A),
+    PropKind.lock => const Color(0xFFFFC94A),
+    PropKind.gift => const Color(0xFF9F86FF),
+    PropKind.stairStep => const Color(0xFFD7CFE6),
+    PropKind.magnifier => const Color(0xFF9F86FF),
+    PropKind.book => const Color(0xFF6FC7D6),
+    PropKind.feather => const Color(0xFFB794F6),
+    PropKind.egg => const Color(0xFFFFF3DC),
+    PropKind.castleSmall => const Color(0xFFFBE3F0),
+    PropKind.lantern => const Color(0xFFFFD86B),
+  };
 
   /// Identifiant de l'illustration remplaçable (`icons/props/<nom>`), ou
   /// null quand le dessin programmatique doit rester : les pièces de
   /// monnaie portent leur valeur, et quelques objets n'ont pas d'image.
   static String? graphicId(PropKind kind) => switch (kind) {
-        PropKind.coin1 || PropKind.coin2 || PropKind.coin5 => null,
-        PropKind.crown || PropKind.dragon || PropKind.wand || PropKind.castleSmall => null,
-        PropKind.chestClosed => 'icons/props/chest_closed',
-        PropKind.chestOpen => 'icons/props/chest_open',
-        PropKind.mapPin => 'icons/props/map_pin',
-        PropKind.bridgePlank => 'icons/props/bridge_plank',
-        PropKind.stairStep => 'icons/props/stair_step',
-        _ => 'icons/props/${kind.name}',
-      };
+    PropKind.coin1 || PropKind.coin2 || PropKind.coin5 => null,
+    PropKind.crown || PropKind.dragon || PropKind.wand || PropKind.castleSmall => null,
+    PropKind.chestClosed => 'icons/props/chest_closed',
+    PropKind.chestOpen => 'icons/props/chest_open',
+    PropKind.mapPin => 'icons/props/map_pin',
+    PropKind.bridgePlank => 'icons/props/bridge_plank',
+    PropKind.stairStep => 'icons/props/stair_step',
+    _ => 'icons/props/${kind.name}',
+  };
 
   Widget _painted(BuildContext context) => SizedBox.square(
-        dimension: size,
-        child: CustomPaint(
-          size: Size.square(size),
-          painter: PropPainter(kind, color ?? defaultColor(kind)),
-        ),
-      );
+    dimension: size,
+    child: CustomPaint(size: Size.square(size), painter: PropPainter(kind, color ?? defaultColor(kind))),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -276,7 +278,13 @@ class PropPainter extends CustomPainter {
 
   // ---- helpers --------------------------------------------------------------
   void _f(Canvas canvas, Path p, Color c, {double stroke = 3, bool ball = true}) {
-    artFillStroke(canvas, p, c, stroke: stroke, shader: ball ? artBallGrad(p.getBounds(), c) : artVGrad(p.getBounds(), c));
+    artFillStroke(
+      canvas,
+      p,
+      c,
+      stroke: stroke,
+      shader: ball ? artBallGrad(p.getBounds(), c) : artVGrad(p.getBounds(), c),
+    );
   }
 
   void _shine(Canvas canvas, Offset c, double w, double h, [double rot = -0.5]) {
@@ -294,10 +302,11 @@ class PropPainter extends CustomPainter {
     canvas.drawCircle(c + Offset(-6.2, -3.4) * scale, 1.2 * scale, artFillPaint(_white));
     canvas.drawCircle(c + Offset(7.8, -3.4) * scale, 1.2 * scale, artFillPaint(_white));
     canvas.drawPath(
-        Path()
-          ..moveTo(c.dx - 3.5 * scale, c.dy + 3 * scale)
-          ..quadraticBezierTo(c.dx, c.dy + 6.5 * scale, c.dx + 3.5 * scale, c.dy + 3 * scale),
-        artStrokePaint(_ink, 1.8 * scale));
+      Path()
+        ..moveTo(c.dx - 3.5 * scale, c.dy + 3 * scale)
+        ..quadraticBezierTo(c.dx, c.dy + 6.5 * scale, c.dx + 3.5 * scale, c.dy + 3 * scale),
+      artStrokePaint(_ink, 1.8 * scale),
+    );
     if (blush) {
       final b = artFillPaint(artAlpha(const Color(0xFFFF7FA0), 0.45));
       canvas.drawOval(Rect.fromCenter(center: c + Offset(-12, 3) * scale, width: 6 * scale, height: 3.5 * scale), b);
@@ -328,15 +337,17 @@ class PropPainter extends CustomPainter {
   void _flower(Canvas canvas) {
     const leafC = Color(0xFF7FCF84);
     canvas.drawPath(
-        Path()
-          ..moveTo(50, 60)
-          ..quadraticBezierTo(46, 78, 50, 96),
-        artStrokePaint(artOutline(leafC), 6));
+      Path()
+        ..moveTo(50, 60)
+        ..quadraticBezierTo(46, 78, 50, 96),
+      artStrokePaint(artOutline(leafC), 6),
+    );
     canvas.drawPath(
-        Path()
-          ..moveTo(50, 60)
-          ..quadraticBezierTo(46, 78, 50, 96),
-        artStrokePaint(leafC, 3.4));
+      Path()
+        ..moveTo(50, 60)
+        ..quadraticBezierTo(46, 78, 50, 96),
+      artStrokePaint(leafC, 3.4),
+    );
     final leaf = Path()
       ..moveTo(49, 84)
       ..quadraticBezierTo(60, 70, 72, 76)
@@ -348,7 +359,12 @@ class PropPainter extends CustomPainter {
       final c = const Offset(50, 40) + Offset(math.cos(a), math.sin(a)) * 17;
       _f(canvas, Path()..addOval(Rect.fromCircle(center: c, radius: 14)), color, stroke: 2.6);
     }
-    _f(canvas, Path()..addOval(Rect.fromCircle(center: const Offset(50, 40), radius: 11)), const Color(0xFFFFD45A), stroke: 2.4);
+    _f(
+      canvas,
+      Path()..addOval(Rect.fromCircle(center: const Offset(50, 40), radius: 11)),
+      const Color(0xFFFFD45A),
+      stroke: 2.4,
+    );
     _face(canvas, const Offset(50, 41), 0.55, blush: false);
   }
 
@@ -374,9 +390,24 @@ class PropPainter extends CustomPainter {
     for (final c in const [Offset(10, 30), Offset(50, 20), Offset(90, 30)]) {
       _f(canvas, Path()..addOval(Rect.fromCircle(center: c, radius: 6)), const Color(0xFFFFF3C4), stroke: 2);
     }
-    _f(canvas, Path()..addOval(Rect.fromCircle(center: const Offset(50, 56), radius: 8)), const Color(0xFFFF6F9F), stroke: 2.2);
-    _f(canvas, Path()..addOval(Rect.fromCircle(center: const Offset(30, 62), radius: 5)), const Color(0xFF6FD3CF), stroke: 2);
-    _f(canvas, Path()..addOval(Rect.fromCircle(center: const Offset(70, 62), radius: 5)), const Color(0xFFB794F6), stroke: 2);
+    _f(
+      canvas,
+      Path()..addOval(Rect.fromCircle(center: const Offset(50, 56), radius: 8)),
+      const Color(0xFFFF6F9F),
+      stroke: 2.2,
+    );
+    _f(
+      canvas,
+      Path()..addOval(Rect.fromCircle(center: const Offset(30, 62), radius: 5)),
+      const Color(0xFF6FD3CF),
+      stroke: 2,
+    );
+    _f(
+      canvas,
+      Path()..addOval(Rect.fromCircle(center: const Offset(70, 62), radius: 5)),
+      const Color(0xFFB794F6),
+      stroke: 2,
+    );
   }
 
   void _apple(Canvas canvas) {
@@ -431,12 +462,21 @@ class PropPainter extends CustomPainter {
     final rimColor = ring ?? center;
     _f(canvas, Path()..addOval(Rect.fromCircle(center: c, radius: 44)), rimColor);
     final inner = Path()..addOval(Rect.fromCircle(center: c, radius: ring == null ? 36 : 30));
-    artFillStroke(canvas, inner, center, stroke: 2, outline: artAlpha(artOutline(center), 0.7), shader: artBallGrad(inner.getBounds(), center, light: 0.12));
+    artFillStroke(
+      canvas,
+      inner,
+      center,
+      stroke: 2,
+      outline: artAlpha(artOutline(center), 0.7),
+      shader: artBallGrad(inner.getBounds(), center, light: 0.12),
+    );
     // little stars around the rim
     for (var i = 0; i < 8; i++) {
       final a = -math.pi / 2 + i * math.pi / 4;
-      canvas.drawPath(artStarPath(c + Offset(math.cos(a), math.sin(a)) * (ring == null ? 40 : 37.5), 3.2),
-          artFillPaint(artAlpha(artDarken(rimColor, 0.18), 0.8)));
+      canvas.drawPath(
+        artStarPath(c + Offset(math.cos(a), math.sin(a)) * (ring == null ? 40 : 37.5), 3.2),
+        artFillPaint(artAlpha(artDarken(rimColor, 0.18), 0.8)),
+      );
     }
     final digit = artDigitPath(label, c, 34);
     canvas.drawPath(digit, artStrokePaint(artLighten(center, 0.22), 12));
@@ -472,10 +512,11 @@ class PropPainter extends CustomPainter {
     canvas.drawCircle(const Offset(23, 46), 4, artFillPaint(_ink));
     canvas.drawCircle(const Offset(22, 44.5), 1.5, artFillPaint(_white));
     canvas.drawPath(
-        Path()
-          ..moveTo(12, 58)
-          ..quadraticBezierTo(16, 62, 20, 59),
-        artStrokePaint(_ink, 2));
+      Path()
+        ..moveTo(12, 58)
+        ..quadraticBezierTo(16, 62, 20, 59),
+      artStrokePaint(_ink, 2),
+    );
     final pf = Path()
       ..moveTo(40, 58)
       ..quadraticBezierTo(48, 70, 56, 60)
@@ -487,13 +528,18 @@ class PropPainter extends CustomPainter {
     const c = Offset(50, 50);
     final r = Rect.fromCircle(center: c, radius: 44);
     canvas.drawOval(
-        r,
-        Paint()
-          ..shader = RadialGradient(
-            center: const Alignment(0.2, 0.3),
-            colors: [artAlpha(color, 0.05), artAlpha(color, 0.25), artAlpha(Color.lerp(color, const Color(0xFFE59BFF), 0.5)!, 0.55)],
-            stops: const [0, 0.7, 1],
-          ).createShader(r));
+      r,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0.2, 0.3),
+          colors: [
+            artAlpha(color, 0.05),
+            artAlpha(color, 0.25),
+            artAlpha(Color.lerp(color, const Color(0xFFE59BFF), 0.5)!, 0.55),
+          ],
+          stops: const [0, 0.7, 1],
+        ).createShader(r),
+    );
     canvas.drawOval(r, artStrokePaint(artAlpha(artOutline(color), 0.8), 3));
     canvas.drawArc(r.deflate(7), math.pi * 1.1, math.pi * 0.4, false, artStrokePaint(artAlpha(_white, 0.9), 5));
     canvas.drawCircle(const Offset(70, 70), 4, artFillPaint(artAlpha(_white, 0.8)));
@@ -518,7 +564,12 @@ class PropPainter extends CustomPainter {
   void _locomotive(Canvas canvas) {
     // smoke
     for (final b in const [(Offset(30, 14), 7.0), (Offset(40, 8), 5.0), (Offset(20, 8), 4.0)]) {
-      artFillStroke(canvas, Path()..addOval(Rect.fromCircle(center: b.$1, radius: b.$2)), const Color(0xFFF2EEF8), stroke: 2);
+      artFillStroke(
+        canvas,
+        Path()..addOval(Rect.fromCircle(center: b.$1, radius: b.$2)),
+        const Color(0xFFF2EEF8),
+        stroke: 2,
+      );
     }
     final boiler = RRect.fromRectAndRadius(const Rect.fromLTWH(8, 42, 56, 32), const Radius.circular(14));
     _f(canvas, Path()..addRRect(boiler), color, ball: false);
@@ -545,7 +596,11 @@ class PropPainter extends CustomPainter {
 
   void _chest(Canvas canvas, bool open) {
     final wood = color;
-    final body = RRect.fromRectAndCorners(const Rect.fromLTWH(10, 46, 80, 44), bottomLeft: const Radius.circular(8), bottomRight: const Radius.circular(8));
+    final body = RRect.fromRectAndCorners(
+      const Rect.fromLTWH(10, 46, 80, 44),
+      bottomLeft: const Radius.circular(8),
+      bottomRight: const Radius.circular(8),
+    );
     if (open) {
       // lid behind
       final lid = Path()
@@ -556,15 +611,24 @@ class PropPainter extends CustomPainter {
         ..close();
       _f(canvas, lid, artDarken(wood, 0.08), ball: false);
       canvas.drawPath(
-          Path()
-            ..moveTo(20, 40)
-            ..lineTo(24, 16)
-            ..quadraticBezierTo(50, 9, 76, 16)
-            ..lineTo(80, 40)
-            ..close(),
-          artFillPaint(artDarken(wood, 0.28)));
+        Path()
+          ..moveTo(20, 40)
+          ..lineTo(24, 16)
+          ..quadraticBezierTo(50, 9, 76, 16)
+          ..lineTo(80, 40)
+          ..close(),
+        artFillPaint(artDarken(wood, 0.28)),
+      );
       // treasure
-      for (final g in const [Offset(28, 44), Offset(42, 40), Offset(56, 42), Offset(70, 44), Offset(35, 48), Offset(63, 48), Offset(50, 46)]) {
+      for (final g in const [
+        Offset(28, 44),
+        Offset(42, 40),
+        Offset(56, 42),
+        Offset(70, 44),
+        Offset(35, 48),
+        Offset(63, 48),
+        Offset(50, 46),
+      ]) {
         artFillStroke(canvas, Path()..addOval(Rect.fromCircle(center: g, radius: 8)), _gold, stroke: 1.8);
       }
       artFillStroke(canvas, artStarPath(const Offset(50, 34), 9), const Color(0xFFFF8FC0), stroke: 2);
@@ -688,7 +752,13 @@ class PropPainter extends CustomPainter {
       ..close();
     _f(canvas, trunk, const Color(0xFFB07A50), ball: false);
     var crown = Path();
-    for (final b in const [(Offset(50, 36), 26.0), (Offset(28, 50), 18.0), (Offset(72, 50), 18.0), (Offset(36, 26), 16.0), (Offset(64, 26), 16.0)]) {
+    for (final b in const [
+      (Offset(50, 36), 26.0),
+      (Offset(28, 50), 18.0),
+      (Offset(72, 50), 18.0),
+      (Offset(36, 26), 16.0),
+      (Offset(64, 26), 16.0),
+    ]) {
       crown = Path.combine(PathOperation.union, crown, Path()..addOval(Rect.fromCircle(center: b.$1, radius: b.$2)));
     }
     _f(canvas, crown, color);
@@ -707,7 +777,12 @@ class PropPainter extends CustomPainter {
       ..quadraticBezierTo(50, 66, 8, 56)
       ..close();
     _f(canvas, cap, color);
-    for (final d in const [(Offset(30, 34), 7.0), (Offset(58, 24), 6.0), (Offset(72, 44), 5.0), (Offset(46, 46), 4.0)]) {
+    for (final d in const [
+      (Offset(30, 34), 7.0),
+      (Offset(58, 24), 6.0),
+      (Offset(72, 44), 5.0),
+      (Offset(46, 46), 4.0),
+    ]) {
       canvas.drawCircle(d.$1, d.$2, artFillPaint(_white));
     }
     _face(canvas, const Offset(50, 72), 0.7, blush: true);
@@ -722,16 +797,21 @@ class PropPainter extends CustomPainter {
     _f(canvas, m, color);
     // sleepy face
     canvas.drawPath(
-        Path()
-          ..moveTo(20, 54)
-          ..quadraticBezierTo(25, 59, 30, 54),
-        artStrokePaint(_ink, 2.4));
+      Path()
+        ..moveTo(20, 54)
+        ..quadraticBezierTo(25, 59, 30, 54),
+      artStrokePaint(_ink, 2.4),
+    );
     canvas.drawPath(
-        Path()
-          ..moveTo(30, 70)
-          ..quadraticBezierTo(36, 75, 42, 70),
-        artStrokePaint(_ink, 2.4));
-    canvas.drawOval(Rect.fromCenter(center: const Offset(22, 64), width: 7, height: 4), artFillPaint(artAlpha(const Color(0xFFFF7FA0), 0.45)));
+      Path()
+        ..moveTo(30, 70)
+        ..quadraticBezierTo(36, 75, 42, 70),
+      artStrokePaint(_ink, 2.4),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(22, 64), width: 7, height: 4),
+      artFillPaint(artAlpha(const Color(0xFFFF7FA0), 0.45)),
+    );
     canvas.drawPath(artSparklePath(const Offset(80, 76), 6), artFillPaint(color));
     canvas.drawPath(artSparklePath(const Offset(86, 60), 4), artFillPaint(color));
   }
@@ -745,12 +825,13 @@ class PropPainter extends CustomPainter {
       final l = c + Offset(math.cos(a - 0.2), math.sin(a - 0.2)) * 30;
       final r = c + Offset(math.cos(a + 0.2), math.sin(a + 0.2)) * 30;
       rays.addPath(
-          Path()
-            ..moveTo(l.dx, l.dy)
-            ..lineTo(tip.dx, tip.dy)
-            ..lineTo(r.dx, r.dy)
-            ..close(),
-          Offset.zero);
+        Path()
+          ..moveTo(l.dx, l.dy)
+          ..lineTo(tip.dx, tip.dy)
+          ..lineTo(r.dx, r.dy)
+          ..close(),
+        Offset.zero,
+      );
     }
     artFillStroke(canvas, rays, const Color(0xFFFFB347), stroke: 2.4);
     _f(canvas, Path()..addOval(Rect.fromCircle(center: c, radius: 30)), color);
@@ -759,7 +840,14 @@ class PropPainter extends CustomPainter {
 
   void _cloud(Canvas canvas) {
     final p = artCloudPath(const Offset(6, 78), 88);
-    artFillStroke(canvas, p, color, outline: const Color(0xFFA9B8E0), stroke: 3, shader: artVGrad(p.getBounds(), color, light: 0, dark: 0.06));
+    artFillStroke(
+      canvas,
+      p,
+      color,
+      outline: const Color(0xFFA9B8E0),
+      stroke: 3,
+      shader: artVGrad(p.getBounds(), color, light: 0, dark: 0.06),
+    );
     _face(canvas, const Offset(50, 60), 0.9);
   }
 
@@ -785,15 +873,17 @@ class PropPainter extends CustomPainter {
     final body = RRect.fromRectAndRadius(const Rect.fromLTWH(45, 30, 10, 52), const Radius.circular(5));
     _f(canvas, Path()..addRRect(body), const Color(0xFF7A5A9A), stroke: 2);
     canvas.drawPath(
-        Path()
-          ..moveTo(48, 32)
-          ..quadraticBezierTo(42, 16, 36, 14),
-        artStrokePaint(const Color(0xFF7A5A9A), 2.2));
+      Path()
+        ..moveTo(48, 32)
+        ..quadraticBezierTo(42, 16, 36, 14),
+      artStrokePaint(const Color(0xFF7A5A9A), 2.2),
+    );
     canvas.drawPath(
-        Path()
-          ..moveTo(52, 32)
-          ..quadraticBezierTo(58, 16, 64, 14),
-        artStrokePaint(const Color(0xFF7A5A9A), 2.2));
+      Path()
+        ..moveTo(52, 32)
+        ..quadraticBezierTo(58, 16, 64, 14),
+      artStrokePaint(const Color(0xFF7A5A9A), 2.2),
+    );
     canvas.drawCircle(const Offset(36, 14), 3, artFillPaint(const Color(0xFF7A5A9A)));
     canvas.drawCircle(const Offset(64, 14), 3, artFillPaint(const Color(0xFF7A5A9A)));
   }
@@ -877,7 +967,10 @@ class PropPainter extends CustomPainter {
   }
 
   void _mapPin(Canvas canvas) {
-    canvas.drawOval(Rect.fromCenter(center: const Offset(50, 92), width: 30, height: 8), artFillPaint(artAlpha(_ink, 0.18)));
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(50, 92), width: 30, height: 8),
+      artFillPaint(artAlpha(_ink, 0.18)),
+    );
     final p = Path()
       ..moveTo(50, 92)
       ..cubicTo(36, 72, 16, 56, 16, 38)
@@ -890,8 +983,20 @@ class PropPainter extends CustomPainter {
   }
 
   void _lock(Canvas canvas) {
-    canvas.drawArc(const Rect.fromLTWH(26, 10, 48, 56), math.pi, math.pi, false, artStrokePaint(artOutline(const Color(0xFFC9C4D6)), 13));
-    canvas.drawArc(const Rect.fromLTWH(26, 10, 48, 56), math.pi, math.pi, false, artStrokePaint(const Color(0xFFDCD8E8), 8));
+    canvas.drawArc(
+      const Rect.fromLTWH(26, 10, 48, 56),
+      math.pi,
+      math.pi,
+      false,
+      artStrokePaint(artOutline(const Color(0xFFC9C4D6)), 13),
+    );
+    canvas.drawArc(
+      const Rect.fromLTWH(26, 10, 48, 56),
+      math.pi,
+      math.pi,
+      false,
+      artStrokePaint(const Color(0xFFDCD8E8), 8),
+    );
     canvas.drawLine(const Offset(26, 38), const Offset(26, 46), artStrokePaint(const Color(0xFFDCD8E8), 8));
     canvas.drawLine(const Offset(74, 38), const Offset(74, 46), artStrokePaint(const Color(0xFFDCD8E8), 8));
     final body = RRect.fromRectAndRadius(const Rect.fromLTWH(14, 42, 72, 50), const Radius.circular(12));
@@ -935,16 +1040,18 @@ class PropPainter extends CustomPainter {
     canvas.clipPath(p);
     final g = artStrokePaint(artAlpha(artDarken(color, 0.2), 0.6), 1.8);
     canvas.drawPath(
-        Path()
-          ..moveTo(10, 48)
-          ..quadraticBezierTo(50, 42, 94, 44),
-        g);
+      Path()
+        ..moveTo(10, 48)
+        ..quadraticBezierTo(50, 42, 94, 44),
+      g,
+    );
     canvas.drawPath(
-        Path()
-          ..moveTo(10, 58)
-          ..quadraticBezierTo(40, 52, 70, 56)
-          ..quadraticBezierTo(84, 58, 94, 52),
-        g);
+      Path()
+        ..moveTo(10, 58)
+        ..quadraticBezierTo(40, 52, 70, 56)
+        ..quadraticBezierTo(84, 58, 94, 52),
+      g,
+    );
     canvas.drawOval(Rect.fromCenter(center: const Offset(58, 52), width: 10, height: 5), g);
     canvas.restore();
     for (final n in const [Offset(14, 46), Offset(14, 60), Offset(86, 42), Offset(87, 56)]) {
@@ -974,7 +1081,10 @@ class PropPainter extends CustomPainter {
     canvas.drawLine(const Offset(10, 60), const Offset(72, 60), b);
     canvas.drawLine(const Offset(36, 40), const Offset(36, 60), b);
     canvas.drawLine(const Offset(52, 60), const Offset(52, 80), b);
-    canvas.drawOval(Rect.fromCenter(center: const Offset(20, 84), width: 10, height: 6), artFillPaint(const Color(0xFF8FD69A)));
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(20, 84), width: 10, height: 6),
+      artFillPaint(const Color(0xFF8FD69A)),
+    );
   }
 
   void _magnifier(Canvas canvas) {
@@ -992,7 +1102,13 @@ class PropPainter extends CustomPainter {
     );
     canvas.drawCircle(c, 24, artFillPaint(artAlpha(const Color(0xFFBFEFFF), 0.65)));
     _f(canvas, ring, const Color(0xFFFFCF45));
-    canvas.drawArc(Rect.fromCircle(center: c, radius: 17), math.pi * 1.1, math.pi * 0.45, false, artStrokePaint(artAlpha(_white, 0.9), 4));
+    canvas.drawArc(
+      Rect.fromCircle(center: c, radius: 17),
+      math.pi * 1.1,
+      math.pi * 0.45,
+      false,
+      artStrokePaint(artAlpha(_white, 0.9), 4),
+    );
   }
 
   void _book(Canvas canvas) {
@@ -1045,8 +1161,21 @@ class PropPainter extends CustomPainter {
       ..cubicTo(32, 94, 16, 84, 14, 64)
       ..cubicTo(12, 52, 24, 8, 50, 8)
       ..close();
-    artFillStroke(canvas, p, color, outline: const Color(0xFFC9A98A), stroke: 3, shader: artBallGrad(p.getBounds(), color));
-    for (final d in const [(Offset(36, 40), 4.0), (Offset(60, 30), 3.0), (Offset(66, 58), 5.0), (Offset(40, 70), 3.5), (Offset(54, 80), 2.5)]) {
+    artFillStroke(
+      canvas,
+      p,
+      color,
+      outline: const Color(0xFFC9A98A),
+      stroke: 3,
+      shader: artBallGrad(p.getBounds(), color),
+    );
+    for (final d in const [
+      (Offset(36, 40), 4.0),
+      (Offset(60, 30), 3.0),
+      (Offset(66, 58), 5.0),
+      (Offset(40, 70), 3.5),
+      (Offset(54, 80), 2.5),
+    ]) {
       canvas.drawCircle(d.$1, d.$2, artFillPaint(const Color(0xFFB7E3E8)));
     }
     _shine(canvas, const Offset(34, 26), 8, 14, 0.4);
@@ -1061,10 +1190,11 @@ class PropPainter extends CustomPainter {
     _f(canvas, p, color);
     final v = artStrokePaint(artOutline(color), 2.6);
     canvas.drawPath(
-        Path()
-          ..moveTo(8, 92)
-          ..quadraticBezierTo(46, 54, 80, 22),
-        v);
+      Path()
+        ..moveTo(8, 92)
+        ..quadraticBezierTo(46, 54, 80, 22),
+      v,
+    );
     for (final k in const [0.3, 0.5, 0.7]) {
       final x = 8 + 72 * k;
       final y = 92 - 70 * k;
@@ -1084,7 +1214,11 @@ class PropPainter extends CustomPainter {
         ..lineTo(x + w / 2 + 4, top)
         ..close();
       _f(canvas, r, roof, stroke: 2.6);
-      canvas.drawLine(Offset(x, top - w * 1.3), Offset(x, top - w * 1.3 - 8), artStrokePaint(const Color(0xFF8A7A90), 2));
+      canvas.drawLine(
+        Offset(x, top - w * 1.3),
+        Offset(x, top - w * 1.3 - 8),
+        artStrokePaint(const Color(0xFF8A7A90), 2),
+      );
       final f = Path()
         ..moveTo(x, top - w * 1.3 - 8)
         ..lineTo(x + 10, top - w * 1.3 - 5)
@@ -1150,7 +1284,12 @@ class PropPainter extends CustomPainter {
       ..quadraticBezierTo(50, 86, 14, 78)
       ..close();
     _f(canvas, b, color);
-    _f(canvas, Path()..addOval(Rect.fromCircle(center: const Offset(50, 86), radius: 8)), artDarken(color, 0.1), stroke: 2.4);
+    _f(
+      canvas,
+      Path()..addOval(Rect.fromCircle(center: const Offset(50, 86), radius: 8)),
+      artDarken(color, 0.1),
+      stroke: 2.4,
+    );
     final band = Path()
       ..moveTo(18, 72)
       ..quadraticBezierTo(50, 80, 82, 72);
@@ -1168,9 +1307,20 @@ class PropPainter extends CustomPainter {
   }
 
   void _lantern(Canvas canvas) {
-    canvas.drawArc(const Rect.fromLTWH(38, 2, 24, 20), math.pi, math.pi, false, artStrokePaint(const Color(0xFF7A6890), 3.4));
-    canvas.drawCircle(const Offset(50, 56), 44,
-        Paint()..shader = RadialGradient(colors: [artAlpha(color, 0.55), artAlpha(color, 0)]).createShader(Rect.fromCircle(center: const Offset(50, 56), radius: 44)));
+    canvas.drawArc(
+      const Rect.fromLTWH(38, 2, 24, 20),
+      math.pi,
+      math.pi,
+      false,
+      artStrokePaint(const Color(0xFF7A6890), 3.4),
+    );
+    canvas.drawCircle(
+      const Offset(50, 56),
+      44,
+      Paint()
+        ..shader = RadialGradient(colors: [artAlpha(color, 0.55), artAlpha(color, 0)])
+            .createShader(Rect.fromCircle(center: const Offset(50, 56), radius: 44)),
+    );
     final top = Path()
       ..moveTo(28, 28)
       ..lineTo(36, 12)
@@ -1179,15 +1329,26 @@ class PropPainter extends CustomPainter {
       ..close();
     _f(canvas, top, const Color(0xFFB794F6), stroke: 2.4, ball: false);
     final glass = RRect.fromRectAndRadius(const Rect.fromLTWH(30, 28, 40, 48), const Radius.circular(8));
-    artFillStroke(canvas, Path()..addRRect(glass), color, outline: const Color(0xFF7A6890), stroke: 2.6,
-        shader: RadialGradient(colors: [const Color(0xFFFFFDE8), color, artDarken(color, 0.05)]).createShader(glass.outerRect));
+    artFillStroke(
+      canvas,
+      Path()..addRRect(glass),
+      color,
+      outline: const Color(0xFF7A6890),
+      stroke: 2.6,
+      shader: RadialGradient(colors: [const Color(0xFFFFFDE8), color, artDarken(color, 0.05)])
+          .createShader(glass.outerRect),
+    );
     final flame = Path()
       ..moveTo(50, 40)
       ..quadraticBezierTo(60, 54, 50, 62)
       ..quadraticBezierTo(40, 54, 50, 40)
       ..close();
     canvas.drawPath(flame, artFillPaint(const Color(0xFFFF9F45)));
-    canvas.drawLine(const Offset(50, 28), const Offset(50, 76), artStrokePaint(artAlpha(const Color(0xFF7A6890), 0.5), 2));
+    canvas.drawLine(
+      const Offset(50, 28),
+      const Offset(50, 76),
+      artStrokePaint(artAlpha(const Color(0xFF7A6890), 0.5), 2),
+    );
     final base = RRect.fromRectAndRadius(const Rect.fromLTWH(26, 76, 48, 10), const Radius.circular(4));
     _f(canvas, Path()..addRRect(base), const Color(0xFFB794F6), stroke: 2.4, ball: false);
   }

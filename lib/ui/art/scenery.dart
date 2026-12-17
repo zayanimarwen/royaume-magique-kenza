@@ -30,14 +30,7 @@ class SceneryBackground extends StatefulWidget {
 
   /// Convenience constructor using the default colors of [kind].
   SceneryBackground.themed({Key? key, required SceneKind kind, bool animate = true, Widget? child})
-      : this(
-          key: key,
-          kind: kind,
-          sky: defaultSky(kind),
-          ground: defaultGround(kind),
-          animate: animate,
-          child: child,
-        );
+    : this(key: key, kind: kind, sky: defaultSky(kind), ground: defaultGround(kind), animate: animate, child: child);
 
   final SceneKind kind;
 
@@ -48,22 +41,22 @@ class SceneryBackground extends StatefulWidget {
   final Widget? child;
 
   static List<Color> defaultSky(SceneKind kind) => switch (kind) {
-        SceneKind.princess => const [Color(0xFFBFD9FF), Color(0xFFF6DDF6), Color(0xFFFFEDE6)],
-        SceneKind.unicorn => const [Color(0xFFB9A8F5), Color(0xFFF2C6EC), Color(0xFFFFE6F2)],
-        SceneKind.forest => const [Color(0xFF9FD8D2), Color(0xFFD9F0D8), Color(0xFFF4F7DA)],
-        SceneKind.mermaid => const [Color(0xFF8EE3EF), Color(0xFF4FB6D6), Color(0xFF3E7FC0)],
-        SceneKind.snow => const [Color(0xFFB8D4FF), Color(0xFFDCE8FF), Color(0xFFF4F0FF)],
-        SceneKind.candy => const [Color(0xFFFFC7E1), Color(0xFFFFE3EE), Color(0xFFFFF4E0)],
-      };
+    SceneKind.princess => const [Color(0xFFBFD9FF), Color(0xFFF6DDF6), Color(0xFFFFEDE6)],
+    SceneKind.unicorn => const [Color(0xFFB9A8F5), Color(0xFFF2C6EC), Color(0xFFFFE6F2)],
+    SceneKind.forest => const [Color(0xFF9FD8D2), Color(0xFFD9F0D8), Color(0xFFF4F7DA)],
+    SceneKind.mermaid => const [Color(0xFF8EE3EF), Color(0xFF4FB6D6), Color(0xFF3E7FC0)],
+    SceneKind.snow => const [Color(0xFFB8D4FF), Color(0xFFDCE8FF), Color(0xFFF4F0FF)],
+    SceneKind.candy => const [Color(0xFFFFC7E1), Color(0xFFFFE3EE), Color(0xFFFFF4E0)],
+  };
 
   static Color defaultGround(SceneKind kind) => switch (kind) {
-        SceneKind.princess => const Color(0xFFA6E3A1),
-        SceneKind.unicorn => const Color(0xFFC9B8FF),
-        SceneKind.forest => const Color(0xFF86CF8E),
-        SceneKind.mermaid => const Color(0xFFF6DDB0),
-        SceneKind.snow => const Color(0xFFF6FAFF),
-        SceneKind.candy => const Color(0xFFFFB3CF),
-      };
+    SceneKind.princess => const Color(0xFFA6E3A1),
+    SceneKind.unicorn => const Color(0xFFC9B8FF),
+    SceneKind.forest => const Color(0xFF86CF8E),
+    SceneKind.mermaid => const Color(0xFFF6DDB0),
+    SceneKind.snow => const Color(0xFFF6FAFF),
+    SceneKind.candy => const Color(0xFFFFB3CF),
+  };
 
   @override
   State<SceneryBackground> createState() => _SceneryBackgroundState();
@@ -131,14 +124,15 @@ class SceneryPainter extends CustomPainter {
     u = math.min(w, h) / 100;
     canvas.save();
     canvas.clipRect(Offset.zero & size);
-    final colors = sky.isEmpty
-        ? SceneryBackground.defaultSky(kind)
-        : (sky.length == 1 ? [sky.first, sky.first] : sky);
+    final colors = sky.isEmpty ? SceneryBackground.defaultSky(kind) : (sky.length == 1 ? [sky.first, sky.first] : sky);
     canvas.drawRect(
       Offset.zero & size,
       Paint()
-        ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: colors)
-            .createShader(Offset.zero & size),
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: colors,
+        ).createShader(Offset.zero & size),
     );
     switch (kind) {
       case SceneKind.princess:
@@ -180,17 +174,24 @@ class SceneryPainter extends CustomPainter {
   void _layer(Canvas canvas, Path p, Color c, {bool outline = true}) {
     final r = p.getBounds();
     canvas.drawPath(
-        p,
-        Paint()
-          ..shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [artLighten(c, 0.05), artDarken(c, 0.05)],
-          ).createShader(Rect.fromLTRB(r.left, r.top, r.right, h)));
+      p,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [artLighten(c, 0.05), artDarken(c, 0.05)],
+        ).createShader(Rect.fromLTRB(r.left, r.top, r.right, h)),
+    );
     if (outline) canvas.drawPath(p, artStrokePaint(artAlpha(artDarken(c, 0.12), 0.6), 0.5 * u));
   }
 
-  void _clouds(Canvas canvas, {int count = 4, double yMax = 0.35, Color color = const Color(0xFFFFFFFF), double speed = 1}) {
+  void _clouds(
+    Canvas canvas, {
+    int count = 4,
+    double yMax = 0.35,
+    Color color = const Color(0xFFFFFFFF),
+    double speed = 1,
+  }) {
     for (var i = 0; i < count; i++) {
       final cw = (18 + artRand(i * 3 + 1) * 16) * u;
       final span = w + cw * 2;
@@ -203,8 +204,13 @@ class SceneryPainter extends CustomPainter {
   }
 
   void _sun(Canvas canvas, Offset c, double r, Color col) {
-    canvas.drawCircle(c, r * 2.2,
-        Paint()..shader = RadialGradient(colors: [artAlpha(col, 0.5), artAlpha(col, 0)]).createShader(Rect.fromCircle(center: c, radius: r * 2.2)));
+    canvas.drawCircle(
+      c,
+      r * 2.2,
+      Paint()
+        ..shader = RadialGradient(colors: [artAlpha(col, 0.5), artAlpha(col, 0)])
+            .createShader(Rect.fromCircle(center: c, radius: r * 2.2)),
+    );
     canvas.drawCircle(c, r, artFillPaint(col));
   }
 
@@ -238,7 +244,10 @@ class SceneryPainter extends CustomPainter {
     final body = artDarken(c, 0.04);
     final roof = Color.lerp(c, const Color(0xFFB98CF5), 0.55)!;
     void tower(double x, double tw, double th) {
-      canvas.drawRect(Rect.fromLTWH(base.dx + x * s - tw * s / 2, base.dy - th * s, tw * s, th * s), artFillPaint(body));
+      canvas.drawRect(
+        Rect.fromLTWH(base.dx + x * s - tw * s / 2, base.dy - th * s, tw * s, th * s),
+        artFillPaint(body),
+      );
       final r = Path()
         ..moveTo(base.dx + x * s - tw * s * 0.7, base.dy - th * s)
         ..lineTo(base.dx + x * s, base.dy - th * s - tw * s * 1.4)
@@ -261,7 +270,11 @@ class SceneryPainter extends CustomPainter {
     tower(-0.85, 0.42, 1.0);
     tower(0.85, 0.42, 1.0);
     tower(0, 0.6, 1.3);
-    canvas.drawCircle(Offset(base.dx, base.dy - 0.9 * s), 0.1 * s, artFillPaint(artAlpha(const Color(0xFFFFF2B0), 0.9)));
+    canvas.drawCircle(
+      Offset(base.dx, base.dy - 0.9 * s),
+      0.1 * s,
+      artFillPaint(artAlpha(const Color(0xFFFFF2B0), 0.9)),
+    );
   }
 
   // ---- 2. unicorn world -----------------------------------------------------
@@ -272,7 +285,10 @@ class SceneryPainter extends CustomPainter {
       final y = artRand(i * 5 + 9) * h * 0.45;
       final tw = t == null ? 0.7 : 0.5 + 0.5 * math.sin(_t * (1.5 + artRand(i) * 2) + i);
       final r = (0.6 + artRand(i * 2) * 1.0) * u * (0.6 + 0.5 * tw);
-      canvas.drawPath(artSparklePath(Offset(x, y), r * 1.6), artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.5 + 0.5 * tw)));
+      canvas.drawPath(
+        artSparklePath(Offset(x, y), r * 1.6),
+        artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.5 + 0.5 * tw)),
+      );
     }
     // rainbow
     const rb = [
@@ -287,8 +303,13 @@ class SceneryPainter extends CustomPainter {
     final r0 = math.max(w * 0.42, h * 0.5);
     final band = r0 * 0.055;
     for (var i = 0; i < rb.length; i++) {
-      canvas.drawArc(Rect.fromCircle(center: c, radius: r0 - i * band), math.pi, math.pi, false,
-          artStrokePaint(artAlpha(rb[i], 0.8), band * 1.02)..strokeCap = StrokeCap.butt);
+      canvas.drawArc(
+        Rect.fromCircle(center: c, radius: r0 - i * band),
+        math.pi,
+        math.pi,
+        false,
+        artStrokePaint(artAlpha(rb[i], 0.8), band * 1.02)..strokeCap = StrokeCap.butt,
+      );
     }
     _clouds(canvas, count: 5, yMax: 0.3, speed: 0.8);
     _layer(canvas, _hills(h * 0.78, 6 * u, 1.8, 1.0), _far(0.3));
@@ -318,7 +339,13 @@ class SceneryPainter extends CustomPainter {
     final mid = _far(0.25);
     for (var i = 0; i < 6; i++) {
       final x = w * (0.08 + i * 0.18) + artRand(i + 10) * 4 * u;
-      _tree(canvas, Offset(x, h * 0.74), (13 + artRand(i + 20) * 5) * u, mid, artDarken(Color.lerp(const Color(0xFFB08868), _skyMid, 0.35)!, 0.0));
+      _tree(
+        canvas,
+        Offset(x, h * 0.74),
+        (13 + artRand(i + 20) * 5) * u,
+        mid,
+        artDarken(Color.lerp(const Color(0xFFB08868), _skyMid, 0.35)!, 0.0),
+      );
     }
     _layer(canvas, _hills(h * 0.8, 4 * u, 1.7, 1.4), ground);
     // big front trees at the sides
@@ -337,8 +364,14 @@ class SceneryPainter extends CustomPainter {
       final dy = t == null ? 0.0 : math.cos(_t * 0.9 + i * 2.1) * 3 * u;
       final glow = t == null ? 0.8 : 0.4 + 0.6 * (0.5 + 0.5 * math.sin(_t * 2.3 + i * 1.9));
       final p = Offset(bx + dx, by + dy);
-      canvas.drawCircle(p, 2.4 * u,
-          Paint()..shader = RadialGradient(colors: [artAlpha(const Color(0xFFFFF59A), 0.8 * glow), artAlpha(const Color(0xFFFFF59A), 0)]).createShader(Rect.fromCircle(center: p, radius: 2.4 * u)));
+      canvas.drawCircle(
+        p,
+        2.4 * u,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [artAlpha(const Color(0xFFFFF59A), 0.8 * glow), artAlpha(const Color(0xFFFFF59A), 0)],
+          ).createShader(Rect.fromCircle(center: p, radius: 2.4 * u)),
+      );
       canvas.drawCircle(p, 0.55 * u, artFillPaint(artAlpha(const Color(0xFFFFFFE0), glow)));
     }
   }
@@ -360,7 +393,11 @@ class SceneryPainter extends CustomPainter {
       (const Offset(-0.15, -1.45), 0.3),
       (const Offset(0.18, -1.4), 0.3),
     ]) {
-      crown = Path.combine(PathOperation.union, crown, Path()..addOval(Rect.fromCircle(center: base + b.$1 * s, radius: b.$2 * s)));
+      crown = Path.combine(
+        PathOperation.union,
+        crown,
+        Path()..addOval(Rect.fromCircle(center: base + b.$1 * s, radius: b.$2 * s)),
+      );
     }
     final r = crown.getBounds();
     canvas.drawPath(crown, Paint()..shader = artBallGrad(r, leaf, light: 0.08, dark: 0.08));
@@ -369,7 +406,10 @@ class SceneryPainter extends CustomPainter {
   }
 
   void _mushroom(Canvas canvas, Offset base, double s, Color cap) {
-    final stem = RRect.fromRectAndRadius(Rect.fromLTWH(base.dx - s * 0.35, base.dy - s * 1.1, s * 0.7, s * 1.1), Radius.circular(s * 0.3));
+    final stem = RRect.fromRectAndRadius(
+      Rect.fromLTWH(base.dx - s * 0.35, base.dy - s * 1.1, s * 0.7, s * 1.1),
+      Radius.circular(s * 0.3),
+    );
     artFillStroke(canvas, Path()..addRRect(stem), const Color(0xFFFFF4E4), stroke: s * 0.1);
     final c = Path()
       ..moveTo(base.dx - s, base.dy - s * 0.95)
@@ -394,7 +434,15 @@ class SceneryPainter extends CustomPainter {
         ..lineTo(x + 16 * u, h * 0.8)
         ..lineTo(x + 2 * u, h * 0.8)
         ..close();
-      canvas.drawPath(ray, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [artAlpha(const Color(0xFFFFFFFF), 0.22), artAlpha(const Color(0xFFFFFFFF), 0)]).createShader(Rect.fromLTWH(0, 0, w, h * 0.8)));
+      canvas.drawPath(
+        ray,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [artAlpha(const Color(0xFFFFFFFF), 0.22), artAlpha(const Color(0xFFFFFFFF), 0)],
+          ).createShader(Rect.fromLTWH(0, 0, w, h * 0.8)),
+      );
     }
     // far rocks
     _layer(canvas, _hills(h * 0.78, 8 * u, 2.4, 0.5), Color.lerp(ground, _skyMid, 0.6)!, outline: false);
@@ -402,7 +450,13 @@ class SceneryPainter extends CustomPainter {
     for (var i = 0; i < 7; i++) {
       final x = w * (0.04 + i * 0.155) + artRand(i + 3) * 3 * u;
       final height = (18 + artRand(i + 8) * 14) * u;
-      _seaweed(canvas, Offset(x, h * 0.9), height, i.isEven ? const Color(0xFF6FD39A) : const Color(0xFF4FBF9A), i.toDouble());
+      _seaweed(
+        canvas,
+        Offset(x, h * 0.9),
+        height,
+        i.isEven ? const Color(0xFF6FD39A) : const Color(0xFF4FBF9A),
+        i.toDouble(),
+      );
     }
     // sand
     _layer(canvas, _hills(h * 0.86, 3 * u, 2.0, 1.2), ground);
@@ -413,7 +467,10 @@ class SceneryPainter extends CustomPainter {
     // shells & starfish
     _shell(canvas, Offset(w * 0.32, h * 0.95), 2.8 * u, const Color(0xFFFFD1DC));
     _shell(canvas, Offset(w * 0.7, h * 0.97), 2.2 * u, const Color(0xFFFFE6C4));
-    canvas.drawPath(artStarPath(Offset(w * 0.45, h * 0.94), 3 * u, innerRatio: 0.45), artFillPaint(const Color(0xFFFFA07A)));
+    canvas.drawPath(
+      artStarPath(Offset(w * 0.45, h * 0.94), 3 * u, innerRatio: 0.45),
+      artFillPaint(const Color(0xFFFFA07A)),
+    );
     // bubbles rising
     for (var i = 0; i < 14; i++) {
       final speed = (5 + artRand(i * 3) * 6) * u;
@@ -424,7 +481,11 @@ class SceneryPainter extends CustomPainter {
       final r = (0.8 + artRand(i * 5) * 1.6) * u;
       canvas.drawCircle(Offset(x, y), r, artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.18)));
       canvas.drawCircle(Offset(x, y), r, artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.75), r * 0.18));
-      canvas.drawCircle(Offset(x - r * 0.35, y - r * 0.35), r * 0.22, artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.9)));
+      canvas.drawCircle(
+        Offset(x - r * 0.35, y - r * 0.35),
+        r * 0.22,
+        artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.9)),
+      );
     }
   }
 
@@ -470,7 +531,11 @@ class SceneryPainter extends CustomPainter {
       ..close();
     artFillStroke(canvas, p, col, stroke: s * 0.12);
     for (final dx in [-0.5, 0.0, 0.5]) {
-      canvas.drawLine(Offset(c.dx, c.dy + s * 0.2), Offset(c.dx + dx * s, c.dy - s * 1.1), artStrokePaint(artOutline(col), s * 0.08));
+      canvas.drawLine(
+        Offset(c.dx, c.dy + s * 0.2),
+        Offset(c.dx + dx * s, c.dy - s * 1.1),
+        artStrokePaint(artOutline(col), s * 0.08),
+      );
     }
   }
 
@@ -480,7 +545,13 @@ class SceneryPainter extends CustomPainter {
     _clouds(canvas, count: 3, yMax: 0.2, speed: 0.6);
     // mountains
     final mc = Color.lerp(const Color(0xFFB8C6F0), _skyMid, 0.35)!;
-    for (final m in [(0.18, 0.36, 26.0), (0.5, 0.26, 32.0), (0.82, 0.34, 28.0), (0.35, 0.42, 22.0), (0.68, 0.44, 20.0)]) {
+    for (final m in [
+      (0.18, 0.36, 26.0),
+      (0.5, 0.26, 32.0),
+      (0.82, 0.34, 28.0),
+      (0.35, 0.42, 22.0),
+      (0.68, 0.44, 20.0),
+    ]) {
       final peak = Offset(w * m.$1, h * m.$2);
       final half = m.$3 * u * 1.3;
       final baseY = h * 0.72;
@@ -489,7 +560,11 @@ class SceneryPainter extends CustomPainter {
         ..lineTo(peak.dx, peak.dy)
         ..lineTo(peak.dx + half * 1.6, baseY)
         ..close();
-      canvas.drawPath(p, Paint()..shader = LinearGradient(colors: [artLighten(mc, 0.06), artDarken(mc, 0.06)]).createShader(p.getBounds()));
+      canvas.drawPath(
+        p,
+        Paint()
+          ..shader = LinearGradient(colors: [artLighten(mc, 0.06), artDarken(mc, 0.06)]).createShader(p.getBounds()),
+      );
       // snow cap
       final capH = (baseY - peak.dy) * 0.32;
       final k = capH / (baseY - peak.dy);
@@ -524,7 +599,10 @@ class SceneryPainter extends CustomPainter {
 
   void _pine(Canvas canvas, Offset base, double s) {
     const g = Color(0xFF6FBFA0);
-    canvas.drawRect(Rect.fromLTWH(base.dx - s * 0.06, base.dy - s * 0.2, s * 0.12, s * 0.2), artFillPaint(const Color(0xFF9A7458)));
+    canvas.drawRect(
+      Rect.fromLTWH(base.dx - s * 0.06, base.dy - s * 0.2, s * 0.12, s * 0.2),
+      artFillPaint(const Color(0xFF9A7458)),
+    );
     for (var i = 0; i < 3; i++) {
       final y = base.dy - s * 0.15 - i * s * 0.3;
       final hw = s * (0.42 - i * 0.1);
@@ -574,7 +652,10 @@ class SceneryPainter extends CustomPainter {
       final x = w * (i + 0.5) / 12;
       final y = h * 0.885 - 2.5 * u * (0.5 + 0.5 * math.sin((i + 0.5) / 12 * math.pi * 2.2 + 0.9));
       final len = (2 + artRand(i) * 3) * u;
-      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x - 1.1 * u, y, 2.2 * u, len + 1 * u), Radius.circular(1.1 * u)), artFillPaint(artDarken(ground, 0.04)));
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTWH(x - 1.1 * u, y, 2.2 * u, len + 1 * u), Radius.circular(1.1 * u)),
+        artFillPaint(artDarken(ground, 0.04)),
+      );
     }
     // sprinkles
     final cols = [const Color(0xFFFFFFFF), const Color(0xFFFFE07A), const Color(0xFF8FD8F0), const Color(0xFFC6A8FF)];
@@ -619,12 +700,19 @@ class SceneryPainter extends CustomPainter {
     canvas.save();
     canvas.clipPath(wr);
     for (var i = -4; i <= 4; i++) {
-      canvas.drawLine(Offset(base.dx + i * s * 0.24, base.dy - s * 1.2), Offset(base.dx + i * s * 0.2, base.dy), artStrokePaint(artAlpha(artDarken(wrapper, 0.12), 0.7), s * 0.05));
+      canvas.drawLine(
+        Offset(base.dx + i * s * 0.24, base.dy - s * 1.2),
+        Offset(base.dx + i * s * 0.2, base.dy),
+        artStrokePaint(artAlpha(artDarken(wrapper, 0.12), 0.7), s * 0.05),
+      );
     }
     canvas.restore();
     // door + window
-    final door = RRect.fromRectAndCorners(Rect.fromLTWH(base.dx - s * 0.22, base.dy - s * 0.62, s * 0.44, s * 0.62),
-        topLeft: Radius.circular(s * 0.22), topRight: Radius.circular(s * 0.22));
+    final door = RRect.fromRectAndCorners(
+      Rect.fromLTWH(base.dx - s * 0.22, base.dy - s * 0.62, s * 0.44, s * 0.62),
+      topLeft: Radius.circular(s * 0.22),
+      topRight: Radius.circular(s * 0.22),
+    );
     artFillStroke(canvas, Path()..addRRect(door), const Color(0xFFB57A56), stroke: s * 0.05);
     canvas.drawCircle(Offset(base.dx + s * 0.1, base.dy - s * 0.3), s * 0.04, artFillPaint(const Color(0xFFFFD34D)));
     canvas.drawCircle(Offset(base.dx - s * 0.6, base.dy - s * 0.7), s * 0.15, artFillPaint(const Color(0xFFFFF0B0)));
@@ -639,7 +727,11 @@ class SceneryPainter extends CustomPainter {
       (const Offset(0, -1.85), 0.5),
       (const Offset(0, -2.3), 0.26),
     ]) {
-      fr = Path.combine(PathOperation.union, fr, Path()..addOval(Rect.fromCircle(center: base + b.$1 * s, radius: b.$2 * s)));
+      fr = Path.combine(
+        PathOperation.union,
+        fr,
+        Path()..addOval(Rect.fromCircle(center: base + b.$1 * s, radius: b.$2 * s)),
+      );
     }
     artFillStroke(canvas, fr, frosting, stroke: s * 0.06, shader: artBallGrad(fr.getBounds(), frosting, light: 0.05));
     canvas.drawCircle(base + Offset(0, -2.62) * s, s * 0.18, artFillPaint(const Color(0xFFFF5C7A)));

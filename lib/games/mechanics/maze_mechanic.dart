@@ -103,34 +103,44 @@ class _MazeMechanicState extends State<MazeMechanic> {
         child: FittedBox(fit: BoxFit.scaleDown, child: _board(Size(math.max(b.maxWidth, 1), math.max(b.maxHeight, 1)))),
       ),
     );
-    return LayoutBuilder(builder: (context, box) {
-      // Écran large et bas (téléphone en paysage) : consigne et bouton à
-      // gauche, labyrinthe à droite sur toute la hauteur.
-      if (box.maxWidth > box.maxHeight * 1.4) {
-        return Row(children: [
-          SizedBox(
-            width: math.min(260.0, box.maxWidth * 0.32),
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              StimulusArea(bridge: widget.bridge, maxHeight: math.min(130.0, box.maxHeight * 0.4)),
-              const SizedBox(height: 10),
-              go,
-            ]),
-          ),
-          Expanded(child: board()),
-        ]);
-      }
-      final stimH = math.min(150.0, box.maxHeight * 0.2);
-      return Column(children: [
-        StimulusArea(bridge: widget.bridge, maxHeight: stimH),
-        Expanded(child: board()),
-        Padding(padding: const EdgeInsets.only(top: 6, bottom: 6), child: go),
-      ]);
-    });
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Écran large et bas (téléphone en paysage) : consigne et bouton à
+        // gauche, labyrinthe à droite sur toute la hauteur.
+        if (box.maxWidth > box.maxHeight * 1.4) {
+          return Row(
+            children: [
+              SizedBox(
+                width: math.min(260.0, box.maxWidth * 0.32),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    StimulusArea(bridge: widget.bridge, maxHeight: math.min(130.0, box.maxHeight * 0.4)),
+                    const SizedBox(height: 10),
+                    go,
+                  ],
+                ),
+              ),
+              Expanded(child: board()),
+            ],
+          );
+        }
+        final stimH = math.min(150.0, box.maxHeight * 0.2);
+        return Column(
+          children: [
+            StimulusArea(bridge: widget.bridge, maxHeight: stimH),
+            Expanded(child: board()),
+            Padding(padding: const EdgeInsets.only(top: 6, bottom: 6), child: go),
+          ],
+        );
+      },
+    );
   }
 
   Widget _board(Size area) {
     const gap = 8.0;
-    final cell = math.min((area.width - gap * (ex.cols + 1)) / ex.cols, (area.height - gap * (ex.rows + 1)) / ex.rows)
+    final cell = math
+        .min((area.width - gap * (ex.cols + 1)) / ex.cols, (area.height - gap * (ex.rows + 1)) / ex.rows)
         .clamp(24.0, 190.0);
     final w = cell * ex.cols + gap * (ex.cols + 1);
     final h = cell * ex.rows + gap * (ex.rows + 1);
@@ -151,32 +161,39 @@ class _MazeMechanicState extends State<MazeMechanic> {
         valueListenable: widget.bridge.hintLevel,
         builder: (context, hint, _) {
           final glow = hint > 0 && !_done ? _nextCorrect : null;
-          return Stack(clipBehavior: Clip.none, children: [
-            for (var i = 0; i < ex.cells.length && i < ex.rows * ex.cols; i++)
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              for (var i = 0; i < ex.cells.length && i < ex.rows * ex.cols; i++)
+                Positioned(
+                  left: pos(i).dx,
+                  top: pos(i).dy,
+                  width: cell,
+                  height: cell,
+                  child: _Shake(tick: _shakes[i] ?? 0, enabled: !reduce, child: _cell(i, cell, glow == i)),
+                ),
               Positioned(
-                left: pos(i).dx,
-                top: pos(i).dy,
-                width: cell,
-                height: cell,
-                child: _Shake(
-                  tick: _shakes[i] ?? 0,
-                  enabled: !reduce,
-                  child: _cell(i, cell, glow == i),
+                left: goal.dx + cell * 0.62,
+                top: goal.dy - cell * 0.12,
+                child: IgnorePointer(
+                  child: Prop(kind: PropKind.castleSmall, size: cell * 0.5),
                 ),
               ),
-            Positioned(
-              left: goal.dx + cell * 0.62,
-              top: goal.dy - cell * 0.12,
-              child: IgnorePointer(child: Prop(kind: PropKind.castleSmall, size: cell * 0.5)),
-            ),
-            AnimatedPositioned(
-              duration: Duration(milliseconds: reduce ? 0 : 380),
-              curve: Curves.easeOutBack,
-              left: cur.dx - token * 0.2,
-              top: cur.dy - token * 0.25,
-              child: IgnorePointer(child: LunaWidget(size: token, reduceMotion: reduce, mood: _done ? LunaMood.celebrating : LunaMood.happy)),
-            ),
-          ]);
+              AnimatedPositioned(
+                duration: Duration(milliseconds: reduce ? 0 : 380),
+                curve: Curves.easeOutBack,
+                left: cur.dx - token * 0.2,
+                top: cur.dy - token * 0.25,
+                child: IgnorePointer(
+                  child: LunaWidget(
+                    size: token,
+                    reduceMotion: reduce,
+                    mood: _done ? LunaMood.celebrating : LunaMood.happy,
+                  ),
+                ),
+              ),
+            ],
+          );
         },
       ),
     );
@@ -194,7 +211,9 @@ class _MazeMechanicState extends State<MazeMechanic> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         decoration: BoxDecoration(
-          color: walked ? const Color(0xFFFFF3C4) : (isGoal ? const Color(0xFFFBE3F0) : Colors.white.withValues(alpha: 0.93)),
+          color: walked
+              ? const Color(0xFFFFF3C4)
+              : (isGoal ? const Color(0xFFFBE3F0) : Colors.white.withValues(alpha: 0.93)),
           borderRadius: BorderRadius.circular(side * 0.28),
           border: Border.all(
             color: selected ? t.primary : (walked ? const Color(0xFFFFC94D) : t.secondary),
@@ -206,7 +225,9 @@ class _MazeMechanicState extends State<MazeMechanic> {
           ],
         ),
         padding: EdgeInsets.all(side * 0.06),
-        child: Center(child: FaceView(ex.cells[i], size: side * 0.8, textColor: t.ink)),
+        child: Center(
+          child: FaceView(ex.cells[i], size: side * 0.8, textColor: t.ink),
+        ),
       ),
     );
   }

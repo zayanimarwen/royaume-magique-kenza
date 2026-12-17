@@ -263,6 +263,64 @@ class AppController extends ChangeNotifier {
         a,
   ];
 
+  // ---------------------------------------------------------- histoire
+
+  /// Scènes d'histoire lancées automatiquement (ouverture, arrivée dans un
+  /// monde, morceau du sort, clé, retour, repos). Les tests de l'écran
+  /// d'accueil la coupent pour garder la carte au premier plan.
+  bool autoStoryScenes = true;
+
+  void markSceneSeen(String id) {
+    if (id == 'visite' || rewards.story.scenes.contains(id)) return;
+    rewards.story.scenes.add(id);
+    scheduleSave();
+  }
+
+  /// Scène d'arrivée d'un monde de l'aventure (S01 à S08, dans l'ordre de
+  /// [storyWorlds], comme `mondes` de assets/story/scenes.json).
+  static String? arrivalSceneOf(String world) {
+    final i = storyWorlds.indexWhere((w) => w.id == world);
+    return i < 0 ? null : 'S${(i + 1).toString().padLeft(2, '0')}';
+  }
+
+  /// Scène à jouer en ouvrant la carte au lancement : l'ouverture de
+  /// l'histoire une seule fois, puis « on se repose » si la pause est
+  /// imposée, ou « le retour de Luna » au premier lancement d'une journée.
+  String? launchScene(DateTime now, {required bool resting}) {
+    if (!autoStoryScenes) return null;
+    if (!rewards.story.scenes.contains('S00')) return 'S00';
+    if (resting) return 'S18';
+    final last = model.sessions.isEmpty ? null : model.sessions.last.end;
+    if (last != null && (last.year, last.month, last.day) != (now.year, now.month, now.day)) return 'S09';
+    return null;
+  }
+
+  /// Scène à jouer en arrivant dans un monde pour la première fois.
+  String? arrivalScene(String world) {
+    if (!autoStoryScenes) return null;
+    final id = arrivalSceneOf(world);
+    return id == null || rewards.story.scenes.contains(id) ? null : id;
+  }
+
+  /// Route de la scène qui raconte les événements d'une partie : l'étape de
+  /// la tour d'abord, sinon la clé, sinon un morceau du sort.
+  String? storySceneRoute(List<StoryEvent> events, String? Function(TowerStage) sceneForStage) {
+    for (final e in events.reversed) {
+      if (e case TowerStageChanged(:final stage)) {
+        final id = sceneForStage(stage);
+        if (id != null) return '/scene/$id';
+      }
+    }
+    if (!autoStoryScenes) return null;
+    for (final e in events.reversed) {
+      if (e case KeyObtained(:final world?, gifted: false)) return '/scene/S11?monde=$world';
+    }
+    for (final e in events.reversed) {
+      if (e case FragmentFound(:final world?)) return '/scene/S10?monde=$world';
+    }
+    return null;
+  }
+
   /// Activités autorisées par le parent mais pas encore ouvertes : la
   /// progression n'a pas atteint leurs compétences. Montrées avec un cadenas.
   List<ActivityDef> get lockedActivities {

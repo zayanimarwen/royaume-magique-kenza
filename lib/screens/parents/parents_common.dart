@@ -54,11 +54,13 @@ void showSnack(BuildContext context, String text) {
 /// Partage (ou téléchargement sur le web) d'un fichier généré.
 Future<void> shareFile(BuildContext context, Uint8List bytes, String name, String mime) async {
   try {
-    await SharePlus.instance.share(ShareParams(
-      files: [XFile.fromData(bytes, mimeType: mime, name: name)],
-      fileNameOverrides: [name],
-      subject: name,
-    ));
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile.fromData(bytes, mimeType: mime, name: name)],
+        fileNameOverrides: [name],
+        subject: name,
+      ),
+    );
   } catch (e) {
     if (context.mounted) showSnack(context, 'Partage impossible : $e');
   }
@@ -98,12 +100,17 @@ class SectionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-        children: [
-          for (final c in children)
-            Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: c)),
-        ],
-      );
+    padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+    children: [
+      for (final c in children)
+        Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            child: c,
+          ),
+        ),
+    ],
+  );
 }
 
 class SectionTitle extends StatelessWidget {
@@ -112,12 +119,16 @@ class SectionTitle extends StatelessWidget {
   const SectionTitle(this.text, {super.key, this.trailing});
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 16, bottom: 8),
-        child: Row(children: [
-          Expanded(child: Text(text, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
-          ?trailing,
-        ]),
-      );
+    padding: const EdgeInsets.only(top: 16, bottom: 8),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(text, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+        ),
+        ?trailing,
+      ],
+    ),
+  );
 }
 
 class InfoBanner extends StatelessWidget {
@@ -133,13 +144,16 @@ class InfoBanner extends StatelessWidget {
       elevation: 0,
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(icon, color: warning ? cs.onErrorContainer : cs.onSecondaryContainer),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(text, style: TextStyle(color: warning ? cs.onErrorContainer : cs.onSecondaryContainer)),
-          ),
-        ]),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: warning ? cs.onErrorContainer : cs.onSecondaryContainer),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(text, style: TextStyle(color: warning ? cs.onErrorContainer : cs.onSecondaryContainer)),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -151,41 +165,41 @@ class NoData extends StatelessWidget {
   const NoData([this.text = 'Pas encore de données.', Key? key]) : super(key: key);
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Text(text, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-      );
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Text(text, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+  );
 }
 
 String skillStatusShort(SkillStatus s) => switch (s) {
-      SkillStatus.acquis => 'Acquis',
-      SkillStatus.enCours => 'En cours',
-      SkillStatus.aRevoir => 'À retravailler',
-      SkillStatus.decouverte => 'Découverte',
-      SkillStatus.nonDecouvert => 'Pas encore découvert',
-    };
+  SkillStatus.acquis => 'Acquis',
+  SkillStatus.enCours => 'En cours',
+  SkillStatus.aRevoir => 'À retravailler',
+  SkillStatus.decouverte => 'Découverte',
+  SkillStatus.nonDecouvert => 'Pas encore découvert',
+};
 
 Color skillStatusColor(SkillStatus s) => switch (s) {
-      SkillStatus.acquis => const Color(0xFF2E7D32),
-      SkillStatus.enCours => const Color(0xFF1565C0),
-      SkillStatus.aRevoir => const Color(0xFFE65100),
-      SkillStatus.decouverte => const Color(0xFF6A1B9A),
-      SkillStatus.nonDecouvert => const Color(0xFF757575),
-    };
+  SkillStatus.acquis => const Color(0xFF2E7D32),
+  SkillStatus.enCours => const Color(0xFF1565C0),
+  SkillStatus.aRevoir => const Color(0xFFE65100),
+  SkillStatus.decouverte => const Color(0xFF6A1B9A),
+  SkillStatus.nonDecouvert => const Color(0xFF757575),
+};
 
 Color contentStatusColor(ContentStatus s) => switch (s) {
-      ContentStatus.aVerifier => const Color(0xFFE65100),
-      ContentStatus.controleAuto => const Color(0xFF1565C0),
-      ContentStatus.valide => const Color(0xFF2E7D32),
-      ContentStatus.aCorriger => const Color(0xFFC62828),
-    };
+  ContentStatus.aVerifier => const Color(0xFFE65100),
+  ContentStatus.controleAuto => const Color(0xFF1565C0),
+  ContentStatus.valide => const Color(0xFF2E7D32),
+  ContentStatus.aCorriger => const Color(0xFFC62828),
+};
 
 String contentKindLabel(ContentKind k) => switch (k) {
-      ContentKind.word => 'Mot',
-      ContentKind.pseudo => 'Pseudo-mot',
-      ContentKind.syllable => 'Syllabe',
-      ContentKind.sentence => 'Phrase',
-      ContentKind.story => 'Histoire',
-    };
+  ContentKind.word => 'Mot',
+  ContentKind.pseudo => 'Pseudo-mot',
+  ContentKind.syllable => 'Syllabe',
+  ContentKind.sentence => 'Phrase',
+  ContentKind.story => 'Histoire',
+};
 
 class StatusChip extends StatelessWidget {
   final String label;
@@ -193,12 +207,15 @@ class StatusChip extends StatelessWidget {
   const StatusChip(this.label, this.color, {super.key});
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
-          border: Border.all(color: color.withValues(alpha: 0.6)),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(label, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600)),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: 0.12),
+      border: Border.all(color: color.withValues(alpha: 0.6)),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600),
+    ),
+  );
 }

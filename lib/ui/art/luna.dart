@@ -49,44 +49,47 @@ class LunaLook {
     LunaAccessory? accessory,
     Color? accent,
     Color? eye,
-  }) =>
-      LunaLook(
-        body: body ?? this.body,
-        mane1: mane1 ?? this.mane1,
-        mane2: mane2 ?? this.mane2,
-        horn: horn ?? this.horn,
-        accessory: accessory ?? this.accessory,
-        accent: accent ?? this.accent,
-        eye: eye ?? this.eye,
-      );
+  }) => LunaLook(
+    body: body ?? this.body,
+    mane1: mane1 ?? this.mane1,
+    mane2: mane2 ?? this.mane2,
+    horn: horn ?? this.horn,
+    accessory: accessory ?? this.accessory,
+    accent: accent ?? this.accent,
+    eye: eye ?? this.eye,
+  );
 
   /// A few ready-made looks.
   static const List<LunaLook> presets = [
     LunaLook(),
     LunaLook(
-        body: Color(0xFFFFF4FA),
-        mane1: Color(0xFF7FD8E0),
-        mane2: Color(0xFFB79CFF),
-        horn: Color(0xFFFFD36B),
-        accent: Color(0xFF5EC4D6)),
+      body: Color(0xFFFFF4FA),
+      mane1: Color(0xFF7FD8E0),
+      mane2: Color(0xFFB79CFF),
+      horn: Color(0xFFFFD36B),
+      accent: Color(0xFF5EC4D6),
+    ),
     LunaLook(
-        body: Color(0xFFFFEFF6),
-        mane1: Color(0xFFFF9FC4),
-        mane2: Color(0xFFFFD27F),
-        horn: Color(0xFFFFE08A),
-        accent: Color(0xFFFF7AA8)),
+      body: Color(0xFFFFEFF6),
+      mane1: Color(0xFFFF9FC4),
+      mane2: Color(0xFFFFD27F),
+      horn: Color(0xFFFFE08A),
+      accent: Color(0xFFFF7AA8),
+    ),
     LunaLook(
-        body: Color(0xFFF2EEFF),
-        mane1: Color(0xFF9FB6FF),
-        mane2: Color(0xFFE6A8FF),
-        horn: Color(0xFFFFD9F0),
-        accent: Color(0xFF8C7BFF)),
+      body: Color(0xFFF2EEFF),
+      mane1: Color(0xFF9FB6FF),
+      mane2: Color(0xFFE6A8FF),
+      horn: Color(0xFFFFD9F0),
+      accent: Color(0xFF8C7BFF),
+    ),
     LunaLook(
-        body: Color(0xFFFFFBF0),
-        mane1: Color(0xFFA8E6B8),
-        mane2: Color(0xFFFFB3C7),
-        horn: Color(0xFFFFCF70),
-        accent: Color(0xFF6CCB8A)),
+      body: Color(0xFFFFFBF0),
+      mane1: Color(0xFFA8E6B8),
+      mane2: Color(0xFFFFB3C7),
+      horn: Color(0xFFFFCF70),
+      accent: Color(0xFF6CCB8A),
+    ),
   ];
 }
 
@@ -131,22 +134,22 @@ class _LunaWidgetState extends State<LunaWidget> with SingleTickerProviderStateM
   }
 
   Widget _painted(BuildContext context) => RepaintBoundary(
-        child: SizedBox.square(
-          dimension: widget.size,
-        child: AnimatedBuilder(
-          animation: _clock.controller,
-          builder: (context, _) => CustomPaint(
-            size: Size.square(widget.size),
-            painter: LunaPainter(
-              mood: widget.mood,
-              look: widget.look,
-              talking: widget.talking || widget.mood == LunaMood.talking,
-              t: widget.reduceMotion ? null : _clock.seconds,
-            ),
+    child: SizedBox.square(
+      dimension: widget.size,
+      child: AnimatedBuilder(
+        animation: _clock.controller,
+        builder: (context, _) => CustomPaint(
+          size: Size.square(widget.size),
+          painter: LunaPainter(
+            mood: widget.mood,
+            look: widget.look,
+            talking: widget.talking || widget.mood == LunaMood.talking,
+            t: widget.reduceMotion ? null : _clock.seconds,
           ),
         ),
       ),
-    );
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -198,8 +201,7 @@ class LunaPainter extends CustomPainter {
   bool get _anim => t != null;
   double get _t => t ?? 0;
 
-  double _wave(double period, [double phase = 0]) =>
-      _anim ? math.sin(2 * math.pi * (_t / period) + phase) : 0;
+  double _wave(double period, [double phase = 0]) => _anim ? math.sin(2 * math.pi * (_t / period) + phase) : 0;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -274,7 +276,8 @@ class LunaPainter extends CustomPainter {
     _lock(canvas, const Offset(134, 182), -2.75 + sw, 40, 20, 10, look.mane2);
   }
 
-  Color get _hairLine => Color.lerp(artDarken(Color.lerp(look.mane1, look.mane2, 0.5)!, 0.28), const Color(0xFF6E5A92), 0.35)!;
+  Color get _hairLine =>
+      Color.lerp(artDarken(Color.lerp(look.mane1, look.mane2, 0.5)!, 0.28), const Color(0xFF6E5A92), 0.35)!;
   Color get _bodyLine => Color.lerp(artDarken(look.mane1, 0.32), const Color(0xFF8E7FAE), 0.55)!;
 
   /// A single flowing lock of hair: a teardrop whose tip curls sideways.
@@ -291,14 +294,18 @@ class LunaPainter extends CustomPainter {
       ..quadraticBezierTo(w * 0.6, -w * 0.3, -w * 0.5, 0)
       ..close();
     final r = p.getBounds();
-    artFillStroke(canvas, p, color,
-        outline: _hairLine,
-        stroke: 2.6,
-        shader: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [artLighten(color, 0.10), color, artDarken(color, 0.05)],
-        ).createShader(r));
+    artFillStroke(
+      canvas,
+      p,
+      color,
+      outline: _hairLine,
+      stroke: 2.6,
+      shader: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [artLighten(color, 0.10), color, artDarken(color, 0.05)],
+      ).createShader(r),
+    );
     // inner strand + shine
     final strand = Path()
       ..moveTo(0, len * 0.12)
@@ -320,13 +327,27 @@ class LunaPainter extends CustomPainter {
     for (final dx in [-1.0, 1.0]) {
       final c = Offset(100 + dx * 34, 172);
       final r = Rect.fromCenter(center: c, width: 48, height: 40);
-      artFillStroke(canvas, Path()..addOval(r), body, outline: line, stroke: 2.6, shader: artVGrad(r, body, light: 0.02, dark: 0.05));
+      artFillStroke(
+        canvas,
+        Path()..addOval(r),
+        body,
+        outline: line,
+        stroke: 2.6,
+        shader: artVGrad(r, body, light: 0.02, dark: 0.05),
+      );
       final hr = Rect.fromCenter(center: Offset(100 + dx * 48, 188), width: 22, height: 12);
       artFillStroke(canvas, Path()..addOval(hr), hoof, outline: artOutline(hoof), stroke: 2.5);
     }
     // torso
     final torso = Rect.fromCenter(center: Offset(100, 154 - breathe * 0.8), width: 84, height: 62 + breathe * 1.2);
-    artFillStroke(canvas, Path()..addOval(torso), body, outline: line, stroke: 2.6, shader: artVGrad(torso, body, light: 0.03, dark: 0.06));
+    artFillStroke(
+      canvas,
+      Path()..addOval(torso),
+      body,
+      outline: line,
+      stroke: 2.6,
+      shader: artVGrad(torso, body, light: 0.03, dark: 0.06),
+    );
     // chest fluff
     final chest = Path()
       ..moveTo(88, 132)
@@ -346,7 +367,14 @@ class LunaPainter extends CustomPainter {
         ..quadraticBezierTo(x + 10.5, 193, x, 193)
         ..quadraticBezierTo(x - 10.5, 193, x - 11, 186)
         ..close();
-      artFillStroke(canvas, leg, body, outline: line, stroke: 2.6, shader: artVGrad(leg.getBounds(), body, light: 0.02, dark: 0.07));
+      artFillStroke(
+        canvas,
+        leg,
+        body,
+        outline: line,
+        stroke: 2.6,
+        shader: artVGrad(leg.getBounds(), body, light: 0.02, dark: 0.07),
+      );
       final hoofP = Path()
         ..moveTo(x - 11.2, 184)
         ..quadraticBezierTo(x, 180, x + 11.2, 184)
@@ -354,7 +382,11 @@ class LunaPainter extends CustomPainter {
         ..quadraticBezierTo(x - 10.5, 193, x - 11.2, 184)
         ..close();
       artFillStroke(canvas, hoofP, hoof, outline: line, stroke: 2.4);
-      canvas.drawLine(Offset(x - 5, 186), Offset(x + 1, 185.5), artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.6), 1.6));
+      canvas.drawLine(
+        Offset(x - 5, 186),
+        Offset(x + 1, 185.5),
+        artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.6), 1.6),
+      );
     }
 
     if (look.accessory == LunaAccessory.scarf) {
@@ -422,15 +454,30 @@ class LunaPainter extends CustomPainter {
     final headR = Rect.fromCenter(center: const Offset(100, 80), width: 110, height: 90);
     final muzzleR = Rect.fromCenter(center: const Offset(100, 106), width: 74, height: 46);
     final headPath = Path.combine(PathOperation.union, Path()..addOval(headR), Path()..addOval(muzzleR));
-    artFillStroke(canvas, headPath, body, outline: line, stroke: 2.8, shader: artVGrad(headR, body, light: 0.04, dark: 0.03));
+    artFillStroke(
+      canvas,
+      headPath,
+      body,
+      outline: line,
+      stroke: 2.8,
+      shader: artVGrad(headR, body, light: 0.04, dark: 0.03),
+    );
     final muzzleFill = Color.lerp(body, look.mane2, 0.16)!;
     canvas.drawOval(muzzleR.deflate(1.6), Paint()..shader = artVGrad(muzzleR, muzzleFill, light: 0.03, dark: 0.02));
 
     // soft head shine
-    canvas.drawArc(Rect.fromCenter(center: const Offset(100, 80), width: 96, height: 76), math.pi * 1.08, math.pi * 0.22, false,
-        artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.8), 3));
+    canvas.drawArc(
+      Rect.fromCenter(center: const Offset(100, 80), width: 96, height: 76),
+      math.pi * 1.08,
+      math.pi * 0.22,
+      false,
+      artStrokePaint(artAlpha(const Color(0xFFFFFFFF), 0.8), 3),
+    );
     // cheeks
-    final blush = artAlpha(Color.lerp(look.accent, const Color(0xFFFF8FB8), 0.5)!, mood == LunaMood.happy || mood == LunaMood.celebrating ? 0.55 : 0.38);
+    final blush = artAlpha(
+      Color.lerp(look.accent, const Color(0xFFFF8FB8), 0.5)!,
+      mood == LunaMood.happy || mood == LunaMood.celebrating ? 0.55 : 0.38,
+    );
     canvas.drawOval(Rect.fromCenter(center: const Offset(64, 98), width: 20, height: 12), artFillPaint(blush));
     canvas.drawOval(Rect.fromCenter(center: const Offset(136, 98), width: 20, height: 12), artFillPaint(blush));
 
@@ -473,7 +520,11 @@ class LunaPainter extends CustomPainter {
             ..quadraticBezierTo(c.dx, c.dy + 8, c.dx + 9, c.dy);
           // lashes
           canvas.drawLine(Offset(c.dx + side * 9, c.dy), Offset(c.dx + side * 13, c.dy - 2), artStrokePaint(_ink, 2.2));
-          canvas.drawLine(Offset(c.dx + side * 6, c.dy + 3.5), Offset(c.dx + side * 9, c.dy + 7), artStrokePaint(_ink, 2.0));
+          canvas.drawLine(
+            Offset(c.dx + side * 6, c.dy + 3.5),
+            Offset(c.dx + side * 9, c.dy + 7),
+            artStrokePaint(_ink, 2.0),
+          );
         }
         canvas.drawPath(p, artStrokePaint(_ink, 3.2));
         continue;
@@ -497,12 +548,18 @@ class LunaPainter extends CustomPainter {
             stops: const [0.15, 0.6, 1.0],
           ).createShader(irisR),
       );
-      canvas.drawOval(Rect.fromCenter(center: look0 + const Offset(0, 1), width: 10, height: 13), artFillPaint(artAlpha(const Color(0xFF1C0F2B), 0.6)));
+      canvas.drawOval(
+        Rect.fromCenter(center: look0 + const Offset(0, 1), width: 10, height: 13),
+        artFillPaint(artAlpha(const Color(0xFF1C0F2B), 0.6)),
+      );
       // highlights
       canvas.drawCircle(look0 + const Offset(3.6, -5.5), 4.6, artFillPaint(const Color(0xFFFFFFFF)));
       canvas.drawCircle(look0 + const Offset(-4, 5.5), 2.2, artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.9)));
       if (mood == LunaMood.happy || mood == LunaMood.encouraging) {
-        canvas.drawPath(artSparklePath(look0 + const Offset(-3.5, -4), 3), artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.85)));
+        canvas.drawPath(
+          artSparklePath(look0 + const Offset(-3.5, -4), 3),
+          artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.85)),
+        );
       }
       canvas.restore();
       canvas.drawOval(eyeR, artStrokePaint(_ink, 2.2));
@@ -516,12 +573,20 @@ class LunaPainter extends CustomPainter {
       final lx = c.dx + side * 10;
       final ly = c.dy - 7 * eyeOpen;
       canvas.drawLine(Offset(lx, ly), Offset(lx + side * 5, ly - 4), artStrokePaint(_ink, 2.4));
-      canvas.drawLine(Offset(lx - side * 2, ly - 4 * eyeOpen), Offset(lx + side * 2.5, ly - 9), artStrokePaint(_ink, 2.2));
+      canvas.drawLine(
+        Offset(lx - side * 2, ly - 4 * eyeOpen),
+        Offset(lx + side * 2.5, ly - 9),
+        artStrokePaint(_ink, 2.2),
+      );
       // brows
       if (mood == LunaMood.thinking || mood == LunaMood.encouraging || mood == LunaMood.listening) {
         final by = c.dy - 22;
         final raise = mood == LunaMood.thinking && side > 0 ? -3.0 : 0.0;
-        canvas.drawLine(Offset(c.dx - 6, by + 1 + raise), Offset(c.dx + 6, by - 1 + raise), artStrokePaint(artAlpha(_ink, 0.55), 2.2));
+        canvas.drawLine(
+          Offset(c.dx - 6, by + 1 + raise),
+          Offset(c.dx + 6, by - 1 + raise),
+          artStrokePaint(artAlpha(_ink, 0.55), 2.2),
+        );
       }
     }
   }
@@ -570,7 +635,10 @@ class LunaPainter extends CustomPainter {
       artFillStroke(canvas, p, mouthFill, outline: _ink, stroke: 2.4);
       canvas.save();
       canvas.clipPath(p);
-      canvas.drawOval(Rect.fromCenter(center: Offset(c.dx, r.bottom), width: w * 0.8, height: h * 0.8), artFillPaint(tongue));
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(c.dx, r.bottom), width: w * 0.8, height: h * 0.8),
+        artFillPaint(tongue),
+      );
       canvas.restore();
       return;
     }
@@ -590,8 +658,14 @@ class LunaPainter extends CustomPainter {
         canvas.drawOval(Rect.fromCenter(center: Offset(c.dx, c.dy + 10), width: 13, height: 9), artFillPaint(tongue));
         canvas.restore();
       case LunaMood.sleeping:
-        canvas.drawOval(Rect.fromCenter(center: c + const Offset(0, 1), width: 6, height: 4.5), artFillPaint(mouthFill));
-        canvas.drawOval(Rect.fromCenter(center: c + const Offset(0, 1), width: 6, height: 4.5), artStrokePaint(_ink, 1.8));
+        canvas.drawOval(
+          Rect.fromCenter(center: c + const Offset(0, 1), width: 6, height: 4.5),
+          artFillPaint(mouthFill),
+        );
+        canvas.drawOval(
+          Rect.fromCenter(center: c + const Offset(0, 1), width: 6, height: 4.5),
+          artStrokePaint(_ink, 1.8),
+        );
       case LunaMood.thinking:
         final p = Path()
           ..moveTo(c.dx - 5, c.dy + 2)
@@ -620,7 +694,10 @@ class LunaPainter extends CustomPainter {
       horn,
       h,
       stroke: 2.6,
-      shader: LinearGradient(colors: [artLighten(h, 0.15), h, artDarken(h, 0.1)], stops: const [0, 0.5, 1]).createShader(r),
+      shader: LinearGradient(
+        colors: [artLighten(h, 0.15), h, artDarken(h, 0.1)],
+        stops: const [0, 0.5, 1],
+      ).createShader(r),
     );
     canvas.save();
     canvas.clipPath(horn);
@@ -652,7 +729,12 @@ class LunaPainter extends CustomPainter {
           ..close();
         artFillStroke(canvas, l, a, stroke: 2.4);
         artFillStroke(canvas, r, a, stroke: 2.4);
-        artFillStroke(canvas, Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: 5)), artLighten(a, 0.08), stroke: 2.2);
+        artFillStroke(
+          canvas,
+          Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: 5)),
+          artLighten(a, 0.08),
+          stroke: 2.2,
+        );
         canvas.restore();
       case LunaAccessory.crown:
         const gold = Color(0xFFFFCB45);
@@ -693,7 +775,13 @@ class LunaPainter extends CustomPainter {
         canvas.drawCircle(const Offset(124, 82), 15, artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.18)));
         canvas.drawCircle(const Offset(76, 82), 15, p);
         canvas.drawCircle(const Offset(124, 82), 15, p);
-        canvas.drawArc(Rect.fromCircle(center: const Offset(100, 84), radius: 9), math.pi * 1.2, math.pi * 0.6, false, p);
+        canvas.drawArc(
+          Rect.fromCircle(center: const Offset(100, 84), radius: 9),
+          math.pi * 1.2,
+          math.pi * 0.6,
+          false,
+          p,
+        );
       case LunaAccessory.star:
         const gold = Color(0xFFFFD34D);
         artFillStroke(canvas, artStarPath(const Offset(136, 46), 11, rotation: 0.2), gold, stroke: 2.4);
@@ -797,7 +885,10 @@ class LunaPainter extends CustomPainter {
     canvas.rotate(0.15);
     final hp = artHeartPath(Offset.zero, 26);
     artFillStroke(canvas, hp, look.accent, stroke: 2.4, shader: artBallGrad(hp.getBounds(), look.accent));
-    canvas.drawOval(Rect.fromCenter(center: const Offset(-6, -5), width: 6, height: 4), artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.8)));
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(-6, -5), width: 6, height: 4),
+      artFillPaint(artAlpha(const Color(0xFFFFFFFF), 0.8)),
+    );
     canvas.restore();
     canvas.drawPath(artSparklePath(const Offset(182, 22), 4), artFillPaint(look.horn));
     canvas.drawPath(artSparklePath(const Offset(140, 16), 3), artFillPaint(look.mane1));

@@ -30,60 +30,62 @@ class _TraceMechanicState extends State<TraceMechanic> {
   TraceExercise get ex => widget.bridge.exercise as TraceExercise;
 
   LetterStyle get style => switch (ex.style) {
-        'capitale' => LetterStyle.capitale,
-        'cursive' => LetterStyle.cursive,
-        _ => LetterStyle.script,
-      };
+    'capitale' => LetterStyle.capitale,
+    'cursive' => LetterStyle.cursive,
+    _ => LetterStyle.script,
+  };
 
   @override
   Widget build(BuildContext context) {
     final t = widget.bridge.theme;
-    return Column(children: [
-      Expanded(
-        child: Center(
-          child: AspectRatio(
-            aspectRatio: 1,
-            child: Container(
-              margin: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(28),
-                border: Border.all(color: t.secondary, width: 5),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: TracingBoard(
-                  key: _board,
-                  letter: ex.letter.toLowerCase(),
-                  style: style,
-                  reduceMotion: widget.bridge.reduceMotion,
-                  inkColor: t.primary,
-                  guideColor: t.secondary.withValues(alpha: 0.35),
-                  onFeedback: (k) {
-                    _failures++;
-                    widget.bridge.sfx('soft_retry');
-                    final s = _feedbackSpeech[k];
-                    if (s != null) widget.bridge.speak(s);
-                  },
-                  onFinished: (o) {
-                    widget.bridge.sfx('magic_wand');
-                    widget.bridge.finish(errors: _failures > 0 ? 1 : 0, assisted: o.assisted);
-                  },
+    return Column(
+      children: [
+        Expanded(
+          child: Center(
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Container(
+                margin: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(color: t.secondary, width: 5),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: TracingBoard(
+                    key: _board,
+                    letter: ex.letter.toLowerCase(),
+                    style: style,
+                    reduceMotion: widget.bridge.reduceMotion,
+                    inkColor: t.primary,
+                    guideColor: t.secondary.withValues(alpha: 0.35),
+                    onFeedback: (k) {
+                      _failures++;
+                      widget.bridge.sfx('soft_retry');
+                      final s = _feedbackSpeech[k];
+                      if (s != null) widget.bridge.speak(s);
+                    },
+                    onFinished: (o) {
+                      widget.bridge.sfx('magic_wand');
+                      widget.bridge.finish(errors: _failures > 0 ? 1 : 0, assisted: o.assisted);
+                    },
+                  ),
                 ),
               ),
             ),
           ),
         ),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: PillButton(
-          label: 'Revoir la baguette',
-          color: t.primary,
-          leading: const Icon(Icons.auto_fix_high_rounded, color: Colors.white),
-          onTap: () => _board.currentState?.playDemo(),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: PillButton(
+            label: 'Revoir la baguette',
+            color: t.primary,
+            leading: const Icon(Icons.auto_fix_high_rounded, color: Colors.white),
+            onTap: () => _board.currentState?.playDemo(),
+          ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }

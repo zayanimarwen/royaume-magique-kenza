@@ -164,8 +164,12 @@ class _ShapesMechanicState extends State<ShapesMechanic> {
       } else {
         final n = pieces.length;
         final cols = math.max(1, math.min(4, n));
-        out[i] = _Slot(pieces[i], (extra % cols + 0.5) / cols, template.isEmpty ? 0.2 + (extra ~/ cols) * 0.3 : 0.1,
-            template.isEmpty ? 0.22 : 0.12);
+        out[i] = _Slot(
+          pieces[i],
+          (extra % cols + 0.5) / cols,
+          template.isEmpty ? 0.2 + (extra ~/ cols) * 0.3 : 0.1,
+          template.isEmpty ? 0.22 : 0.12,
+        );
         extra++;
       }
     }
@@ -176,9 +180,11 @@ class _ShapesMechanicState extends State<ShapesMechanic> {
 
   /// Emplacements sous un point du canevas (coordonnées normalisées).
   List<int> _slotsAt(Offset p) => [
-        for (var j = 0; j < _slots.length; j++)
-          if ((p.dx - _slots[j].x).abs() <= _slots[j].size / 2 + 0.02 && (p.dy - _slots[j].y).abs() <= _slots[j].size / 2 + 0.02) j,
-      ];
+    for (var j = 0; j < _slots.length; j++)
+      if ((p.dx - _slots[j].x).abs() <= _slots[j].size / 2 + 0.02 &&
+          (p.dy - _slots[j].y).abs() <= _slots[j].size / 2 + 0.02)
+        j,
+  ];
 
   Offset? _normalized(Offset global) {
     final box = _canvasKey.currentContext?.findRenderObject() as RenderBox?;
@@ -252,23 +258,32 @@ class _ShapesMechanicState extends State<ShapesMechanic> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, box) {
-      final landscape = box.maxWidth > box.maxHeight * 1.1;
-      final remaining = [for (final i in _trayOrder) if (!_isPlaced(i)) i];
-      if (landscape) {
-        final side = math.min(box.maxHeight - 16, box.maxWidth * 0.6);
-        return Row(children: [
-          Expanded(child: Center(child: _canvas(side))),
-          SizedBox(width: math.max(160.0, box.maxWidth - side - 40), child: _tray(remaining, vertical: true)),
-        ]);
-      }
-      final trayH = math.min(170.0, box.maxHeight * 0.3);
-      final side = math.min(box.maxWidth - 16, box.maxHeight - trayH - 16);
-      return Column(children: [
-        Expanded(child: Center(child: _canvas(side))),
-        SizedBox(height: trayH, child: _tray(remaining, vertical: false)),
-      ]);
-    });
+    return LayoutBuilder(
+      builder: (context, box) {
+        final landscape = box.maxWidth > box.maxHeight * 1.1;
+        final remaining = [
+          for (final i in _trayOrder)
+            if (!_isPlaced(i)) i,
+        ];
+        if (landscape) {
+          final side = math.min(box.maxHeight - 16, box.maxWidth * 0.6);
+          return Row(
+            children: [
+              Expanded(child: Center(child: _canvas(side))),
+              SizedBox(width: math.max(160.0, box.maxWidth - side - 40), child: _tray(remaining, vertical: true)),
+            ],
+          );
+        }
+        final trayH = math.min(170.0, box.maxHeight * 0.3);
+        final side = math.min(box.maxWidth - 16, box.maxHeight - trayH - 16);
+        return Column(
+          children: [
+            Expanded(child: Center(child: _canvas(side))),
+            SizedBox(height: trayH, child: _tray(remaining, vertical: false)),
+          ],
+        );
+      },
+    );
   }
 
   Widget _canvas(double side) {
@@ -289,16 +304,21 @@ class _ShapesMechanicState extends State<ShapesMechanic> {
             borderRadius: BorderRadius.circular(30),
             border: Border.all(color: _done ? const Color(0xFFFFC94D) : t.secondary, width: _done ? 6 : 4),
           ),
-          child: Stack(clipBehavior: Clip.none, children: [
-            for (var j = 0; j < _slots.length; j++) _slotView(j, side),
-            if (_done)
-              for (final (x, y) in const [(0.08, 0.08), (0.92, 0.1), (0.1, 0.9), (0.9, 0.9)])
-                Positioned(
-                  left: x * side - side * 0.06,
-                  top: y * side - side * 0.06,
-                  child: IgnorePointer(child: Prop(kind: PropKind.star, size: side * 0.12)),
-                ),
-          ]),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              for (var j = 0; j < _slots.length; j++) _slotView(j, side),
+              if (_done)
+                for (final (x, y) in const [(0.08, 0.08), (0.92, 0.1), (0.1, 0.9), (0.9, 0.9)])
+                  Positioned(
+                    left: x * side - side * 0.06,
+                    top: y * side - side * 0.06,
+                    child: IgnorePointer(
+                      child: Prop(kind: PropKind.star, size: side * 0.12),
+                    ),
+                  ),
+            ],
+          ),
         ),
       ),
     );
@@ -318,39 +338,43 @@ class _ShapesMechanicState extends State<ShapesMechanic> {
       top: s.y * side - dim / 2,
       width: dim,
       height: dim,
-      child: IgnorePointer(child: RotatedBox(quarterTurns: s.turns.round(), child: child)),
+      child: IgnorePointer(
+        child: RotatedBox(quarterTurns: s.turns.round(), child: child),
+      ),
     );
   }
 
   Widget _tray(List<int> remaining, {required bool vertical}) {
     final t = widget.bridge.theme;
-    return LayoutBuilder(builder: (context, b) {
-      final n = math.max(1, remaining.length);
-      final pieceSide = vertical
-          ? math.min(110.0, math.max(64.0, math.min(b.maxWidth / 2 - 24, b.maxHeight / ((n + 1) ~/ 2) - 24)))
-          : math.min(110.0, math.max(64.0, math.min(b.maxHeight - 40, b.maxWidth / math.min(n, 4) - 20)));
-      return Container(
-        margin: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
-          color: t.surface.withValues(alpha: 0.85),
-          borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: t.secondary, width: 3),
-        ),
-        child: Center(
-          child: SingleChildScrollView(
-            scrollDirection: vertical ? Axis.vertical : Axis.horizontal,
-            padding: const EdgeInsets.all(10),
-            child: Wrap(
-              direction: Axis.horizontal,
-              alignment: WrapAlignment.center,
-              spacing: 12,
-              runSpacing: 12,
-              children: [for (final i in remaining) _piece(i, pieceSide)],
+    return LayoutBuilder(
+      builder: (context, b) {
+        final n = math.max(1, remaining.length);
+        final pieceSide = vertical
+            ? math.min(110.0, math.max(64.0, math.min(b.maxWidth / 2 - 24, b.maxHeight / ((n + 1) ~/ 2) - 24)))
+            : math.min(110.0, math.max(64.0, math.min(b.maxHeight - 40, b.maxWidth / math.min(n, 4) - 20)));
+        return Container(
+          margin: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: t.surface.withValues(alpha: 0.85),
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: t.secondary, width: 3),
+          ),
+          child: Center(
+            child: SingleChildScrollView(
+              scrollDirection: vertical ? Axis.vertical : Axis.horizontal,
+              padding: const EdgeInsets.all(10),
+              child: Wrap(
+                direction: Axis.horizontal,
+                alignment: WrapAlignment.center,
+                spacing: 12,
+                runSpacing: 12,
+                children: [for (final i in remaining) _piece(i, pieceSide)],
+              ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 
   Widget _piece(int i, double side) {

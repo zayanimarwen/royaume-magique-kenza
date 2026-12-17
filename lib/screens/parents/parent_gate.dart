@@ -69,11 +69,7 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
     final a = 12 + _rng.nextInt(8), b = 6 + _rng.nextInt(4);
     final c = 47 + _rng.nextInt(40), d = 28 + _rng.nextInt(19);
     final e = 13 + _rng.nextInt(7), f = 7 + _rng.nextInt(3);
-    return [
-      _Question('$a × $b', a * b),
-      _Question('$c + $d − 19', c + d - 19),
-      _Question('${e * f} ÷ $f', e),
-    ];
+    return [_Question('$a × $b', a * b), _Question('$c + $d − 19', c + d - 19), _Question('${e * f} ÷ $f', e)];
   }
 
   bool get _locked => _lockRemaining > 0;
@@ -214,19 +210,19 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
   }
 
   String get _title => switch (_mode) {
-        _Mode.create => 'Créer le code parent',
-        _Mode.confirm => 'Confirmer le code parent',
-        _Mode.unlock => 'Espace parents',
-        _Mode.forgot => 'Code oublié',
-      };
+    _Mode.create => 'Créer le code parent',
+    _Mode.confirm => 'Confirmer le code parent',
+    _Mode.unlock => 'Espace parents',
+    _Mode.forgot => 'Code oublié',
+  };
 
   String get _subtitle => switch (_mode) {
-        _Mode.create => 'Choisissez un code de 4 à 6 chiffres. Il protège les réglages et les données.',
-        _Mode.confirm => 'Saisissez le même code une seconde fois.',
-        _Mode.unlock => 'Saisissez votre code, puis le résultat du calcul.',
-        _Mode.forgot =>
-          'Pour définir un nouveau code, répondez à 3 calculs. Les données et la progression sont conservées.',
-      };
+    _Mode.create => 'Choisissez un code de 4 à 6 chiffres. Il protège les réglages et les données.',
+    _Mode.confirm => 'Saisissez le même code une seconde fois.',
+    _Mode.unlock => 'Saisissez votre code, puis le résultat du calcul.',
+    _Mode.forgot =>
+      'Pour définir un nouveau code, répondez à 3 calculs. Les données et la progression sont conservées.',
+  };
 
   Widget _display(String label, String value, {required bool obscure, required _Field field, Key? key}) {
     final cs = Theme.of(context).colorScheme;
@@ -241,42 +237,50 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: selected ? cs.primary : cs.outlineVariant, width: selected ? 2 : 1),
         ),
-        child: Row(children: [
-          Expanded(child: Text(label, style: Theme.of(context).textTheme.bodyLarge)),
-          Text(
-            value.isEmpty ? '—' : (obscure ? '•' * value.length : value),
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(letterSpacing: 4),
-          ),
-        ]),
+        child: Row(
+          children: [
+            Expanded(child: Text(label, style: Theme.of(context).textTheme.bodyLarge)),
+            Text(
+              value.isEmpty ? '—' : (obscure ? '•' * value.length : value),
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(letterSpacing: 4),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _keypad() {
     Widget key(Widget child, VoidCallback onTap, {Key? k, String? semantics}) => Padding(
-          padding: const EdgeInsets.all(5),
-          child: SizedBox(
-            width: 76,
-            height: 60,
-            child: FilledButton.tonal(
-              key: k,
-              onPressed: _locked ? null : onTap,
-              style: FilledButton.styleFrom(padding: EdgeInsets.zero),
-              child: Semantics(label: semantics, child: child),
-            ),
-          ),
-        );
+      padding: const EdgeInsets.all(5),
+      child: SizedBox(
+        width: 76,
+        height: 60,
+        child: FilledButton.tonal(
+          key: k,
+          onPressed: _locked ? null : onTap,
+          style: FilledButton.styleFrom(padding: EdgeInsets.zero),
+          child: Semantics(label: semantics, child: child),
+        ),
+      ),
+    );
     Widget digit(int d) =>
         key(Text('$d', style: const TextStyle(fontSize: 24)), () => _digit(d), k: ValueKey('gate_key_$d'));
-    return Column(mainAxisSize: MainAxisSize.min, children: [
-      for (var r = 0; r < 3; r++)
-        Row(mainAxisSize: MainAxisSize.min, children: [for (var c = 0; c < 3; c++) digit(_keys[r * 3 + c])]),
-      Row(mainAxisSize: MainAxisSize.min, children: [
-        key(const Icon(Icons.backspace_outlined), _backspace, k: const ValueKey('gate_back'), semantics: 'Effacer'),
-        digit(_keys[9]),
-        key(const Icon(Icons.check), _submit, k: const ValueKey('gate_ok'), semantics: 'Valider'),
-      ]),
-    ]);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var r = 0; r < 3; r++)
+          Row(mainAxisSize: MainAxisSize.min, children: [for (var c = 0; c < 3; c++) digit(_keys[r * 3 + c])]),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            key(const Icon(Icons.backspace_outlined), _backspace, k: const ValueKey('gate_back'), semantics: 'Effacer'),
+            digit(_keys[9]),
+            key(const Icon(Icons.check), _submit, k: const ValueKey('gate_ok'), semantics: 'Valider'),
+          ],
+        ),
+      ],
+    );
   }
 
   @override
@@ -285,17 +289,32 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
     final theme = Theme.of(context);
     final fields = <Widget>[
       if (_mode == _Mode.create || _mode == _Mode.confirm)
-        _display(_mode == _Mode.create ? 'Nouveau code' : 'Confirmation', _pin,
-            obscure: true, field: _Field.pin, key: const ValueKey('gate_pin')),
+        _display(
+          _mode == _Mode.create ? 'Nouveau code' : 'Confirmation',
+          _pin,
+          obscure: true,
+          field: _Field.pin,
+          key: const ValueKey('gate_pin'),
+        ),
       if (_mode == _Mode.unlock) ...[
         _display('Code parent', _pin, obscure: true, field: _Field.pin, key: const ValueKey('gate_pin')),
         const SizedBox(height: 8),
-        _display('Combien font ${_question.text} ?', _answer,
-            obscure: false, field: _Field.answer, key: const ValueKey('gate_answer')),
+        _display(
+          'Combien font ${_question.text} ?',
+          _answer,
+          obscure: false,
+          field: _Field.answer,
+          key: const ValueKey('gate_answer'),
+        ),
       ],
       if (_mode == _Mode.forgot)
-        _display('Question ${_forgotIndex + 1} / 3 : ${_forgotQuestions[_forgotIndex].text} = ?', _answer,
-            obscure: false, field: _Field.answer, key: const ValueKey('gate_answer')),
+        _display(
+          'Question ${_forgotIndex + 1} / 3 : ${_forgotQuestions[_forgotIndex].text} = ?',
+          _answer,
+          obscure: false,
+          field: _Field.answer,
+          key: const ValueKey('gate_answer'),
+        ),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -312,36 +331,40 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
             padding: const EdgeInsets.all(20),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
-              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Icon(Icons.lock_outline, size: 40, color: theme.colorScheme.primary),
-                const SizedBox(height: 8),
-                Text(_subtitle, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
-                const SizedBox(height: 16),
-                ...fields,
-                const SizedBox(height: 8),
-                SizedBox(
-                  height: 40,
-                  child: Center(
-                    child: Text(
-                      _locked ? 'Trop d’essais. Réessayez dans $_lockRemaining s.' : (_error ?? ''),
-                      key: const ValueKey('gate_error'),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: theme.colorScheme.error),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Icon(Icons.lock_outline, size: 40, color: theme.colorScheme.primary),
+                  const SizedBox(height: 8),
+                  Text(_subtitle, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+                  const SizedBox(height: 16),
+                  ...fields,
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    height: 40,
+                    child: Center(
+                      child: Text(
+                        _locked ? 'Trop d’essais. Réessayez dans $_lockRemaining s.' : (_error ?? ''),
+                        key: const ValueKey('gate_error'),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: theme.colorScheme.error),
+                      ),
                     ),
                   ),
-                ),
-                Center(child: _keypad()),
-                const SizedBox(height: 12),
-                if (_mode == _Mode.unlock) TextButton(onPressed: _startForgot, child: const Text('Code oublié ?')),
-                if (_mode == _Mode.forgot) TextButton(onPressed: _cancelForgot, child: const Text('Annuler')),
-                if (_mode == _Mode.unlock)
-                  Text(
-                    'Les chiffres du clavier sont mélangés à chaque ouverture. '
-                    'Après 3 erreurs, il faut patienter 30 secondes.',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodySmall,
-                  ),
-              ]),
+                  Center(child: _keypad()),
+                  const SizedBox(height: 12),
+                  if (_mode == _Mode.unlock) TextButton(onPressed: _startForgot, child: const Text('Code oublié ?')),
+                  if (_mode == _Mode.forgot) TextButton(onPressed: _cancelForgot, child: const Text('Annuler')),
+                  if (_mode == _Mode.unlock)
+                    Text(
+                      'Les chiffres du clavier sont mélangés à chaque ouverture. '
+                      'Après 3 erreurs, il faut patienter 30 secondes.',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                ],
+              ),
             ),
           ),
         ),

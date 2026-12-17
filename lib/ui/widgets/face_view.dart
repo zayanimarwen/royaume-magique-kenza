@@ -28,11 +28,11 @@ class WordPicture extends StatelessWidget {
   const WordPicture(this.code, {super.key, this.size = 96});
   @override
   Widget build(BuildContext context) => SvgPicture.asset(
-        'assets/images/words/$code.svg',
-        width: size,
-        height: size,
-        placeholderBuilder: (_) => SizedBox(width: size, height: size),
-      );
+    'assets/images/words/$code.svg',
+    width: size,
+    height: size,
+    placeholderBuilder: (_) => SizedBox(width: size, height: size),
+  );
 }
 
 /// Texte de lecture, police Andika (conçue pour l'apprentissage de la lecture).
@@ -42,20 +42,26 @@ class ReadingText extends StatelessWidget {
   final Color color;
   final bool cursive;
   final FontWeight weight;
-  const ReadingText(this.text,
-      {super.key, this.size = 40, this.color = const Color(0xFF3A2A4A), this.cursive = false, this.weight = FontWeight.w700});
+  const ReadingText(
+    this.text, {
+    super.key,
+    this.size = 40,
+    this.color = const Color(0xFF3A2A4A),
+    this.cursive = false,
+    this.weight = FontWeight.w700,
+  });
   @override
   Widget build(BuildContext context) => Text(
-        text,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontFamily: cursive ? 'PlaywriteFR' : 'Andika',
-          fontSize: size,
-          fontWeight: cursive ? FontWeight.w400 : weight,
-          color: color,
-          height: cursive ? 1.6 : 1.15,
-        ),
-      );
+    text,
+    textAlign: TextAlign.center,
+    style: TextStyle(
+      fontFamily: cursive ? 'PlaywriteFR' : 'Andika',
+      fontSize: size,
+      fontWeight: cursive ? FontWeight.w400 : weight,
+      color: color,
+      height: cursive ? 1.6 : 1.15,
+    ),
+  );
 }
 
 /// Dessine une Face dans une boîte de taille [size].
@@ -64,7 +70,13 @@ class FaceView extends StatelessWidget {
   final double size;
   final Color textColor;
   final bool showText;
-  const FaceView(this.face, {super.key, this.size = 110, this.textColor = const Color(0xFF3A2A4A), this.showText = true});
+  const FaceView(
+    this.face, {
+    super.key,
+    this.size = 110,
+    this.textColor = const Color(0xFF3A2A4A),
+    this.showText = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +133,10 @@ class _CountView extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               for (var c = 0; c < perRow && r * perRow + c < count; c++)
-                Padding(padding: EdgeInsets.all(item * 0.06), child: Prop(kind: prop, size: item)),
+                Padding(
+                  padding: EdgeInsets.all(item * 0.06),
+                  child: Prop(kind: prop, size: item),
+                ),
             ],
           ),
       ],

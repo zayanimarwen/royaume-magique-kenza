@@ -98,39 +98,49 @@ class _SortMechanicState extends State<SortMechanic> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, box) {
-      final stimH = (box.maxHeight * 0.2).clamp(92.0, 150.0);
-      return Column(children: [
-        StimulusArea(bridge: b, maxHeight: stimH),
-        Expanded(
-          child: LayoutBuilder(builder: (context, c) {
-            final w = c.maxWidth, h = c.maxHeight;
-            final landscape = w > h * 1.15 && ex.bins.length == 2;
-            if (landscape) {
-              final binW = w * 0.3;
-              final itemS = math.min(w * 0.3, h * 0.62);
-              return Row(children: [
-                SizedBox(width: binW, child: _bin(0, binW, h)),
-                Expanded(child: _itemArea(itemS)),
-                SizedBox(width: binW, child: _bin(1, binW, h)),
-              ]);
-            }
-            final binW = w / ex.bins.length;
-            final binH = h * 0.5;
-            final itemS = math.min(w * 0.5, h * 0.36);
-            return Column(children: [
-              SizedBox(
-                height: binH,
-                child: Row(children: [
-                  for (var i = 0; i < ex.bins.length; i++) Expanded(child: _bin(i, binW, binH)),
-                ]),
+    return LayoutBuilder(
+      builder: (context, box) {
+        final stimH = (box.maxHeight * 0.2).clamp(92.0, 150.0);
+        return Column(
+          children: [
+            StimulusArea(bridge: b, maxHeight: stimH),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, c) {
+                  final w = c.maxWidth, h = c.maxHeight;
+                  final landscape = w > h * 1.15 && ex.bins.length == 2;
+                  if (landscape) {
+                    final binW = w * 0.3;
+                    final itemS = math.min(w * 0.3, h * 0.62);
+                    return Row(
+                      children: [
+                        SizedBox(width: binW, child: _bin(0, binW, h)),
+                        Expanded(child: _itemArea(itemS)),
+                        SizedBox(width: binW, child: _bin(1, binW, h)),
+                      ],
+                    );
+                  }
+                  final binW = w / ex.bins.length;
+                  final binH = h * 0.5;
+                  final itemS = math.min(w * 0.5, h * 0.36);
+                  return Column(
+                    children: [
+                      SizedBox(
+                        height: binH,
+                        child: Row(
+                          children: [for (var i = 0; i < ex.bins.length; i++) Expanded(child: _bin(i, binW, binH))],
+                        ),
+                      ),
+                      Expanded(child: _itemArea(itemS)),
+                    ],
+                  );
+                },
               ),
-              Expanded(child: _itemArea(itemS)),
-            ]);
-          }),
-        ),
-      ]);
-    });
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Widget _bin(int i, double w, double h) {
@@ -154,7 +164,10 @@ class _SortMechanicState extends State<SortMechanic> {
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: hover ? 0.85 : 0.55),
                 borderRadius: BorderRadius.circular(30),
-                border: Border.all(color: hover || hint ? t.accent : t.secondary.withValues(alpha: 0.6), width: hover || hint ? 6 : 3),
+                border: Border.all(
+                  color: hover || hint ? t.accent : t.secondary.withValues(alpha: 0.6),
+                  width: hover || hint ? 6 : 3,
+                ),
                 boxShadow: [
                   const BoxShadow(color: Color(0x1F000000), blurRadius: 10, offset: Offset(0, 4)),
                   if (hint) BoxShadow(color: t.accent.withValues(alpha: 0.7), blurRadius: 20, spreadRadius: 3),
@@ -165,33 +178,39 @@ class _SortMechanicState extends State<SortMechanic> {
                   fit: BoxFit.scaleDown,
                   child: Padding(
                     padding: const EdgeInsets.all(8),
-                    child: Column(mainAxisSize: MainAxisSize.min, children: [
-                      AnimatedRotation(
-                        turns: munch ? -0.03 : 0,
-                        duration: const Duration(milliseconds: 180),
-                        child: AnimatedScale(
-                          scale: munch ? 1.18 : (hover ? 1.08 : 1),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AnimatedRotation(
+                          turns: munch ? -0.03 : 0,
                           duration: const Duration(milliseconds: 180),
-                          curve: Curves.easeOutBack,
-                          child: Prop(kind: kind, size: propSize),
-                        ),
-                      ),
-                      if (bin.text != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: ReadingText(bin.text!, size: math.max(22, propSize * 0.2), color: t.ink),
-                        ),
-                      if (_sorted[i].isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: SizedBox(
-                            width: propSize,
-                            child: Wrap(alignment: WrapAlignment.center, spacing: 4, runSpacing: 4, children: [
-                              for (final k in _sorted[i]) _mini(ex.items[k].$1, propSize * 0.22),
-                            ]),
+                          child: AnimatedScale(
+                            scale: munch ? 1.18 : (hover ? 1.08 : 1),
+                            duration: const Duration(milliseconds: 180),
+                            curve: Curves.easeOutBack,
+                            child: Prop(kind: kind, size: propSize),
                           ),
                         ),
-                    ]),
+                        if (bin.text != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: ReadingText(bin.text!, size: math.max(22, propSize * 0.2), color: t.ink),
+                          ),
+                        if (_sorted[i].isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: SizedBox(
+                              width: propSize,
+                              child: Wrap(
+                                alignment: WrapAlignment.center,
+                                spacing: 4,
+                                runSpacing: 4,
+                                children: [for (final k in _sorted[i]) _mini(ex.items[k].$1, propSize * 0.22)],
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -203,18 +222,22 @@ class _SortMechanicState extends State<SortMechanic> {
   }
 
   Widget _mini(Face f, double s) => Container(
-        width: s,
-        height: s,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: t.secondary, width: 2),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(2),
-          child: FaceView(Face(picture: f.picture, text: f.picture == null ? f.text : null), size: s - 4, textColor: t.ink),
-        ),
-      );
+    width: s,
+    height: s,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: t.secondary, width: 2),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(2),
+      child: FaceView(
+        Face(picture: f.picture, text: f.picture == null ? f.text : null),
+        size: s - 4,
+        textColor: t.ink,
+      ),
+    ),
+  );
 
   Widget _itemArea(double s) {
     if (!_hasItem) {
@@ -234,53 +257,58 @@ class _SortMechanicState extends State<SortMechanic> {
     return Center(
       child: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          TweenAnimationBuilder<double>(
-            key: ValueKey('shake$_shake'),
-            tween: Tween(begin: _shake == 0 || b.reduceMotion ? 1 : 0, end: 1),
-            duration: const Duration(milliseconds: 600),
-            builder: (_, v, child) => Transform.translate(
-              offset: Offset(math.sin(v * math.pi * 5) * 18 * (1 - v), -math.sin(v * math.pi) * 20 * (1 - v)),
-              child: child,
-            ),
-            child: AnimatedSwitcher(
-              duration: Duration(milliseconds: b.reduceMotion ? 1 : 300),
-              transitionBuilder: (child, a) => ScaleTransition(scale: a, child: child),
-              child: KeyedSubtree(
-                key: ValueKey('item$_current'),
-                child: Draggable<int>(
-                  data: _current,
-                  feedback: Material(color: Colors.transparent, child: _itemCard(face, s, lifted: true)),
-                  childWhenDragging: SizedBox(width: s, height: s),
-                  child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _tapItem, child: card),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TweenAnimationBuilder<double>(
+              key: ValueKey('shake$_shake'),
+              tween: Tween(begin: _shake == 0 || b.reduceMotion ? 1 : 0, end: 1),
+              duration: const Duration(milliseconds: 600),
+              builder: (_, v, child) => Transform.translate(
+                offset: Offset(math.sin(v * math.pi * 5) * 18 * (1 - v), -math.sin(v * math.pi) * 20 * (1 - v)),
+                child: child,
+              ),
+              child: AnimatedSwitcher(
+                duration: Duration(milliseconds: b.reduceMotion ? 1 : 300),
+                transitionBuilder: (child, a) => ScaleTransition(scale: a, child: child),
+                child: KeyedSubtree(
+                  key: ValueKey('item$_current'),
+                  child: Draggable<int>(
+                    data: _current,
+                    feedback: Material(color: Colors.transparent, child: _itemCard(face, s, lifted: true)),
+                    childWhenDragging: SizedBox(width: s, height: s),
+                    child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _tapItem, child: card),
+                  ),
                 ),
               ),
             ),
-          ),
-          if (remaining > 0)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: SizedBox(
-                height: 34,
-                width: 30.0 + 10 * math.min(remaining, 8),
-                child: Stack(children: [
-                  for (var k = 0; k < math.min(remaining, 8); k++)
-                    Positioned(
-                      left: k * 10.0,
-                      child: Container(
-                        width: 30,
-                        height: 34,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(colors: [t.primary, t.secondary]),
-                          borderRadius: BorderRadius.circular(7),
-                          border: Border.all(color: Colors.white, width: 2),
+            if (remaining > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: SizedBox(
+                  height: 34,
+                  width: 30.0 + 10 * math.min(remaining, 8),
+                  child: Stack(
+                    children: [
+                      for (var k = 0; k < math.min(remaining, 8); k++)
+                        Positioned(
+                          left: k * 10.0,
+                          child: Container(
+                            width: 30,
+                            height: 34,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(colors: [t.primary, t.secondary]),
+                              borderRadius: BorderRadius.circular(7),
+                              border: Border.all(color: Colors.white, width: 2),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                ]),
+                    ],
+                  ),
+                ),
               ),
-            ),
-        ]),
+          ],
+        ),
       ),
     );
   }
@@ -297,21 +325,26 @@ class _SortMechanicState extends State<SortMechanic> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(26),
           border: Border.all(color: _selected ? t.primary : t.secondary, width: _selected ? 6 : 4),
-          boxShadow: [BoxShadow(color: const Color(0x33000000), blurRadius: lifted ? 18 : 10, offset: Offset(0, lifted ? 9 : 5))],
+          boxShadow: [
+            BoxShadow(color: const Color(0x33000000), blurRadius: lifted ? 18 : 10, offset: Offset(0, lifted ? 9 : 5)),
+          ],
         ),
-        child: Stack(alignment: Alignment.center, children: [
-          FaceView(f, size: s * 0.82, textColor: t.ink),
-          if (canSpeak)
-            Positioned(
-              right: 8,
-              top: 8,
-              child: CircleAvatar(
-                radius: s * 0.09,
-                backgroundColor: t.primary,
-                child: Icon(Icons.volume_up_rounded, color: Colors.white, size: s * 0.11),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            FaceView(f, size: s * 0.82, textColor: t.ink),
+            if (canSpeak)
+              Positioned(
+                right: 8,
+                top: 8,
+                child: CircleAvatar(
+                  radius: s * 0.09,
+                  backgroundColor: t.primary,
+                  child: Icon(Icons.volume_up_rounded, color: Colors.white, size: s * 0.11),
+                ),
               ),
-            ),
-        ]),
+          ],
+        ),
       ),
     );
   }

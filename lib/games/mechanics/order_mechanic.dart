@@ -87,7 +87,10 @@ class _OrderMechanicState extends State<OrderMechanic> {
     final seed = stableSeed('${ex.prompt}|${ex.pieces.map((f) => f.key).join(',')}');
     pieces.shuffle(math.Random(seed));
     // Jamais déjà rangé : on échange deux vraies pièces si besoin.
-    final realOrder = [for (final p in pieces) if (p.real) p.face.key];
+    final realOrder = [
+      for (final p in pieces)
+        if (p.real) p.face.key,
+    ];
     if (n > 1 && realOrder.join('\u0000') == ex.pieces.map((f) => f.key).join('\u0000')) {
       final a = pieces.indexWhere((p) => p.real);
       final c = pieces.indexWhere((p) => p.real && p.face.key != pieces[a].face.key);
@@ -139,11 +142,11 @@ class _OrderMechanicState extends State<OrderMechanic> {
   }
 
   String get _placeSfx => switch (skin) {
-        Skin.train => 'train_chug',
-        Skin.stairs => 'step',
-        Skin.events => 'page_turn',
-        _ => 'snap',
-      };
+    Skin.train => 'train_chug',
+    Skin.stairs => 'step',
+    Skin.events => 'page_turn',
+    _ => 'snap',
+  };
 
   void _place(int pieceId, int slot, {int? fromSlot}) {
     if (_busy || _done || _locked.contains(slot)) return;
@@ -234,113 +237,173 @@ class _OrderMechanicState extends State<OrderMechanic> {
 
   String get _model => ex.pieces.map((f) => f.text ?? '').join(ex.joiner);
 
-  bool get _showModel => skin == Skin.letters && ex.showModel && ex.stimulus?.text != _model && _model.trim().isNotEmpty;
+  bool get _showModel =>
+      skin == Skin.letters && ex.showModel && ex.stimulus?.text != _model && _model.trim().isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, box) {
-      final w = box.maxWidth;
-      final h = box.maxHeight;
-      final hasStim = ex.stimulus != null || (ex.mode != ReadingMode.autonomous && ex.stimulusSpeak != null);
-      final stimH = hasStim ? (h * 0.22).clamp(92.0, 170.0) : 0.0;
-      final modelH = _showModel ? (h * 0.1).clamp(40.0, 72.0) : 0.0;
-      final rest = math.max(120.0, h - stimH - modelH - (hasStim ? 12 : 8));
-      final landscapeEvents = skin == Skin.events && w > h;
-      final geo = _Geo.compute(this, w, rest, landscapeEvents);
-      final board = _board(geo);
-      final tray = _tray(geo);
-      return Column(children: [
-        if (hasStim) StimulusArea(bridge: b, maxHeight: stimH) else const SizedBox(height: 8),
-        if (_showModel)
-          SizedBox(
-            height: modelH,
-            child: FittedBox(fit: BoxFit.scaleDown, child: ReadingText(_model, size: modelH * 0.8, color: t.ink)),
-          ),
-        Expanded(
-          child: landscapeEvents
-              ? Row(children: [Expanded(child: tray), Expanded(child: board)])
-              : Column(children: [
-                  Expanded(flex: skin == Skin.events ? 1 : 5, child: board),
-                  Expanded(flex: skin == Skin.events ? 1 : 4, child: tray),
-                ]),
-        ),
-      ]);
-    });
+    return LayoutBuilder(
+      builder: (context, box) {
+        final w = box.maxWidth;
+        final h = box.maxHeight;
+        final hasStim = ex.stimulus != null || (ex.mode != ReadingMode.autonomous && ex.stimulusSpeak != null);
+        final stimH = hasStim ? (h * 0.22).clamp(92.0, 170.0) : 0.0;
+        final modelH = _showModel ? (h * 0.1).clamp(40.0, 72.0) : 0.0;
+        final rest = math.max(120.0, h - stimH - modelH - (hasStim ? 12 : 8));
+        final landscapeEvents = skin == Skin.events && w > h;
+        final geo = _Geo.compute(this, w, rest, landscapeEvents);
+        final board = _board(geo);
+        final tray = _tray(geo);
+        return Column(
+          children: [
+            if (hasStim) StimulusArea(bridge: b, maxHeight: stimH) else const SizedBox(height: 8),
+            if (_showModel)
+              SizedBox(
+                height: modelH,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: ReadingText(_model, size: modelH * 0.8, color: t.ink),
+                ),
+              ),
+            Expanded(
+              child: landscapeEvents
+                  ? Row(
+                      children: [
+                        Expanded(child: tray),
+                        Expanded(child: board),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        Expanded(flex: skin == Skin.events ? 1 : 5, child: board),
+                        Expanded(flex: skin == Skin.events ? 1 : 4, child: tray),
+                      ],
+                    ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Widget _fit(Widget child) => Padding(
-        padding: const EdgeInsets.all(6),
-        child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: child)),
-      );
+    padding: const EdgeInsets.all(6),
+    child: Center(
+      child: FittedBox(fit: BoxFit.scaleDown, child: child),
+    ),
+  );
 
   // ---- plateau
 
   Widget _board(_Geo g) {
     switch (skin) {
       case Skin.train:
-        final row = Column(mainAxisSize: MainAxisSize.min, children: [
-          Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Padding(padding: const EdgeInsets.only(right: 4), child: Prop(kind: PropKind.locomotive, size: g.tileH * 1.25)),
-            for (final f in ex.fixedPrefix ?? const <Face>[]) _gap(_fixedTile(f, g)),
-            for (var i = 0; i < n; i++) _gap(_slot(i, g)),
-            for (final f in ex.fixedSuffix ?? const <Face>[]) _gap(_fixedTile(f, g)),
-          ]),
-          Container(
-            height: 8,
-            width: g.tileW * (n + (ex.fixedPrefix?.length ?? 0) + (ex.fixedSuffix?.length ?? 0) + 1.6) + 16,
-            margin: const EdgeInsets.only(top: 2),
-            decoration: BoxDecoration(color: const Color(0xFF9C6B4E), borderRadius: BorderRadius.circular(4)),
+        final row = Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 4),
+                  child: Prop(kind: PropKind.locomotive, size: g.tileH * 1.25),
+                ),
+                for (final f in ex.fixedPrefix ?? const <Face>[]) _gap(_fixedTile(f, g)),
+                for (var i = 0; i < n; i++) _gap(_slot(i, g)),
+                for (final f in ex.fixedSuffix ?? const <Face>[]) _gap(_fixedTile(f, g)),
+              ],
+            ),
+            Container(
+              height: 8,
+              width: g.tileW * (n + (ex.fixedPrefix?.length ?? 0) + (ex.fixedSuffix?.length ?? 0) + 1.6) + 16,
+              margin: const EdgeInsets.only(top: 2),
+              decoration: BoxDecoration(color: const Color(0xFF9C6B4E), borderRadius: BorderRadius.circular(4)),
+            ),
+          ],
+        );
+        return _fit(
+          AnimatedSlide(
+            offset: _done && !b.reduceMotion ? const Offset(1.8, 0) : Offset.zero,
+            duration: const Duration(milliseconds: 1500),
+            curve: Curves.easeInCubic,
+            child: row,
           ),
-        ]);
-        return _fit(AnimatedSlide(
-          offset: _done && !b.reduceMotion ? const Offset(1.8, 0) : Offset.zero,
-          duration: const Duration(milliseconds: 1500),
-          curve: Curves.easeInCubic,
-          child: row,
-        ));
+        );
       case Skin.letters:
-        return _fit(CustomPaint(
-          painter: _RuledPainter(t.secondary),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: g.tileH * 0.08),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              for (final f in ex.fixedPrefix ?? const <Face>[]) _gap(_fixedTile(f, g)),
-              for (var i = 0; i < n; i++) _gap(_slot(i, g)),
-              for (final f in ex.fixedSuffix ?? const <Face>[]) _gap(_fixedTile(f, g)),
-            ]),
+        return _fit(
+          CustomPaint(
+            painter: _RuledPainter(t.secondary),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: g.tileH * 0.08),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final f in ex.fixedPrefix ?? const <Face>[]) _gap(_fixedTile(f, g)),
+                  for (var i = 0; i < n; i++) _gap(_slot(i, g)),
+                  for (final f in ex.fixedSuffix ?? const <Face>[]) _gap(_fixedTile(f, g)),
+                ],
+              ),
+            ),
           ),
-        ));
+        );
       case Skin.stairs:
         return _fit(_stairs(g));
       case Skin.events:
-        return _fit(Column(mainAxisSize: MainAxisSize.min, children: [
-          for (var i = 0; i < n; i++)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  margin: const EdgeInsets.only(right: 8),
-                  decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 3)),
-                  child: Center(
-                    child: Text('${i + 1}',
-                        style: const TextStyle(fontFamily: 'Andika', fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white)),
+        return _fit(
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < n; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 48,
+                        height: 48,
+                        margin: const EdgeInsets.only(right: 8),
+                        decoration: BoxDecoration(
+                          color: t.primary,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white, width: 3),
+                        ),
+                        child: Center(
+                          child: Text(
+                            '${i + 1}',
+                            style: const TextStyle(
+                              fontFamily: 'Andika',
+                              fontSize: 24,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                      _slot(i, g),
+                    ],
                   ),
                 ),
-                _slot(i, g),
-              ]),
-            ),
-        ]));
+            ],
+          ),
+        );
       default: // Skin.sentence et autres
-        return _fit(SizedBox(
-          width: g.wrapWidth,
-          child: Wrap(alignment: WrapAlignment.center, spacing: 10, runSpacing: 12, children: [
-            for (final f in ex.fixedPrefix ?? const <Face>[]) _fixedTile(f, g),
-            for (var i = 0; i < n; i++) _slot(i, g),
-            for (final f in ex.fixedSuffix ?? const <Face>[]) _fixedTile(f, g),
-          ]),
-        ));
+        return _fit(
+          SizedBox(
+            width: g.wrapWidth,
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10,
+              runSpacing: 12,
+              children: [
+                for (final f in ex.fixedPrefix ?? const <Face>[]) _fixedTile(f, g),
+                for (var i = 0; i < n; i++) _slot(i, g),
+                for (final f in ex.fixedSuffix ?? const <Face>[]) _fixedTile(f, g),
+              ],
+            ),
+          ),
+        );
     }
   }
 
@@ -355,41 +418,47 @@ class _OrderMechanicState extends State<OrderMechanic> {
     return SizedBox(
       width: width,
       height: height,
-      child: Stack(clipBehavior: Clip.none, children: [
-        for (var i = 0; i < n; i++)
-          Positioned(
-            left: luna + i * (g.tileW + 6),
-            bottom: 0,
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              _slot(i, g),
-              Container(
-                width: g.tileW,
-                height: (i + 1) * rise,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [t.secondary.withValues(alpha: 0.75), t.primary.withValues(alpha: 0.55)],
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (var i = 0; i < n; i++)
+            Positioned(
+              left: luna + i * (g.tileW + 6),
+              bottom: 0,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _slot(i, g),
+                  Container(
+                    width: g.tileW,
+                    height: (i + 1) * rise,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [t.secondary.withValues(alpha: 0.75), t.primary.withValues(alpha: 0.55)],
+                      ),
+                      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(8)),
+                    ),
                   ),
-                  borderRadius: const BorderRadius.vertical(bottom: Radius.circular(8)),
-                ),
+                ],
               ),
-            ]),
-          ),
-        AnimatedPositioned(
-          duration: b.reduceMotion ? Duration.zero : const Duration(milliseconds: 1300),
-          curve: Curves.easeOutBack,
-          left: _done ? topLeft : 0,
-          bottom: _done ? n * rise + g.tileH : 0,
-          child: IgnorePointer(
-            child: LunaWidget(
-              size: luna,
-              mood: _done ? LunaMood.celebrating : LunaMood.idle,
-              reduceMotion: b.reduceMotion,
+            ),
+          AnimatedPositioned(
+            duration: b.reduceMotion ? Duration.zero : const Duration(milliseconds: 1300),
+            curve: Curves.easeOutBack,
+            left: _done ? topLeft : 0,
+            bottom: _done ? n * rise + g.tileH : 0,
+            child: IgnorePointer(
+              child: LunaWidget(
+                size: luna,
+                mood: _done ? LunaMood.celebrating : LunaMood.idle,
+                reduceMotion: b.reduceMotion,
+              ),
             ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
@@ -406,15 +475,17 @@ class _OrderMechanicState extends State<OrderMechanic> {
           borderRadius: BorderRadius.circular(28),
           border: Border.all(color: t.secondary.withValues(alpha: 0.5), width: 2),
         ),
-        child: _fit(SizedBox(
-          width: g.trayWidth,
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 10,
-            runSpacing: 10,
-            children: [for (final p in _pool) _trayPiece(p, g)],
+        child: _fit(
+          SizedBox(
+            width: g.trayWidth,
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10,
+              runSpacing: 10,
+              children: [for (final p in _pool) _trayPiece(p, g)],
+            ),
           ),
-        )),
+        ),
       ),
     );
   }
@@ -424,11 +495,7 @@ class _OrderMechanicState extends State<OrderMechanic> {
     if (_placed(p.id)) return _ghost(size);
     final tile = _tile(p.face, size, glow: _glow == p.id);
     final enabled = !_busy && !_done;
-    final tappable = GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => _tapPiece(p.id),
-      child: tile,
-    );
+    final tappable = GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => _tapPiece(p.id), child: tile);
     if (!enabled) return tappable;
     return Draggable<_Drag>(
       data: _Drag(p.id, null),
@@ -439,19 +506,19 @@ class _OrderMechanicState extends State<OrderMechanic> {
   }
 
   Widget _feedback(Face f, Size size) => Material(
-        color: Colors.transparent,
-        child: Transform.scale(scale: 1.08, child: _tile(f, size, lifted: true)),
-      );
+    color: Colors.transparent,
+    child: Transform.scale(scale: 1.08, child: _tile(f, size, lifted: true)),
+  );
 
   Widget _ghost(Size size) => Container(
-        width: size.width,
-        height: size.height,
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.25),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: t.secondary.withValues(alpha: 0.35), width: 2),
-        ),
-      );
+    width: size.width,
+    height: size.height,
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: 0.25),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: t.secondary.withValues(alpha: 0.35), width: 2),
+    ),
+  );
 
   // ---- cases
 
@@ -465,8 +532,14 @@ class _OrderMechanicState extends State<OrderMechanic> {
         final hover = cand.isNotEmpty;
         if (id == null) return _emptySlot(i, size, hover);
         final p = _piece(id);
-        final tile = _tile(p.face, size,
-            misplaced: _misplaced.contains(i), locked: _locked.contains(i), hover: hover, placed: true);
+        final tile = _tile(
+          p.face,
+          size,
+          misplaced: _misplaced.contains(i),
+          locked: _locked.contains(i),
+          hover: hover,
+          placed: true,
+        );
         final tappable = GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => _tapSlot(i), child: tile);
         if (_busy || _done || _locked.contains(i)) return tappable;
         return Draggable<_Drag>(
@@ -515,24 +588,26 @@ class _OrderMechanicState extends State<OrderMechanic> {
 
   // ---- tuiles
 
-  Widget _fixedTile(Face f, _Geo g) =>
-      Opacity(opacity: 0.85, child: _tile(f, g.sizeOf(f), fixed: true));
+  Widget _fixedTile(Face f, _Geo g) => Opacity(opacity: 0.85, child: _tile(f, g.sizeOf(f), fixed: true));
 
-  Widget _tile(Face f, Size size,
-      {bool glow = false,
-      bool misplaced = false,
-      bool locked = false,
-      bool hover = false,
-      bool lifted = false,
-      bool placed = false,
-      bool fixed = false}) {
+  Widget _tile(
+    Face f,
+    Size size, {
+    bool glow = false,
+    bool misplaced = false,
+    bool locked = false,
+    bool hover = false,
+    bool lifted = false,
+    bool placed = false,
+    bool fixed = false,
+  }) {
     final outline = misplaced
         ? misplacedColor
         : locked
-            ? t.accent
-            : glow || hover
-                ? t.accent
-                : null;
+        ? t.accent
+        : glow || hover
+        ? t.accent
+        : null;
     final shadow = [
       BoxShadow(color: const Color(0x33000000), blurRadius: lifted ? 16 : 8, offset: Offset(0, lifted ? 8 : 4)),
       if (glow) BoxShadow(color: t.accent.withValues(alpha: 0.9), blurRadius: 22, spreadRadius: 4),
@@ -554,7 +629,10 @@ class _OrderMechanicState extends State<OrderMechanic> {
           height: size.height,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-                begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFFFFFFF), Color(0xFFF1ECF7)]),
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFFFFFFFF), Color(0xFFF1ECF7)],
+            ),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: outline ?? color.withValues(alpha: 0.5), width: outline != null ? 5 : 3),
             boxShadow: shadow,
@@ -571,10 +649,16 @@ class _OrderMechanicState extends State<OrderMechanic> {
             border: Border.all(color: outline ?? Colors.white, width: outline != null ? 5 : 3),
             boxShadow: shadow,
           ),
-          child: Stack(children: [
-            Positioned(right: 4, top: 4, child: Prop(kind: PropKind.stairStep, size: size.height * 0.28)),
-            Center(child: _label(f, size.width * 0.8, size.height * 0.7, t.ink)),
-          ]),
+          child: Stack(
+            children: [
+              Positioned(
+                right: 4,
+                top: 4,
+                child: Prop(kind: PropKind.stairStep, size: size.height * 0.28),
+              ),
+              Center(child: _label(f, size.width * 0.8, size.height * 0.7, t.ink)),
+            ],
+          ),
         );
       case Skin.events:
         final canSpeak = ex.mode != ReadingMode.autonomous && (f.speak ?? f.text) != null && !lifted;
@@ -588,22 +672,24 @@ class _OrderMechanicState extends State<OrderMechanic> {
             border: Border.all(color: outline ?? t.secondary, width: outline != null ? 5 : 3),
             boxShadow: shadow,
           ),
-          child: Row(children: [
-            Expanded(child: _longText(f, size.height - 16)),
-            if (canSpeak)
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => b.speak(f.speak ?? f.text!),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 8),
-                  child: CircleAvatar(
-                    radius: 24,
-                    backgroundColor: t.primary,
-                    child: const Icon(Icons.volume_up_rounded, color: Colors.white, size: 26),
+          child: Row(
+            children: [
+              Expanded(child: _longText(f, size.height - 16)),
+              if (canSpeak)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => b.speak(f.speak ?? f.text!),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: CircleAvatar(
+                      radius: 24,
+                      backgroundColor: t.primary,
+                      child: const Icon(Icons.volume_up_rounded, color: Colors.white, size: 26),
+                    ),
                   ),
                 ),
-              ),
-          ]),
+            ],
+          ),
         );
       default:
         body = Container(
@@ -636,65 +722,88 @@ class _OrderMechanicState extends State<OrderMechanic> {
         fit: BoxFit.scaleDown,
         child: Text(
           f.text!,
-          style: TextStyle(fontFamily: 'Andika', fontSize: h * 0.82, fontWeight: FontWeight.w700, color: color, height: 1.1),
+          style: TextStyle(
+            fontFamily: 'Andika',
+            fontSize: h * 0.82,
+            fontWeight: FontWeight.w700,
+            color: color,
+            height: 1.1,
+          ),
         ),
       ),
     );
   }
 
   Widget _longText(Face f, double h) => LayoutBuilder(
-        builder: (context, c) => SizedBox(
-          height: h,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: SizedBox(
-              width: c.maxWidth,
-              child: f.text != null
-                  ? Text(f.text!,
-                      style: TextStyle(fontFamily: 'Andika', fontSize: 22, fontWeight: FontWeight.w700, color: t.ink, height: 1.2))
-                  : FaceView(f, size: h),
-            ),
-          ),
+    builder: (context, c) => SizedBox(
+      height: h,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: SizedBox(
+          width: c.maxWidth,
+          child: f.text != null
+              ? Text(
+                  f.text!,
+                  style: TextStyle(
+                    fontFamily: 'Andika',
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    color: t.ink,
+                    height: 1.2,
+                  ),
+                )
+              : FaceView(f, size: h),
         ),
-      );
+      ),
+    ),
+  );
 
-  Widget _wagonShape(Size size, {required Color body, required Color border, required Widget child, List<BoxShadow>? shadow}) {
+  Widget _wagonShape(
+    Size size, {
+    required Color body,
+    required Color border,
+    required Widget child,
+    List<BoxShadow>? shadow,
+  }) {
     final wheel = size.height * 0.24;
     return SizedBox(
       width: size.width,
       height: size.height,
-      child: Stack(clipBehavior: Clip.none, children: [
-        Positioned(
-          left: 0,
-          right: 0,
-          top: 0,
-          bottom: wheel * 0.55,
-          child: Container(
-            decoration: BoxDecoration(
-              color: body,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16), bottom: Radius.circular(8)),
-              border: Border.all(color: border, width: 4),
-              boxShadow: shadow,
-            ),
-            child: Center(child: child),
-          ),
-        ),
-        for (final x in [0.2, 0.8])
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
           Positioned(
-            left: size.width * x - wheel / 2,
-            bottom: 0,
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: wheel * 0.55,
             child: Container(
-              width: wheel,
-              height: wheel,
               decoration: BoxDecoration(
-                color: const Color(0xFF5A4A63),
-                shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFFD9D2E0), width: wheel * 0.18),
+                color: body,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(16), bottom: Radius.circular(8)),
+                border: Border.all(color: border, width: 4),
+                boxShadow: shadow,
+              ),
+              child: Center(child: child),
+            ),
+          ),
+          for (final x in [0.2, 0.8])
+            Positioned(
+              left: size.width * x - wheel / 2,
+              bottom: 0,
+              child: Container(
+                width: wheel,
+                height: wheel,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF5A4A63),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: const Color(0xFFD9D2E0), width: wheel * 0.18),
+                ),
               ),
             ),
-          ),
-      ]),
+        ],
+      ),
     );
   }
 }

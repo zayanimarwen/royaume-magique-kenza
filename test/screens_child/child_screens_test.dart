@@ -93,6 +93,27 @@ void main() {
       await finish(tester);
     });
 
+    testWidgets('jeux encore fermés : cadenas, explication de Luna, pas de lancement', (tester) async {
+      HomeScreen.resetLaunchState();
+      final app = await makeApp();
+      final locked = app.lockedActivities;
+      expect(locked, isNotEmpty, reason: 'un profil neuf a des jeux encore fermés');
+      final open = {for (final a in app.availableActivities) a.id};
+      expect(locked.any((a) => open.contains(a.id)), isFalse);
+      await pumpScreen(tester, app, '/', const HomeScreen(), size: tablet);
+      await tapKey(tester, 'catalogue_toggle');
+      final a = locked.first;
+      await tester.ensureVisible(find.byKey(ValueKey('locked_${a.id}')));
+      await tapKey(tester, 'locked_${a.id}');
+      await tapKey(tester, 'locked_${a.id}');
+      expect(find.text('ROUTE /play/${a.id}'), findsNothing);
+      expect(app.lockedReason(a), contains('s’ouvrira'));
+      // Un jeu désactivé par le parent n'apparaît ni ouvert ni fermé.
+      app.updateParent(app.parent.copyWith(disabledActivities: {a.id}));
+      expect(app.lockedActivities.any((x) => x.id == a.id), isFalse);
+      await finish(tester);
+    });
+
     testWidgets('carte : toucher un lieu, Kenza y marche, le lieu s’ouvre', (tester) async {
       HomeScreen.resetLaunchState();
       final app = await makeApp();

@@ -122,6 +122,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     ];
   }
 
+  List<ActivityDef> _lockedOf(MapPlace p) {
+    final ids = activitiesOfPlace(p);
+    return [
+      for (final a in app.lockedActivities)
+        if (ids.contains(a.id)) a,
+    ];
+  }
+
+  void _tapLocked(ActivityDef a) => lunaSay(app, app.lockedReason(a));
+
   void _onMapTap(MapPlace p) {
     setState(() => _open = null);
     lunaSay(app, p.name);
@@ -273,8 +283,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     app: app,
                     place: _open!,
                     activities: _activitiesOf(_open!),
+                    locked: _lockedOf(_open!),
                     introduced: _introduced,
                     onActivity: _tapActivity,
+                    onLocked: _tapLocked,
                     onExtra: _tapPlace,
                     onClose: () => setState(() => _open = null),
                   ),
@@ -293,7 +305,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final t = app.theme;
     final groups = <(MapPlace, List<ActivityDef>)>[
       for (final p in mapPlaces)
-        if (_activitiesOf(p).isNotEmpty) (p, _activitiesOf(p)),
+        if (_activitiesOf(p).isNotEmpty || _lockedOf(p).isNotEmpty) (p, _activitiesOf(p)),
     ];
     return Container(
       key: const ValueKey('catalogue'),
@@ -324,8 +336,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       app: app,
                       place: p,
                       activities: acts,
+                      locked: _lockedOf(p),
                       introduced: _introduced,
                       onActivity: _tapActivity,
+                      onLocked: _tapLocked,
                     ),
                   ),
                 if (groups.isEmpty) _NoActivities(theme: t),
@@ -691,6 +705,8 @@ class _PlacePanel extends StatelessWidget {
     required this.app,
     required this.place,
     required this.activities,
+    this.locked = const [],
+    this.onLocked,
     required this.introduced,
     required this.onActivity,
     required this.onExtra,
@@ -700,6 +716,8 @@ class _PlacePanel extends StatelessWidget {
   final AppController app;
   final MapPlace place;
   final List<ActivityDef> activities;
+  final List<ActivityDef> locked;
+  final void Function(ActivityDef)? onLocked;
   final Set<String> introduced;
   final void Function(ActivityDef) onActivity;
   final void Function(String key, String spoken, String route) onExtra;
@@ -816,7 +834,16 @@ class _PlacePanel extends StatelessWidget {
                         introduced: introduced.contains(a.id),
                         onTap: () => onActivity(a),
                       ),
-                    if (activities.isEmpty && extras.isEmpty)
+                    for (final a in locked)
+                      _ActivityButton(
+                        def: a,
+                        color: place.color,
+                        theme: t,
+                        introduced: false,
+                        locked: true,
+                        onTap: () => onLocked?.call(a),
+                      ),
+                    if (activities.isEmpty && locked.isEmpty && extras.isEmpty)
                       Padding(
                         padding: const EdgeInsets.all(8),
                         child: Text('Ce lieu ouvrira bientôt.', style: kidText(17, t.ink, bold: false)),
@@ -913,12 +940,16 @@ class _PlaceGroup extends StatelessWidget {
     required this.app,
     required this.place,
     required this.activities,
+    this.locked = const [],
+    this.onLocked,
     required this.introduced,
     required this.onActivity,
   });
   final AppController app;
   final MapPlace place;
   final List<ActivityDef> activities;
+  final List<ActivityDef> locked;
+  final void Function(ActivityDef)? onLocked;
   final Set<String> introduced;
   final void Function(ActivityDef) onActivity;
 
@@ -951,6 +982,15 @@ class _PlaceGroup extends StatelessWidget {
                   introduced: introduced.contains(a.id),
                   onTap: () => onActivity(a),
                 ),
+              for (final a in locked)
+                _ActivityButton(
+                  def: a,
+                  color: place.color,
+                  theme: t,
+                  introduced: false,
+                  locked: true,
+                  onTap: () => onLocked?.call(a),
+                ),
             ],
           ),
         ],
@@ -964,12 +1004,14 @@ class _ActivityButton extends StatefulWidget {
   final Color color;
   final KingdomTheme theme;
   final bool introduced;
+  final bool locked;
   final VoidCallback onTap;
   const _ActivityButton({
     required this.def,
     required this.color,
     required this.theme,
     required this.introduced,
+    this.locked = false,
     required this.onTap,
   });
 
@@ -985,9 +1027,9 @@ class _ActivityButtonState extends State<_ActivityButton> {
     final on = widget.introduced;
     return Semantics(
       button: true,
-      label: widget.def.title,
+      label: widget.locked ? '${widget.def.title} (bientôt)' : widget.def.title,
       child: GestureDetector(
-        key: ValueKey('act_${widget.def.id}'),
+        key: ValueKey(widget.locked ? 'locked_${widget.def.id}' : 'act_${widget.def.id}'),
         onTapDown: (_) => setState(() => _down = true),
         onTapUp: (_) => setState(() => _down = false),
         onTapCancel: () => setState(() => _down = false),
@@ -1016,7 +1058,31 @@ class _ActivityButtonState extends State<_ActivityButton> {
                     clipBehavior: Clip.none,
                     alignment: Alignment.center,
                     children: [
-                      ActivityIcon(id: widget.def.id, size: 86, color: widget.color),
+                      if (widget.locked)
+                        Opacity(
+                          opacity: 0.55,
+                          child: ColorFiltered(
+                            colorFilter: const ColorFilter.matrix(_greyMatrix),
+                            child: ActivityIcon(id: widget.def.id, size: 86, color: widget.color),
+                          ),
+                        )
+                      else
+                        ActivityIcon(id: widget.def.id, size: 86, color: widget.color),
+                      if (widget.locked)
+                        Positioned(
+                          right: -4,
+                          bottom: -4,
+                          child: Container(
+                            width: 38,
+                            height: 38,
+                            decoration: BoxDecoration(
+                              color: Fairy.lavande,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: Colors.white, width: 3),
+                            ),
+                            child: const Icon(Icons.lock_rounded, color: Colors.white, size: 22),
+                          ),
+                        ),
                       if (on)
                         Positioned(
                           right: -4,
@@ -1042,7 +1108,7 @@ class _ActivityButtonState extends State<_ActivityButton> {
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: kidText(13.5, widget.theme.ink, bold: false),
+                style: kidText(13.5, widget.theme.ink.withValues(alpha: widget.locked ? 0.55 : 1), bold: false),
               ),
             ],
           ),
@@ -1051,6 +1117,14 @@ class _ActivityButtonState extends State<_ActivityButton> {
     );
   }
 }
+
+/// Désaturation (luminance Rec. 709) pour les jeux encore fermés.
+const List<double> _greyMatrix = [
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0, 0, 0, 1, 0,
+];
 
 class _ExtraButton extends StatelessWidget {
   const _ExtraButton({

@@ -74,7 +74,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     }
     run = app.startActivity(def);
     if (run == null) {
-      error = 'Cette activité n’est pas encore disponible : il faut d’abord découvrir quelques sons.';
+      error = app.lockedReason(def);
       return;
     }
     WidgetsBinding.instance.addPostFrameCallback((_) => _intro());

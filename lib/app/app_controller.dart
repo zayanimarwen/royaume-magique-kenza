@@ -76,8 +76,14 @@ class ActivityResult {
 
   /// Progrès de l'aventure (fragments, clé, réveil, objet magique) à mettre en scène.
   final List<StoryEvent> story;
-  const ActivityResult(this.stars, this.trophies, this.castlePartsBefore, this.castlePartsAfter, this.newSkills,
-      [this.story = const []]);
+  const ActivityResult(
+    this.stars,
+    this.trophies,
+    this.castlePartsBefore,
+    this.castlePartsAfter,
+    this.newSkills, [
+    this.story = const [],
+  ]);
 }
 
 class AppController extends ChangeNotifier {
@@ -154,13 +160,13 @@ class AppController extends ChangeNotifier {
   }
 
   EngineConfig _engineConfig() => EngineConfig(
-        readingOrder: parent.readingOrder.isEmpty ? curriculum.defaultReadingOrder : parent.readingOrder,
-        enabledDomains: {for (final d in parent.enabledDomains) domainFromString(d)},
-        focusSkills: parent.focusSkills,
-        disabledSkills: parent.disabledSkills,
-        difficultyOffset: parent.difficultyOffset,
-        maxLevel: parent.maxLevel,
-      );
+    readingOrder: parent.readingOrder.isEmpty ? curriculum.defaultReadingOrder : parent.readingOrder,
+    enabledDomains: {for (final d in parent.enabledDomains) domainFromString(d)},
+    focusSkills: parent.focusSkills,
+    disabledSkills: parent.disabledSkills,
+    difficultyOffset: parent.difficultyOffset,
+    maxLevel: parent.maxLevel,
+  );
 
   String? _customAudioForText(String text) {
     // Audio remplacé par le parent : on retrouve l'item dont le texte correspond.
@@ -215,8 +221,7 @@ class AppController extends ChangeNotifier {
     return l;
   }
 
-  Duration get sessionElapsed =>
-      _sessionStart == null ? Duration.zero : DateTime.now().difference(_sessionStart!);
+  Duration get sessionElapsed => _sessionStart == null ? Duration.zero : DateTime.now().difference(_sessionStart!);
 
   /// Temps de jeu réel d'aujourd'hui (toutes séances).
   Duration get playedToday {
@@ -251,12 +256,34 @@ class AppController extends ChangeNotifier {
   // ------------------------------------------------------------ activités
 
   List<ActivityDef> get availableActivities => [
-        for (final a in activities)
-          if (!parent.disabledActivities.contains(a.id) &&
-              parent.enabledDomains.contains(a.domain.name) &&
-              candidatesFor(a).isNotEmpty)
-            a,
-      ];
+    for (final a in activities)
+      if (!parent.disabledActivities.contains(a.id) &&
+          parent.enabledDomains.contains(a.domain.name) &&
+          candidatesFor(a).isNotEmpty)
+        a,
+  ];
+
+  /// Activités autorisées par le parent mais pas encore ouvertes : la
+  /// progression n'a pas atteint leurs compétences. Montrées avec un cadenas.
+  List<ActivityDef> get lockedActivities {
+    final open = {for (final a in availableActivities) a.id};
+    return [
+      for (final a in activities)
+        if (!open.contains(a.id) &&
+            !parent.disabledActivities.contains(a.id) &&
+            parent.enabledDomains.contains(a.domain.name))
+          a,
+    ];
+  }
+
+  /// Ce que Luna dit quand Kenza touche un jeu encore fermé : jamais de
+  /// reproche, seulement ce qui l'ouvrira.
+  String lockedReason(ActivityDef a) => switch (a.domain) {
+    Domain.maths => 'Ce jeu s’ouvrira quand tu auras encore un peu joué avec les nombres. Il arrive bientôt !',
+    Domain.comprehension => 'Ce jeu s’ouvrira bientôt, quand tu liras quelques mots de plus. Continue l’aventure !',
+    Domain.ecriture => 'Ce jeu s’ouvrira quand tu connaîtras un peu plus de lettres. Continue l’aventure !',
+    _ => 'Ce jeu s’ouvrira quand tu auras découvert quelques sons de plus. Continue l’aventure !',
+  };
 
   /// Compétences candidates d'une activité pour lesquelles un exercice peut
   /// réellement être généré avec les contenus actuels (sondage mis en cache).
@@ -330,11 +357,20 @@ class AppController extends ChangeNotifier {
       if (pool.isEmpty) break;
       final pick = engine.pick(def.id, pool, log: attempt == 0);
       tried.add(pick.skillId);
-      final ctx = GenContext(bank: bank, engine: engine, rng: engine.rngFor('${def.id}$attempt'), recentItems: recentItems);
+      final ctx = GenContext(
+        bank: bank,
+        engine: engine,
+        rng: engine.rngFor('${def.id}$attempt'),
+        recentItems: recentItems,
+      );
       final exs = <Exercise>[];
       // Difficulté choisie par le moteur d'abord, puis les voisines si les
       // contenus ne suffisent pas à ce niveau.
-      final diffs = [pick.difficulty, for (final d in [2, 1, 3]) if (d != pick.difficulty) d];
+      final diffs = [
+        pick.difficulty,
+        for (final d in [2, 1, 3])
+          if (d != pick.difficulty) d,
+      ];
       for (final d in diffs) {
         for (var i = 0; i < def.rounds * 2 && exs.length < def.rounds; i++) {
           try {
@@ -379,25 +415,27 @@ class AppController extends ChangeNotifier {
     final evaluative = ex.itemId != null
         ? bank.isEvaluative(ex.itemId!)
         : !skillIds.any((id) => curriculum.skills[id]?.isReading ?? false);
-    model.record(Attempt(
-      at: DateTime.now(),
-      session: session.index,
-      activityId: run.def.id,
-      mechanic: run.def.mechanic.name,
-      skills: skillIds.toList(),
-      itemId: ex.itemId,
-      correct: correct,
-      firstTry: attemptNumber == 1,
-      hints: hints,
-      assisted: assisted,
-      evaluative: evaluative,
-      pseudo: ex.pseudo,
-      parentValidated: parentValidated,
-      speechUncertain: speechUncertain,
-      response: response,
-      expected: null,
-      confusedWith: confusedWith,
-    ));
+    model.record(
+      Attempt(
+        at: DateTime.now(),
+        session: session.index,
+        activityId: run.def.id,
+        mechanic: run.def.mechanic.name,
+        skills: skillIds.toList(),
+        itemId: ex.itemId,
+        correct: correct,
+        firstTry: attemptNumber == 1,
+        hints: hints,
+        assisted: assisted,
+        evaluative: evaluative,
+        pseudo: ex.pseudo,
+        parentValidated: parentValidated,
+        speechUncertain: speechUncertain,
+        response: response,
+        expected: null,
+        confusedWith: confusedWith,
+      ),
+    );
     if (correct) {
       if (attemptNumber == 1 && hints == 0 && !assisted) run.firstTry++;
       if (attemptNumber > 1) {
@@ -429,9 +467,8 @@ class AppController extends ChangeNotifier {
 
   static const castlePartCountMax = 12;
 
-  int get soundsPracticed => model.skills.values
-      .where((s) => curriculum.skills[s.skillId]?.isReading == true && s.attempts >= 3)
-      .length;
+  int get soundsPracticed =>
+      model.skills.values.where((s) => curriculum.skills[s.skillId]?.isReading == true && s.attempts >= 3).length;
 
   ActivityResult finishActivity(ActivityRun run) {
     final before = castleParts;
@@ -508,13 +545,23 @@ class AppController extends ChangeNotifier {
       final st = model.skills[sk.id];
       if (st == null) continue;
       if (st.mastered(model.rules, isReading: true) && !have.contains('dip_${sk.id}')) {
-        rewards.diplomas.add(Diploma('dip_${sk.id}', 'Diplôme du son « ${sk.shortLabel} »',
-            '${profile.childName} sait lire le son « ${sk.shortLabel} », vérifié sur des mots validés.'));
+        rewards.diplomas.add(
+          Diploma(
+            'dip_${sk.id}',
+            'Diplôme du son « ${sk.shortLabel} »',
+            '${profile.childName} sait lire le son « ${sk.shortLabel} », vérifié sur des mots validés.',
+          ),
+        );
       }
     }
     if (castleParts >= 12 && !have.contains('dip_castle')) {
-      rewards.diplomas.add(Diploma('dip_castle', 'Diplôme de la restauratrice du royaume',
-          '${profile.childName} a restauré tout le château grâce à ses progrès.'));
+      rewards.diplomas.add(
+        Diploma(
+          'dip_castle',
+          'Diplôme de la restauratrice du royaume',
+          '${profile.childName} a restauré tout le château grâce à ses progrès.',
+        ),
+      );
     }
   }
 
@@ -618,7 +665,12 @@ class AppController extends ChangeNotifier {
     final cur = overrides[id];
     if (cur != null) {
       overrides[id] = ContentOverride(
-          status: cur.status, text: cur.text, gpcs: cur.gpcs, comment: cur.comment, updatedAt: DateTime.now());
+        status: cur.status,
+        text: cur.text,
+        gpcs: cur.gpcs,
+        comment: cur.comment,
+        updatedAt: DateTime.now(),
+      );
     }
     _rebuildBank();
   }

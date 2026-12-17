@@ -81,6 +81,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       body: SceneryBackground.themed(
         kind: t.scene,
         animate: !app.parent.reduceMotion,
+        illustration: 'games/bulles/bulles_fond',
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, c) {

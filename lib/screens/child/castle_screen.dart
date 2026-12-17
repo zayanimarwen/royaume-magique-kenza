@@ -73,6 +73,7 @@ class _CastleScreenState extends ConsumerState<CastleScreen> {
       body: SceneryBackground.themed(
         kind: t.scene,
         animate: !app.parent.reduceMotion,
+        illustration: 'games/foret_rimes/foret_rimes_fond',
         child: SafeArea(
           child: Column(
             children: [

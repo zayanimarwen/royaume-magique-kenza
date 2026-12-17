@@ -16,9 +16,13 @@ import '../app/themes.dart';
 import '../core/pedagogy/exercise.dart';
 import '../core/pedagogy/generators/comprehension_generators.dart';
 import '../core/speech/closed_set.dart';
+import '../core/story/story.dart';
+import '../screens/child/map/map_data.dart';
 import '../ui/art/luna.dart';
 import '../ui/art/props.dart';
-import '../ui/art/scenery.dart';
+import '../ui/design/fairy.dart';
+import '../ui/design/fx.dart';
+import '../ui/design/world_backdrop.dart';
 import '../ui/widgets/common.dart';
 import 'activities.dart';
 import 'bridge.dart';
@@ -47,6 +51,10 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
   int _exerciseKey = 0;
   bool _listening = false;
   int _mistakes = 0;
+
+  /// Compteurs qui relancent les effets (réussite / encouragement).
+  int _burst = 0;
+  int _nudge = 0;
 
   @override
   void initState() {
@@ -130,7 +138,10 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     if (correct) {
       app.recordAnswer(run: run!, ex: ex, correct: true, attemptNumber: attemptNo, hints: hints, response: response);
       sfx(attemptNo == 1 ? 'success' : 'star');
-      setState(() => mood = LunaMood.celebrating);
+      setState(() {
+        mood = LunaMood.celebrating;
+        _burst++;
+      });
       busy = true;
       await app.lunaSays(attemptNo == 1 ? 'correct' : 'correct_after_help', isEncouragement: true);
       _next(delay: 500);
@@ -148,7 +159,10 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     attemptNo++;
     sfx('soft_retry');
     if (attemptNo <= 2) {
-      setState(() => mood = LunaMood.encouraging);
+      setState(() {
+        mood = LunaMood.encouraging;
+        _nudge++;
+      });
       unawaited(app.lunaSays('incorrect_first', isEncouragement: true));
       return Verdict.retry;
     }
@@ -171,7 +185,10 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     if (confusedWith != null) {
       app.recordAnswer(run: run!, ex: current, correct: false, attemptNumber: 1, confusedWith: confusedWith);
     }
-    setState(() => mood = LunaMood.encouraging);
+    setState(() {
+      mood = LunaMood.encouraging;
+      _nudge++;
+    });
     if (_mistakes % 2 == 1) unawaited(app.lunaSays('incorrect_first', isEncouragement: true));
   }
 
@@ -198,7 +215,10 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
       assisted: assisted || hints > 0,
     );
     sfx('great_success');
-    setState(() => mood = LunaMood.celebrating);
+    setState(() {
+      mood = LunaMood.celebrating;
+      _burst++;
+    });
     busy = true;
     unawaited(app.lunaSays(total == 0 ? 'correct_streak' : 'correct_after_help', isEncouragement: true));
     _next(delay: 1600);
@@ -286,6 +306,10 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     for (final t in res.trophies) {
       final tl = app.lunaLine('reward_trophy');
       segs.add(tl ?? 'Nouveau trophée : ${t.label} !');
+    }
+    for (final e in res.story) {
+      final line = storyEventLine(e);
+      if (line != null) segs.add(line);
     }
     if (app.sessionTimeUp && !app.breakAnnounced) {
       app.breakAnnounced = true;
@@ -446,8 +470,9 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
         }
       },
       child: Scaffold(
-        body: SceneryBackground.themed(
-          kind: t.scene,
+        body: WorldBackdrop(
+          activityId: widget.activityId,
+          world: placeOfActivity(widget.activityId)?.id,
           animate: !reduceMotion,
           child: SafeArea(
             child: Stack(
@@ -480,10 +505,23 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
                         mood: talking ? LunaMood.talking : mood,
                         talking: talking,
                         look: app.profile.lunaLook,
-                        size: MediaQuery.sizeOf(context).shortestSide < 500 ? 92 : 130,
+                        size: MediaQuery.sizeOf(context).height < 500
+                            ? 70
+                            : (MediaQuery.sizeOf(context).shortestSide < 500 ? 92 : 130),
                         reduceMotion: reduceMotion,
                       ),
                     ),
+                  ),
+                ),
+                Positioned.fill(
+                  child: MagicBurst(trigger: _burst, reduced: reduceMotion),
+                ),
+                Positioned.fill(
+                  child: MagicBurst(
+                    trigger: _nudge,
+                    style: BurstStyle.gentle,
+                    reduced: reduceMotion,
+                    origin: const Alignment(-0.75, 0.7),
                   ),
                 ),
                 if (paused) _pauseOverlay(t),
@@ -496,182 +534,267 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     );
   }
 
-  Widget _topBar(KingdomTheme t, ActivityRun r) => Padding(
-    padding: const EdgeInsets.fromLTRB(10, 8, 10, 4),
-    child: Row(
-      children: [
-        RoundIconButton(
-          semanticLabel: 'Pause',
-          color: t.primary,
-          size: 60,
-          icon: const Icon(Icons.pause_rounded, color: Colors.white, size: 34),
-          onTap: finished ? null : _pause,
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: GestureDetector(onLongPress: finished ? null : _reportDialog, child: _progressDots(t, r)),
-        ),
-        if (app.audioSettings.microphoneOn && !finished) ...[
-          RoundIconButton(
-            semanticLabel: 'Parler',
-            color: _listening ? const Color(0xFFE85A71) : t.secondary,
-            size: 60,
-            icon: Icon(_listening ? Icons.hearing_rounded : Icons.mic_rounded, color: Colors.white, size: 32),
-            onTap: _listen,
-          ),
-          const SizedBox(width: 8),
-        ],
-        RoundIconButton(
-          semanticLabel: 'Indice',
-          color: t.accent,
-          size: 60,
-          icon: const Prop(kind: PropKind.magnifier, size: 36),
-          onTap: finished ? null : _giveHint,
-        ),
-        const SizedBox(width: 8),
-        RoundIconButton(
-          semanticLabel: 'Réécouter',
-          color: t.secondary,
-          size: 60,
-          icon: const SpeakerIcon(),
-          onTap: finished ? null : _repeat,
-        ),
-      ],
-    ),
-  );
+  /// Affiche directement la fenêtre de récompense (captures d'écran de test).
+  @visibleForTesting
+  void debugShowResult(ActivityResult r) => setState(() {
+    finished = true;
+    result = r;
+    mood = LunaMood.celebrating;
+  });
 
-  Widget _progressDots(KingdomTheme t, ActivityRun r) => Wrap(
-    alignment: WrapAlignment.center,
-    spacing: 6,
-    runSpacing: 4,
-    children: [
-      for (var i = 0; i < r.exercises.length; i++)
-        Container(
-          width: 18,
-          height: 18,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: i < r.index || finished ? t.accent : (i == r.index ? Colors.white : Colors.white54),
-            border: Border.all(color: t.primary, width: 2),
-          ),
-        ),
-    ],
-  );
+  // ------------------------------------------------------------ barre de jeu
 
-  Widget _results(KingdomTheme t) {
-    final res = result!;
-    return Center(
-      child: SingleChildScrollView(
+  /// Barre du haut : pause, accueil, progression (gemmes), son, micro,
+  /// indice et réécoute. Boutons plus petits sur téléphone.
+  Widget _topBar(KingdomTheme t, ActivityRun r) => LayoutBuilder(
+    builder: (context, c) {
+      final narrow = c.maxWidth < 520 || MediaQuery.sizeOf(context).height < 500;
+      final b = narrow ? 50.0 : 62.0;
+      final gap = narrow ? 5.0 : 8.0;
+      final icon = b * 0.52;
+      final soundOn = app.audioSettings.musicOn || app.audioSettings.sfxOn;
+      return Padding(
+        padding: EdgeInsets.fromLTRB(narrow ? 6 : 12, 6, narrow ? 6 : 12, 2),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Row(
-              mainAxisSize: MainAxisSize.min,
               children: [
-                for (var i = 0; i < res.stars; i++)
-                  Padding(
-                    padding: const EdgeInsets.all(6),
-                    child: Prop(kind: PropKind.star, size: reduceMotion ? 70 : 84),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '+${res.stars} étoile${res.stars > 1 ? 's' : ''}',
-              style: TextStyle(fontFamily: 'Andika', fontSize: 34, fontWeight: FontWeight.w700, color: t.ink),
-            ),
-            if (res.castlePartsAfter > res.castlePartsBefore)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Prop(kind: PropKind.castleSmall, size: 48),
-                    const SizedBox(width: 8),
-                    Text(
-                      'Le château se répare !',
-                      style: TextStyle(fontFamily: 'Andika', fontSize: 24, color: t.ink),
-                    ),
-                  ],
-                ),
-              ),
-            for (final tr in res.trophies)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Prop(kind: PropKind.crown, size: 44),
-                    const SizedBox(width: 8),
-                    Text(
-                      tr.label,
-                      style: TextStyle(fontFamily: 'Andika', fontSize: 22, color: t.ink),
-                    ),
-                  ],
-                ),
-              ),
-            const SizedBox(height: 24),
-            Wrap(
-              spacing: 16,
-              runSpacing: 12,
-              alignment: WrapAlignment.center,
-              children: [
-                PillButton(
-                  label: 'Encore',
-                  color: t.secondary,
-                  leading: const Icon(Icons.replay_rounded, color: Colors.white),
-                  onTap: app.dailyCapReached
-                      ? null
-                      : () => context.pushReplacement(
-                          '/play/${widget.activityId}?n=${DateTime.now().millisecondsSinceEpoch}',
-                        ),
-                ),
-                PillButton(
-                  label: 'Retour au royaume',
+                FairyRoundButton(
+                  key: const ValueKey('game_pause'),
+                  semanticLabel: 'Pause',
                   color: t.primary,
-                  leading: const Icon(Icons.castle_rounded, color: Colors.white),
+                  size: b,
+                  icon: Icon(Icons.pause_rounded, color: Colors.white, size: icon),
+                  onTap: finished ? null : _pause,
+                ),
+                SizedBox(width: gap),
+                FairyRoundButton(
+                  key: const ValueKey('game_home'),
+                  semanticLabel: 'Retour à la carte',
+                  color: Fairy.lavande,
+                  size: b,
+                  icon: Icon(Icons.home_rounded, color: Colors.white, size: icon),
                   onTap: () => context.go('/'),
                 ),
+                const Spacer(),
+                FairyRoundButton(
+                  key: const ValueKey('game_sound'),
+                  semanticLabel: soundOn ? 'Couper la musique' : 'Remettre la musique',
+                  color: soundOn ? Fairy.turquoise : Colors.blueGrey.shade300,
+                  size: b * 0.86,
+                  icon: Icon(
+                    soundOn ? Icons.music_note_rounded : Icons.music_off_rounded,
+                    color: Colors.white,
+                    size: icon * 0.9,
+                  ),
+                  onTap: () =>
+                      app.updateAudio(app.audioSettings.copyWith(musicOn: !soundOn, sfxOn: !soundOn)).then((_) {
+                        if (mounted) setState(() {});
+                      }),
+                ),
+                if (app.audioSettings.microphoneOn && !finished) ...[
+                  SizedBox(width: gap),
+                  FairyRoundButton(
+                    semanticLabel: 'Parler',
+                    color: _listening ? Fairy.rose : t.secondary,
+                    size: b,
+                    icon: Icon(_listening ? Icons.hearing_rounded : Icons.mic_rounded, color: Colors.white, size: icon),
+                    onTap: _listen,
+                  ),
+                ],
+                SizedBox(width: gap),
+                FairyRoundButton(
+                  semanticLabel: 'Indice',
+                  color: Fairy.or,
+                  size: b,
+                  icon: Prop(kind: PropKind.magnifier, size: icon * 1.1),
+                  onTap: finished ? null : _giveHint,
+                ),
+                SizedBox(width: gap),
+                FairyRoundButton(
+                  key: const ValueKey('game_repeat'),
+                  semanticLabel: 'Réécouter la consigne',
+                  color: t.secondary,
+                  size: b * 1.08,
+                  icon: const SpeakerIcon(),
+                  onTap: finished ? null : _repeat,
+                ),
               ],
             ),
+            if (!finished)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: GestureDetector(onLongPress: _reportDialog, child: _progressBar(t, r, narrow)),
+              ),
+          ],
+        ),
+      );
+    },
+  );
+
+  /// Chemin de gemmes : une gemme par exercice, la gemme courante brille.
+  Widget _progressBar(KingdomTheme t, ActivityRun r, bool narrow) {
+    final n = r.exercises.length;
+    final gem = narrow ? (n > 10 ? 14.0 : 18.0) : 22.0;
+    return Semantics(
+      label: 'Exercice ${r.index + 1} sur $n',
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: narrow ? 10 : 16, vertical: 5),
+        decoration: BoxDecoration(
+          color: Fairy.creme.withValues(alpha: 0.88),
+          borderRadius: BorderRadius.circular(40),
+          border: Border.all(color: Fairy.or, width: 2.5),
+          boxShadow: Fairy.softShadow(depth: 3, a: 0.16),
+        ),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: narrow ? 4 : 7,
+          runSpacing: 3,
+          children: [
+            for (var i = 0; i < n; i++)
+              _Gem(
+                size: i == r.index ? gem * 1.25 : gem,
+                state: i < r.index ? 2 : (i == r.index ? 1 : 0),
+                color: t.primary,
+              ),
           ],
         ),
       ),
     );
   }
 
-  Widget _pauseOverlay(KingdomTheme t) => Positioned.fill(
-    child: Container(
-      color: const Color(0xCC1E1433),
-      child: Center(
-        child: Column(
+  // ------------------------------------------------------------ récompense
+
+  Widget _results(KingdomTheme t) {
+    final res = result!;
+    final castle = res.castlePartsAfter > res.castlePartsBefore;
+    // Téléphone couché : étoiles plus petites, gains côte à côte et boutons
+    // à droite, pour tout voir sans défiler.
+    final flat = MediaQuery.sizeOf(context).height < 500;
+    final gains = [
+      if (castle) _rewardRow(const Prop(kind: PropKind.castleSmall, size: 46), 'Le château se répare !', t, 900),
+      for (final tr in res.trophies) _rewardRow(const Prop(kind: PropKind.crown, size: 42), tr.label, t, 1100),
+      for (final e in res.story)
+        if (_storyIcon(e) case final w?) _rewardRow(w, storyEventShort(e), t, 1300),
+    ];
+    final buttons = [
+      _bigChoice(
+        key: const ValueKey('reward_again'),
+        label: 'Encore',
+        color: t.secondary,
+        icon: Icons.replay_rounded,
+        onTap: app.dailyCapReached
+            ? null
+            : () => context.pushReplacement('/play/${widget.activityId}?n=${DateTime.now().millisecondsSinceEpoch}'),
+      ),
+      _bigChoice(
+        key: const ValueKey('reward_map'),
+        label: 'La carte',
+        color: t.primary,
+        icon: Icons.castle_rounded,
+        onTap: () => context.go('/'),
+      ),
+    ];
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: MagicBurst(
+            trigger: 1,
+            style: BurstStyle.reward,
+            reduced: reduceMotion,
+            origin: const Alignment(0, -0.35),
+          ),
+        ),
+        Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: flat ? 780 : 560),
+              child: Flex(
+                direction: flat ? Axis.horizontal : Axis.vertical,
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Flexible(
+                    flex: flat ? 1 : 0,
+                    child: Column(
+                      key: const ValueKey('reward_window'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const FairyRibbon(text: 'Bravo !', color: Fairy.rose, fontSize: 30),
+                        const SizedBox(height: 6),
+                        FairyPanel(
+                          glow: 0.5,
+                          padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  for (var i = 0; i < res.stars; i++)
+                                    PopIn(
+                                      delay: Duration(milliseconds: 250 + 260 * i),
+                                      reduced: reduceMotion,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                                        child: Prop(kind: PropKind.star, size: flat ? 48 : (res.stars > 3 ? 58 : 76)),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                              Text('+${res.stars}', style: fairyNumber(flat ? 26 : 34, Fairy.orFonce)),
+                              if (flat)
+                                Wrap(alignment: WrapAlignment.center, spacing: 8, children: gains)
+                              else
+                                ...gains,
+                            ],
+                          ),
+                        ),
+                        if (!flat) ...[
+                          const SizedBox(height: 14),
+                          Wrap(spacing: 18, runSpacing: 12, alignment: WrapAlignment.center, children: buttons),
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (flat) ...[
+                    const SizedBox(width: 20),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [buttons[0], const SizedBox(height: 10), buttons[1]],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _rewardRow(Widget icon, String text, KingdomTheme t, int delayMs) => PopIn(
+    delay: Duration(milliseconds: delayMs),
+    reduced: reduceMotion,
+    child: Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(8, 4, 14, 4),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.75),
+          borderRadius: BorderRadius.circular(30),
+          border: Border.all(color: Fairy.orClair, width: 2),
+        ),
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            LunaWidget(mood: LunaMood.sleeping, look: app.profile.lunaLook, size: 160, reduceMotion: reduceMotion),
-            const SizedBox(height: 16),
-            const Text(
-              'Pause',
-              style: TextStyle(fontFamily: 'Andika', fontSize: 40, color: Colors.white),
-            ),
-            const SizedBox(height: 20),
-            Wrap(
-              spacing: 16,
-              runSpacing: 12,
-              alignment: WrapAlignment.center,
-              children: [
-                PillButton(
-                  label: 'Reprendre',
-                  color: t.secondary,
-                  onTap: _resume,
-                  leading: const Icon(Icons.play_arrow_rounded, color: Colors.white),
-                ),
-                PillButton(
-                  label: 'Retour au royaume',
-                  color: t.primary,
-                  onTap: () => context.go('/'),
-                  leading: const Icon(Icons.castle_rounded, color: Colors.white),
-                ),
-              ],
+            icon,
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(text, style: fairyTitle(20, t.ink, weight: 500), textAlign: TextAlign.center),
             ),
           ],
         ),
@@ -679,26 +802,109 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     ),
   );
 
+  Widget? _storyIcon(StoryEvent e) => switch (e) {
+    FragmentFound() => const Prop(kind: PropKind.feather, size: 40),
+    KeyObtained() => const Prop(kind: PropKind.key, size: 42),
+    TowerStageChanged() => const Prop(kind: PropKind.moon, size: 40),
+    MagicObjectFound() => const Prop(kind: PropKind.wand, size: 40),
+  };
+
+  /// Gros bouton illustré : rond + mot court dessous (lisible sans lire).
+  Widget _bigChoice({
+    Key? key,
+    required String label,
+    required Color color,
+    required IconData icon,
+    required VoidCallback? onTap,
+  }) => Column(
+    key: key,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      FairyRoundButton(
+        semanticLabel: label,
+        color: color,
+        size: 84,
+        icon: Icon(icon, color: Colors.white, size: 46),
+        onTap: onTap,
+      ),
+      const SizedBox(height: 4),
+      Text(label, style: fairyTitle(20, Fairy.nuit)),
+    ],
+  );
+
+  Widget _pauseOverlay(KingdomTheme t) => Positioned.fill(
+    child: Container(
+      color: Fairy.nuit.withValues(alpha: 0.72),
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              LunaWidget(
+                mood: LunaMood.sleeping,
+                look: app.profile.lunaLook,
+                size: MediaQuery.sizeOf(context).shortestSide < 500 ? 120 : 160,
+                reduceMotion: reduceMotion,
+              ),
+              const SizedBox(height: 6),
+              const FairyRibbon(text: 'Pause', color: Fairy.lavande, fontSize: 30),
+              const SizedBox(height: 14),
+              FairyPanel(
+                padding: const EdgeInsets.fromLTRB(22, 14, 22, 12),
+                child: Wrap(
+                  spacing: 22,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    _bigChoice(
+                      key: const ValueKey('pause_resume'),
+                      label: 'Reprendre',
+                      color: t.secondary,
+                      icon: Icons.play_arrow_rounded,
+                      onTap: _resume,
+                    ),
+                    _bigChoice(
+                      key: const ValueKey('pause_map'),
+                      label: 'La carte',
+                      color: t.primary,
+                      icon: Icons.castle_rounded,
+                      onTap: () => context.go('/'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
   Widget _parentBanner(KingdomTheme t) => Positioned(
-    top: 78,
+    top: 112,
     left: 20,
     right: 20,
     child: IgnorePointer(
-      child: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(14)),
-        child: Text(
-          'Pour l’adulte : écoutez la lecture, puis touchez « Bien lu » ou « À retravailler ».',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 15, color: t.ink),
+      child: Center(
+        child: FairyPanel(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          borderWidth: 2.5,
+          radius: 18,
+          child: Text(
+            'Pour l’adulte : écoutez la lecture, puis touchez « Bien lu » ou « À retravailler ».',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 15, color: t.ink),
+          ),
         ),
       ),
     ),
   );
 
   Widget _errorView(KingdomTheme t) => Scaffold(
-    body: SceneryBackground.themed(
-      kind: t.scene,
+    body: WorldBackdrop(
+      activityId: widget.activityId,
+      world: placeOfActivity(widget.activityId)?.id,
       animate: false,
       child: SafeArea(
         child: LayoutBuilder(
@@ -720,24 +926,21 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
                         size: luna,
                       ),
                       const SizedBox(height: 12),
-                      // Fond clair derrière le texte : il reste lisible
-                      // devant les décors (château, collines).
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.82),
-                          borderRadius: BorderRadius.circular(24),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                          child: Text(
-                            error == 'cap' ? 'Luna est fatiguée : c’est l’heure de se reposer. À demain !' : error!,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontFamily: 'Andika', fontSize: c.maxHeight < 450 ? 21 : 26, color: t.ink),
-                          ),
+                      FairyPanel(
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                        child: Text(
+                          error == 'cap' ? 'Luna est fatiguée : c’est l’heure de se reposer. À demain !' : error!,
+                          textAlign: TextAlign.center,
+                          style: fairyTitle(c.maxHeight < 450 ? 21 : 26, t.ink, weight: 500),
                         ),
                       ),
                       const SizedBox(height: 16),
-                      PillButton(label: 'Retour au royaume', color: t.primary, onTap: () => context.go('/')),
+                      _bigChoice(
+                        label: 'La carte',
+                        color: t.primary,
+                        icon: Icons.castle_rounded,
+                        onTap: () => context.go('/'),
+                      ),
                     ],
                   ),
                 ),
@@ -749,3 +952,61 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     ),
   );
 }
+
+/// Gemme de progression : 0 à venir, 1 en cours, 2 gagnée.
+class _Gem extends StatelessWidget {
+  const _Gem({required this.size, required this.state, required this.color});
+  final double size;
+  final int state;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+    duration: Fairy.medium,
+    width: size,
+    height: size,
+    decoration: ShapeDecoration(
+      shape: StarBorder.polygon(
+        sides: 6,
+        pointRounding: 0.4,
+        side: BorderSide(color: Fairy.dark(color, 0.15), width: 1.6),
+      ),
+      gradient: state == 2
+          ? Fairy.goldGradient
+          : LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: state == 1
+                  ? [Colors.white, Fairy.light(color, 0.35)]
+                  : [Fairy.light(Fairy.lavande, 0.6), Fairy.light(Fairy.lavande, 0.35)],
+            ),
+      shadows: state == 1 ? [BoxShadow(color: Fairy.or.withValues(alpha: 0.7), blurRadius: 8)] : const [],
+    ),
+  );
+}
+
+/// Phrase dite par Luna pour un progrès de l'aventure (jamais de pression).
+String? storyEventLine(StoryEvent e) {
+  final w = e.world == null ? null : worldById(e.world!);
+  return switch (e) {
+    FragmentFound(:final index) =>
+      index >= 3
+          ? 'Le troisième fragment du sort ! Il brille de mille feux.'
+          : 'Tu as trouvé un fragment du sort magique !',
+    KeyObtained(:final gifted) =>
+      gifted
+          ? 'Voici une clé de cristal, offerte par ${w?.guardian ?? 'un ami du royaume'}.'
+          : 'Une clé de cristal ! ${w?.guardian ?? 'Le gardien'} te la donne avec un grand sourire.',
+    TowerStageChanged(:final stage) => towerStageLabel(stage),
+    MagicObjectFound() => 'Tu as gagné ${w?.magicObject ?? 'un objet magique'} !',
+  };
+}
+
+/// Libellé court affiché dans la fenêtre de récompense.
+String storyEventShort(StoryEvent e) => switch (e) {
+  FragmentFound(:final index) => 'Fragment du sort $index / 3',
+  KeyObtained() => 'Clé de cristal',
+  TowerStageChanged(stage: TowerStage.awake) => 'Zakaria est réveillé !',
+  TowerStageChanged() => 'Zakaria se réveille un peu',
+  MagicObjectFound(:final world) => worldById(world!)?.magicObject ?? 'Objet magique',
+};

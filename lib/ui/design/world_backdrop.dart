@@ -66,6 +66,14 @@ const activityScenes = <String, WorldScene>{
   'chronologie': WorldScene.library,
 };
 
+/// Taille des décors latéraux (toile 768×1536, demi-largeur de la hauteur) :
+/// toute la hauteur sur tablette, réduits sur téléphone pour ne jamais
+/// couvrir plus de 38 % de la largeur de l'écran de chaque côté.
+Size sideDecorSize(Size screen) {
+  final w = math.min(screen.height * 0.5, screen.width * 0.38);
+  return Size(w, w * 2);
+}
+
 class WorldBackdrop extends StatefulWidget {
   const WorldBackdrop({
     super.key,
@@ -119,10 +127,50 @@ class _WorldBackdropState extends State<WorldBackdrop> with SingleTickerProvider
     final planes = w == null ? const <String>[] : ['worlds/$w/${w}_far', 'worlds/$w/${w}_mid', 'worlds/$w/${w}_near'];
     final illustrated = planes.isNotEmpty && planes.every(reg.has);
     final scene = activityScenes[widget.activityId] ?? WorldScene.garden;
+    // Décor illustré propre au jeu (lot 04) : fond + décors collés aux bords.
+    final id = widget.activityId;
+    final fond = 'games/$id/${id}_fond';
+    final gameArt = reg.has(fond);
     return Stack(
       fit: StackFit.expand,
       children: [
-        if (illustrated)
+        if (gameArt)
+          LayoutBuilder(
+            builder: (context, c) {
+              final side = sideDecorSize(c.biggest);
+              Widget edge(String suffix, Alignment a) {
+                final img = 'games/$id/${id}_$suffix';
+                if (!reg.has(img)) return const SizedBox.shrink();
+                return Align(
+                  alignment: a,
+                  child: SizedBox(
+                    key: ValueKey('decor_$suffix'),
+                    width: side.width,
+                    height: side.height,
+                    child: GraphicImage(img, fit: BoxFit.fill, registry: reg, fallback: (_) => const SizedBox()),
+                  ),
+                );
+              }
+
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  // Le centre du fond reste visible quelle que soit la forme de
+                  // l'écran : les bandes de 520 px des bords peuvent être coupées.
+                  GraphicImage(
+                    fond,
+                    key: const ValueKey('decor_fond'),
+                    fit: BoxFit.cover,
+                    registry: reg,
+                    fallback: (_) => CustomPaint(painter: _ScenePainter(scene), size: Size.infinite),
+                  ),
+                  edge('decor_gauche', Alignment.bottomLeft),
+                  edge('decor_droite', Alignment.bottomRight),
+                ],
+              );
+            },
+          )
+        else if (illustrated)
           for (final p in planes) GraphicImage(p, fit: BoxFit.cover, registry: reg, fallback: (_) => const SizedBox())
         else ...[
           RepaintBoundary(

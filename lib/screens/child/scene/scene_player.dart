@@ -319,6 +319,19 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
   /// Décor d'un monde de l'aventure : le fond illustré d'un de ses jeux
   /// (même lieu), sinon le paysage dessiné du thème.
   Widget _worldDecor(String decor, Widget drawn) {
+    // Décors de l'histoire hors des mondes : le pré du château (fond des
+    // bulles), le même la nuit, et la carte du royaume.
+    final fixed = switch (decor) {
+      'chateau' || 'chateau_nuit' => 'games/bulles/bulles_fond',
+      'carte' => 'worlds/carte/carte_tile_01',
+      _ => null,
+    };
+    if (fixed != null && AssetRegistry.instance.has(fixed)) {
+      final img = GraphicImage(fixed, key: ValueKey('scene_decor_$decor'), fit: BoxFit.cover, fallback: (_) => drawn);
+      if (decor != 'chateau_nuit') return img;
+      // Nuit : le même pré, teinté de bleu.
+      return ColorFiltered(colorFilter: const ColorFilter.mode(Color(0xFF6E6FB8), BlendMode.modulate), child: img);
+    }
     final sw = storyWorlds.where((w) => w.id == decor).firstOrNull;
     if (sw == null) return drawn;
     for (final a in sw.activities) {

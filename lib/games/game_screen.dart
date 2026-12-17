@@ -692,6 +692,14 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
       for (final tr in res.trophies) _rewardRow(const Prop(kind: PropKind.crown, size: 42), tr.label, t, 1100),
       for (final e in res.story)
         if (_storyIcon(e) case final w?) _rewardRow(w, storyEventShort(e), t, 1300),
+      // Quête du jour : une étoile de plus (jusqu'à la troisième).
+      if (app.questProgress > 0 && app.rewards.count('quest_today') <= 3)
+        _rewardRow(
+          const Prop(kind: PropKind.star, size: 40),
+          app.questProgress >= 3 ? 'Quête du jour réussie !' : 'Quête du jour : ${app.questProgress} / 3',
+          t,
+          1500,
+        ),
     ];
     final buttons = [
       _bigChoice(

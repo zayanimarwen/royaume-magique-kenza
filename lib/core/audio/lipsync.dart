@@ -311,9 +311,12 @@ EstimatedTrack estimateFrench(String text) {
 
 /// Mémoire du changement de forme, pour un fondu court entre deux bouches.
 class MouthBlend {
-  MouthBlend({this.fade = 0.06});
+  /// Par défaut : coupe franche d'une forme à l'autre, comme en animation 2D
+  /// classique. Un fondu superpose deux bouches (une lèvre fantôme sur le
+  /// menton) : signalé par Marwen sur la V6, images 46 et 48.
+  MouthBlend({this.fade = 0});
 
-  /// Durée du fondu, en secondes.
+  /// Durée du fondu, en secondes (0 = coupe franche).
   final double fade;
   String _cur = '';
   String _prev = '';

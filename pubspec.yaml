@@ -91,6 +91,12 @@ flutter:
     - assets/graphics/worlds/commun/
     - assets/graphics/worlds/tour_zakaria/
     - assets/graphics/worlds/tour_zakaria_sommet/
+    - assets/graphics/games/bulles/
+    - assets/graphics/games/dragon_sons/
+    - assets/graphics/games/foret_rimes/
+    - assets/graphics/games/memory_mots/
+    - assets/graphics/games/peche_lettres/
+    - assets/graphics/games/train_syllabes/
     # graphics:end
   fonts:
     - family: Andika

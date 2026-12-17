@@ -2620,6 +2620,681 @@
     394,
     291
    ]
+  },
+  "games/bulles/bulles_bulle": {
+   "path": "assets/graphics/games/bulles/bulles_bulle.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 38976,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "41ded117aaee972c5a4e45b5f502473b1fc5645b"
+  },
+  "games/bulles/bulles_bulle_eclat_1": {
+   "path": "assets/graphics/games/bulles/bulles_bulle_eclat_1.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 25936,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "a6d7627980d7ab8e1fe47cfdd5c00ea78abc5454"
+  },
+  "games/bulles/bulles_bulle_eclat_2": {
+   "path": "assets/graphics/games/bulles/bulles_bulle_eclat_2.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 18428,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "74fae12472b9e94c411edd651485253e37d58b95"
+  },
+  "games/bulles/bulles_decor_droite": {
+   "path": "assets/graphics/games/bulles/bulles_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 85564,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "d2d66d39b6d489e5106018a0c21dcbd511cab72f"
+  },
+  "games/bulles/bulles_decor_gauche": {
+   "path": "assets/graphics/games/bulles/bulles_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 60818,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "6af2112bc63c3cba32c8eef75384512f917f14be"
+  },
+  "games/bulles/bulles_etincelles": {
+   "path": "assets/graphics/games/bulles/bulles_etincelles.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 8980,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "7276893903b365c361bb31614695cf8fb81cb3ad"
+  },
+  "games/bulles/bulles_fond": {
+   "path": "assets/graphics/games/bulles/bulles_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 191494,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "15116ea18a65630b0fba97f95571271676ec6096"
+  },
+  "games/dragon_sons/dragon_sons_decor_droite": {
+   "path": "assets/graphics/games/dragon_sons/dragon_sons_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 47496,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "873046956d1c1700ace05cb9ae13dc6652e8a483"
+  },
+  "games/dragon_sons/dragon_sons_decor_gauche": {
+   "path": "assets/graphics/games/dragon_sons/dragon_sons_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 44888,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "2855f3e99e57c0d65e73a558ae66f24a85149395"
+  },
+  "games/dragon_sons/dragon_sons_dragon_ailes": {
+   "path": "assets/graphics/games/dragon_sons/dragon_sons_dragon_ailes.webp",
+   "size": [
+    1024,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 22418,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "f9ca0a74fafb30191f7085a65b624adccbb9b3cd"
+  },
+  "games/dragon_sons/dragon_sons_dragon_corps": {
+   "path": "assets/graphics/games/dragon_sons/dragon_sons_dragon_corps.webp",
+   "size": [
+    1024,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 36300,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "37eb9753d41db211beb298696d85b6993cd15373"
+  },
+  "games/dragon_sons/dragon_sons_dragon_queue": {
+   "path": "assets/graphics/games/dragon_sons/dragon_sons_dragon_queue.webp",
+   "size": [
+    1024,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 14602,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "9baa5433004ed47e776c03936faa081000b8e711"
+  },
+  "games/dragon_sons/dragon_sons_dragon_tete": {
+   "path": "assets/graphics/games/dragon_sons/dragon_sons_dragon_tete.webp",
+   "size": [
+    1024,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 44728,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "e841a575d9e7f7aa79712edb4b6fb5dfda47ea6c"
+  },
+  "games/dragon_sons/dragon_sons_dragon_tete_bouche_ouverte": {
+   "path": "assets/graphics/games/dragon_sons/dragon_sons_dragon_tete_bouche_ouverte.webp",
+   "size": [
+    1024,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 43818,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "877f022c6bc405fc00602bb7d65843f74df3c459"
+  },
+  "games/dragon_sons/dragon_sons_dragon_tete_contente": {
+   "path": "assets/graphics/games/dragon_sons/dragon_sons_dragon_tete_contente.webp",
+   "size": [
+    1024,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 43840,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "a8bf4a191c65b58a9c806331f9ee87b4e17c3a1c"
+  },
+  "games/dragon_sons/dragon_sons_fond": {
+   "path": "assets/graphics/games/dragon_sons/dragon_sons_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 316124,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "4b6f7044b54df6e3206fc7175ee73dcd531b6ac7"
+  },
+  "games/dragon_sons/dragon_sons_panier_tri": {
+   "path": "assets/graphics/games/dragon_sons/dragon_sons_panier_tri.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 35456,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "a70d8760758f3dd086c2c3d1bf03b238de8f6065"
+  },
+  "games/foret_rimes/foret_rimes_champignon": {
+   "path": "assets/graphics/games/foret_rimes/foret_rimes_champignon.webp",
+   "size": [
+    512,
+    640
+   ],
+   "alpha": true,
+   "bytes": 32622,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "517ae2474b1b925730a1d62f7095d72155e3a376"
+  },
+  "games/foret_rimes/foret_rimes_champignon_chante": {
+   "path": "assets/graphics/games/foret_rimes/foret_rimes_champignon_chante.webp",
+   "size": [
+    512,
+    640
+   ],
+   "alpha": true,
+   "bytes": 32286,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "d5c49ab1fb23afaf3c29e6cc8ce425e8852bc533"
+  },
+  "games/foret_rimes/foret_rimes_decor_droite": {
+   "path": "assets/graphics/games/foret_rimes/foret_rimes_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 88112,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "f2d4f7f4c2a8b3f597fe52e1c4738610613591b1"
+  },
+  "games/foret_rimes/foret_rimes_decor_gauche": {
+   "path": "assets/graphics/games/foret_rimes/foret_rimes_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 47090,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "c70513a6a17cd9f6de8d392f1c243413621c14b5"
+  },
+  "games/foret_rimes/foret_rimes_fond": {
+   "path": "assets/graphics/games/foret_rimes/foret_rimes_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 243974,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "2daa2a9ba0b912f7641554c4bcc4fec6ab9b7fd4"
+  },
+  "games/foret_rimes/foret_rimes_note_musique": {
+   "path": "assets/graphics/games/foret_rimes/foret_rimes_note_musique.webp",
+   "size": [
+    128,
+    128
+   ],
+   "alpha": true,
+   "bytes": 2770,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "772d718f04986f5715adbc4cebdd589117845f2d"
+  },
+  "games/memory_mots/memory_mots_carte_dos": {
+   "path": "assets/graphics/games/memory_mots/memory_mots_carte_dos.webp",
+   "size": [
+    384,
+    512
+   ],
+   "alpha": true,
+   "bytes": 13710,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "0ac1f84ab6a8f26c69de2b2bd3bc9b8f80084ff3"
+  },
+  "games/memory_mots/memory_mots_carte_face": {
+   "path": "assets/graphics/games/memory_mots/memory_mots_carte_face.webp",
+   "size": [
+    384,
+    512
+   ],
+   "alpha": true,
+   "bytes": 6730,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "638e7b7766607cdf241cf92b66719eedf3bbb49d"
+  },
+  "games/memory_mots/memory_mots_decor_droite": {
+   "path": "assets/graphics/games/memory_mots/memory_mots_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 46744,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "aa40a749e9a21689166924a3eff7484e280c469e"
+  },
+  "games/memory_mots/memory_mots_decor_gauche": {
+   "path": "assets/graphics/games/memory_mots/memory_mots_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 61242,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "3104e1545aefa520a24350fabc548e20f999734e"
+  },
+  "games/memory_mots/memory_mots_fond": {
+   "path": "assets/graphics/games/memory_mots/memory_mots_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 261480,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "413590bc04e5c952154843c93127e2610845f1a8"
+  },
+  "games/peche_lettres/peche_lettres_bulle_eau": {
+   "path": "assets/graphics/games/peche_lettres/peche_lettres_bulle_eau.webp",
+   "size": [
+    128,
+    128
+   ],
+   "alpha": true,
+   "bytes": 4250,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "e6ccd961edcf367cdf6b1f78ba63bbc39bd3d20e"
+  },
+  "games/peche_lettres/peche_lettres_canne_magique": {
+   "path": "assets/graphics/games/peche_lettres/peche_lettres_canne_magique.webp",
+   "size": [
+    768,
+    768
+   ],
+   "alpha": true,
+   "bytes": 49012,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "e1819576430a9236039aa8aaf91c927bba9bf4f6"
+  },
+  "games/peche_lettres/peche_lettres_decor_droite": {
+   "path": "assets/graphics/games/peche_lettres/peche_lettres_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 91488,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "209e9ae4c7b322857b0a457ca4a1d89be69be7fe"
+  },
+  "games/peche_lettres/peche_lettres_decor_gauche": {
+   "path": "assets/graphics/games/peche_lettres/peche_lettres_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 40146,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "b09645896e142ca26a0b6c2afbe5a45a2c0ffa85"
+  },
+  "games/peche_lettres/peche_lettres_fond": {
+   "path": "assets/graphics/games/peche_lettres/peche_lettres_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 221904,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "d917838ad46ed5250197515290e17e5ac7faafea"
+  },
+  "games/peche_lettres/peche_lettres_poisson_corps": {
+   "path": "assets/graphics/games/peche_lettres/peche_lettres_poisson_corps.webp",
+   "size": [
+    512,
+    384
+   ],
+   "alpha": true,
+   "bytes": 12768,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "f0a4f59075b49e44f805a5e08401f8050f05e589"
+  },
+  "games/peche_lettres/peche_lettres_poisson_nageoire": {
+   "path": "assets/graphics/games/peche_lettres/peche_lettres_poisson_nageoire.webp",
+   "size": [
+    512,
+    384
+   ],
+   "alpha": true,
+   "bytes": 8058,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "41d07ebca673b382f1d4a4efa5096fff8dfc33fe"
+  },
+  "games/peche_lettres/peche_lettres_poisson_queue": {
+   "path": "assets/graphics/games/peche_lettres/peche_lettres_poisson_queue.webp",
+   "size": [
+    512,
+    384
+   ],
+   "alpha": true,
+   "bytes": 10378,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "0057a32a988d174b3e492ec389986af9bc405638"
+  },
+  "games/peche_lettres/peche_lettres_ronds_eau": {
+   "path": "assets/graphics/games/peche_lettres/peche_lettres_ronds_eau.webp",
+   "size": [
+    512,
+    256
+   ],
+   "alpha": true,
+   "bytes": 23500,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "35d91e3b46a80cdd32134268ae807967bf4573c6"
+  },
+  "games/train_syllabes/train_syllabes_decor_droite": {
+   "path": "assets/graphics/games/train_syllabes/train_syllabes_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 61924,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "8f9f0e9a5c526ff7f2ddb5af6516ac03a99e42fe"
+  },
+  "games/train_syllabes/train_syllabes_decor_gauche": {
+   "path": "assets/graphics/games/train_syllabes/train_syllabes_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 63576,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "4e90cf631a008d1879aeff42084dcdf9f927ab31"
+  },
+  "games/train_syllabes/train_syllabes_fond": {
+   "path": "assets/graphics/games/train_syllabes/train_syllabes_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 221906,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "0867fc4e508f0adba53e9323c5a4c634b312dfea"
+  },
+  "games/train_syllabes/train_syllabes_fumee": {
+   "path": "assets/graphics/games/train_syllabes/train_syllabes_fumee.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 4144,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "4c5170239959fe213886d2c03d7c192a96914ea1"
+  },
+  "games/train_syllabes/train_syllabes_locomotive": {
+   "path": "assets/graphics/games/train_syllabes/train_syllabes_locomotive.webp",
+   "size": [
+    768,
+    512
+   ],
+   "alpha": true,
+   "bytes": 61076,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "7f71db7c2c71e4eb9299bfab7d2edff7d51fb1d1"
+  },
+  "games/train_syllabes/train_syllabes_locomotive_roue": {
+   "path": "assets/graphics/games/train_syllabes/train_syllabes_locomotive_roue.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 17500,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "9835ca980a15e2298fc2cd9d448dd98fd27b37c8"
+  },
+  "games/train_syllabes/train_syllabes_wagon": {
+   "path": "assets/graphics/games/train_syllabes/train_syllabes_wagon.webp",
+   "size": [
+    512,
+    384
+   ],
+   "alpha": true,
+   "bytes": 12920,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "edab8e15218d0d06b551dd16fd6221ca3b7e49f7"
+  },
+  "games/train_syllabes/train_syllabes_wagon_roue": {
+   "path": "assets/graphics/games/train_syllabes/train_syllabes_wagon_roue.webp",
+   "size": [
+    192,
+    192
+   ],
+   "alpha": true,
+   "bytes": 7444,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04a",
+   "sha1": "31ac62a1d9c3d7a51522b32cbf2cc27dd437bfff"
   }
  },
  "scenes": [

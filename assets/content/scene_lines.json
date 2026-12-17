@@ -11,9 +11,11 @@
    "Il y a des pommes !",
    "J'entends de la musique !",
    "Je suis là, Zakaria !",
+   "Je suis prête !",
    "Je vais écrire en magie !",
    "Oh, merci beaucoup !",
    "On y va, Luna !",
+   "Oui ! Tous les trois !",
    "Oui, on continue !",
    "Que de jolies fleurs !",
    "Que de livres !",
@@ -37,6 +39,7 @@
    "Elle part réveiller Zakaria.",
    "Il a ouvert un œil ! Il est presque réveillé.",
    "Il parle en rêvant… il rêve de toi !",
+   "L'aventure continue, partout dans le royaume !",
    "La fée Virgule t'apprend à écrire avec ta baguette.",
    "La huitième clé !",
    "Le chef de gare a besoin de wagons bien rangés.",
@@ -57,6 +60,7 @@
    "Un sort de sommeil s'est posé sur le royaume.",
    "Voici le jardin des lettres !",
    "Voici le village des mathématiques !",
+   "Zakaria lancera un défi chaque jour.",
    "Écoute… la forêt chante !"
   ],
   "narrateur": [
@@ -66,6 +70,7 @@
    "Il était une fois, dans un royaume plein de lumière, une petite princesse qui s'appelait Kenza.",
    "La bulle éclate en mille bulles de savon !",
    "La fée Virgule t’offre la plume d’étoile.",
+   "Le lendemain, Zakaria sort enfin de sa tour.",
    "Les huit clés touchent la bulle, et la bulle se met à briller.",
    "Lumi t’offre la lanterne de cristal.",
    "Madame Pomme t’offre la bourse enchantée.",
@@ -75,10 +80,12 @@
    "Plume t’offre le marque-page lumineux."
   ],
   "zakaria": [
+   "Kenza, maintenant je veux jouer avec toi !",
    "Kenza… Luna… on joue ensemble…",
    "Merci, petite sœur ! Tu as appris plein de choses !",
    "Mmm… encore un petit peu…",
-   "Mmm… quel beau rêve…"
+   "Mmm… quel beau rêve…",
+   "Trois jeux par jour. Tu es prête ?"
   ]
  }
 }

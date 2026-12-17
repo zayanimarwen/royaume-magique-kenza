@@ -1516,6 +1516,13 @@
    "dur": 2.08,
    "src": "d85ce518127d"
   },
+  "14a11f4372c212d9": {
+   "file": "14a11f4372c212d9.mp3",
+   "text": "Zakaria lancera un défi chaque jour.",
+   "kind": "scene",
+   "dur": 2.6,
+   "src": "55253bb73e67"
+  },
   "14b10468a32dbd4d": {
    "file": "14b10468a32dbd4d.mp3",
    "text": "chocolat",
@@ -10763,6 +10770,13 @@
    "dur": 2.21,
    "src": "c161f163a776"
   },
+  "a2dbb6b30ba33043": {
+   "file": "a2dbb6b30ba33043.mp3",
+   "text": "Le lendemain, Zakaria sort enfin de sa tour.",
+   "kind": "scene",
+   "dur": 2.65,
+   "src": "55ca7db0a021"
+  },
   "a2ec9b863717e5ab": {
    "file": "a2ec9b863717e5ab.mp3",
    "text": "du sucre",
@@ -15655,6 +15669,13 @@
    "kind": "dialogue",
    "dur": 2.12,
    "src": "ecfb33e6cf91"
+  },
+  "ee3a968872f11c12": {
+   "file": "ee3a968872f11c12.mp3",
+   "text": "L'aventure continue, partout dans le royaume !",
+   "kind": "scene",
+   "dur": 2.72,
+   "src": "6a5c22afa7b9"
   },
   "ee40af5a7c59b195": {
    "file": "ee40af5a7c59b195.mp3",

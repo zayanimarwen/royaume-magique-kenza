@@ -47,6 +47,11 @@ void main() {
     app.markSceneSeen('S00');
     expect(app.launchScene(now, resting: false), isNull, reason: 'aucune séance passée');
     expect(app.launchScene(now, resting: true), 'S18');
+    // Après le réveil (S16), le lancement suivant : Zakaria rejoint l'aventure, une fois.
+    app.markSceneSeen('S16');
+    expect(app.launchScene(now, resting: false), 'S17');
+    app.markSceneSeen('S17');
+    expect(app.launchScene(now, resting: false), isNull);
     app.autoStoryScenes = false;
     expect(app.launchScene(now, resting: true), isNull);
   });

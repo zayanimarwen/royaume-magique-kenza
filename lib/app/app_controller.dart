@@ -290,6 +290,8 @@ class AppController extends ChangeNotifier {
     if (!autoStoryScenes) return null;
     if (!rewards.story.scenes.contains('S00')) return 'S00';
     if (resting) return 'S18';
+    // Après le réveil, au lancement suivant : Zakaria rejoint l'aventure.
+    if (rewards.story.scenes.contains('S16') && !rewards.story.scenes.contains('S17')) return 'S17';
     final last = model.sessions.isEmpty ? null : model.sessions.last.end;
     if (last != null && (last.year, last.month, last.day) != (now.year, now.month, now.day)) return 'S09';
     return null;

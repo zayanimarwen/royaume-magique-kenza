@@ -123,6 +123,18 @@ List<BookChapter> bookChapters(StoryState story) {
       );
     }
   }
+  if (seen.contains('S17')) {
+    out.add(
+      const BookChapter(
+        id: 'S17',
+        title: 'Zakaria rejoint l’aventure',
+        subtitle: 'Tous les trois',
+        route: '/scene/S17',
+        place: 'chateau_kenza',
+        badge: PropKind.heart,
+      ),
+    );
+  }
   return out;
 }
 

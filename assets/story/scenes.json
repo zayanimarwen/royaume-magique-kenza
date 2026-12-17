@@ -578,6 +578,70 @@
     }
    ]
   },
+  "S17": {
+   "titre": "Zakaria rejoint l'aventure",
+   "plans": [
+    {
+     "decor": "chateau",
+     "cast": [
+      {
+       "qui": "kenza",
+       "x": 0.2,
+       "humeur": "happy"
+      },
+      {
+       "qui": "zakaria",
+       "x": 0.52,
+       "etat": "eveille",
+       "humeur": "happy",
+       "entree": "droite"
+      },
+      {
+       "qui": "luna",
+       "x": 0.84,
+       "humeur": "happy"
+      }
+     ],
+     "effet": "bulles",
+     "repliques": [
+      {
+       "qui": "narrateur",
+       "texte": "Le lendemain, Zakaria sort enfin de sa tour."
+      },
+      {
+       "qui": "zakaria",
+       "texte": "Kenza, maintenant je veux jouer avec toi !",
+       "humeur": "happy"
+      },
+      {
+       "qui": "kenza",
+       "texte": "Oui ! Tous les trois !",
+       "humeur": "celebrating"
+      },
+      {
+       "qui": "luna",
+       "texte": "Zakaria lancera un défi chaque jour.",
+       "humeur": "talking"
+      },
+      {
+       "qui": "zakaria",
+       "texte": "Trois jeux par jour. Tu es prête ?",
+       "humeur": "waving"
+      },
+      {
+       "qui": "kenza",
+       "texte": "Je suis prête !",
+       "humeur": "celebrating"
+      },
+      {
+       "qui": "luna",
+       "texte": "L'aventure continue, partout dans le royaume !",
+       "humeur": "dancing"
+      }
+     ]
+    }
+   ]
+  },
   "S18": {
    "titre": "On se repose",
    "plans": [

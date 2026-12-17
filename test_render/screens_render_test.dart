@@ -1,0 +1,130 @@
+// Captures d'écran de toute l'application (contrôle visuel, hors suite de
+// tests). Usage :
+//   flutter test test_render/screens_render_test.dart --dart-define=OUT=/tmp/screens
+// Chaque écran et chaque activité est rendu en téléphone portrait, téléphone
+// paysage, tablette portrait et tablette paysage, avec les vraies polices.
+// Les débordements et exceptions sont listés dans OUT/anomalies.txt.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:royaume_kenza/app/app_controller.dart';
+import 'package:royaume_kenza/app/providers.dart';
+import 'package:royaume_kenza/app/router.dart';
+import 'package:royaume_kenza/games/activities.dart';
+import 'package:royaume_kenza/screens/parents/parents_common.dart';
+import 'package:royaume_kenza/ui/graphics/asset_registry.dart';
+
+import '../test/screens_child/test_app.dart';
+
+const out = String.fromEnvironment('OUT', defaultValue: '/tmp/screens');
+const only = String.fromEnvironment('ONLY');
+
+Future<void> _fonts() async {
+  Future<void> load(String family, List<String> files) async {
+    final l = FontLoader(family);
+    for (final f in files) {
+      l.addFont(Future.value(ByteData.sublistView(File(f).readAsBytesSync())));
+    }
+    await l.load();
+  }
+
+  await load('Andika', ['assets/fonts/Andika-Regular.ttf', 'assets/fonts/Andika-Bold.ttf']);
+  await load('PlaywriteFR', ['assets/fonts/PlaywriteFRModerne.ttf']);
+  final root = Platform.environment['FLUTTER_ROOT'] ?? '${Platform.environment['HOME']}/sdk/flutter';
+  final mi = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (mi.existsSync()) await load('MaterialIcons', [mi.path]);
+}
+
+void main() {
+  const sizes = {
+    'tel': Size(390, 844),
+    'tel_paysage': Size(844, 390),
+    'tablette': Size(800, 1280),
+    'tablette_paysage': Size(1280, 800),
+  };
+  final routes = <String, String>{
+    'accueil': '/',
+    'chateau': '/castle',
+    'jardin': '/garden',
+    'garde_robe': '/wardrobe',
+    'trophees': '/trophies',
+    'porte_parents': '/parents',
+    'parents': '/parents/home',
+    'premier_lancement': '/onboarding',
+    for (final a in activities) 'jeu_${a.id}': '/play/${a.id}',
+  };
+  final anomalies = StringBuffer();
+
+  setUpAll(() async {
+    Directory(out).createSync(recursive: true);
+  });
+  tearDownAll(() => File('$out/anomalies.txt').writeAsStringSync(anomalies.toString()));
+
+  for (final r in routes.entries) {
+    if (only.isNotEmpty && !only.split(',').any(r.key.contains)) continue;
+    for (final s in sizes.entries) {
+      testWidgets('${r.key} ${s.key}', (tester) async {
+        await tester.runAsync(_fonts);
+        final reg = await tester.runAsync(() => AssetRegistry.load(rootBundle));
+        AssetRegistry.current.value = reg!;
+        // Images des personnages décodées d'avance (le décodage réel ne
+        // progresse pas sous l'horloge simulée).
+        for (final id in ['luna_tq', 'kenza_tq']) {
+          final rig = reg.rig(id);
+          if (rig != null) await tester.runAsync(() => Future.wait([for (final i in rig.allImages) ...[i, '${i}_gris']].map(reg.decode)));
+        }
+        final AppController app = await makeApp();
+        ParentAccess.grant();
+        tester.view.physicalSize = s.value;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final errors = <String>[];
+        final old = FlutterError.onError;
+        FlutterError.onError = (d) {
+          errors.add(d.exceptionAsString().split('\n').first);
+          if (const bool.fromEnvironment('VERBOSE')) debugPrint(d.toString());
+        };
+        final router = GoRouter(initialLocation: r.value, routes: appRoutes());
+        await tester.pumpWidget(ProviderScope(
+          overrides: [appProvider.overrideWith((ref) => app)],
+          child: MaterialApp.router(
+            routerConfig: router,
+            debugShowCheckedModeBanner: false,
+            theme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(seedColor: app.theme.primary, primary: app.theme.primary, secondary: app.theme.secondary),
+              fontFamily: 'Andika',
+            ),
+          ),
+        ));
+        for (var i = 0; i < 10; i++) {
+          await tester.pump(const Duration(milliseconds: 200));
+        }
+        // Images décodées hors de l'horloge de test.
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+        for (var i = 0; i < 3; i++) {
+          await tester.pump(const Duration(milliseconds: 200));
+        }
+        final view = tester.binding.renderViews.first;
+        final layer = view.debugLayer! as OffsetLayer;
+        final bytes = await tester.runAsync(() async {
+          final img = await layer.toImage(Offset.zero & s.value);
+          final data = await img.toByteData(format: ui.ImageByteFormat.png);
+          return data!.buffer.asUint8List();
+        });
+        File('$out/${r.key}__${s.key}.png').writeAsBytesSync(bytes!);
+        FlutterError.onError = old;
+        final ex = tester.takeException();
+        if (ex != null) errors.add('$ex'.split('\n').first);
+        if (errors.isNotEmpty) anomalies.writeln('${r.key} ${s.key} : ${errors.toSet().join(' | ')}');
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 1));
+      });
+    }
+  }
+}

@@ -701,28 +701,49 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
       kind: t.scene,
       animate: false,
       child: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                LunaWidget(
-                  mood: error == 'cap' ? LunaMood.sleeping : LunaMood.thinking,
-                  look: app.profile.lunaLook,
-                  size: 170,
+        child: LayoutBuilder(
+          builder: (context, c) {
+            // Téléphone en paysage : Luna plus petite, et le tout défile au
+            // besoin (jamais de bouton coupé).
+            final luna = (c.maxHeight * 0.32).clamp(90.0, 170.0);
+            return Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(20),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      LunaWidget(
+                        mood: error == 'cap' ? LunaMood.sleeping : LunaMood.thinking,
+                        look: app.profile.lunaLook,
+                        size: luna,
+                      ),
+                      const SizedBox(height: 12),
+                      // Fond clair derrière le texte : il reste lisible
+                      // devant les décors (château, collines).
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.82),
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                          child: Text(
+                            error == 'cap' ? 'Luna est fatiguée : c’est l’heure de se reposer. À demain !' : error!,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontFamily: 'Andika', fontSize: c.maxHeight < 450 ? 21 : 26, color: t.ink),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      PillButton(label: 'Retour au royaume', color: t.primary, onTap: () => context.go('/')),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  error == 'cap' ? 'Luna est fatiguée : c’est l’heure de se reposer. À demain !' : error!,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: 'Andika', fontSize: 26, color: t.ink),
-                ),
-                const SizedBox(height: 20),
-                PillButton(label: 'Retour au royaume', color: t.primary, onTap: () => context.go('/')),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
       ),
     ),

@@ -37,6 +37,19 @@ class PieceXf {
     RigProp.opacity => _copy(opacity: opacity * v),
   };
 
+  /// Interpolation linéaire vers [b] (0 = this, 1 = b).
+  PieceXf lerp(PieceXf b, double k) {
+    double l(double x, double y) => x + (y - x) * k;
+    return PieceXf(
+      rotation: l(rotation, b.rotation),
+      dx: l(dx, b.dx),
+      dy: l(dy, b.dy),
+      scaleX: l(scaleX, b.scaleX),
+      scaleY: l(scaleY, b.scaleY),
+      opacity: l(opacity, b.opacity),
+    );
+  }
+
   PieceXf _copy({double? rotation, double? dx, double? dy, double? scaleX, double? scaleY, double? opacity}) => PieceXf(
     rotation: rotation ?? this.rotation,
     dx: dx ?? this.dx,
@@ -56,7 +69,7 @@ class RigPose {
   final Map<String, String> slots;
 
   /// Fondu en cours par emplacement : état précédent et son opacité
-  /// restante (0..1). L'état courant est dessiné avec l'opacité complémentaire.
+  /// restante (0..1), dessiné sous l'état courant.
   final Map<String, (String, double)> fades;
 
   PieceXf of(String piece) => xf[piece] ?? PieceXf.identity;
@@ -119,7 +132,27 @@ class RigAnimator {
     double mouthBlend = 1,
     bool reduceMotion = false,
     Map<String, String> choices = const {},
+    CharacterMood? fromMood,
+    double moodBlend = 1,
   }) {
+    // Transition d'humeur : les transformations passent en douceur de
+    // l'ancienne pose à la nouvelle (pas de bras qui saute d'un coup).
+    if (fromMood != null && fromMood != mood && moodBlend < 1 && !reduceMotion) {
+      final a = poseAt(t, mood: fromMood, talking: talking, reduceMotion: reduceMotion, choices: choices);
+      final b = poseAt(t,
+          mood: mood,
+          talking: talking,
+          mouthLevel: mouthLevel,
+          viseme: viseme,
+          prevViseme: prevViseme,
+          mouthBlend: mouthBlend,
+          reduceMotion: reduceMotion,
+          choices: choices);
+      final k = moodBlend.clamp(0.0, 1.0);
+      final e = k * k * (3 - 2 * k);
+      final keys = {...a.xf.keys, ...b.xf.keys};
+      return RigPose({for (final id in keys) id: a.of(id).lerp(b.of(id), e)}, b.slots, b.fades);
+    }
     final xf = <String, PieceXf>{};
     void play(RigClip? c) {
       if (c == null) return;

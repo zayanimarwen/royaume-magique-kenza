@@ -172,7 +172,11 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
       return Column(children: [
         Expanded(
           child: AnimatedSwitcher(
-            duration: Duration(milliseconds: reduce ? 0 : 350),
+            duration: Duration(milliseconds: reduce ? 0 : 420),
+            // L'ancienne page s'efface avant que la nouvelle n'apparaisse :
+            // jamais deux textes superposés.
+            switchInCurve: const Interval(0.5, 1, curve: Curves.easeOut),
+            switchOutCurve: const Interval(0.5, 1, curve: Curves.easeIn),
             child: KeyedSubtree(key: ValueKey('page$_page'), child: content),
           ),
         ),

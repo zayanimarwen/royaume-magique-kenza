@@ -449,6 +449,8 @@ PIV_KENZA = {
     'robe_bas_garniture': ('taille (0,500 ; 0,520), soit (512, 799) px', 'aucune partie cachée à compléter'),
     'robe_haut': ('sol (0,500 ; 0,898) : suit le corps', 'complète le bas du corsage sous la ceinture sur 10 % et les emmanchures sous les manches'),
     'robe_haut_garniture': ('sol (0,500 ; 0,898) : suit le corps', 'complète la ceinture derrière le bras du premier plan'),
+    'avant_bras_d': ('coude (0,367 ; 0,550), soit (376, 845) px', 'coude arrondi, complété sur un disque de 27 px autour du pivot'),
+    'avant_bras_g': ('coude (0,648 ; 0,548), soit (664, 842) px', 'coude arrondi, complété sur un disque de 27 px autour du pivot'),
     'bras_d_bas': ('épaule droite (0,420 ; 0,432), soit (430, 663) px', 'complète le haut du bras et de la manche ballon dans l\'épaule sur 10 % de la longueur du bras'),
     'bras_g_bas': ('épaule gauche (0,600 ; 0,425), soit (614, 653) px', 'complète le haut du bras et de la manche derrière le corps sur 10 % de la longueur'),
     'tete': ('base du cou (0,500 ; 0,414), soit (512, 636) px', 'complète le cou sous le menton sur 10 % ; crâne entier sous les cheveux ; la zone des yeux, des sourcils et de la bouche est une peau lisse unie (sans yeux, sans sourcils, sans bouche), nez et joues roses gardés, oreilles avec les boucles d\'oreilles cœur'),
@@ -525,7 +527,8 @@ sur chaque bord. Aucun texte. Bord net sans halo.
 ''' + COHERENCE + '\n' + EVITER)
 _l_order = ['corps', 'patte_avant_g', 'patte_avant_d', 'patte_arriere_g', 'patte_arriere_d', 'tete', 'corne',
             'criniere_arriere_t1', 'criniere_arriere_t2', 'criniere_avant_t1', 'criniere_avant_t2', 'queue_t1', 'queue_t2',
-            'yeux_ouverts', 'bouche_fermee_sourire', 'yeux_mi_clos', 'yeux_fermes', 'bouche_ouverte', 'bouche_o', 'bouche_mi_ouverte', 'bouche_m']
+            'yeux_ouverts', 'bouche_fermee_sourire', 'yeux_mi_clos', 'yeux_fermes', 'bouche_ouverte', 'bouche_o', 'bouche_mi_ouverte', 'bouche_m',
+            'bouche_i', 'bouche_u', 'bouche_f', 'bouche_ch', 'bouche_s']
 layer_prompts('01.13', 'luna', 'references/poses/luna_tq_pose', ['characters/luna/luna_tq_' + x for x in _l_order], '[DESCRIPTION_LUNA]')
 prompt('01.14', 'Kenza : image de pose entière, debout de 3/4', ['references/poses/kenza_tq_pose'], '''
 [STYLE]
@@ -544,8 +547,8 @@ CONTRAINTES : image de 1024×1536 px exactement (taille native). PNG à fond tra
 sur chaque bord. Aucun texte. Bord net sans halo.
 ''' + COHERENCE + '\n' + EVITER)
 _k_order = ['cheveux_long_arriere', 'corps', 'pied_g', 'pied_d', 'robe_bas', 'robe_bas_garniture', 'robe_haut', 'robe_haut_garniture',
-            'bras_d_bas', 'bras_g_bas', 'tete', 'cheveux_long_avant', 'yeux_ouverts', 'bouche_fermee', 'yeux_mi_clos', 'yeux_fermes',
-            'bouche_a', 'bouche_o', 'bouche_e', 'bouche_m']
+            'bras_d_bas', 'bras_g_bas', 'avant_bras_d', 'avant_bras_g', 'tete', 'cheveux_long_avant', 'yeux_ouverts', 'bouche_fermee', 'yeux_mi_clos', 'yeux_fermes',
+            'bouche_a', 'bouche_o', 'bouche_e', 'bouche_m', 'bouche_i', 'bouche_u', 'bouche_f', 'bouche_ch', 'bouche_s']
 layer_prompts('01.15', 'kenza', 'references/poses/kenza_tq_pose', ['characters/kenza/kenza_tq_' + x for x in _k_order], '[DESCRIPTION_KENZA]')
 
 # =============================================================================== LOT 02

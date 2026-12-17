@@ -1,132 +1,279 @@
 {
  "version": 1,
- "generated": "2026-12-17T12:20:52Z",
- "attendues": 603,
+ "generated": "2026-12-17T14:03:55Z",
+ "attendues": 615,
  "images": {
-  "characters/kenza/kenza_tq_bouche_a": {
-   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_a.webp",
+  "characters/kenza/kenza_tq_avant_bras_d": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_avant_bras_d.webp",
    "size": [
-    141,
-    121
+    130,
+    180
    ],
    "alpha": true,
-   "bytes": 6348,
+   "bytes": 5782,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot_01",
-   "sha1": "601f84084dc1789372dbdfebd0fda8a9a7d3da16",
+   "lot": "lot01c_lot",
+   "sha1": "26c7b126ad90aa99c3e1049b7c416888d8429844",
    "canvasRect": [
-    513,
-    546,
+    277,
+    814,
+    130,
+    180
+   ]
+  },
+  "characters/kenza/kenza_tq_avant_bras_g": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_avant_bras_g.webp",
+   "size": [
     141,
-    121
+    168
+   ],
+   "alpha": true,
+   "bytes": 4934,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "68c9bb8e8e948dc108dcfa2001fa2ea16b475330",
+   "canvasRect": [
+    633,
+    811,
+    141,
+    168
+   ]
+  },
+  "characters/kenza/kenza_tq_bouche_a": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_a.webp",
+   "size": [
+    164,
+    178
+   ],
+   "alpha": true,
+   "bytes": 13238,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "c4202b5f07d80d4b7e007e5fec8fc6d5d803b288",
+   "canvasRect": [
+    494,
+    529,
+    164,
+    178
+   ]
+  },
+  "characters/kenza/kenza_tq_bouche_ch": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_ch.webp",
+   "size": [
+    152,
+    162
+   ],
+   "alpha": true,
+   "bytes": 7504,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "99afa9798a0f35718512ad0893668e8c21d77c45",
+   "canvasRect": [
+    497,
+    545,
+    152,
+    162
    ]
   },
   "characters/kenza/kenza_tq_bouche_e": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_e.webp",
    "size": [
-    137,
-    121
+    169,
+    164
    ],
    "alpha": true,
-   "bytes": 6624,
+   "bytes": 10468,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot_01",
-   "sha1": "80ff680773ba99c093f9bf2de52d4aab1ea809ee",
+   "lot": "lot01c_lot",
+   "sha1": "ac7b718434960d0b53b9b0da97314a9409a778af",
    "canvasRect": [
-    525,
-    546,
-    137,
-    121
+    494,
+    543,
+    169,
+    164
+   ]
+  },
+  "characters/kenza/kenza_tq_bouche_f": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_f.webp",
+   "size": [
+    84,
+    144
+   ],
+   "alpha": true,
+   "bytes": 3438,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "818db7960efc9954592ee1c77d0b89a92914d40c",
+   "canvasRect": [
+    539,
+    563,
+    84,
+    144
+   ]
+  },
+  "characters/kenza/kenza_tq_bouche_i": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_i.webp",
+   "size": [
+    168,
+    174
+   ],
+   "alpha": true,
+   "bytes": 6522,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "242402277e6b3d71b7ae8a30bcad6c293c7e7f50",
+   "canvasRect": [
+    494,
+    533,
+    168,
+    174
    ]
   },
   "characters/kenza/kenza_tq_bouche_m": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_m.webp",
    "size": [
     134,
-    121
+    178
    ],
    "alpha": true,
-   "bytes": 4760,
+   "bytes": 8144,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot_01",
-   "sha1": "08b43a34451f2758043029ac423170d06e5a5655",
+   "lot": "lot01c_lot",
+   "sha1": "2b379380e9068dff272bd29bad95c727f0fa5a21",
    "canvasRect": [
     528,
-    546,
+    529,
     134,
-    121
+    178
    ]
   },
   "characters/kenza/kenza_tq_bouche_o": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_o.webp",
    "size": [
-    142,
-    121
+    161,
+    176
    ],
    "alpha": true,
-   "bytes": 5722,
+   "bytes": 10410,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot_01",
-   "sha1": "1d8b28d86ce2eb866813d08287858132129bc04b",
+   "lot": "lot01c_lot",
+   "sha1": "fa4e517d5e59a4fc04bc27d10d89360781605457",
    "canvasRect": [
-    513,
-    546,
-    142,
-    121
+    494,
+    531,
+    161,
+    176
+   ]
+  },
+  "characters/kenza/kenza_tq_bouche_s": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_s.webp",
+   "size": [
+    156,
+    149
+   ],
+   "alpha": true,
+   "bytes": 7896,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "965a1dd253635cbedffbff086f2448111e849c9f",
+   "canvasRect": [
+    494,
+    558,
+    156,
+    149
+   ]
+  },
+  "characters/kenza/kenza_tq_bouche_u": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_u.webp",
+   "size": [
+    133,
+    177
+   ],
+   "alpha": true,
+   "bytes": 9190,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "09c8d775315a0db947de696540a8656b8b0ace81",
+   "canvasRect": [
+    523,
+    530,
+    133,
+    177
    ]
   },
   "characters/kenza/kenza_tq_bras_d_bas": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bras_d_bas.webp",
    "size": [
-    179,
-    274
+    111,
+    145
    ],
    "alpha": true,
-   "bytes": 8930,
+   "bytes": 4106,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot_01",
-   "sha1": "b57c161fea538e6a416301acf77c9cd802af2cb0",
+   "lot": "lot01c_lot",
+   "sha1": "688a2df71b3e6561ad8f83ef0427fe7d7ef8466e",
    "canvasRect": [
-    277,
-    720,
-    179,
-    274
+    345,
+    731,
+    111,
+    145
    ]
   },
   "characters/kenza/kenza_tq_bras_g_bas": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bras_g_bas.webp",
    "size": [
-    174,
-    221
+    96,
+    115
    ],
    "alpha": true,
-   "bytes": 6416,
+   "bytes": 2546,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot_01",
-   "sha1": "02f9611abdf3bb80c295b2e12ad31918bc307ed1",
+   "lot": "lot01c_lot",
+   "sha1": "867771ff4eac1ca95dd115554787c4563a06251d",
    "canvasRect": [
     600,
     758,
-    174,
-    221
+    96,
+    115
    ]
   },
   "characters/kenza/kenza_tq_corps": {
@@ -318,46 +465,172 @@
     75
    ]
   },
-  "characters/luna/luna_tq_bouche_o": {
-   "path": "assets/graphics/characters/luna/luna_tq_bouche_o.webp",
+  "characters/luna/luna_tq_bouche_ch": {
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_ch.webp",
    "size": [
-    90,
-    69
+    133,
+    102
    ],
    "alpha": true,
-   "bytes": 2064,
+   "bytes": 4698,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot_01",
-   "sha1": "f7ad15f3ef71dbaae024b7e3403de9737d3458fb",
+   "lot": "lot01c_lot",
+   "sha1": "b6555c0025e4e3d06f1cd5cb49381ae706eae857",
    "canvasRect": [
-    971,
-    425,
-    90,
-    69
+    939,
+    404,
+    133,
+    102
+   ]
+  },
+  "characters/luna/luna_tq_bouche_i": {
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_i.webp",
+   "size": [
+    127,
+    92
+   ],
+   "alpha": true,
+   "bytes": 4528,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "2d5a0a586195a52dabd5c79506fa9132642d1da9",
+   "canvasRect": [
+    942,
+    404,
+    127,
+    92
+   ]
+  },
+  "characters/luna/luna_tq_bouche_m": {
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_m.webp",
+   "size": [
+    128,
+    105
+   ],
+   "alpha": true,
+   "bytes": 3928,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "33a891aa56ce7f321df57b24a4eb098b7db25970",
+   "canvasRect": [
+    940,
+    404,
+    128,
+    105
+   ]
+  },
+  "characters/luna/luna_tq_bouche_mi_ouverte": {
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_mi_ouverte.webp",
+   "size": [
+    129,
+    93
+   ],
+   "alpha": true,
+   "bytes": 4334,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "2e7f1a4629f4ecf998541d1f4c35e6df90c64d3a",
+   "canvasRect": [
+    939,
+    404,
+    129,
+    93
+   ]
+  },
+  "characters/luna/luna_tq_bouche_o": {
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_o.webp",
+   "size": [
+    117,
+    89
+   ],
+   "alpha": true,
+   "bytes": 2962,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "dd9ea32545b95dc3791edfeffd3a65638f34fed5",
+   "canvasRect": [
+    944,
+    404,
+    117,
+    89
    ]
   },
   "characters/luna/luna_tq_bouche_ouverte": {
    "path": "assets/graphics/characters/luna/luna_tq_bouche_ouverte.webp",
    "size": [
-    111,
-    96
+    130,
+    128
    ],
    "alpha": true,
-   "bytes": 3824,
+   "bytes": 5362,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot_01",
-   "sha1": "8341946d2b3ff5aa535cf4cc540f2bb70dc0e61d",
+   "lot": "lot01c_lot",
+   "sha1": "87e6158af7b318bf88df14208f5bf430d90c2d04",
    "canvasRect": [
-    958,
-    418,
-    111,
-    96
+    939,
+    404,
+    130,
+    128
+   ]
+  },
+  "characters/luna/luna_tq_bouche_s": {
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_s.webp",
+   "size": [
+    130,
+    128
+   ],
+   "alpha": true,
+   "bytes": 5134,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "92bdb8261986260d9eda7c744d7c05fa004748fa",
+   "canvasRect": [
+    939,
+    404,
+    130,
+    128
+   ]
+  },
+  "characters/luna/luna_tq_bouche_u": {
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_u.webp",
+   "size": [
+    129,
+    98
+   ],
+   "alpha": true,
+   "bytes": 4084,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot01c_lot",
+   "sha1": "8bff65898d27e290a03cdd0b48c32c6e8432d234",
+   "canvasRect": [
+    939,
+    404,
+    129,
+    98
    ]
   },
   "characters/luna/luna_tq_corps": {

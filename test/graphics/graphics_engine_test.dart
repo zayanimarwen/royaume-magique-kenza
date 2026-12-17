@@ -142,8 +142,8 @@ void main() {
       () async {
         TestWidgetsFlutterBinding.ensureInitialized();
         final reg = await AssetRegistry.load(rootBundle);
-        expect(reg.expected, 603);
-        expect(reg.report.summary, contains('/ 603 attendues'));
+        expect(reg.expected, 615);
+        expect(reg.report.summary, contains('/ 615 attendues'));
         final luna = reg.rig('luna_tq');
         expect(
           luna,

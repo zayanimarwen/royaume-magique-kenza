@@ -4,7 +4,7 @@
   "personnage": "luna",
   "canvas": [1536, 1024],
   "sol": [0.480, 0.906],
-  "cadre": [0.250, 0.040, 0.730, 0.915],
+  "cadre": [0.250, 0.000, 0.730, 0.915],
   "retournable": true,
   "note": "Lot 01 b (17/12) : retouches ChatGPT de la pose recalées par Claude. Corps et tête sans crinière ni queue ; crinière entière (fichier criniere_avant_t1) et queue (queue_t1) animées à part. Yeux et bouches = zones modifiées des retouches.",
   "pieces": [
@@ -24,10 +24,16 @@
     "bouche": {"defaut": "fermee_sourire", "images": {
       "fermee_sourire": "",
       "ouverte": "characters/luna/luna_tq_bouche_ouverte",
-      "o": "characters/luna/luna_tq_bouche_o"
+      "o": "characters/luna/luna_tq_bouche_o",
+      "mi_ouverte": "characters/luna/luna_tq_bouche_mi_ouverte",
+      "m": "characters/luna/luna_tq_bouche_m",
+      "i": "characters/luna/luna_tq_bouche_i",
+      "u": "characters/luna/luna_tq_bouche_u",
+      "ch": "characters/luna/luna_tq_bouche_ch",
+      "s": "characters/luna/luna_tq_bouche_s"
     }}
   },
-  "visemes": {"X": "fermee_sourire", "M": "fermee_sourire", "F": "fermee_sourire", "S": "fermee_sourire", "A": "ouverte", "E": "ouverte", "I": "ouverte", "O": "o", "U": "o", "C": "o", "ferme": "fermee_sourire", "m": "fermee_sourire", "e": "o", "a": "ouverte", "o": "o"},
+  "visemes": {"X": "fermee_sourire", "M": "m", "F": "m", "A": "ouverte", "E": "mi_ouverte", "I": "i", "O": "o", "U": "u", "C": "ch", "S": "s"},
   "expressions": {
     "neutre": {"yeux": "ouverts", "bouche": "fermee_sourire"},
     "sourire": {"yeux": "ouverts", "bouche": "fermee_sourire"},

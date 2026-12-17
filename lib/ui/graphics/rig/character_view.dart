@@ -70,6 +70,7 @@ class _CharacterViewState extends State<CharacterView> with SingleTickerProvider
   Map<String, ui.Image>? _images;
   int _generation = 0;
   final MouthBlend _blend = MouthBlend();
+  (CharacterMood, double)? _moodChange;
 
   AssetRegistry get _registry => widget.registry ?? AssetRegistry.instance;
 
@@ -83,6 +84,7 @@ class _CharacterViewState extends State<CharacterView> with SingleTickerProvider
   void didUpdateWidget(covariant CharacterView old) {
     super.didUpdateWidget(old);
     if (old.rig != widget.rig || old.registry != widget.registry) _resolve();
+    if (old.mood != widget.mood) _moodChange = (old.mood, _time.value);
     _syncTicker();
   }
 
@@ -146,6 +148,7 @@ class _CharacterViewState extends State<CharacterView> with SingleTickerProvider
             mouthLevel: widget.mouthLevel,
             viseme: widget.viseme,
             mouthBlend: _blend,
+            moodChange: _moodChange,
             reduceMotion: widget.reduceMotion,
             flip: widget.flip,
             tints: widget.tints,

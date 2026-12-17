@@ -150,7 +150,19 @@
     "characters/kenza/kenza_tq_bouche_e",
     "characters/kenza/kenza_tq_bouche_m",
     "characters/luna/luna_tq_yeux_mi_clos",
-    "characters/luna/luna_tq_bouche_m"
+    "characters/luna/luna_tq_bouche_m",
+    "characters/kenza/kenza_tq_avant_bras_d",
+    "characters/kenza/kenza_tq_avant_bras_g",
+    "characters/kenza/kenza_tq_bouche_i",
+    "characters/kenza/kenza_tq_bouche_u",
+    "characters/kenza/kenza_tq_bouche_f",
+    "characters/kenza/kenza_tq_bouche_ch",
+    "characters/kenza/kenza_tq_bouche_s",
+    "characters/luna/luna_tq_bouche_i",
+    "characters/luna/luna_tq_bouche_u",
+    "characters/luna/luna_tq_bouche_f",
+    "characters/luna/luna_tq_bouche_ch",
+    "characters/luna/luna_tq_bouche_s"
    ]
   },
   {
@@ -9365,6 +9377,124 @@
    "shared_with": [],
    "sharing_note": "teinte de peau et de manche par Flutter",
    "status": "creer"
+  },
+  {
+   "id": "characters/kenza/kenza_tq_avant_bras_d",
+   "file": "kenza_tq_avant_bras_d.png",
+   "category": "personnage",
+   "description": "Avant-bras droit de Kenza (coude arrondi, poignet, bracelet, main), découpé dans la pose : segment enfant du bras, pivot au coude",
+   "size": {
+    "w": 1024,
+    "h": 1536
+   },
+   "ratio": "2:3",
+   "orientation": "portrait",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 pieds au sol de la toile (y = 1380)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig kenza (toile tq 1024×1536, position conservée, canvasPos)"
+   ],
+   "animation": "rotation au coude (salut, applaudir, danse)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "chateau",
+    "onboarding",
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18"
+   ],
+   "path": "assets/graphics/characters/kenza/kenza_tq_avant_bras_d.webp",
+   "max_kb": 80,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/kenza_turnaround",
+    "references/poses/kenza_tq_pose"
+   ],
+   "shared_with": [],
+   "sharing_note": "teinte de peau et de manche par Flutter",
+   "status": "remplacer"
+  },
+  {
+   "id": "characters/kenza/kenza_tq_avant_bras_g",
+   "file": "kenza_tq_avant_bras_g.png",
+   "category": "personnage",
+   "description": "Avant-bras gauche de Kenza (coude arrondi, poignet, bracelet, main), découpé dans la pose : segment enfant du bras, pivot au coude",
+   "size": {
+    "w": 1024,
+    "h": 1536
+   },
+   "ratio": "2:3",
+   "orientation": "portrait",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 pieds au sol de la toile (y = 1380)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig kenza (toile tq 1024×1536, position conservée, canvasPos)"
+   ],
+   "animation": "rotation au coude (salut, applaudir, danse)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "chateau",
+    "onboarding",
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18"
+   ],
+   "path": "assets/graphics/characters/kenza/kenza_tq_avant_bras_g.webp",
+   "max_kb": 80,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/kenza_turnaround",
+    "references/poses/kenza_tq_pose"
+   ],
+   "shared_with": [],
+   "sharing_note": "teinte de peau et de manche par Flutter",
+   "status": "remplacer"
   },
   {
    "id": "characters/luna/luna_tq_yeux_brillants",
@@ -18852,6 +18982,616 @@
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
     "references/zakaria_bouches_yeux"
+   ],
+   "shared_with": [],
+   "sharing_note": "",
+   "status": "creer"
+  },
+  {
+   "id": "characters/kenza/kenza_tq_bouche_i",
+   "file": "kenza_tq_bouche_i.png",
+   "category": "personnage",
+   "description": "Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : lèvres étirées presque fermées, fine rangée de dents (son I) — visème de synchronisation labiale, posée exactement sur la tête",
+   "size": {
+    "w": 1024,
+    "h": 1536
+   },
+   "ratio": "2:3",
+   "orientation": "portrait",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 pieds au sol de la toile (y = 1380)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig kenza (toile tq 1024×1536, position conservée, canvasPos)"
+   ],
+   "animation": "emplacement « bouche » : visème piloté par la piste phonétique (lipsync.dart)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "chateau",
+    "onboarding",
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18"
+   ],
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_i.webp",
+   "max_kb": 50,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/kenza_turnaround",
+    "references/poses/kenza_tq_pose",
+    "references/kenza_bouches_yeux"
+   ],
+   "shared_with": [],
+   "sharing_note": "",
+   "status": "creer"
+  },
+  {
+   "id": "characters/kenza/kenza_tq_bouche_u",
+   "file": "kenza_tq_bouche_u.png",
+   "category": "personnage",
+   "description": "Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : lèvres arrondies en petit cercle avancé (sons OU, U) — visème de synchronisation labiale, posée exactement sur la tête",
+   "size": {
+    "w": 1024,
+    "h": 1536
+   },
+   "ratio": "2:3",
+   "orientation": "portrait",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 pieds au sol de la toile (y = 1380)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig kenza (toile tq 1024×1536, position conservée, canvasPos)"
+   ],
+   "animation": "emplacement « bouche » : visème piloté par la piste phonétique (lipsync.dart)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "chateau",
+    "onboarding",
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18"
+   ],
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_u.webp",
+   "max_kb": 50,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/kenza_turnaround",
+    "references/poses/kenza_tq_pose",
+    "references/kenza_bouches_yeux"
+   ],
+   "shared_with": [],
+   "sharing_note": "",
+   "status": "creer"
+  },
+  {
+   "id": "characters/kenza/kenza_tq_bouche_f",
+   "file": "kenza_tq_bouche_f.png",
+   "category": "personnage",
+   "description": "Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : dents du haut sur la lèvre inférieure (sons F, V) — visème de synchronisation labiale, posée exactement sur la tête",
+   "size": {
+    "w": 1024,
+    "h": 1536
+   },
+   "ratio": "2:3",
+   "orientation": "portrait",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 pieds au sol de la toile (y = 1380)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig kenza (toile tq 1024×1536, position conservée, canvasPos)"
+   ],
+   "animation": "emplacement « bouche » : visème piloté par la piste phonétique (lipsync.dart)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "chateau",
+    "onboarding",
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18"
+   ],
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_f.webp",
+   "max_kb": 50,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/kenza_turnaround",
+    "references/poses/kenza_tq_pose",
+    "references/kenza_bouches_yeux"
+   ],
+   "shared_with": [],
+   "sharing_note": "",
+   "status": "creer"
+  },
+  {
+   "id": "characters/kenza/kenza_tq_bouche_ch",
+   "file": "kenza_tq_bouche_ch.png",
+   "category": "personnage",
+   "description": "Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : lèvres en entonnoir, dents presque jointes (sons CH, J) — visème de synchronisation labiale, posée exactement sur la tête",
+   "size": {
+    "w": 1024,
+    "h": 1536
+   },
+   "ratio": "2:3",
+   "orientation": "portrait",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 pieds au sol de la toile (y = 1380)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig kenza (toile tq 1024×1536, position conservée, canvasPos)"
+   ],
+   "animation": "emplacement « bouche » : visème piloté par la piste phonétique (lipsync.dart)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "chateau",
+    "onboarding",
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18"
+   ],
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_ch.webp",
+   "max_kb": 50,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/kenza_turnaround",
+    "references/poses/kenza_tq_pose",
+    "references/kenza_bouches_yeux"
+   ],
+   "shared_with": [],
+   "sharing_note": "",
+   "status": "creer"
+  },
+  {
+   "id": "characters/kenza/kenza_tq_bouche_s",
+   "file": "kenza_tq_bouche_s.png",
+   "category": "personnage",
+   "description": "Bouche de Kenza de 3/4 tournée vers la droite seule, avec une pastille de peau fondue autour : bouche à peine entrouverte, dents jointes (sons S, T, D, L, R, K) — visème de synchronisation labiale, posée exactement sur la tête",
+   "size": {
+    "w": 1024,
+    "h": 1536
+   },
+   "ratio": "2:3",
+   "orientation": "portrait",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 pieds au sol de la toile (y = 1380)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig kenza (toile tq 1024×1536, position conservée, canvasPos)"
+   ],
+   "animation": "emplacement « bouche » : visème piloté par la piste phonétique (lipsync.dart)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "chateau",
+    "onboarding",
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18"
+   ],
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_s.webp",
+   "max_kb": 50,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/kenza_turnaround",
+    "references/poses/kenza_tq_pose",
+    "references/kenza_bouches_yeux"
+   ],
+   "shared_with": [],
+   "sharing_note": "",
+   "status": "creer"
+  },
+  {
+   "id": "characters/luna/luna_tq_bouche_i",
+   "file": "luna_tq_bouche_i.png",
+   "category": "personnage",
+   "description": "Bouche de Luna seule : lèvres étirées presque fermées, fine rangée de dents (son I) — visème de synchronisation labiale, posée exactement sur la tête",
+   "size": {
+    "w": 1536,
+    "h": 1024
+   },
+   "ratio": "3:2",
+   "orientation": "paysage",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 sabots au sol de la toile (y = 920)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig luna (toile 1536×1024, position conservée, canvasPos)"
+   ],
+   "animation": "emplacement « bouche » : visème piloté par la piste phonétique (lipsync.dart)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "pause",
+    "onboarding",
+    "garde_robe",
+    "chateau",
+    "S00",
+    "S01",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "meca:maze",
+    "meca:order"
+   ],
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_i.webp",
+   "max_kb": 50,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/luna_turnaround",
+    "references/poses/luna_tq_pose",
+    "references/luna_bouches_yeux"
+   ],
+   "shared_with": [],
+   "sharing_note": "",
+   "status": "creer"
+  },
+  {
+   "id": "characters/luna/luna_tq_bouche_u",
+   "file": "luna_tq_bouche_u.png",
+   "category": "personnage",
+   "description": "Bouche de Luna seule : lèvres arrondies en petit cercle avancé (sons OU, U) — visème de synchronisation labiale, posée exactement sur la tête",
+   "size": {
+    "w": 1536,
+    "h": 1024
+   },
+   "ratio": "3:2",
+   "orientation": "paysage",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 sabots au sol de la toile (y = 920)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig luna (toile 1536×1024, position conservée, canvasPos)"
+   ],
+   "animation": "emplacement « bouche » : visème piloté par la piste phonétique (lipsync.dart)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "pause",
+    "onboarding",
+    "garde_robe",
+    "chateau",
+    "S00",
+    "S01",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "meca:maze",
+    "meca:order"
+   ],
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_u.webp",
+   "max_kb": 50,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/luna_turnaround",
+    "references/poses/luna_tq_pose",
+    "references/luna_bouches_yeux"
+   ],
+   "shared_with": [],
+   "sharing_note": "",
+   "status": "creer"
+  },
+  {
+   "id": "characters/luna/luna_tq_bouche_f",
+   "file": "luna_tq_bouche_f.png",
+   "category": "personnage",
+   "description": "Bouche de Luna seule : dents du haut sur la lèvre inférieure (sons F, V) — visème de synchronisation labiale, posée exactement sur la tête",
+   "size": {
+    "w": 1536,
+    "h": 1024
+   },
+   "ratio": "3:2",
+   "orientation": "paysage",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 sabots au sol de la toile (y = 920)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig luna (toile 1536×1024, position conservée, canvasPos)"
+   ],
+   "animation": "emplacement « bouche » : visème piloté par la piste phonétique (lipsync.dart)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "pause",
+    "onboarding",
+    "garde_robe",
+    "chateau",
+    "S00",
+    "S01",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "meca:maze",
+    "meca:order"
+   ],
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_f.webp",
+   "max_kb": 50,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/luna_turnaround",
+    "references/poses/luna_tq_pose",
+    "references/luna_bouches_yeux"
+   ],
+   "shared_with": [],
+   "sharing_note": "",
+   "status": "creer"
+  },
+  {
+   "id": "characters/luna/luna_tq_bouche_ch",
+   "file": "luna_tq_bouche_ch.png",
+   "category": "personnage",
+   "description": "Bouche de Luna seule : lèvres en entonnoir, dents presque jointes (sons CH, J) — visème de synchronisation labiale, posée exactement sur la tête",
+   "size": {
+    "w": 1536,
+    "h": 1024
+   },
+   "ratio": "3:2",
+   "orientation": "paysage",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 sabots au sol de la toile (y = 920)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig luna (toile 1536×1024, position conservée, canvasPos)"
+   ],
+   "animation": "emplacement « bouche » : visème piloté par la piste phonétique (lipsync.dart)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "pause",
+    "onboarding",
+    "garde_robe",
+    "chateau",
+    "S00",
+    "S01",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "meca:maze",
+    "meca:order"
+   ],
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_ch.webp",
+   "max_kb": 50,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/luna_turnaround",
+    "references/poses/luna_tq_pose",
+    "references/luna_bouches_yeux"
+   ],
+   "shared_with": [],
+   "sharing_note": "",
+   "status": "creer"
+  },
+  {
+   "id": "characters/luna/luna_tq_bouche_s",
+   "file": "luna_tq_bouche_s.png",
+   "category": "personnage",
+   "description": "Bouche de Luna seule : bouche à peine entrouverte, dents jointes (sons S, T, D, L, R, K) — visème de synchronisation labiale, posée exactement sur la tête",
+   "size": {
+    "w": 1536,
+    "h": 1024
+   },
+   "ratio": "3:2",
+   "orientation": "paysage",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 sabots au sol de la toile (y = 920)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig luna (toile 1536×1024, position conservée, canvasPos)"
+   ],
+   "animation": "emplacement « bouche » : visème piloté par la piste phonétique (lipsync.dart)",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "pause",
+    "onboarding",
+    "garde_robe",
+    "chateau",
+    "S00",
+    "S01",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "meca:maze",
+    "meca:order"
+   ],
+   "path": "assets/graphics/characters/luna/luna_tq_bouche_s.webp",
+   "max_kb": 50,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/luna_turnaround",
+    "references/poses/luna_tq_pose",
+    "references/luna_bouches_yeux"
    ],
    "shared_with": [],
    "sharing_note": "",

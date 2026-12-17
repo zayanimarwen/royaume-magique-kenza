@@ -5,3 +5,6 @@ docs/graphics/, validées par le parent, intégrées par tools/graphics/check_as
 
 - lot_01 : 19 fichiers, intégré le 17/12/2026.
 - lot_01 : 21 fichiers, intégré le 17/12/2026.
+- lot01c_lot : 11 fichiers, intégré le 17/12/2026.
+- lot01c_lot : 17 fichiers, intégré le 17/12/2026.
+- lot01c_lot : 4 fichiers, intégré le 17/12/2026.

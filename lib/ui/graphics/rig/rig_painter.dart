@@ -86,6 +86,9 @@ class RigGeometry {
   }
 }
 
+/// Durée de la transition entre deux humeurs (secondes).
+const double kMoodTransition = 0.3;
+
 class RigPainter extends CustomPainter {
   RigPainter({
     required this.rig,
@@ -98,6 +101,7 @@ class RigPainter extends CustomPainter {
     this.mouthLevel,
     this.viseme,
     this.mouthBlend,
+    this.moodChange,
     this.reduceMotion = false,
     this.flip = false,
     this.tints = const {},
@@ -118,6 +122,10 @@ class RigPainter extends CustomPainter {
 
   /// Mémoire du fondu entre deux bouches (garde l'état d'une image à l'autre).
   final MouthBlend? mouthBlend;
+
+  /// Humeur précédente et instant (secondes) du changement, pour la
+  /// transition entre deux animations.
+  final (CharacterMood, double)? moodChange;
   final bool reduceMotion;
   final bool flip;
   final Map<String, Color> tints;
@@ -140,6 +148,8 @@ class RigPainter extends CustomPainter {
       mouthBlend: a,
       reduceMotion: reduceMotion,
       choices: choices,
+      fromMood: moodChange?.$1,
+      moodBlend: moodChange == null ? 1 : ((time.value - moodChange!.$2) / kMoodTransition).clamp(0.0, 1.0),
     );
     final geo = RigGeometry(rig, pose, (id) => registry.find(id)?.canvasRect);
     final cw = rig.canvas.width, ch = rig.canvas.height;
@@ -182,11 +192,13 @@ class RigPainter extends CustomPainter {
         draw(p, geo, 1);
         continue;
       }
-      // Fondu : l'ancienne forme s'efface pendant que la nouvelle apparaît.
+      // Fondu : la nouvelle forme est posée d'emblée, l'ancienne s'efface
+      // dessous. Un fondu croisé (deux formes à moitié transparentes)
+      // laisserait voir la bouche peinte de la tête : double bouche.
       final (prevState, prevOp) = fade;
       final prevPose = RigPose(pose.xf, {...pose.slots, p.slot!: prevState});
       draw(p, RigGeometry(rig, prevPose, geo.rectOf), prevOp);
-      draw(p, geo, 1 - prevOp);
+      draw(p, geo, 1);
     }
     canvas.restore();
   }
@@ -196,6 +208,7 @@ class RigPainter extends CustomPainter {
       old.rig != rig ||
       old.images != images ||
       old.mood != mood ||
+      old.moodChange != moodChange ||
       old.talking != talking ||
       old.flip != flip ||
       old.reduceMotion != reduceMotion ||

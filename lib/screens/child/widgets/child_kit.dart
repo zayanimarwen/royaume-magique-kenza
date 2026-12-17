@@ -107,10 +107,14 @@ class ChildTopBar extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: Text(title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: kidText(28, t.ink).copyWith(shadows: const [Shadow(color: Colors.white, blurRadius: 8)])),
+          // Le titre rétrécit plutôt que d'être coupé (« Ma garde-r… »).
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(title,
+                maxLines: 1,
+                style: kidText(28, t.ink).copyWith(shadows: const [Shadow(color: Colors.white, blurRadius: 8)])),
+          ),
         ),
         const SizedBox(width: 8),
         StarCounter(stars: app.rewards.stars, theme: t),
@@ -134,10 +138,27 @@ class PriceTag extends StatelessWidget {
     if (missing > 0) {
       return Semantics(
         label: 'Encore $missing étoiles',
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Prop(kind: PropKind.star, size: 20),
-          const SizedBox(width: 3),
-          Flexible(child: Text('${item.cost} · encore $missing', style: kidText(14, t.ink, bold: false))),
+        // Prix en étoiles et jauge de progression : lisible sans savoir
+        // lire (l'ancien « 8 · encore 8 » ne l'était pas).
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            const Prop(kind: PropKind.star, size: 20),
+            const SizedBox(width: 3),
+            Text('${item.cost}', style: kidText(16, t.ink)),
+          ]),
+          const SizedBox(height: 3),
+          SizedBox(
+            width: 56,
+            height: 7,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: (app.rewards.stars / item.cost).clamp(0.0, 1.0),
+                backgroundColor: Colors.white,
+                color: const Color(0xFFFFC94A),
+              ),
+            ),
+          ),
         ]),
       );
     }

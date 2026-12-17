@@ -25,6 +25,9 @@ const who = String.fromEnvironment('WHO', defaultValue: 'luna');
 const clip = String.fromEnvironment('CLIP', defaultValue: '65b4f165d891e318');
 const tint = int.fromEnvironment('TINT', defaultValue: 0);
 const trackSrc = String.fromEnvironment('TRACK');
+// Suite d'humeurs « humeur:secondes,… » (remplace le scénario par défaut) ;
+// « parole » = la réplique entière.
+const scriptSrc = String.fromEnvironment('SCRIPT');
 
 void main() {
   testWidgets('rendu', (tester) async {
@@ -87,7 +90,14 @@ void main() {
     Directory(out).createSync(recursive: true);
     final talkSecs = (track != null ? track.end / 1000 : env.length * 0.04) + 0.4;
     // (durée, humeur, parole) : la parole dure le temps de la réplique.
-    final script = <(double, CharacterMood, bool)>[
+    final custom = <(double, CharacterMood, bool)>[
+      for (final part in scriptSrc.split(','))
+        if (part == 'parole')
+          (talkSecs, CharacterMood.idle, true)
+        else if (part.contains(':'))
+          (double.parse(part.split(':')[1]), CharacterMood.values.byName(part.split(':')[0]), false),
+    ];
+    final script = custom.isNotEmpty ? custom : <(double, CharacterMood, bool)>[
       (3, CharacterMood.idle, false),
       (talkSecs, CharacterMood.idle, true),
       if (who == 'kenza') ...[

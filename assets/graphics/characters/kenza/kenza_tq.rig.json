@@ -4,14 +4,16 @@
   "personnage": "kenza",
   "canvas": [1024, 1536],
   "sol": [0.500, 0.8685],
-  "cadre": [0.240, 0.190, 0.810, 0.875],
+  "cadre": [0.240, 0.140, 0.810, 0.875],
   "retournable": true,
-  "note": "Lot 01 b (17/12), pose v2 avec diadème. Bras découpés par Claude dans la pose (bras_d_bas = côté gauche de l'image, bras_g_bas = côté droit) et glissés sous les manches (robe_haut = partie rose des manches, robe_haut_garniture = leurs liserés dorés ; robe_bas = tissu rose de la robe, teinté selon la garde-robe). Yeux et bouches = zones modifiées des retouches.",
+  "note": "Lot 01 b (17/12), pose v2 avec diadème. Bras découpés par Claude dans la pose en deux segments, épaule et coude arrondis (bras_d_bas + avant_bras_d = côté gauche de l'image, bras_g_bas + avant_bras_g = côté droit) et glissés sous les manches (robe_haut = partie rose des manches, robe_haut_garniture = leurs liserés dorés ; robe_bas = tissu rose de la robe, teinté selon la garde-robe). Yeux et bouches = zones modifiées des retouches.",
   "pieces": [
     {"id": "corps", "img": "characters/kenza/kenza_tq_corps", "pivot": [0.500, 0.8685], "z": 1},
     {"id": "robe", "img": "characters/kenza/kenza_tq_robe_bas", "parent": "corps", "pivot": [0.500, 0.8685], "z": 1.5, "teinte": "look.dress"},
-    {"id": "bras_g", "img": "characters/kenza/kenza_tq_bras_d_bas", "parent": "corps", "pivot": [0.4297, 0.4896], "z": 2},
-    {"id": "bras_d", "img": "characters/kenza/kenza_tq_bras_g_bas", "parent": "corps", "pivot": [0.6250, 0.4987], "z": 2.1},
+    {"id": "bras_g", "img": "characters/kenza/kenza_tq_bras_d_bas", "parent": "corps", "pivot": [0.4180, 0.4961], "z": 2},
+    {"id": "avant_bras_g", "img": "characters/kenza/kenza_tq_avant_bras_d", "parent": "bras_g", "pivot": [0.3672, 0.5501], "z": 2.05},
+    {"id": "bras_d", "img": "characters/kenza/kenza_tq_bras_g_bas", "parent": "corps", "pivot": [0.6172, 0.5026], "z": 2.1},
+    {"id": "avant_bras_d", "img": "characters/kenza/kenza_tq_avant_bras_g", "parent": "bras_d", "pivot": [0.6484, 0.5482], "z": 2.15},
     {"id": "manches", "img": "characters/kenza/kenza_tq_robe_haut", "parent": "corps", "pivot": [0.5, 0.45], "z": 3, "teinte": "look.dress"},
     {"id": "liseres", "img": "characters/kenza/kenza_tq_robe_haut_garniture", "parent": "corps", "pivot": [0.5, 0.45], "z": 3.1},
     {"id": "tete", "img": "characters/kenza/kenza_tq_tete", "parent": "corps", "pivot": [0.5469, 0.4167], "z": 4},
@@ -29,10 +31,15 @@
       "m": "characters/kenza/kenza_tq_bouche_m",
       "e": "characters/kenza/kenza_tq_bouche_e",
       "a": "characters/kenza/kenza_tq_bouche_a",
-      "o": "characters/kenza/kenza_tq_bouche_o"
+      "o": "characters/kenza/kenza_tq_bouche_o",
+      "i": "characters/kenza/kenza_tq_bouche_i",
+      "u": "characters/kenza/kenza_tq_bouche_u",
+      "f": "characters/kenza/kenza_tq_bouche_f",
+      "ch": "characters/kenza/kenza_tq_bouche_ch",
+      "s": "characters/kenza/kenza_tq_bouche_s"
     }}
   },
-  "visemes": {"ferme": "fermee", "m": "m", "e": "e", "a": "a", "o": "o"},
+  "visemes": {"X": "fermee", "M": "m", "F": "f", "A": "a", "E": "e", "I": "i", "O": "o", "U": "u", "C": "ch", "S": "s"},
   "expressions": {
     "neutre": {"yeux": "ouverts", "bouche": "fermee"},
     "sourire": {"yeux": "ouverts", "bouche": "fermee"},
@@ -41,6 +48,6 @@
     "reflexion": {"yeux": "mi_clos", "bouche": "m"},
     "sommeil": {"yeux": "fermes", "bouche": "fermee"}
   },
-  "limites_rotation": {"tete": 2.5},
-  "obligatoires": ["corps", "robe", "tete", "yeux", "bouche", "bras_g", "bras_d", "manches", "liseres"]
+  "limites_rotation": {"tete": 2.5, "bras_g": 50, "bras_d": 50, "avant_bras_g": 110, "avant_bras_d": 110},
+  "obligatoires": ["corps", "robe", "tete", "yeux", "bouche", "bras_g", "bras_d", "avant_bras_g", "avant_bras_d", "manches", "liseres"]
 }

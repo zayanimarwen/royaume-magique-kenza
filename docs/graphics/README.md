@@ -84,13 +84,13 @@ Après toute modification du CSV ou des blocs : `python3 docs/graphics/tools/bui
 <!-- >>> généré par tools/build_manifest.py -->
 ## Totaux (calculés par `tools/build_manifest.py`, ne pas modifier à la main)
 
-Lignes de l'inventaire : **663**, dont **662 ressources uniques à produire** (600 embarquées dans l'application, 62 non embarquées : feuilles de référence, poses maîtresses, compositions de décor, sources de l'icône Android) et 1 ressource existante conservée (310 pictogrammes OpenMoji, une ligne).
+Lignes de l'inventaire : **675**, dont **674 ressources uniques à produire** (612 embarquées dans l'application, 62 non embarquées : feuilles de référence, poses maîtresses, compositions de décor, sources de l'icône Android) et 1 ressource existante conservée (310 pictogrammes OpenMoji, une ligne).
 
 ### Par catégorie et par priorité (ressources à produire)
 
 | Catégorie | P0 | P1 | P2 | Total |
 |---|---|---|---|---|
-| `personnage` | 81 | 145 | 22 | 248 |
+| `personnage` | 93 | 145 | 22 | 260 |
 | `theme` | 0 | 15 | 68 | 83 |
 | `decor` | 7 | 39 | 0 | 46 |
 | `objet` | 1 | 34 | 0 | 35 |
@@ -109,11 +109,11 @@ Lignes de l'inventaire : **663**, dont **662 ressources uniques à produire** (6
 | `illustration_pedagogique` | 0 | 0 | 8 | 8 |
 | `app` | 3 | 0 | 2 | 5 |
 | `fx` | 1 | 1 | 0 | 2 |
-| **Total** | **175** | **361** | **126** | **662** |
+| **Total** | **187** | **361** | **126** | **674** |
 
-Statut par rapport à l'existant : créer 423, remplacer 239, conserver 1.
+Statut par rapport à l'existant : créer 433, remplacer 241, conserver 1.
 
-Poids embarqué maximal (somme des plafonds `poids_max_ko`, WebP) : P0 14.4 Mo, P1 41.2 Mo, P2 30.0 Mo, total 85.6 Mo. Poids réel estimé (calques de personnage à 35 % de leur plafond, autres ressources à 80 %, d'après la mesure du plan § 7.2) : P0 8.4 Mo, P1 27.0 Mo, P2 22.8 Mo, total 58.2 Mo. Budget du plan (§ 7.2) : 60 Mo de poids réel mesuré, refus au-delà de 70 Mo. Les plafonds P0 + P1 (55.6 Mo, estimés à 35.4 Mo réels) tiennent dans le budget ; les déclinaisons P2 (surtout les thèmes) ne sont engagées que si le poids mesuré des lots 01 à 11 le permet.
+Poids embarqué maximal (somme des plafonds `poids_max_ko`, WebP) : P0 15.1 Mo, P1 41.2 Mo, P2 30.0 Mo, total 86.2 Mo. Poids réel estimé (calques de personnage à 35 % de leur plafond, autres ressources à 80 %, d'après la mesure du plan § 7.2) : P0 8.6 Mo, P1 27.0 Mo, P2 22.8 Mo, total 58.4 Mo. Budget du plan (§ 7.2) : 60 Mo de poids réel mesuré, refus au-delà de 70 Mo. Les plafonds P0 + P1 (56.3 Mo, estimés à 35.6 Mo réels) tiennent dans le budget ; les déclinaisons P2 (surtout les thèmes) ne sont engagées que si le poids mesuré des lots 01 à 11 le permet.
 
 ### Ordre de production par lots
 
@@ -122,7 +122,7 @@ Chaque lot est intégrable seul : un rig (personnage, château) n'est activé qu
 | Lot | Nom | À produire | Embarquées | Priorités | Poids max | Objectif |
 |---|---|---|---|---|---|---|
 | lot_00 | Existant conservé | 0 | 0 | — | 0.0 Mo | Ressources déjà présentes et gardées telles quelles (rien à produire). |
-| lot_01 | Validation des personnages | 54 | 41 | P0 54 | 3.7 Mo | Uniquement ce qu'il faut pour valider Kenza, Zakaria et Luna avant toute autre image : propositions de visage stylisé (Kenza, Zakaria), fiches de référence officielles (turnaround, planche d'expressions, planche bouches + yeux) des trois personnages, et première découpe test en calques (Luna 3/4 et Kenza 3/4) pour valider la méthode d'animation sur appareil. |
+| lot_01 | Validation des personnages | 66 | 53 | P0 66 | 4.3 Mo | Uniquement ce qu'il faut pour valider Kenza, Zakaria et Luna avant toute autre image : propositions de visage stylisé (Kenza, Zakaria), fiches de référence officielles (turnaround, planche d'expressions, planche bouches + yeux) des trois personnages, et première découpe test en calques (Luna 3/4 et Kenza 3/4) pour valider la méthode d'animation sur appareil. |
 | lot_02 | Accueil et compagnons | 118 | 110 | P0 105 / P1 13 | 9.2 Mo | Planches de style, Luna complète (hors garde-robe), Kenza de 3/4 complète, carte du royaume avec les lieux et la tour, 28 icônes d'activités, navigation, interface de base, logo et icône de l'application. |
 | lot_03 | Zakaria et la tour | 66 | 60 | P0 16 / P1 50 | 6.5 Mo | Zakaria, bulle de cristal, scènes de la tour, fragments, objets magiques, Pompon : débloque S00 et S10–S16. |
 | lot_04 | Objets, trophées et onglets | 57 | 57 | P1 57 | 3.2 Mo | Remplacer les 41 PropKind (35 images), les 18 trophées, le badge de diplôme et les onglets de la garde-robe. |
@@ -142,14 +142,14 @@ Nombre de ressources de l'inventaire qui servent à chaque élément (colonne `e
 
 **Activités (`lib/games/activities.dart`)** : `peche_lettres` 7, `bulles` 5, `train_syllabes` 15, `memory_mots` 14, `mot_disparu` 5, `dragon_sons` 15, `foret_rimes` 6, `labyrinthe` 7, `chasse_tresor` 13, `coffres_secrets` 6, `mots_magiques` 7, `baguette_tracer` 18, `dictee_fee` 15, `atelier_lettres` 8, `puzzle_phrases` 6, `livre_phrases` 5, `panier_pommes` 14, `marchand` 14, `escaliers` 6, `pont_calculs` 6, `nombres_chateau` 9, `puzzle_geo` 5, `jardin_suites` 7, `detective` 12, `memory_sonore` 7, `histoires` 41, `ordres_reine` 28, `chronologie` 7.
 
-**Mécaniques (`lib/games/mechanics/`)** : `choice` 39, `order` 43, `pairs` 16, `sort` 24, `trace` 4, `quantity` 9, `maze` 33, `shapes` 3, `story` 40, `instructions` 26.
+**Mécaniques (`lib/games/mechanics/`)** : `choice` 39, `order` 48, `pairs` 16, `sort` 24, `trace` 4, `quantity` 9, `maze` 38, `shapes` 3, `story` 40, `instructions` 26.
 
-**Écrans** : `lancement` 5, `onboarding` 116, `accueil` 206, `jeu` 141, `resultats` 98, `pause` 31, `chateau` 115, `jardin` 21, `garde_robe` 116, `trophees` 44, `parents_porte` 2, `parents` 2, `tour` 63, `monde` 245, `histoire` 33.
+**Écrans** : `lancement` 5, `onboarding` 128, `accueil` 218, `jeu` 153, `resultats` 110, `pause` 36, `chateau` 127, `jardin` 21, `garde_robe` 121, `trophees` 44, `parents_porte` 2, `parents` 2, `tour` 63, `monde` 245, `histoire` 33.
 
 **Mondes** : `chateau_kenza` 30, `jardin_lettres` 20, `foret_sons` 21, `gare_syllabes` 19, `academie_ecriture` 12, `bibliotheque` 11, `village_maths` 20, `grotte_enigmes` 12, `ile_tresors` 25, `palais_recompenses` 9, `tour_zakaria` 14.
 
 **Thèmes** : `princesses` 7, `licornes` 16, `neiges` 16, `sirenes` 16, `fees` 16, `bonbons` 16.
 
-**Scènes du storyboard** : `S00` 127, `S01` 86, `S02` 58, `S03` 55, `S04` 55, `S05` 53, `S06` 55, `S07` 54, `S08` 54, `S09` 46, `S10` 70, `S11` 110, `S12` 86, `S13` 87, `S14` 89, `S15` 99, `S16` 131, `S17` 27, `S18` 89, `S19` 27.
+**Scènes du storyboard** : `S00` 139, `S01` 98, `S02` 65, `S03` 62, `S04` 62, `S05` 60, `S06` 62, `S07` 61, `S08` 61, `S09` 51, `S10` 75, `S11` 115, `S12` 98, `S13` 99, `S14` 101, `S15` 104, `S16` 143, `S17` 27, `S18` 101, `S19` 32.
 
 <!-- <<< généré -->

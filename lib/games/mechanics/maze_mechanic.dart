@@ -91,21 +91,39 @@ class _MazeMechanicState extends State<MazeMechanic> {
   @override
   Widget build(BuildContext context) {
     final t = widget.bridge.theme;
+    final go = PillButton(
+      key: const ValueKey('maze_go'),
+      label: 'J’y vais !',
+      color: t.primary,
+      leading: const Icon(Icons.directions_walk_rounded, color: Colors.white, size: 30),
+      onTap: _selected == null || _done ? null : () => _go(_selected!),
+    );
+    Widget board() => LayoutBuilder(
+      builder: (context, b) => Center(
+        child: FittedBox(fit: BoxFit.scaleDown, child: _board(Size(math.max(b.maxWidth, 1), math.max(b.maxHeight, 1)))),
+      ),
+    );
     return LayoutBuilder(builder: (context, box) {
+      // Écran large et bas (téléphone en paysage) : consigne et bouton à
+      // gauche, labyrinthe à droite sur toute la hauteur.
+      if (box.maxWidth > box.maxHeight * 1.4) {
+        return Row(children: [
+          SizedBox(
+            width: math.min(260.0, box.maxWidth * 0.32),
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              StimulusArea(bridge: widget.bridge, maxHeight: math.min(130.0, box.maxHeight * 0.4)),
+              const SizedBox(height: 10),
+              go,
+            ]),
+          ),
+          Expanded(child: board()),
+        ]);
+      }
       final stimH = math.min(150.0, box.maxHeight * 0.2);
       return Column(children: [
         StimulusArea(bridge: widget.bridge, maxHeight: stimH),
-        Expanded(child: LayoutBuilder(builder: (context, b) => Center(child: _board(b.biggest)))),
-        Padding(
-          padding: const EdgeInsets.only(top: 6, bottom: 6),
-          child: PillButton(
-            key: const ValueKey('maze_go'),
-            label: 'J’y vais !',
-            color: t.primary,
-            leading: const Icon(Icons.directions_walk_rounded, color: Colors.white, size: 30),
-            onTap: _selected == null || _done ? null : () => _go(_selected!),
-          ),
-        ),
+        Expanded(child: board()),
+        Padding(padding: const EdgeInsets.only(top: 6, bottom: 6), child: go),
       ]);
     });
   }
@@ -113,7 +131,7 @@ class _MazeMechanicState extends State<MazeMechanic> {
   Widget _board(Size area) {
     const gap = 8.0;
     final cell = math.min((area.width - gap * (ex.cols + 1)) / ex.cols, (area.height - gap * (ex.rows + 1)) / ex.rows)
-        .clamp(40.0, 190.0);
+        .clamp(24.0, 190.0);
     final w = cell * ex.cols + gap * (ex.cols + 1);
     final h = cell * ex.rows + gap * (ex.rows + 1);
     Offset pos(int i) => Offset(gap + (i % ex.cols) * (cell + gap), gap + (i ~/ ex.cols) * (cell + gap));

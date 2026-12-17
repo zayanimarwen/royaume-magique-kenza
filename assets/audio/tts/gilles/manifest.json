@@ -564,6 +564,13 @@
    "dur": 0.64,
    "src": "6c561d40d0ab"
   },
+  "07bd111f76364c30": {
+   "file": "07bd111f76364c30.mp3",
+   "text": "Il était une fois, dans un royaume plein de lumière, une petite princesse qui s'appelait Kénza.",
+   "kind": "scene",
+   "dur": 5.1,
+   "src": "82b720e2ea2d"
+  },
   "07c89fdd45f6489d": {
    "file": "07c89fdd45f6489d.mp3",
    "text": "frite",
@@ -1397,6 +1404,13 @@
    "dur": 1.53,
    "src": "f76cac8fd5b4"
   },
+  "13664aadfcdefd8c": {
+   "file": "13664aadfcdefd8c.mp3",
+   "text": "Chaque clé de cristal réveille un peu ton frère.",
+   "kind": "scene",
+   "dur": 3.0,
+   "src": "bdf86ababcb9"
+  },
   "1371484d6f722ef1": {
    "file": "1371484d6f722ef1.mp3",
    "text": "neuf",
@@ -1508,6 +1522,13 @@
    "kind": "story",
    "dur": 0.76,
    "src": "1143fc0018ba"
+  },
+  "15077a06d727e693": {
+   "file": "15077a06d727e693.mp3",
+   "text": "La huitième clé !",
+   "kind": "scene",
+   "dur": 1.0,
+   "src": "737ee124e5aa"
   },
   "151cacdb63864f0d": {
    "file": "151cacdb63864f0d.mp3",
@@ -2216,6 +2237,13 @@
    "dur": 1.72,
    "src": "0ed794906ae0"
   },
+  "1fc6e5cb9eab9724": {
+   "file": "1fc6e5cb9eab9724.mp3",
+   "text": "Voici le jardin des lettres !",
+   "kind": "scene",
+   "dur": 1.57,
+   "src": "7bc1f95754b5"
+  },
   "1fc8536818fe0f6c": {
    "file": "1fc8536818fe0f6c.mp3",
    "text": "sans",
@@ -2762,6 +2790,13 @@
    "dur": 0.62,
    "src": "47f1cd7c7610"
   },
+  "28b52b37b06d8eb6": {
+   "file": "28b52b37b06d8eb6.mp3",
+   "text": "La fée Virgule t'apprend à écrire avec ta baguette.",
+   "kind": "scene",
+   "dur": 3.24,
+   "src": "8474b6631f0b"
+  },
   "28c94237bca0c740": {
    "file": "28c94237bca0c740.mp3",
    "text": "gris",
@@ -2810,6 +2845,13 @@
    "kind": "dialogue",
    "dur": 2.2,
    "src": "4b8de07c3172"
+  },
+  "293b180e570de2fd": {
+   "file": "293b180e570de2fd.mp3",
+   "text": "Un sort de sommeil s'est posé sur le royaume.",
+   "kind": "scene",
+   "dur": 2.41,
+   "src": "6a24e857fea1"
   },
   "294b5911503aa018": {
    "file": "294b5911503aa018.mp3",
@@ -2976,7 +3018,7 @@
    "file": "2c03a73e9395a187.mp3",
    "text": "Qui a vu Lili ?",
    "kind": "sentence",
-   "dur": 1.94,
+   "dur": 1.87,
    "src": "019e59228b2c"
   },
   "2c1011cd09ee6dd2": {
@@ -3468,6 +3510,13 @@
    "kind": "word",
    "dur": 1.04,
    "src": "0f851930e792"
+  },
+  "32dc4bf25a2f50bd": {
+   "file": "32dc4bf25a2f50bd.mp3",
+   "text": "Il parle en rêvant… il rêve de toi !",
+   "kind": "scene",
+   "dur": 2.54,
+   "src": "c66530ed9150"
   },
   "32e4ddf3be8c059e": {
    "file": "32e4ddf3be8c059e.mp3",
@@ -4042,6 +4091,13 @@
    "kind": "story",
    "dur": 1.33,
    "src": "2c5931f7cbf5"
+  },
+  "3bcd4ad3bc6d0a2e": {
+   "file": "3bcd4ad3bc6d0a2e.mp3",
+   "text": "Pinçon garde le coffre aux souvenirs.",
+   "kind": "scene",
+   "dur": 2.34,
+   "src": "137a1dfb6195"
   },
   "3bd6fc25ec5e9822": {
    "file": "3bd6fc25ec5e9822.mp3",
@@ -5457,6 +5513,13 @@
    "dur": 0.59,
    "src": "a245599b6b69"
   },
+  "51fa68f0deb58560": {
+   "file": "51fa68f0deb58560.mp3",
+   "text": "Ohé, voici l'île aux trésors !",
+   "kind": "scene",
+   "dur": 1.7,
+   "src": "dd25a36e1f65"
+  },
   "520104c03ea9af43": {
    "file": "520104c03ea9af43.mp3",
    "text": "mis",
@@ -5596,6 +5659,13 @@
    "kind": "word",
    "dur": 1.07,
    "src": "b92d5bd8406b"
+  },
+  "54333d7712129148": {
+   "file": "54333d7712129148.mp3",
+   "text": "Plume connaît toutes les histoires du royaume.",
+   "kind": "scene",
+   "dur": 2.41,
+   "src": "6b8f08957a86"
   },
   "54381fee2e67514c": {
    "file": "54381fee2e67514c.mp3",
@@ -5862,6 +5932,13 @@
    "kind": "sentence",
    "dur": 2.21,
    "src": "3790df10c7e7"
+  },
+  "58395f9aa1f5ef3d": {
+   "file": "58395f9aa1f5ef3d.mp3",
+   "text": "C'est Pistache, le bébé dragon. Il adore les sons.",
+   "kind": "scene",
+   "dur": 3.57,
+   "src": "09c3846a0425"
   },
   "5866bb3276b36833": {
    "file": "5866bb3276b36833.mp3",
@@ -6276,6 +6353,13 @@
    "dur": 3.24,
    "src": "001ec0543997"
   },
+  "6083133ced11dee7": {
+   "file": "6083133ced11dee7.mp3",
+   "text": "Un morceau du sort !",
+   "kind": "scene",
+   "dur": 1.18,
+   "src": "a037be51f3bc"
+  },
   "6090c129a21c6e19": {
    "file": "6090c129a21c6e19.mp3",
    "text": "Si tu veux, je te donne une piste.",
@@ -6394,6 +6478,13 @@
    "kind": "story",
    "dur": 6.13,
    "src": "ba9febcc2d34"
+  },
+  "6258d24c5f420581": {
+   "file": "6258d24c5f420581.mp3",
+   "text": "Les huit clés touchent la bulle, et la bulle se met à briller.",
+   "kind": "scene",
+   "dur": 3.64,
+   "src": "65c3c0bc12e8"
   },
   "628e0fcccfe1ef6b": {
    "file": "628e0fcccfe1ef6b.mp3",
@@ -6625,6 +6716,13 @@
    "kind": "dialogue",
    "dur": 2.74,
    "src": "60e6e4e8d9ea"
+  },
+  "65cf34f84790cda2": {
+   "file": "65cf34f84790cda2.mp3",
+   "text": "On se repose. Le royaume nous attend, tout est bien gardé.",
+   "kind": "scene",
+   "dur": 3.6,
+   "src": "85dcdc961ae7"
   },
   "6602eaf808f903f8": {
    "file": "6602eaf808f903f8.mp3",
@@ -6969,6 +7067,13 @@
    "dur": 0.83,
    "src": "5a82bdd8d72a"
   },
+  "6b44d7a78db41bab": {
+   "file": "6b44d7a78db41bab.mp3",
+   "text": "Bienvenue à l'académie de magie !",
+   "kind": "scene",
+   "dur": 1.85,
+   "src": "9255b2caddd9"
+  },
   "6b46ba4a8db78a5d": {
    "file": "6b46ba4a8db78a5d.mp3",
    "text": "Où Luna trouve-t-elle la clé ?",
@@ -7087,6 +7192,13 @@
    "kind": "sentence",
    "dur": 0.81,
    "src": "d290a8a33cbf"
+  },
+  "6d77807e29ba96f4": {
+   "file": "6d77807e29ba96f4.mp3",
+   "text": "Lumi éclaire le chemin. Elle aime les mystères.",
+   "kind": "scene",
+   "dur": 3.04,
+   "src": "40dd487f87b7"
   },
   "6d7ec2219c510225": {
    "file": "6d7ec2219c510225.mp3",
@@ -7423,6 +7535,13 @@
    "kind": "sentence",
    "dur": 1.54,
    "src": "b96590963362"
+  },
+  "7241823023861a39": {
+   "file": "7241823023861a39.mp3",
+   "text": "Chut… c'est la bibliothèque enchantée.",
+   "kind": "scene",
+   "dur": 1.84,
+   "src": "42abd16e2f77"
   },
   "72485e387d268141": {
    "file": "72485e387d268141.mp3",
@@ -7823,6 +7942,13 @@
    "dur": 1.21,
    "src": "4c833aef0030"
   },
+  "7760b852ce4da508": {
+   "file": "7760b852ce4da508.mp3",
+   "text": "La bulle éclate en mille bulles de savon !",
+   "kind": "scene",
+   "dur": 2.43,
+   "src": "af1b0ade124a"
+  },
   "77c2b5fc3fd30899": {
    "file": "77c2b5fc3fd30899.mp3",
    "text": "avec une pelote",
@@ -7843,6 +7969,13 @@
    "kind": "word",
    "dur": 0.93,
    "src": "1cb14cb0ec9d"
+  },
+  "7838e162a50f61f8": {
+   "file": "7838e162a50f61f8.mp3",
+   "text": "Oh, la grotte des énigmes !",
+   "kind": "scene",
+   "dur": 1.79,
+   "src": "8548a980a92c"
   },
   "783c376bff2e6394": {
    "file": "783c376bff2e6394.mp3",
@@ -8236,6 +8369,13 @@
    "dur": 5.78,
    "src": "90cb128482f1"
   },
+  "7dea3d9b7df64f3d": {
+   "file": "7dea3d9b7df64f3d.mp3",
+   "text": "Te revoilà, Kénza ! On continue l'aventure ?",
+   "kind": "scene",
+   "dur": 3.18,
+   "src": "7f99cb2428b9"
+  },
   "7dfa5910647b9b85": {
    "file": "7dfa5910647b9b85.mp3",
    "text": "salami",
@@ -8536,6 +8676,13 @@
    "kind": "story",
    "dur": 1.25,
    "src": "8ad2c1585363"
+  },
+  "8463ab66e3ea4ce2": {
+   "file": "8463ab66e3ea4ce2.mp3",
+   "text": "Elle part réveiller Zakaria.",
+   "kind": "scene",
+   "dur": 1.85,
+   "src": "2d574b37d77a"
   },
   "849ddd456f560625": {
    "file": "849ddd456f560625.mp3",
@@ -9552,6 +9699,13 @@
    "dur": 0.57,
    "src": "3aaf0a0b02dc"
   },
+  "943f97dee9880620": {
+   "file": "943f97dee9880620.mp3",
+   "text": "Le chef de gare a besoin de wagons bien rangés.",
+   "kind": "scene",
+   "dur": 2.67,
+   "src": "9e4d6262df41"
+  },
   "94426a59be086dc8": {
    "file": "94426a59be086dc8.mp3",
    "text": "lettre",
@@ -9586,6 +9740,13 @@
    "kind": "dialogue",
    "dur": 2.53,
    "src": "7ac3585d86f9"
+  },
+  "949b2744919475c5": {
+   "file": "949b2744919475c5.mp3",
+   "text": "Dans la tour, la bulle de cristal devient toute claire.",
+   "kind": "scene",
+   "dur": 3.16,
+   "src": "2dd52629b1a1"
   },
   "94d08d6a07e1a9a8": {
    "file": "94d08d6a07e1a9a8.mp3",
@@ -9789,6 +9950,13 @@
    "kind": "sentence",
    "dur": 0.85,
    "src": "e7c6d1bdf14c"
+  },
+  "97c749bea6fba8db": {
+   "file": "97c749bea6fba8db.mp3",
+   "text": "Au sommet de la tour dort Zakaria, le grand frère de Kénza.",
+   "kind": "scene",
+   "dur": 3.7,
+   "src": "52ee5f45d823"
   },
   "97d35c2dcd731094": {
    "file": "97d35c2dcd731094.mp3",
@@ -10322,6 +10490,13 @@
    "dur": 0.4,
    "src": "23a3fc766fe5"
   },
+  "9f922d25e6c2ef74": {
+   "file": "9f922d25e6c2ef74.mp3",
+   "text": "Monsieur Radis fait pousser des lettres. Aidons-le !",
+   "kind": "scene",
+   "dur": 3.2,
+   "src": "1d55696ef573"
+  },
   "9f98291e44103e96": {
    "file": "9f98291e44103e96.mp3",
    "text": "merci",
@@ -10818,6 +10993,13 @@
    "kind": "dialogue",
    "dur": 2.01,
    "src": "43fceb27a46c"
+  },
+  "a7f193d9abf8c902": {
+   "file": "a7f193d9abf8c902.mp3",
+   "text": "Tchou tchou ! Voici la gare des syllabes !",
+   "kind": "scene",
+   "dur": 2.66,
+   "src": "63007ab6684a"
   },
   "a87184418a743d7f": {
    "file": "a87184418a743d7f.mp3",
@@ -11883,6 +12065,13 @@
    "dur": 1.52,
    "src": "5f452cc159b2"
   },
+  "b787f05db2c6463b": {
+   "file": "b787f05db2c6463b.mp3",
+   "text": "Il a ouvert un œil ! Il est presque réveillé.",
+   "kind": "scene",
+   "dur": 2.28,
+   "src": "1c964a69b6c8"
+  },
   "b79b117d289bb6ee": {
    "file": "b79b117d289bb6ee.mp3",
    "text": "lutin",
@@ -12078,6 +12267,13 @@
    "kind": "sentence",
    "dur": 0.89,
    "src": "396d2f7dc0ba"
+  },
+  "bab2cda49d5cb0e5": {
+   "file": "bab2cda49d5cb0e5.mp3",
+   "text": "Les trois morceaux font une clé !",
+   "kind": "scene",
+   "dur": 1.91,
+   "src": "0fc0d9aba2f4"
   },
   "bac4171a3b6be9f3": {
    "file": "bac4171a3b6be9f3.mp3",
@@ -12891,6 +13087,13 @@
    "dur": 0.9,
    "src": "fca9ab7d8e73"
   },
+  "c653f62d9493536d": {
+   "file": "c653f62d9493536d.mp3",
+   "text": "On voit son sourire !",
+   "kind": "scene",
+   "dur": 1.27,
+   "src": "352216f06138"
+  },
   "c65dc3b9a9ee26e2": {
    "file": "c65dc3b9a9ee26e2.mp3",
    "text": "alphabet",
@@ -13177,6 +13380,13 @@
    "kind": "sentence",
    "dur": 0.98,
    "src": "ebadcf19ef85"
+  },
+  "ca6f4d5a69a20430": {
+   "file": "ca6f4d5a69a20430.mp3",
+   "text": "Bonjour Kénza ! Je suis Luna, ta licorne magique.",
+   "kind": "scene",
+   "dur": 4.14,
+   "src": "058abed2ebfe"
   },
   "ca7a1fa039bd0064": {
    "file": "ca7a1fa039bd0064.mp3",
@@ -13625,6 +13835,13 @@
    "kind": "sentence",
    "dur": 1.59,
    "src": "9ea7ee89f6a5"
+  },
+  "d291baa6684917f7": {
+   "file": "d291baa6684917f7.mp3",
+   "text": "Bravo à vous deux !",
+   "kind": "scene",
+   "dur": 1.04,
+   "src": "f3a50c86ef36"
   },
   "d2c149c49f4797e1": {
    "file": "d2c149c49f4797e1.mp3",
@@ -14444,6 +14661,13 @@
    "kind": "dialogue",
    "dur": 2.9,
    "src": "7bcd4cc514f1"
+  },
+  "dfaab1459bf599ae": {
+   "file": "dfaab1459bf599ae.mp3",
+   "text": "Écoute… la forêt chante !",
+   "kind": "scene",
+   "dur": 1.65,
+   "src": "7b481844a468"
   },
   "dfd1016211beeff7": {
    "file": "dfd1016211beeff7.mp3",
@@ -15530,6 +15754,20 @@
    "dur": 1.14,
    "src": "f8cf10cde236"
   },
+  "f20bab069aa8de2c": {
+   "file": "f20bab069aa8de2c.mp3",
+   "text": "Voici le village des mathématiques !",
+   "kind": "scene",
+   "dur": 1.9,
+   "src": "42f7f7078934"
+  },
+  "f20dca8775275d17": {
+   "file": "f20dca8775275d17.mp3",
+   "text": "Madame Pomme compte ses pommes. Tu l'aides ?",
+   "kind": "scene",
+   "dur": 2.19,
+   "src": "5640113c80d8"
+  },
   "f22427cad96134d5": {
    "file": "f22427cad96134d5.mp3",
    "text": "roule",
@@ -15606,6 +15844,13 @@
    "kind": "word",
    "dur": 0.87,
    "src": "748c597b55af"
+  },
+  "f4349a21e71424e2": {
+   "file": "f4349a21e71424e2.mp3",
+   "text": "Dans chaque monde, en jouant, on réveille un morceau du sort.",
+   "kind": "scene",
+   "dur": 3.3,
+   "src": "0a0b25ac87ca"
   },
   "f43a60bfe31f47f1": {
    "file": "f43a60bfe31f47f1.mp3",

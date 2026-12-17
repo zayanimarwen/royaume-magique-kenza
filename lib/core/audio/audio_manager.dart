@@ -195,9 +195,23 @@ class AudioManager {
         );
         return;
       }
-      if (who == 'luna' || who == 'narrateur') {
+      if (who == 'luna') {
         await _speakOne(text, gen);
         return;
+      }
+      if (who == 'narrateur') {
+        // Le narrateur a sa propre voix, jamais celle de Luna.
+        final asset = narratorAsset(text);
+        if (asset != null) {
+          final track = await _visemesFor(asset);
+          await _playAndWait(
+            AssetSource(asset),
+            gen,
+            envelope: track == null ? await _envelopeFor(asset) : null,
+            track: track,
+          );
+          return;
+        }
       }
       final spoken = speakForm(text);
       if (spoken.isEmpty || !_ttsReady) return;
@@ -321,6 +335,19 @@ class AudioManager {
     if (seg.startsWith('§ipa:')) return seg.substring(seg.indexOf('|') + 1);
     if (seg.startsWith('§emph:')) return seg.split(':').skip(2).join(':');
     return seg;
+  }
+
+  /// Voix du narrateur des scènes : Tom (voix masculine posée), ou Pierre
+  /// si le parent a déjà choisi Tom pour Luna.
+  static String narratorVoiceFor(String lunaVoice) => lunaVoice == 'tom' ? 'pierre' : 'tom';
+
+  /// Réplique du narrateur dans sa voix, sans repli sur une autre voix
+  /// embarquée (elle pourrait être celle de Luna) : sinon, la voix du téléphone.
+  String? narratorAsset(String text) {
+    if (_settings.voiceId == 'system') return null;
+    final voice = narratorVoiceFor(_settings.voiceId);
+    final key = textKey(speakForm(text));
+    return (_manifests[voice]?.contains(key) ?? false) ? 'audio/tts/$voice/$key.mp3' : null;
   }
 
   /// Fichier d'asset pour un segment, ou null.

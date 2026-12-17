@@ -128,9 +128,9 @@ void main() {
   )..updateIntroductions();
   GenContext ctxFor(int seed) => GenContext(bank: bank, engine: engine, rng: Random(seed));
 
-  test('registry: 30 templates, unique ids, valid mechanics, all math skills covered', () {
-    expect(mathTemplates.length, 30);
-    expect(mathTemplates.map((t) => t.id).toSet().length, 30);
+  test('registry: 32 templates, unique ids, valid mechanics, all math skills covered', () {
+    expect(mathTemplates.length, 32);
+    expect(mathTemplates.map((t) => t.id).toSet().length, 32);
     for (final t in mathTemplates) {
       expect(curriculum.skills[t.skill]?.kind, SkillKind.math, reason: t.id);
       expect(t.mechanics, isNotEmpty);

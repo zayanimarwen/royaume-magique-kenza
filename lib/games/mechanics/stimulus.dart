@@ -2,6 +2,8 @@
 /// image, suite logique, bouton d'écoute (jamais en lecture autonome).
 library;
 
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/pedagogy/exercise.dart';
@@ -147,7 +149,7 @@ class StimulusArea extends StatelessWidget {
     // Mot à trou (le mot disparu) : le mot s'écrit sur le parchemin illustré.
     final scroll = st?.text != null && _gapArt(st!.text!) && gameArt(_parchemin);
     return Container(
-      constraints: BoxConstraints(maxHeight: maxHeight, minHeight: 80),
+      constraints: BoxConstraints(maxHeight: maxHeight, minHeight: math.min(80, maxHeight)),
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       padding: scroll
           ? EdgeInsets.symmetric(horizontal: maxHeight * 0.3, vertical: maxHeight * 0.12)

@@ -94,6 +94,22 @@ const mathTemplates = <MathTemplate>[
     mechanics: {'quantity', 'basket'},
     generate: m03,
   ),
+  // Portes d'entrée des jeux du panier et de l'escalier, ouvertes dès le
+  // premier jour : construire une petite collection (1 à 5) et ranger 1, 2, 3.
+  MathTemplate(
+    id: 'm03a',
+    skill: 'math.denombrer_10',
+    title: 'Le petit panier',
+    mechanics: {'quantity', 'basket'},
+    generate: m03a,
+  ),
+  MathTemplate(
+    id: 'm07a',
+    skill: 'math.nombres_10',
+    title: 'Le petit escalier',
+    mechanics: {'order', 'stairs'},
+    generate: m07a,
+  ),
   MathTemplate(id: 'm04', skill: 'math.quantite_10', title: 'Le bon paquet', mechanics: {'choice'}, generate: m04),
   MathTemplate(id: 'm05', skill: 'math.comparer_10', title: 'Plus ou moins ?', mechanics: {'choice'}, generate: m05),
   MathTemplate(id: 'm06', skill: 'math.suite_10', title: 'Le voisin du nombre', mechanics: {'choice'}, generate: m06),
@@ -412,6 +428,23 @@ Exercise m03(GenContext ctx, int difficulty) {
   );
 }
 
+/// m03a — Le petit panier : 1 à 5 objets, compté pour le dénombrement.
+Exercise m03a(GenContext ctx, int difficulty) {
+  final t = ctx.pickOne(_things);
+  final n = _between(ctx, 1, difficulty <= 1 ? 3 : 5);
+  return QuantityExercise(
+    prompt: 'Mets ${_qty(n, t)} dans le panier.',
+    skills: const ['math.denombrer_10'],
+    target: n,
+    prop: t.prop,
+    tokens: const [1],
+    maxObjects: 6,
+    stimulus: Face(text: '$n'),
+    hint: 'Compte à voix haute chaque ${t.one} que tu poses.',
+    correction: 'Il fallait ${_qty(n, t)}.',
+  );
+}
+
 /// m04 — Associer un nombre écrit à la bonne collection.
 Exercise m04(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
@@ -527,6 +560,19 @@ Exercise m07(GenContext ctx, int difficulty) {
     pieces: [for (final n in nums) Face(text: '$n', prop: 'stairStep')],
     joiner: ' ',
     hint: 'Cherche d’abord le plus petit nombre : ${nums.first}.',
+    correction: 'Dans l’ordre : ${nums.join(', ')}.',
+  );
+}
+
+/// m07a — Le petit escalier : 1, 2, 3 (puis jusqu'à 5), la comptine dans l'ordre.
+Exercise m07a(GenContext ctx, int difficulty) {
+  final nums = [for (var i = 1; i <= (difficulty <= 1 ? 3 : (difficulty == 2 ? 4 : 5)); i++) i];
+  return OrderExercise(
+    prompt: 'Construis l’escalier : range les marches du plus petit au plus grand nombre.',
+    skills: const ['math.nombres_10'],
+    pieces: [for (final n in nums) Face(text: '$n', prop: 'stairStep')],
+    joiner: ' ',
+    hint: 'On commence par 1, puis on compte : 1, 2, 3…',
     correction: 'Dans l’ordre : ${nums.join(', ')}.',
   );
 }

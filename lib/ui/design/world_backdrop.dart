@@ -74,6 +74,19 @@ Size sideDecorSize(Size screen) {
   return Size(w, w * 2);
 }
 
+/// Jeu dont le décor illustré sert à [activityId] : lui-même s'il a le sien,
+/// sinon le premier jeu du même lieu qui en a un, sinon `null`.
+String? illustratedSceneOwner(String activityId, AssetRegistry reg) {
+  bool has(String id) => reg.has('games/$id/${id}_fond');
+  if (has(activityId)) return activityId;
+  final scene = activityScenes[activityId];
+  if (scene == null) return null;
+  for (final e in activityScenes.entries) {
+    if (e.value == scene && has(e.key)) return e.key;
+  }
+  return null;
+}
+
 class WorldBackdrop extends StatefulWidget {
   const WorldBackdrop({
     super.key,
@@ -128,7 +141,9 @@ class _WorldBackdropState extends State<WorldBackdrop> with SingleTickerProvider
     final illustrated = planes.isNotEmpty && planes.every(reg.has);
     final scene = activityScenes[widget.activityId] ?? WorldScene.garden;
     // Décor illustré propre au jeu (lot 04) : fond + décors collés aux bords.
-    final id = widget.activityId;
+    // Tant que le décor d'un jeu n'est pas livré, il emprunte celui d'un jeu
+    // du même lieu (la bibliothèque du mot disparu pour les histoires…).
+    final id = illustratedSceneOwner(widget.activityId, reg) ?? widget.activityId;
     final fond = 'games/$id/${id}_fond';
     final gameArt = reg.has(fond);
     return Stack(

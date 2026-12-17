@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/providers.dart';
 import '../../../core/pedagogy/curriculum.dart';
 import '../../../core/pedagogy/learner_model.dart';
+import '../../../core/story/story.dart';
 import '../../../features/reports/progress_summary.dart';
 import '../parents_common.dart';
 
@@ -22,6 +23,7 @@ class DashboardSection extends ConsumerWidget {
     final theme = Theme.of(context);
     final recos = app.engine.recommendations();
     final decisions = app.model.decisions.reversed.take(15).toList();
+    final story = app.rewards.story;
     final confusions = summary.confusions(limit: 8);
 
     Widget countRow(StatusCounts c) => Wrap(spacing: 8, runSpacing: 6, children: [
@@ -137,6 +139,43 @@ class DashboardSection extends ConsumerWidget {
                     trailing: Text('${c.count} fois'),
                   ),
               ]),
+      ),
+      const SectionTitle('L’aventure de Kenza'),
+      Text(
+          'Les fragments du sort arrivent avec les progrès réels mesurés ci-dessus, jamais avec un score ni un chrono. '
+          '3 fragments font une clé ; les clés réveillent Zakaria. Rien ne se perd après une erreur.',
+          style: theme.textTheme.bodySmall),
+      const SizedBox(height: 6),
+      Card(
+        child: Column(children: [
+          ListTile(
+            leading: const Icon(Icons.vpn_key_outlined),
+            title: Text('Histoire : ${story.keys} clé${story.keys > 1 ? 's' : ''} sur 8'),
+            subtitle: Text(towerStageLabel(story.stage)),
+          ),
+          for (final r in storyReport(story))
+            ExpansionTile(
+              title: Text(r.world.name),
+              subtitle: Text(r.gifted
+                  ? 'Clé offerte : les activités de ce monde sont désactivées dans les réglages.'
+                  : '${r.fragments.where((f) => f.$2).length} fragment(s) sur 3'
+                      '${r.magic ? ' · objet magique : ${r.world.magicObject}' : ''}'),
+              children: [
+                for (final (text, won) in r.fragments)
+                  ListTile(
+                    dense: true,
+                    leading: Icon(won ? Icons.check_circle : Icons.radio_button_unchecked,
+                        color: won ? Colors.green : null),
+                    title: Text(text),
+                  ),
+                ListTile(
+                  dense: true,
+                  leading: Icon(r.magic ? Icons.auto_awesome : Icons.auto_awesome_outlined),
+                  title: Text('Bonus, ${r.world.magicObject} : ${r.world.magicRule.explanation.toLowerCase()}'),
+                ),
+              ],
+            ),
+        ]),
       ),
       const SectionTitle('Recommandations'),
       Card(

@@ -229,10 +229,10 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('reduce_motion')));
     await tester.pump();
     expect(app.parent.reduceMotion, isTrue);
-    await _scrollTo(tester, find.byKey(const ValueKey('theme_foret')));
-    await tester.tap(find.byKey(const ValueKey('theme_foret')));
+    await _scrollTo(tester, find.byKey(const ValueKey('theme_fees')));
+    await tester.tap(find.byKey(const ValueKey('theme_fees')));
     await tester.pump();
-    expect(app.profile.themeId, 'foret');
+    expect(app.profile.themeId, 'fees');
 
     await open('Compétences');
     expect(find.textContaining('Règle de maîtrise'), findsOneWidget);

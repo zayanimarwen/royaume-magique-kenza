@@ -10,6 +10,7 @@ import 'package:royaume_kenza/app/providers.dart';
 import 'package:royaume_kenza/app/router.dart';
 import 'package:royaume_kenza/screens/child/castle_screen.dart';
 import 'package:royaume_kenza/screens/child/home_screen.dart';
+import 'package:royaume_kenza/screens/child/onboarding_screen.dart';
 import 'package:royaume_kenza/screens/parents/parent_gate.dart';
 import 'package:royaume_kenza/screens/parents/parents_common.dart';
 import 'package:royaume_kenza/screens/parents/parents_home.dart';
@@ -23,10 +24,12 @@ Future<(GoRouter, AppController)> pumpApp(WidgetTester tester, String location) 
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final router = GoRouter(initialLocation: location, redirect: parentsGuard, routes: appRoutes());
-  await tester.pumpWidget(ProviderScope(
-    overrides: [appProvider.overrideWith((ref) => app)],
-    child: MaterialApp.router(routerConfig: router),
-  ));
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [appProvider.overrideWith((ref) => app)],
+      child: MaterialApp.router(routerConfig: router),
+    ),
+  );
   await settle(tester);
   return (router, app);
 }
@@ -41,11 +44,13 @@ void main() {
   final quits = <MethodCall>[];
   setUp(() {
     quits.clear();
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform,
-        (call) async {
-      if (call.method == 'SystemNavigator.pop') quits.add(call);
-      return null;
-    });
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemNavigator.pop') quits.add(call);
+        return null;
+      },
+    );
     ParentAccess.revoke();
   });
 
@@ -116,5 +121,34 @@ void main() {
     await settle(tester);
     expect(router.routerDelegate.currentConfiguration.uri.path, '/');
     expect(find.byType(ParentsHome), findsNothing);
+  });
+
+  testWidgets('accueil initial non terminé : le passage par l’espace parents y ramène', (tester) async {
+    final app = await makeApp();
+    tester.view.physicalSize = phone;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final router = GoRouter(
+      initialLocation: '/onboarding',
+      redirect: appRedirect(() => app.profile.onboarded),
+      routes: appRoutes(),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [appProvider.overrideWith((ref) => app)],
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await settle(tester);
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('onb_parent')));
+    await settle(tester);
+    expect(find.byType(ParentGateScreen), findsOneWidget);
+    await pressBack(tester);
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+    expect(find.byType(HomeScreen), findsNothing);
+    router.go('/');
+    await settle(tester);
+    expect(find.byType(OnboardingScreen), findsOneWidget);
   });
 }

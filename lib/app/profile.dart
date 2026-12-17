@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../core/rewards/rewards.dart';
 import '../ui/art/luna.dart';
 import '../ui/art/princess.dart';
+import 'themes.dart';
 
 class Profile {
   final String childName;
@@ -94,7 +95,7 @@ class Profile {
       coiffure: (j['coif'] ?? d.coiffure) as String,
       lunaCouleur: (j['lc'] ?? d.lunaCouleur) as String,
       lunaAccessoire: (j['la'] ?? d.lunaAccessoire) as String,
-      themeId: (j['theme'] ?? d.themeId) as String,
+      themeId: migrateThemeId((j['theme'] ?? d.themeId) as String),
       onboarded: (j['ok'] ?? false) as bool,
     );
   }

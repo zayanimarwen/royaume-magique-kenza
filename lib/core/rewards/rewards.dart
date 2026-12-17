@@ -3,6 +3,8 @@
 /// Aucune perte : rien ne se retire, rien n'expire.
 library;
 
+import '../story/story.dart';
+
 enum ItemCategory { robe, couronne, baguette, coiffure, lunaCouleur, lunaAccessoire, decoration, jardin }
 
 const itemCategoryLabels = {
@@ -121,7 +123,7 @@ const trophies = <Trophy>[
   Trophy('castle_full', 'Château restauré', 'Restaurer tout le château.'),
   Trophy('decorator', 'Décoratrice', 'Placer 3 décorations au château.'),
   Trophy('gardener', 'Jardinière', 'Planter 5 éléments dans le jardin.'),
-  Trophy('quest', 'Quête accomplie', 'Terminer une quête du jour.'),
+  Trophy('quest', 'Quête accomplie', 'Terminer une quête du jour : 3 activités dans la même journée.'),
   Trophy('writer', 'Petite plume', 'Écrire 10 mots avec les lettres magiques.'),
 ];
 
@@ -143,6 +145,9 @@ class RewardsState {
   final Map<String, int> counters; // activités, histoires, tracés…
   final Set<String> seenWorlds;
 
+  /// Aventure : fragments, clés, objets magiques (lib/core/story/story.dart).
+  final StoryState story;
+
   RewardsState({
     this.stars = 0,
     this.totalStarsEarned = 0,
@@ -153,7 +158,9 @@ class RewardsState {
     List<GardenItem>? garden,
     Map<String, int>? counters,
     Set<String>? seenWorlds,
-  })  : owned = owned ?? {for (final i in shopItems) if (i.cost == 0) i.id},
+    StoryState? story,
+  })  : story = story ?? StoryState(),
+        owned = owned ?? {for (final i in shopItems) if (i.cost == 0) i.id},
         trophiesWon = trophiesWon ?? {},
         diplomas = diplomas ?? [],
         placedDecorations = placedDecorations ?? {},
@@ -220,6 +227,7 @@ class RewardsState {
         'garden': [for (final g in garden) g.toJson()],
         'counters': counters,
         'worlds': seenWorlds.toList(),
+        'story': story.toJson(),
       };
 
   factory RewardsState.fromJson(Map<String, dynamic> j) => RewardsState(
@@ -238,6 +246,7 @@ class RewardsState {
         garden: [for (final g in (j['garden'] as List? ?? const [])) GardenItem.fromJson(g as Map<String, dynamic>)],
         counters: Map<String, int>.from(j['counters'] as Map? ?? const {}),
         seenWorlds: Set<String>.from(j['worlds'] as List? ?? const []),
+        story: StoryState.fromJson(j['story']),
       );
 }
 

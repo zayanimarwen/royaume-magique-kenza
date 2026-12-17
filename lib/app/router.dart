@@ -49,5 +49,15 @@ List<RouteBase> appRoutes() => [
   GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
 ];
 
-GoRouter buildRouter({required bool onboarded}) =>
-    GoRouter(initialLocation: onboarded ? '/' : '/onboarding', redirect: parentsGuard, routes: appRoutes());
+/// Garde complète : espace parents, puis accueil tant que l'accueil initial
+/// n'est pas terminé (le parent peut le quitter pour régler l'application :
+/// au retour, on reprend l'accueil initial au lieu de le sauter).
+GoRouterRedirect appRedirect(bool Function() onboarded) => (context, s) {
+  final p = parentsGuard(context, s);
+  if (p != null) return p;
+  if (s.matchedLocation == '/' && !onboarded()) return '/onboarding';
+  return null;
+};
+
+GoRouter buildRouter({required bool Function() onboarded}) =>
+    GoRouter(initialLocation: onboarded() ? '/' : '/onboarding', redirect: appRedirect(onboarded), routes: appRoutes());

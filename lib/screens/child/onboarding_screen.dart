@@ -131,7 +131,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               alignment: Alignment.bottomRight,
               child: TextButton(
                 key: const ValueKey('onb_parent'),
-                onPressed: () => context.go('/parents'),
+                onPressed: () => context.push('/parents'),
                 child: Text('Parent : configurer', style: kidText(13, t.ink.withValues(alpha: 0.75), bold: false)),
               ),
             );

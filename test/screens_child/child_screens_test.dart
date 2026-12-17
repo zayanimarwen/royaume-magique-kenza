@@ -241,8 +241,8 @@ void main() {
       final rewardsBefore = jsonEncode(app.rewards.toJson());
       await pumpScreen(tester, app, '/wardrobe', const WardrobeScreen(), size: tablet);
       await tapKey(tester, 'tab_themes');
-      await tapKey(tester, 'theme_foret');
-      expect(app.profile.themeId, 'foret');
+      await tapKey(tester, 'theme_fees');
+      expect(app.profile.themeId, 'fees');
       expect(jsonEncode(app.model.toJson()), before);
       expect(jsonEncode(app.rewards.toJson()), rewardsBefore);
       await finish(tester);

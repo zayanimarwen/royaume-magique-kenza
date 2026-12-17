@@ -63,8 +63,8 @@ const kingdomThemes = <KingdomTheme>[
     worldName: 'le Monde des licornes',
   ),
   KingdomTheme(
-    id: 'foret',
-    label: 'Forêt enchantée',
+    id: 'fees',
+    label: 'Forêt des fées',
     scene: SceneKind.forest,
     primary: Color(0xFF3E9E6E),
     secondary: Color(0xFFB7E07A),
@@ -73,7 +73,7 @@ const kingdomThemes = <KingdomTheme>[
     ink: Color(0xFF1F4532),
     castle: CastlePalette.lilac,
     music: 'forest',
-    worldName: 'la Forêt enchantée',
+    worldName: 'la Forêt des fées',
   ),
   KingdomTheme(
     id: 'sirenes',
@@ -116,5 +116,12 @@ const kingdomThemes = <KingdomTheme>[
   ),
 ];
 
-KingdomTheme themeById(String id) =>
-    kingdomThemes.firstWhere((t) => t.id == id, orElse: () => kingdomThemes.first);
+/// Identifiants renommés : ancien → nouveau (les sauvegardes gardent l'ancien).
+const Map<String, String> renamedThemes = {'foret': 'fees'};
+
+String migrateThemeId(String id) => renamedThemes[id] ?? id;
+
+KingdomTheme themeById(String id) {
+  final m = migrateThemeId(id);
+  return kingdomThemes.firstWhere((t) => t.id == m, orElse: () => kingdomThemes.first);
+}

@@ -1,7 +1,6 @@
 /// Le Royaume Magique de Kenza — point d'entrée.
 library;
 
-
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;
@@ -21,10 +20,12 @@ Future<void> main() async {
   AssetRegistry.current.value = await AssetRegistry.load(rootBundle);
   final app = AppController(store: store, sources: sources);
   await app.init();
-  runApp(ProviderScope(
-    overrides: [appProvider.overrideWith((ref) => app)],
-    child: KingdomApp(app: app),
-  ));
+  runApp(
+    ProviderScope(
+      overrides: [appProvider.overrideWith((ref) => app)],
+      child: KingdomApp(app: app),
+    ),
+  );
 }
 
 class KingdomApp extends StatefulWidget {
@@ -35,7 +36,7 @@ class KingdomApp extends StatefulWidget {
 }
 
 class _KingdomAppState extends State<KingdomApp> with WidgetsBindingObserver {
-  late final router = buildRouter(onboarded: widget.app.profile.onboarded);
+  late final router = buildRouter(onboarded: () => widget.app.profile.onboarded);
 
   @override
   void initState() {
@@ -56,7 +57,9 @@ class _KingdomAppState extends State<KingdomApp> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Sauvegarde et silence immédiats quand l'application passe en arrière-plan.
-    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive || state == AppLifecycleState.detached) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.detached) {
       widget.app.save();
       widget.app.audio.stopAll();
       widget.app.endSession();

@@ -22,6 +22,7 @@ import '../core/rewards/rewards.dart';
 import '../core/settings/settings.dart';
 import '../core/speech/speech_service.dart';
 import '../core/storage/local_store.dart';
+import '../core/story/story.dart';
 import '../games/activities.dart';
 import 'profile.dart';
 import 'themes.dart';
@@ -72,7 +73,11 @@ class ActivityResult {
   final List<Trophy> trophies;
   final int castlePartsBefore, castlePartsAfter;
   final List<String> newSkills;
-  const ActivityResult(this.stars, this.trophies, this.castlePartsBefore, this.castlePartsAfter, this.newSkills);
+
+  /// Progrès de l'aventure (fragments, clé, réveil, objet magique) à mettre en scène.
+  final List<StoryEvent> story;
+  const ActivityResult(this.stars, this.trophies, this.castlePartsBefore, this.castlePartsAfter, this.newSkills,
+      [this.story = const []]);
 }
 
 class AppController extends ChangeNotifier {
@@ -434,6 +439,10 @@ class AppController extends ChangeNotifier {
     final stars = starsForActivity(items: items, firstTry: run.firstTry, persevered: run.persevered);
     rewards.earn(stars);
     rewards.inc('activities');
+    rewards.inc('act_${run.def.id}');
+    final world = worldOfActivity(run.def.id);
+    if (world != null) rewards.inc('world_${world.id}');
+    _dailyQuest();
     if (run.def.mechanic == Mechanic.story) rewards.inc('stories');
     final s = ensureSession();
     s.activities++;
@@ -443,9 +452,54 @@ class AppController extends ChangeNotifier {
     final after = castleParts;
     final won = rewards.checkTrophies(castleParts: after, soundsPracticed: soundsPracticed);
     _checkDiplomas();
+    final story = updateStory(rewards.story, storyInputs);
     save();
     notifyListeners();
-    return ActivityResult(stars, won, before, after, added);
+    return ActivityResult(stars, won, before, after, added, story);
+  }
+
+  /// Données lues par le moteur narratif.
+  StoryInputs get storyInputs {
+    bool practiced(String id) => model.skills[id]?.practiced(model.rules) ?? false;
+    bool mastered(String id) =>
+        model.skills[id]?.mastered(model.rules, isReading: curriculum.skills[id]?.isReading ?? false) ?? false;
+    final enabled = parent.enabledDomains;
+    final byId = {for (final a in activities) a.id: a};
+    return StoryInputs(
+      practiced: practiced,
+      mastered: mastered,
+      count: rewards.count,
+      soundsPracticed: soundsPracticed,
+      allowedStructures: engine.allowedStructures(engine.introducedReading()),
+      readingSkills: engine.config.readingOrder,
+      reviewedSkills: model.skills.values.where((s) => s.reviewStage >= 2).length,
+      disabledWorlds: {
+        for (final w in storyWorlds)
+          if (w.activities.every((id) => byId[id] == null || !enabled.contains(byId[id]!.domain.name))) w.id,
+      },
+    );
+  }
+
+  /// Recalcule l'aventure hors activité (après un réglage parent, par exemple).
+  List<StoryEvent> refreshStory() {
+    final events = updateStory(rewards.story, storyInputs);
+    if (events.isNotEmpty) {
+      scheduleSave();
+      notifyListeners();
+    }
+    return events;
+  }
+
+  /// Quête du jour : 3 activités terminées dans la même journée.
+  void _dailyQuest() {
+    final now = DateTime.now();
+    final today = now.year * 10000 + now.month * 100 + now.day;
+    if (rewards.count('quest_day') != today) {
+      rewards.counters['quest_day'] = today;
+      rewards.counters['quest_today'] = 0;
+    }
+    rewards.inc('quest_today');
+    if (rewards.count('quest_today') == 3) rewards.inc('quests');
   }
 
   void _checkDiplomas() {
@@ -489,6 +543,8 @@ class AppController extends ChangeNotifier {
     parent = p;
     engine.config = _engineConfig();
     engine.updateIntroductions();
+    // Un monde désactivé offre sa clé : le réveil ne dépend jamais d'un réglage.
+    updateStory(rewards.story, storyInputs);
     scheduleSave();
     notifyListeners();
   }

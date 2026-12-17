@@ -21,6 +21,7 @@ import '../screens/child/map/map_data.dart';
 import '../screens/child/scene/scene_player.dart';
 import '../ui/art/luna.dart';
 import '../ui/art/props.dart';
+import '../ui/design/activity_icon.dart';
 import '../ui/design/fairy.dart';
 import '../ui/design/fx.dart';
 import '../ui/design/world_backdrop.dart';
@@ -578,6 +579,18 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
                   icon: Icon(Icons.home_rounded, color: Colors.white, size: icon),
                   onTap: () => context.go('/'),
                 ),
+                // L'icône du jeu : l'enfant voit où elle est sans lire.
+                if (!narrow || !app.audioSettings.microphoneOn) ...[
+                  SizedBox(width: gap),
+                  ExcludeSemantics(
+                    child: ActivityIcon(
+                      key: const ValueKey('game_activity_icon'),
+                      id: r.def.id,
+                      size: b * 1.05,
+                      color: t.primary,
+                    ),
+                  ),
+                ],
                 const Spacer(),
                 FairyRoundButton(
                   key: const ValueKey('game_sound'),

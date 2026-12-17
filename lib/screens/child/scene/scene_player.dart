@@ -343,7 +343,7 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
     builder: (context, c) {
       final w = c.maxWidth, h = c.maxHeight;
       final portrait = h > w;
-      final panelH = portrait ? math.max(110.0, h * 0.17) : math.max(84.0, h * 0.24);
+      final panelH = portrait ? math.max(110.0, h * 0.17) : math.max(84.0, h * 0.17);
       final ground = h - panelH - (portrait ? 18 : 6);
       // À trois personnages debout en portrait, on réduit et on écarte
       // pour qu'aucun ne cache les autres.
@@ -515,7 +515,7 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
                         Text(
                           _speakerName[line!.who] ?? line.who,
                           key: ValueKey('scene_speaker_${line.who}'),
-                          style: kidText(16, color),
+                          style: kidText(MediaQuery.sizeOf(context).shortestSide >= 600 ? 19 : 16, color),
                         ),
                         const SizedBox(height: 2),
                         // Texte posé à la largeur du panneau (retour à la
@@ -531,7 +531,7 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
                                   line.text,
                                   key: const ValueKey('scene_line'),
                                   style: kidText(
-                                    portrait ? 20 : 22,
+                                    portrait ? 20 : (MediaQuery.sizeOf(context).shortestSide >= 600 ? 26 : 22),
                                     const Color(0xFF39245D),
                                     bold: false,
                                   ).copyWith(fontStyle: line.who == 'narrateur' ? FontStyle.italic : FontStyle.normal),

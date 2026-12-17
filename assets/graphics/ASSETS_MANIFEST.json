@@ -2116,6 +2116,426 @@
     309,
     293
    ]
+  },
+  "icons/activites/atelier_lettres": {
+   "path": "assets/graphics/icons/activites/atelier_lettres.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 27740,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "22629db45b2e0aae84ceb49af7b02f7822150bae"
+  },
+  "icons/activites/baguette_tracer": {
+   "path": "assets/graphics/icons/activites/baguette_tracer.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 29122,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "127010cb60d194f26f382a3a2401a08e539e4cd0"
+  },
+  "icons/activites/bulles": {
+   "path": "assets/graphics/icons/activites/bulles.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 22568,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "3c0a6482967e3b59ae893229dc6704b17452c014"
+  },
+  "icons/activites/chasse_tresor": {
+   "path": "assets/graphics/icons/activites/chasse_tresor.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 31590,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "8b0d0740cf0a537f3538bf918d3b7a2069507d91"
+  },
+  "icons/activites/chronologie": {
+   "path": "assets/graphics/icons/activites/chronologie.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 24464,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "2ac163078d5f79939e88d0e6950f7529a1fdc116"
+  },
+  "icons/activites/coffres_secrets": {
+   "path": "assets/graphics/icons/activites/coffres_secrets.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 34494,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "cc8149cc4c5d5d4b0e544ea320d620ebcaab9f79"
+  },
+  "icons/activites/detective": {
+   "path": "assets/graphics/icons/activites/detective.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 31058,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "4fa64f5fe3c330f1e96bb4ea743647fdfc1d605f"
+  },
+  "icons/activites/dictee_fee": {
+   "path": "assets/graphics/icons/activites/dictee_fee.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 33502,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "ec4311bccd8d424c73a171bdad4346960e8191b0"
+  },
+  "icons/activites/dragon_sons": {
+   "path": "assets/graphics/icons/activites/dragon_sons.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 23542,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "f86d773b3130fd7cf0173ad2db3937b71e15e467"
+  },
+  "icons/activites/escaliers": {
+   "path": "assets/graphics/icons/activites/escaliers.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 28864,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "a90c3599b39accd046513b64f7451c47b66df16a"
+  },
+  "icons/activites/foret_rimes": {
+   "path": "assets/graphics/icons/activites/foret_rimes.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 35104,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "6d8c5a9e118d08a33947d8b6814c03cae17e0b42"
+  },
+  "icons/activites/histoires": {
+   "path": "assets/graphics/icons/activites/histoires.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 36232,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "69c518178f54b8e4e66a056c1bc564472232643a"
+  },
+  "icons/activites/jardin_suites": {
+   "path": "assets/graphics/icons/activites/jardin_suites.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 29896,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "42b6fc281a9abdb7f9a2ff729ee1ce15d43cc2c0"
+  },
+  "icons/activites/labyrinthe": {
+   "path": "assets/graphics/icons/activites/labyrinthe.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 35654,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "ea5db00a8f512c1f0914b879893223a7156908f8"
+  },
+  "icons/activites/livre_phrases": {
+   "path": "assets/graphics/icons/activites/livre_phrases.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 29362,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "f47994b506a7f44a1e342cced661631d7fd46d41"
+  },
+  "icons/activites/marchand": {
+   "path": "assets/graphics/icons/activites/marchand.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 36882,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "edbd46dae6ec45e434c95a27c80d145066d9db0b"
+  },
+  "icons/activites/memory_mots": {
+   "path": "assets/graphics/icons/activites/memory_mots.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 26180,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "1f9fffe1f874eb768d88180add782f3563661a44"
+  },
+  "icons/activites/memory_sonore": {
+   "path": "assets/graphics/icons/activites/memory_sonore.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 29768,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "38cfc19ca9a41349c4dd978ad32da000b994f8b6"
+  },
+  "icons/activites/mot_disparu": {
+   "path": "assets/graphics/icons/activites/mot_disparu.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 29552,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "3c50cfc4141af3cca5539d42bf36ed8c9d6ac628"
+  },
+  "icons/activites/mots_magiques": {
+   "path": "assets/graphics/icons/activites/mots_magiques.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 38844,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "52f44ed734bdd0c1192942880a15389c1bb51b10"
+  },
+  "icons/activites/nombres_chateau": {
+   "path": "assets/graphics/icons/activites/nombres_chateau.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 25258,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "1013c5918a69c372e0d8bced16314c1022ae4b17"
+  },
+  "icons/activites/ordres_reine": {
+   "path": "assets/graphics/icons/activites/ordres_reine.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 33096,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "f75d8d88a13f20327d9d650404e7ddbb53e37f8d"
+  },
+  "icons/activites/panier_pommes": {
+   "path": "assets/graphics/icons/activites/panier_pommes.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 37106,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "dd18313747f08ed9d5cc4a273e52e0d0e5807fa9"
+  },
+  "icons/activites/peche_lettres": {
+   "path": "assets/graphics/icons/activites/peche_lettres.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 35406,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "9b4cc46df5f710e475cab7afc8be802271937055"
+  },
+  "icons/activites/pont_calculs": {
+   "path": "assets/graphics/icons/activites/pont_calculs.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 32978,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "da619155fbd79c6b8a0e94547b9100f5109f6e47"
+  },
+  "icons/activites/puzzle_geo": {
+   "path": "assets/graphics/icons/activites/puzzle_geo.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 22534,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "d174109ad5c5ae65201f56b049533bad9be491e1"
+  },
+  "icons/activites/puzzle_phrases": {
+   "path": "assets/graphics/icons/activites/puzzle_phrases.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 27178,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "7a8c81ae2afc544e253cd7c3b87dde3dd550327f"
+  },
+  "icons/activites/train_syllabes": {
+   "path": "assets/graphics/icons/activites/train_syllabes.webp",
+   "size": [
+    512,
+    512
+   ],
+   "alpha": true,
+   "bytes": 35870,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_02b",
+   "sha1": "7d2e184a3a6c51fa478c3be56393350d2285c0ce"
   }
  },
  "scenes": [

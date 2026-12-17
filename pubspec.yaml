@@ -86,6 +86,7 @@ flutter:
     - assets/graphics/characters/luna/
     - assets/graphics/characters/zakaria/
     - assets/graphics/icons/lieux/
+    - assets/graphics/icons/activites/
     - assets/graphics/worlds/carte/
     - assets/graphics/worlds/commun/
     - assets/graphics/worlds/tour_zakaria/

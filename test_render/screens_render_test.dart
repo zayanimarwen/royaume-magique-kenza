@@ -102,6 +102,8 @@ void main() {
             );
           }
         }
+        // Icônes des activités décodées d'avance, pour la même raison.
+        await tester.runAsync(() => Future.wait(reg.ids.where((i) => i.startsWith('icons/')).map(reg.decode)));
         final AppController app = await makeApp();
         ParentAccess.grant();
         tester.view.physicalSize = s.value;
@@ -151,6 +153,8 @@ void main() {
           for (var i = 0; i < 20; i++) {
             await tester.pump(const Duration(milliseconds: 150));
           }
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+          await tester.pump(const Duration(milliseconds: 100));
         }
         if (r.key == 'recompense_jeu') {
           (tester.state(find.byType(GameScreen)) as dynamic).debugShowResult(

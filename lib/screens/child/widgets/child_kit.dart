@@ -12,6 +12,7 @@ import '../../../app/themes.dart';
 import '../../../core/rewards/rewards.dart';
 import '../../../ui/art/luna.dart';
 import '../../../ui/art/props.dart';
+import '../../../ui/design/fairy.dart';
 import '../../../ui/widgets/common.dart';
 
 /// Lance un appel audio sans jamais bloquer ni faire planter l'écran
@@ -76,13 +77,7 @@ class SpeechBubble extends StatelessWidget {
   const SpeechBubble({super.key, required this.text, required this.theme, this.fontSize = 20});
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.94),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: theme.secondary, width: 3),
-        ),
+  Widget build(BuildContext context) => FairyBubble(
         child: Text(text, style: kidText(fontSize, theme.ink, bold: false)),
       );
 }
@@ -105,18 +100,15 @@ class ChildTopBar extends StatelessWidget {
           color: t.primary,
           semanticLabel: 'Retour au royaume',
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: 6),
         Expanded(
-          // Le titre rétrécit plutôt que d'être coupé (« Ma garde-r… »).
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(title,
-                maxLines: 1,
-                style: kidText(28, t.ink).copyWith(shadows: const [Shadow(color: Colors.white, blurRadius: 8)])),
+          // Le ruban rétrécit plutôt que de couper le titre.
+          child: Align(
+            alignment: Alignment.center,
+            child: FittedBox(fit: BoxFit.scaleDown, child: FairyRibbon(text: title, color: t.primary, fontSize: 26)),
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 6),
         StarCounter(stars: app.rewards.stars, theme: t),
       ]),
     );
@@ -226,10 +218,19 @@ class ItemTile extends StatelessWidget {
           width: width,
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: owned ? Colors.white.withValues(alpha: 0.95) : Colors.white.withValues(alpha: 0.7),
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: selected ? t.accent : t.secondary, width: selected ? 6 : 3),
-            boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 8, offset: Offset(0, 4))],
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: owned
+                  ? [Colors.white, Color.lerp(Fairy.creme, t.secondary, 0.10)!]
+                  : [Colors.white.withValues(alpha: 0.75), Fairy.creme.withValues(alpha: 0.75)],
+            ),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: selected ? Fairy.or : Color.lerp(t.secondary, Colors.white, 0.25)!, width: selected ? 5 : 3),
+            boxShadow: [
+              ...Fairy.softShadow(depth: 5, a: 0.16),
+              if (selected) BoxShadow(color: Fairy.or.withValues(alpha: 0.55), blurRadius: 16),
+            ],
           ),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             SizedBox(
@@ -241,7 +242,7 @@ class ItemTile extends StatelessWidget {
                     right: 0,
                     top: 0,
                     child: Container(
-                      decoration: BoxDecoration(color: t.accent, shape: BoxShape.circle),
+                      decoration: const BoxDecoration(gradient: Fairy.goldGradient, shape: BoxShape.circle),
                       padding: const EdgeInsets.all(2),
                       child: const Icon(Icons.check_rounded, color: Colors.white, size: 22),
                     ),

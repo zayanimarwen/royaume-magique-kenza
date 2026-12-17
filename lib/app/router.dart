@@ -20,33 +20,43 @@ import '../screens/child/wardrobe_screen.dart';
 import '../screens/parents/parent_gate.dart';
 import '../screens/parents/parents_common.dart';
 import '../screens/parents/parents_home.dart';
+import '../ui/design/fairy.dart';
 
 /// Garde de l'espace parents : `/parents/home` exige d'avoir passé la porte
 /// (y compris par l'URL ou l'historique du navigateur sur le Web).
 String? parentsGuard(BuildContext context, GoRouterState s) =>
     s.matchedLocation == '/parents/home' && !ParentAccess.granted ? '/parents' : null;
 
+/// Page avec la transition magique du design system.
+Page<void> _page(GoRouterState s, Widget child) => CustomTransitionPage<void>(
+      key: s.pageKey,
+      child: child,
+      transitionDuration: const Duration(milliseconds: 380),
+      reverseTransitionDuration: const Duration(milliseconds: 260),
+      transitionsBuilder: (c, a, sec, w) => fairyTransition(c, a, sec, w, reduced: MediaQuery.of(c).disableAnimations),
+    );
+
 List<RouteBase> appRoutes() => [
   GoRoute(
     path: '/',
-    builder: (_, _) => const HomeScreen(),
+    pageBuilder: (_, s) => _page(s, const HomeScreen()),
     routes: [
       GoRoute(
         path: 'play/:id',
-        builder: (_, s) => GameScreen(key: ValueKey(s.uri.toString()), activityId: s.pathParameters['id']!),
+        pageBuilder: (_, s) => _page(s, GameScreen(key: ValueKey(s.uri.toString()), activityId: s.pathParameters['id']!)),
       ),
-      GoRoute(path: 'castle', builder: (_, _) => const CastleScreen()),
-      GoRoute(path: 'garden', builder: (_, _) => const GardenScreen()),
-      GoRoute(path: 'wardrobe', builder: (_, _) => const WardrobeScreen()),
-      GoRoute(path: 'trophies', builder: (_, _) => const TrophiesScreen()),
+      GoRoute(path: 'castle', pageBuilder: (_, s) => _page(s, const CastleScreen())),
+      GoRoute(path: 'garden', pageBuilder: (_, s) => _page(s, const GardenScreen())),
+      GoRoute(path: 'wardrobe', pageBuilder: (_, s) => _page(s, const WardrobeScreen())),
+      GoRoute(path: 'trophies', pageBuilder: (_, s) => _page(s, const TrophiesScreen())),
       GoRoute(
         path: 'parents',
-        builder: (_, _) => const ParentGateScreen(),
-        routes: [GoRoute(path: 'home', builder: (_, _) => const ParentsHome())],
+        pageBuilder: (_, s) => _page(s, const ParentGateScreen()),
+        routes: [GoRoute(path: 'home', pageBuilder: (_, s) => _page(s, const ParentsHome()))],
       ),
     ],
   ),
-  GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+  GoRoute(path: '/onboarding', pageBuilder: (_, s) => _page(s, const OnboardingScreen())),
 ];
 
 /// Garde complète : espace parents, puis accueil tant que l'accueil initial

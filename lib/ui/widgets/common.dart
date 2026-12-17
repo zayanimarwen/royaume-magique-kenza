@@ -5,8 +5,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/themes.dart';
 import '../art/props.dart';
+import '../design/fairy.dart';
 
-/// Gros bouton rond à icône (dessinée) pour l'enfant.
+/// Gros bouton rond à icône (dessinée) pour l'enfant : bouton bombé du
+/// design system (anneau d'or, socle qui s'enfonce).
 class RoundIconButton extends StatelessWidget {
   final Widget icon;
   final VoidCallback? onTap;
@@ -23,28 +25,8 @@ class RoundIconButton extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Semantics(
-        button: true,
-        label: semanticLabel,
-        child: GestureDetector(
-          onTap: onTap,
-          child: AnimatedOpacity(
-            duration: const Duration(milliseconds: 200),
-            opacity: onTap == null ? 0.45 : 1,
-            child: Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                color: color,
-                shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 4),
-                boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 8, offset: Offset(0, 4))],
-              ),
-              child: Center(child: icon),
-            ),
-          ),
-        ),
-      );
+  Widget build(BuildContext context) =>
+      FairyRoundButton(icon: icon, onTap: onTap, color: color, semanticLabel: semanticLabel, size: size);
 }
 
 /// Bouton « haut-parleur » : réécouter.
@@ -82,21 +64,43 @@ class ChoiceCard extends StatelessWidget {
         onTap: onTap,
         child: AnimatedScale(
           scale: highlighted ? 1.08 : 1,
-          duration: const Duration(milliseconds: 250),
+          duration: Fairy.medium,
+          curve: Curves.easeOutBack,
           child: AnimatedOpacity(
             opacity: dimmed ? 0.35 : 1,
-            duration: const Duration(milliseconds: 300),
+            duration: Fairy.medium,
             child: Container(
               width: width,
               height: height,
               decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.circular(26),
-                border: Border.all(color: highlighted ? const Color(0xFFFFC94D) : border, width: highlighted ? 6 : 4),
-                boxShadow: const [BoxShadow(color: Color(0x26000000), blurRadius: 10, offset: Offset(0, 5))],
+                borderRadius: BorderRadius.circular(28),
+                gradient: highlighted
+                    ? Fairy.goldGradient
+                    : LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Fairy.light(border, 0.10), border, Fairy.dark(border, 0.08)],
+                      ),
+                boxShadow: [
+                  BoxShadow(color: Fairy.dark(border, 0.25).withValues(alpha: 0.9), offset: const Offset(0, 5)),
+                  ...Fairy.softShadow(depth: 8, a: 0.18),
+                  if (highlighted) BoxShadow(color: Fairy.or.withValues(alpha: 0.6), blurRadius: 22),
+                ],
               ),
-              padding: const EdgeInsets.all(8),
-              child: Center(child: child),
+              padding: EdgeInsets.all(highlighted ? 6 : 4),
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(highlighted ? 22 : 24),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color.lerp(Colors.white, color, 0.35)!, color],
+                  ),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.9), width: 2),
+                ),
+                padding: const EdgeInsets.all(6),
+                child: Center(child: child),
+              ),
             ),
           ),
         ),
@@ -107,20 +111,15 @@ class ChoiceCard extends StatelessWidget {
 class StarCounter extends StatelessWidget {
   final int stars;
   final KingdomTheme theme;
-  const StarCounter({super.key, required this.stars, required this.theme});
+  final bool compact;
+  const StarCounter({super.key, required this.stars, required this.theme, this.compact = false});
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.9),
-          borderRadius: BorderRadius.circular(30),
-          border: Border.all(color: theme.accent, width: 3),
-        ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Prop(kind: PropKind.star, size: 32),
-          const SizedBox(width: 6),
-          Text('$stars', style: TextStyle(fontFamily: 'Andika', fontSize: 26, fontWeight: FontWeight.w700, color: theme.ink)),
-        ]),
+  Widget build(BuildContext context) => FairyCounter(
+        icon: const Prop(kind: PropKind.star, size: 32),
+        value: stars,
+        theme: theme,
+        compact: compact,
+        semanticLabel: '$stars étoiles',
       );
 }
 
@@ -132,25 +131,24 @@ class PillButton extends StatelessWidget {
   final Widget? leading;
   const PillButton({super.key, required this.label, required this.onTap, required this.color, this.leading});
   @override
-  Widget build(BuildContext context) => GestureDetector(
+  Widget build(BuildContext context) => FairyPillButton(
         onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 64),
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
-          decoration: BoxDecoration(
-            color: onTap == null ? color.withValues(alpha: 0.4) : color,
-            borderRadius: BorderRadius.circular(40),
-            border: Border.all(color: Colors.white, width: 3),
-            boxShadow: const [BoxShadow(color: Color(0x26000000), blurRadius: 8, offset: Offset(0, 4))],
+        color: color,
+        semanticLabel: label,
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (leading != null) ...[leading!, const SizedBox(width: 10)],
+          Flexible(
+            child: Text(label,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Fredoka',
+                  fontSize: 23,
+                  fontVariations: const [FontVariation('wght', 600)],
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                  shadows: [Shadow(color: Fairy.dark(color, 0.3), offset: const Offset(0, 2))],
+                )),
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            if (leading != null) ...[leading!, const SizedBox(width: 10)],
-            Flexible(
-              child: Text(label,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontFamily: 'Andika', fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white)),
-            ),
-          ]),
-        ),
+        ]),
       );
 }

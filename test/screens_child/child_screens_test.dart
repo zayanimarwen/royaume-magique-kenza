@@ -72,7 +72,8 @@ void main() {
       final avail = app.availableActivities;
       expect(avail, isNotEmpty);
       await pumpScreen(tester, app, '/', const HomeScreen());
-      expect(find.text('Jardin des lettres'), findsOneWidget);
+      await tapKey(tester, 'catalogue_toggle');
+      expect(find.text('Le jardin des lettres'), findsOneWidget);
       final a = avail.first;
       await tapKey(tester, 'act_${a.id}');
       expect(find.text('ROUTE /play/${a.id}'), findsNothing);
@@ -86,7 +87,37 @@ void main() {
       final first = app.availableActivities.first;
       app.updateParent(app.parent.copyWith(disabledActivities: {first.id}));
       await pumpScreen(tester, app, '/', const HomeScreen(), size: tablet);
+      await tapKey(tester, 'catalogue_toggle');
       expect(find.byKey(ValueKey('act_${first.id}')), findsNothing);
+      expect(find.byKey(ValueKey('act_${app.availableActivities.first.id}')), findsOneWidget);
+      await finish(tester);
+    });
+
+    testWidgets('carte : toucher un lieu, Kenza y marche, le lieu s’ouvre', (tester) async {
+      HomeScreen.resetLaunchState();
+      final app = await makeApp();
+      await pumpScreen(tester, app, '/', const HomeScreen());
+      await tapKey(tester, 'place_jardin_lettres');
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 150));
+      }
+      expect(find.byKey(const ValueKey('panel_jardin_lettres')), findsOneWidget);
+      expect(find.byKey(const ValueKey('act_peche_lettres')), findsOneWidget);
+      await tapKey(tester, 'place_close');
+      expect(find.byKey(const ValueKey('panel_jardin_lettres')), findsNothing);
+      await finish(tester);
+    });
+
+    testWidgets('carte : le palais mène aux trophées, au jardin, à la garde-robe', (tester) async {
+      HomeScreen.resetLaunchState();
+      final app = await makeApp();
+      await pumpScreen(tester, app, '/', const HomeScreen(), size: tablet);
+      await tapKey(tester, 'place_palais_recompenses');
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 150));
+      }
+      await tapKey(tester, 'extra_trophies');
+      expect(find.text('ROUTE /trophies'), findsOneWidget);
       await finish(tester);
     });
 

@@ -36,6 +36,7 @@ Future<void> _fonts() async {
 
   await load('Andika', ['assets/fonts/Andika-Regular.ttf', 'assets/fonts/Andika-Bold.ttf']);
   await load('PlaywriteFR', ['assets/fonts/PlaywriteFRModerne.ttf']);
+  await load('Fredoka', ['assets/fonts/Fredoka.ttf']);
   final root = Platform.environment['FLUTTER_ROOT'] ?? '${Platform.environment['HOME']}/sdk/flutter';
   final mi = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
   if (mi.existsSync()) await load('MaterialIcons', [mi.path]);
@@ -58,6 +59,15 @@ void main() {
     'parents': '/parents/home',
     'premier_lancement': '/onboarding',
     for (final a in activities) 'jeu_${a.id}': '/play/${a.id}',
+    'carte_lieu': '/',
+    'carte_catalogue': '/',
+    'carte_tour': '/',
+  };
+  // Touchers rejoués avant la capture (clés des widgets).
+  const taps = <String, List<String>>{
+    'carte_lieu': ['place_jardin_lettres'],
+    'carte_catalogue': ['catalogue_toggle'],
+    'carte_tour': ['place_tour_zakaria'],
   };
   final anomalies = StringBuffer();
 
@@ -109,6 +119,19 @@ void main() {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
         for (var i = 0; i < 3; i++) {
           await tester.pump(const Duration(milliseconds: 200));
+        }
+        for (final k in taps[r.key] ?? const <String>[]) {
+          final f = find.byKey(ValueKey(k));
+          if (f.evaluate().isEmpty) {
+            errors.add('clé absente : $k');
+            continue;
+          }
+          await tester.ensureVisible(f.first);
+          await tester.pump(const Duration(milliseconds: 300));
+          await tester.tap(f.first, warnIfMissed: false);
+          for (var i = 0; i < 20; i++) {
+            await tester.pump(const Duration(milliseconds: 150));
+          }
         }
         final view = tester.binding.renderViews.first;
         final layer = view.debugLayer! as OffsetLayer;

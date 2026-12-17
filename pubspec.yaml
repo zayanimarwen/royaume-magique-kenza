@@ -92,3 +92,6 @@ flutter:
     - family: PlaywriteFR
       fonts:
         - asset: assets/fonts/PlaywriteFRModerne.ttf
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka.ttf

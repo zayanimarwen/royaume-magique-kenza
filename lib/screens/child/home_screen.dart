@@ -1,5 +1,9 @@
-/// Carte du royaume : écran principal de l'enfant. Suggestion de Luna,
-/// activités groupées par lieu, château / jardin / trophées, porte parents.
+/// Accueil de l'enfant : la carte interactive du royaume.
+///
+/// On fait glisser la carte, on touche un lieu : Kenza et Luna y marchent,
+/// puis le lieu s'ouvre avec ses jeux, sa progression dans l'aventure et son
+/// gardien. Un mode catalogue (bouton grille) montre tous les jeux d'un coup.
+/// Luna propose une activité (épingle dorée sur la carte et bulle en bas).
 library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,34 +13,22 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app_controller.dart';
 import '../../app/providers.dart';
 import '../../app/themes.dart';
-import '../../core/pedagogy/curriculum.dart';
+import '../../core/story/story.dart';
 import '../../games/activities.dart';
 import '../../ui/art/luna.dart';
 import '../../ui/art/princess.dart';
 import '../../ui/art/props.dart';
 import '../../ui/art/scenery.dart';
+import '../../ui/design/activity_icon.dart';
+import '../../ui/design/fairy.dart';
 import '../../ui/widgets/common.dart';
 import '../../ui/widgets/quit_dialog.dart';
+import 'map/kingdom_map.dart';
+import 'map/map_data.dart';
 import 'widgets/child_kit.dart';
 
-/// Un lieu du royaume par domaine.
-class KingdomPlace {
-  final Domain domain;
-  final String name;
-  final PropKind icon;
-  final Color color;
-  const KingdomPlace(this.domain, this.name, this.icon, this.color);
-}
-
-const kingdomPlaces = <KingdomPlace>[
-  KingdomPlace(Domain.lecture, 'Jardin des lettres', PropKind.flower, Color(0xFFFF8FC1)),
-  KingdomPlace(Domain.phonologie, 'Forêt des sons', PropKind.tree, Color(0xFF5DBB7E)),
-  KingdomPlace(Domain.ecriture, 'Atelier d’écriture', PropKind.feather, Color(0xFFB07CE8)),
-  KingdomPlace(Domain.comprehension, 'Bibliothèque enchantée', PropKind.book, Color(0xFFFFB74D)),
-  KingdomPlace(Domain.maths, 'Île des nombres', PropKind.shell, Color(0xFF4FC3D9)),
-];
-
-PropKind propOf(String name) => PropKind.values.asNameMap()[name] ?? PropKind.star;
+PropKind propOf(String name) =>
+    PropKind.values.asNameMap()[name] ?? PropKind.star;
 
 /// Accueil de Luna : une seule fois par lancement de l'application.
 bool _welcomedThisLaunch = false;
@@ -46,7 +38,10 @@ class HomeScreen extends ConsumerStatefulWidget {
 
   /// Pour les tests : rejouer l'accueil comme au lancement.
   @visibleForTesting
-  static void resetLaunchState() => _welcomedThisLaunch = false;
+  static void resetLaunchState() {
+    _welcomedThisLaunch = false;
+    KingdomMap.resetAvatar();
+  }
 
   @override
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
@@ -55,8 +50,11 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   /// Boutons déjà présentés par Luna (1er toucher = nom, 2e = lancement).
   final Set<String> _introduced = {};
+  final GlobalKey<KingdomMapState> _mapKey = GlobalKey();
   String? _pauseText;
   String? _restText;
+  MapPlace? _open;
+  bool _catalogue = false;
 
   AppController get app => ref.read(appProvider);
 
@@ -85,15 +83,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     });
   }
 
-  String? _restLine(AppController app) =>
-      _restText ??= app.lunaLine(app.dailyCapReached ? 'session_cap_reached' : 'pause_start');
+  String? _restLine(AppController app) => _restText ??= app.lunaLine(
+    app.dailyCapReached ? 'session_cap_reached' : 'pause_start',
+  );
 
   /// Pause imposée : plafond quotidien strict, ou séance terminée en mode
   /// strict tant que la pause (20 min, délai d'une nouvelle séance) n'est pas faite.
   bool _blocked(AppController app) {
     if (app.dailyCapReached) return true;
     if (!app.parent.strictCap || !app.sessionTimeUp) return false;
-    final last = app.model.sessions.isEmpty ? null : app.model.sessions.last.end;
+    final last = app.model.sessions.isEmpty
+        ? null
+        : app.model.sessions.last.end;
     return last != null && DateTime.now().difference(last).inMinutes < 20;
   }
 
@@ -111,126 +112,256 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
   }
 
-  /// Château, jardin, trophées : sans risque, on y va directement
-  /// (Luna nomme le lieu pour la petite lectrice).
+  /// Château, jardin, trophées, garde-robe : sans risque, on y va directement.
   void _tapPlace(String key, String spoken, String route) {
     lunaSay(app, spoken);
     context.go(route);
   }
+
+  List<ActivityDef> _activitiesOf(MapPlace p) {
+    final ids = activitiesOfPlace(p);
+    return [
+      for (final a in app.availableActivities)
+        if (ids.contains(a.id)) a,
+    ];
+  }
+
+  void _onMapTap(MapPlace p) {
+    setState(() => _open = null);
+    lunaSay(app, p.name);
+  }
+
+  void _onArrive(MapPlace p) {
+    if (p.kind == PlaceKind.tower) {
+      final keys = app.rewards.story.keys;
+      final left = storyWorlds.length - keys;
+      lunaSay(
+        app,
+        left <= 0
+            ? 'Zakaria est réveillé ! Merci Kénza !'
+            : 'Zakaria dort dans sa bulle de cristal. Chaque clé le réveille un peu. Il nous manque $left clé${left > 1 ? 's' : ''}.',
+      );
+    }
+    setState(() => _open = p);
+  }
+
+  Set<String> _disabledPlaces() => {
+    for (final p in mapPlaces)
+      if (p.kind == PlaceKind.world && _activitiesOf(p).isEmpty) p.id,
+  };
 
   @override
   Widget build(BuildContext context) {
     final app = ref.watch(appProvider);
     final t = app.theme;
     final blocked = _blocked(app);
-    // Retour Android depuis l'accueil : confirmation avant de quitter.
+    // Retour Android depuis l'accueil : fermer le lieu ouvert, puis
+    // confirmation avant de quitter.
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
+        if (_open != null || _catalogue) {
+          setState(() {
+            _open = null;
+            _catalogue = false;
+          });
+          return;
+        }
         if (await confirmQuit(context, color: t.primary)) await quitApp();
       },
       child: Scaffold(
-        body: SceneryBackground.themed(
-          kind: t.scene,
-          animate: !app.parent.reduceMotion,
-          child: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, c) {
-                final wide = c.maxWidth >= 840 && c.maxWidth > c.maxHeight;
-                return Column(
-                  children: [
-                    _TopBar(app: app),
-                    Expanded(child: blocked ? _restView(app, wide) : _mapView(app, wide)),
-                  ],
-                );
-              },
-            ),
-          ),
-        ),
+        body: blocked
+            ? SceneryBackground.themed(
+                kind: t.scene,
+                animate: !app.parent.reduceMotion,
+                child: SafeArea(
+                  child: Column(
+                    children: [
+                      _TopBar(app: app, onCatalogue: null),
+                      Expanded(child: _restView(app)),
+                    ],
+                  ),
+                ),
+              )
+            : _kingdom(app),
       ),
     );
   }
 
-  // ---------------------------------------------------------------- carte
-
-  Widget _mapView(AppController app, bool wide) {
-    final t = app.theme;
-    final avail = app.availableActivities;
+  Widget _kingdom(AppController app) {
     final suggestion = app.suggestActivity();
+    final suggestedPlace = suggestion == null
+        ? null
+        : placeOfActivity(suggestion.id);
     final showPause = app.sessionTimeUp;
     if (showPause) _pauseText ??= app.lunaLine('pause_suggest');
-    final places = <Widget>[
-      for (final p in kingdomPlaces)
-        if (avail.any((a) => a.domain == p.domain))
-          _PlaceCard(
-            place: p,
-            theme: t,
-            activities: [
-              for (final a in avail)
-                if (a.domain == p.domain) a,
-            ],
-            introduced: _introduced,
-            onTap: _tapActivity,
-          ),
-    ];
-    final suggestionCard = _SuggestionCard(app: app, def: suggestion, onPlay: _play);
-    final pause = showPause && _pauseText != null
-        ? _PauseBanner(app: app, text: _pauseText!, onListen: () => lunaSay(app, _pauseText))
-        : null;
-    final extras = _ExtrasRow(app: app, introduced: _introduced, onTap: _tapPlace);
-    if (wide) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 400,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 4, 8, 24),
-              child: Column(children: [?pause, suggestionCard, const SizedBox(height: 16), extras]),
-            ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(8, 4, 16, 24),
-              child: LayoutBuilder(
-                builder: (context, c) {
-                  final cols = c.maxWidth >= 760 ? 2 : 1;
-                  final w = (c.maxWidth - (cols - 1) * 14) / cols;
-                  return Wrap(
-                    spacing: 14,
-                    runSpacing: 14,
-                    children: [
-                      for (final p in places) SizedBox(width: w, child: p),
-                      if (places.isEmpty) _NoActivities(theme: t),
-                    ],
-                  );
-                },
+    final pad = MediaQuery.paddingOf(context);
+    return LayoutBuilder(
+      builder: (context, c) {
+        final portrait = c.maxHeight > c.maxWidth * 1.15;
+        final compact = c.maxHeight < 500;
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: KingdomMap(
+                key: _mapKey,
+                app: app,
+                suggested: suggestedPlace?.id,
+                disabled: _disabledPlaces(),
+                onTap: _onMapTap,
+                onArrive: _onArrive,
+                topInset: portrait ? pad.top + 70 : 0,
+                bottomInset: portrait ? 150 + pad.bottom : 0,
               ),
             ),
-          ),
-        ],
-      );
-    }
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-      child: Column(
-        children: [
-          ?pause,
-          suggestionCard,
-          const SizedBox(height: 14),
-          extras,
-          const SizedBox(height: 14),
-          for (final p in places) Padding(padding: const EdgeInsets.only(bottom: 14), child: p),
-          if (places.isEmpty) _NoActivities(theme: t),
-        ],
+            if (_catalogue)
+              Positioned.fill(child: _catalogueView(app, pad, compact)),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              child: SafeArea(
+                bottom: false,
+                child: _TopBar(
+                  app: app,
+                  onCatalogue: () => setState(() {
+                    _catalogue = !_catalogue;
+                    _open = null;
+                  }),
+                  catalogueOn: _catalogue,
+                ),
+              ),
+            ),
+            if (showPause && _pauseText != null && !_catalogue)
+              Positioned(
+                top: pad.top + 74,
+                left: 12,
+                right: 12,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 560),
+                    child: _PauseBanner(
+                      app: app,
+                      text: _pauseText!,
+                      onListen: () => lunaSay(app, _pauseText),
+                    ),
+                  ),
+                ),
+              ),
+            if (!_catalogue && _open == null)
+              Positioned(
+                left: 10 + pad.left,
+                bottom: 8 + pad.bottom,
+                right: portrait ? 10 + pad.right : null,
+                child: _SuggestionCard(
+                  app: app,
+                  def: suggestion,
+                  compact: compact || c.maxWidth < 520,
+                  onPlay: _play,
+                  onShow: suggestedPlace == null || c.maxWidth < 520
+                      ? null
+                      : () => _mapKey.currentState?.goTo(suggestedPlace),
+                ),
+              ),
+            if (_open != null) ...[
+              Positioned.fill(
+                child: GestureDetector(
+                  key: const ValueKey('place_scrim'),
+                  onTap: () => setState(() => _open = null),
+                  child: ColoredBox(color: Fairy.nuit.withValues(alpha: 0.18)),
+                ),
+              ),
+              Positioned(
+                left: portrait ? 8 : null,
+                right: 8 + pad.right,
+                bottom: 8 + pad.bottom,
+                width: portrait ? null : (c.maxWidth * 0.46).clamp(340, 520),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight:
+                        c.maxHeight -
+                        pad.top -
+                        pad.bottom -
+                        (portrait ? 120 : 84),
+                  ),
+                  child: _PlacePanel(
+                    key: ValueKey('panel_${_open!.id}'),
+                    app: app,
+                    place: _open!,
+                    activities: _activitiesOf(_open!),
+                    introduced: _introduced,
+                    onActivity: _tapActivity,
+                    onExtra: _tapPlace,
+                    onClose: () => setState(() => _open = null),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
+
+  // ---------------------------------------------------------------- catalogue
+
+  Widget _catalogueView(AppController app, EdgeInsets pad, bool compact) {
+    final t = app.theme;
+    final groups = <(MapPlace, List<ActivityDef>)>[
+      for (final p in mapPlaces)
+        if (_activitiesOf(p).isNotEmpty) (p, _activitiesOf(p)),
+    ];
+    return Container(
+      key: const ValueKey('catalogue'),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Fairy.creme.withValues(alpha: 0.92),
+            Color.lerp(Fairy.creme, t.secondary, 0.25)!.withValues(alpha: 0.95),
+          ],
+        ),
+      ),
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          12 + pad.left,
+          pad.top + 80,
+          12 + pad.right,
+          24 + pad.bottom,
+        ),
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final cols = c.maxWidth >= 1000 ? 3 : (c.maxWidth >= 640 ? 2 : 1);
+            final w = (c.maxWidth - (cols - 1) * 14) / cols;
+            return Wrap(
+              spacing: 14,
+              runSpacing: 18,
+              children: [
+                for (final (p, acts) in groups)
+                  SizedBox(
+                    width: w,
+                    child: _PlaceGroup(
+                      app: app,
+                      place: p,
+                      activities: acts,
+                      introduced: _introduced,
+                      onActivity: _tapActivity,
+                    ),
+                  ),
+                if (groups.isEmpty) _NoActivities(theme: t),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
 
   // ---------------------------------------------------------------- repos
 
-  Widget _restView(AppController app, bool wide) {
+  Widget _restView(AppController app) {
     final t = app.theme;
     final daily = app.dailyCapReached;
     final line = _restLine(app);
@@ -242,17 +373,51 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           constraints: const BoxConstraints(maxWidth: 700),
           child: Column(
             children: [
-              LunaWidget(look: app.profile.lunaLook, size: wide ? 220 : 170, mood: LunaMood.sleeping),
-              const SizedBox(height: 12),
-              Text(
-                daily ? 'À demain !' : 'C’est l’heure de la pause',
-                textAlign: TextAlign.center,
-                style: kidText(34, t.ink),
+              LunaWidget(
+                look: app.profile.lunaLook,
+                size: 190,
+                mood: LunaMood.sleeping,
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
+              FairyRibbon(
+                text: daily ? 'À demain !' : 'C’est l’heure de la pause',
+                color: t.primary,
+                fontSize: 30,
+              ),
+              const SizedBox(height: 14),
               if (line != null) SpeechBubble(text: line, theme: t),
               const SizedBox(height: 18),
-              _ExtrasRow(app: app, introduced: _introduced, onTap: _tapPlace),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 14,
+                runSpacing: 12,
+                children: [
+                  _ExtraButton(
+                    app: app,
+                    k: 'castle',
+                    label: 'Château',
+                    icon: PropKind.castleSmall,
+                    route: '/castle',
+                    onTap: _tapPlace,
+                  ),
+                  _ExtraButton(
+                    app: app,
+                    k: 'garden',
+                    label: 'Jardin',
+                    icon: PropKind.flower,
+                    route: '/garden',
+                    onTap: _tapPlace,
+                  ),
+                  _ExtraButton(
+                    app: app,
+                    k: 'trophies',
+                    label: 'Trophées',
+                    icon: PropKind.crown,
+                    route: '/trophies',
+                    onTap: _tapPlace,
+                  ),
+                ],
+              ),
             ],
           ),
         ),
@@ -264,20 +429,54 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 // ------------------------------------------------------------------ barre du haut
 
 class _TopBar extends StatelessWidget {
+  const _TopBar({
+    required this.app,
+    required this.onCatalogue,
+    this.catalogueOn = false,
+  });
   final AppController app;
-  const _TopBar({required this.app});
+  final VoidCallback? onCatalogue;
+  final bool catalogueOn;
 
   @override
   Widget build(BuildContext context) {
     final t = app.theme;
+    final story = app.rewards.story;
+    final compact = MediaQuery.sizeOf(context).width < 520;
+    final av = compact ? 54.0 : 64.0;
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 6, 10, 4),
       child: Row(
         children: [
           const ParentsDoor(),
+          if (onCatalogue != null) ...[
+            const SizedBox(width: 4),
+            FairyRoundButton(
+              key: const ValueKey('catalogue_toggle'),
+              size: compact ? 50 : 58,
+              color: catalogueOn ? Fairy.or : t.primary,
+              semanticLabel: catalogueOn
+                  ? 'Revenir à la carte'
+                  : 'Tous les jeux',
+              onTap: onCatalogue,
+              icon: Icon(
+                catalogueOn ? Icons.map_rounded : Icons.apps_rounded,
+                color: Colors.white,
+                size: 32,
+              ),
+            ),
+          ],
           const Spacer(),
-          StarCounter(stars: app.rewards.stars, theme: t),
-          const SizedBox(width: 10),
+          FairyCounter(
+            icon: const Prop(kind: PropKind.key, size: 30),
+            value: story.keys,
+            theme: t,
+            compact: compact,
+            semanticLabel: '${story.keys} clés de cristal',
+          ),
+          SizedBox(width: compact ? 5 : 8),
+          StarCounter(stars: app.rewards.stars, theme: t, compact: compact),
+          SizedBox(width: compact ? 5 : 8),
           Semantics(
             button: true,
             label: 'Ma garde-robe',
@@ -285,21 +484,34 @@ class _TopBar extends StatelessWidget {
               key: const ValueKey('avatar_button'),
               onTap: () => context.go('/wardrobe'),
               child: Container(
-                width: 72,
-                height: 72,
+                width: av,
+                height: av,
+                padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  color: t.surface,
                   shape: BoxShape.circle,
-                  border: Border.all(color: t.accent, width: 4),
-                  boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 3))],
+                  gradient: Fairy.goldGradient,
+                  boxShadow: Fairy.softShadow(depth: 4),
                 ),
-                clipBehavior: Clip.antiAlias,
-                child: ClipOval(
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [
+                        Colors.white,
+                        Color.lerp(Fairy.creme, t.secondary, 0.4)!,
+                      ],
+                    ),
+                  ),
+                  clipBehavior: Clip.antiAlias,
                   child: OverflowBox(
-                    maxHeight: 120,
-                    maxWidth: 120 * 200 / 280,
+                    maxHeight: 110,
+                    maxWidth: 110 * 200 / 280,
                     alignment: Alignment.topCenter,
-                    child: PrincessAvatar(look: app.profile.avatarLook, size: 120, animate: false),
+                    child: PrincessAvatar(
+                      look: app.profile.avatarLook,
+                      size: 110,
+                      animate: false,
+                    ),
                   ),
                 ),
               ),
@@ -318,14 +530,18 @@ class ParentsDoor extends StatefulWidget {
   State<ParentsDoor> createState() => _ParentsDoorState();
 }
 
-class _ParentsDoorState extends State<ParentsDoor> with SingleTickerProviderStateMixin {
-  late final AnimationController _hold = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500))
-    ..addStatusListener((s) {
-      if (s == AnimationStatus.completed && mounted) {
-        _hold.reset();
-        context.go('/parents');
-      }
-    });
+class _ParentsDoorState extends State<ParentsDoor>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _hold =
+      AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 1500),
+      )..addStatusListener((s) {
+        if (s == AnimationStatus.completed && mounted) {
+          _hold.reset();
+          context.go('/parents');
+        }
+      });
 
   @override
   void dispose() {
@@ -369,11 +585,21 @@ class _ParentsDoorState extends State<ParentsDoor> with SingleTickerProviderStat
                         backgroundColor: Colors.transparent,
                       ),
                     ),
-                    Icon(Icons.lock_rounded, size: 20, color: ink.withValues(alpha: 0.75)),
+                    Icon(
+                      Icons.lock_rounded,
+                      size: 20,
+                      color: ink.withValues(alpha: 0.75),
+                    ),
                   ],
                 ),
               ),
-              Text('appui long', style: TextStyle(fontSize: 9, color: ink.withValues(alpha: 0.8))),
+              Text(
+                'appui long',
+                style: TextStyle(
+                  fontSize: 9,
+                  color: ink.withValues(alpha: 0.8),
+                ),
+              ),
             ],
           ),
         ),
@@ -384,17 +610,31 @@ class _ParentsDoorState extends State<ParentsDoor> with SingleTickerProviderStat
 
 // ------------------------------------------------------------------ suggestion
 
+/// Luna propose une activité : Luna, bulle avec l'icône du jeu, bouton
+/// « jouer ». Toucher la bulle montre le lieu sur la carte.
 class _SuggestionCard extends StatefulWidget {
   final AppController app;
   final ActivityDef? def;
+  final bool compact;
   final void Function(String id) onPlay;
-  const _SuggestionCard({required this.app, required this.def, required this.onPlay});
+  final VoidCallback? onShow;
+  const _SuggestionCard({
+    required this.app,
+    required this.def,
+    required this.onPlay,
+    this.onShow,
+    this.compact = false,
+  });
   @override
   State<_SuggestionCard> createState() => _SuggestionCardState();
 }
 
-class _SuggestionCardState extends State<_SuggestionCard> with SingleTickerProviderStateMixin {
-  late final AnimationController _glow = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
+class _SuggestionCardState extends State<_SuggestionCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _glow = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  );
 
   @override
   void initState() {
@@ -413,68 +653,525 @@ class _SuggestionCardState extends State<_SuggestionCard> with SingleTickerProvi
     final app = widget.app;
     final t = app.theme;
     final d = widget.def;
-    return Semantics(
-      button: d != null,
-      label: d == null ? app.profile.companionName : 'Suggestion de ${app.profile.companionName} : ${d.title}',
-      child: GestureDetector(
-        key: const ValueKey('suggestion_card'),
-        onTap: d == null ? null : () => widget.onPlay(d.id),
-        child: AnimatedBuilder(
-          animation: _glow,
-          builder: (_, child) => Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [t.surface, Color.lerp(t.surface, t.secondary, 0.35)!]),
-              borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: t.accent, width: 5),
-              boxShadow: [
-                BoxShadow(
-                  color: t.accent.withValues(alpha: 0.35 + 0.4 * _glow.value),
-                  blurRadius: 14 + 16 * _glow.value,
+    final luna = widget.compact ? 84.0 : 112.0;
+    final place = d == null ? null : placeOfActivity(d.id);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        SpeakingLuna(
+          app: app,
+          size: luna,
+          mood: d == null ? LunaMood.thinking : LunaMood.happy,
+        ),
+        Flexible(
+          child: Padding(
+            padding: EdgeInsets.only(bottom: luna * 0.35),
+            child: Semantics(
+              button: d != null,
+              label: d == null
+                  ? app.profile.companionName
+                  : 'Suggestion de ${app.profile.companionName} : ${d.title}',
+              child: GestureDetector(
+                key: const ValueKey('suggestion_card'),
+                onTap: d == null ? null : () => widget.onPlay(d.id),
+                child: AnimatedBuilder(
+                  animation: _glow,
+                  builder: (_, child) => DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Fairy.or.withValues(
+                            alpha: 0.25 + 0.35 * _glow.value,
+                          ),
+                          blurRadius: 10 + 14 * _glow.value,
+                        ),
+                      ],
+                    ),
+                    child: child,
+                  ),
+                  child: FairyBubble(
+                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+                    child: d == null
+                        ? ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 260),
+                            child: Text(
+                              'Demande à un parent de choisir des activités.',
+                              style: kidText(17, t.ink, bold: false),
+                            ),
+                          )
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              ActivityIcon(
+                                id: d.id,
+                                size: widget.compact ? 52 : 64,
+                                color: place?.color ?? t.secondary,
+                              ),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 220,
+                                  ),
+                                  child: Text(
+                                    d.title,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: fairyTitle(
+                                      widget.compact ? 17 : 20,
+                                      t.ink,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              if (widget.onShow != null) ...[
+                                FairyRoundButton(
+                                  key: const ValueKey('suggestion_show'),
+                                  size: 48,
+                                  ring: false,
+                                  color: Fairy.turquoise,
+                                  semanticLabel: 'Montrer sur la carte',
+                                  onTap: widget.onShow,
+                                  icon: const Icon(
+                                    Icons.place_rounded,
+                                    color: Colors.white,
+                                    size: 26,
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                              ],
+                              FairyRoundButton(
+                                size: widget.compact ? 56 : 64,
+                                color: t.primary,
+                                semanticLabel: 'Jouer',
+                                onTap: () => widget.onPlay(d.id),
+                                icon: Icon(
+                                  Icons.play_arrow_rounded,
+                                  color: Colors.white,
+                                  size: widget.compact ? 34 : 40,
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------------------------ lieu ouvert
+
+class _PlacePanel extends StatelessWidget {
+  const _PlacePanel({
+    super.key,
+    required this.app,
+    required this.place,
+    required this.activities,
+    required this.introduced,
+    required this.onActivity,
+    required this.onExtra,
+    required this.onClose,
+  });
+
+  final AppController app;
+  final MapPlace place;
+  final List<ActivityDef> activities;
+  final Set<String> introduced;
+  final void Function(ActivityDef) onActivity;
+  final void Function(String key, String spoken, String route) onExtra;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = app.theme;
+    final story = app.rewards.story;
+    final world = place.storyWorld;
+    final extras = <Widget>[
+      if (place.kind == PlaceKind.castle)
+        _ExtraButton(
+          app: app,
+          k: 'castle',
+          label: 'Mon château',
+          icon: PropKind.castleSmall,
+          route: '/castle',
+          onTap: onExtra,
+        ),
+      if (place.kind == PlaceKind.palace) ...[
+        _ExtraButton(
+          app: app,
+          k: 'trophies',
+          label: 'Trophées',
+          icon: PropKind.crown,
+          route: '/trophies',
+          onTap: onExtra,
+        ),
+        _ExtraButton(
+          app: app,
+          k: 'garden',
+          label: 'Jardin',
+          icon: PropKind.flower,
+          route: '/garden',
+          onTap: onExtra,
+        ),
+        _ExtraButton(
+          app: app,
+          k: 'wardrobe',
+          label: 'Garde-robe',
+          icon: PropKind.gift,
+          route: '/wardrobe',
+          onTap: onExtra,
+        ),
+      ],
+    ];
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: app.parent.reduceMotion ? Duration.zero : Fairy.medium,
+      curve: Curves.easeOutBack,
+      builder: (_, v, child) => Transform.translate(
+        offset: Offset(0, 40 * (1 - v)),
+        child: Opacity(opacity: v.clamp(0, 1), child: child),
+      ),
+      child: FairyPanel(
+        tint: place.color,
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: FairyRibbon(
+                      text: place.name,
+                      color: Color.lerp(place.color, t.primary, 0.35)!,
+                      fontSize: 22,
+                    ),
+                  ),
+                ),
+                FairyRoundButton(
+                  key: const ValueKey('place_close'),
+                  size: 50,
+                  ring: false,
+                  color: const Color(0xFFB7A8CF),
+                  semanticLabel: 'Fermer',
+                  onTap: onClose,
+                  icon: const Icon(
+                    Icons.close_rounded,
+                    color: Colors.white,
+                    size: 28,
+                  ),
                 ),
               ],
             ),
-            child: child,
-          ),
-          child: Row(
-            children: [
-              SpeakingLuna(app: app, size: 112, mood: d == null ? LunaMood.thinking : LunaMood.happy),
-              const SizedBox(width: 6),
-              Expanded(
-                child: d == null
-                    ? Text('Demande à un parent de choisir des activités.', style: kidText(18, t.ink, bold: false))
-                    : Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            '${app.profile.companionName} te propose :',
-                            textAlign: TextAlign.center,
-                            style: kidText(15, t.ink, bold: false),
-                          ),
-                          const SizedBox(height: 4),
-                          Prop(kind: propOf(d.icon), size: 64),
-                          const SizedBox(height: 4),
-                          Text(
-                            d.title,
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: kidText(19, t.ink),
-                          ),
-                        ],
-                      ),
+            if (world != null) ...[
+              const SizedBox(height: 6),
+              _WorldProgress(
+                fragments: story.fragmentsOf(world.id),
+                hasKey: story.hasKey(world.id),
+                guardian: world.guardian,
+                theme: t,
               ),
-              if (d != null)
-                Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    color: t.primary,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 3),
-                  ),
-                  child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 44),
+            ],
+            if (place.kind == PlaceKind.tower) ...[
+              const SizedBox(height: 6),
+              _TowerProgress(
+                keys: story.keys,
+                total: storyWorlds.length,
+                theme: t,
+              ),
+            ],
+            const SizedBox(height: 10),
+            Flexible(
+              child: SingleChildScrollView(
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 10,
+                  runSpacing: 12,
+                  children: [
+                    ...extras,
+                    for (final a in activities)
+                      _ActivityButton(
+                        def: a,
+                        color: place.color,
+                        theme: t,
+                        introduced: introduced.contains(a.id),
+                        onTap: () => onActivity(a),
+                      ),
+                    if (activities.isEmpty && extras.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Text(
+                          'Ce lieu ouvrira bientôt.',
+                          style: kidText(17, t.ink, bold: false),
+                        ),
+                      ),
+                  ],
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Fragments du sort (3 pierres) et clé de cristal du monde.
+class _WorldProgress extends StatelessWidget {
+  const _WorldProgress({
+    required this.fragments,
+    required this.hasKey,
+    required this.guardian,
+    required this.theme,
+  });
+  final int fragments;
+  final bool hasKey;
+  final String guardian;
+  final KingdomTheme theme;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: hasKey ? 'Clé de cristal trouvée' : '$fragments fragments sur 3',
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < 3; i++)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: AnimatedContainer(
+              duration: Fairy.medium,
+              width: 26,
+              height: 26,
+              transform: Matrix4.rotationZ(0.785),
+              transformAlignment: Alignment.center,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                gradient: i < fragments
+                    ? const LinearGradient(
+                        colors: [
+                          Color(0xFFE9DEFF),
+                          Fairy.lavande,
+                          Color(0xFF8E7CF0),
+                        ],
+                      )
+                    : null,
+                color: i < fragments ? null : const Color(0xFFE6E0EE),
+                border: Border.all(color: Colors.white, width: 2),
+                boxShadow: Fairy.softShadow(depth: 2, a: 0.14),
+              ),
+            ),
+          ),
+        const SizedBox(width: 10),
+        Opacity(
+          opacity: hasKey ? 1 : 0.3,
+          child: const Prop(kind: PropKind.key, size: 38),
+        ),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Text(
+            guardian,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: kidText(15, theme.ink.withValues(alpha: 0.75), bold: false),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _TowerProgress extends StatelessWidget {
+  const _TowerProgress({
+    required this.keys,
+    required this.total,
+    required this.theme,
+  });
+  final int keys, total;
+  final KingdomTheme theme;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: '$keys clés sur $total',
+    child: Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 4,
+      runSpacing: 4,
+      children: [
+        for (var i = 0; i < total; i++)
+          Opacity(
+            opacity: i < keys ? 1 : 0.25,
+            child: const Prop(kind: PropKind.key, size: 34),
+          ),
+      ],
+    ),
+  );
+}
+
+class _PlaceGroup extends StatelessWidget {
+  const _PlaceGroup({
+    required this.app,
+    required this.place,
+    required this.activities,
+    required this.introduced,
+    required this.onActivity,
+  });
+  final AppController app;
+  final MapPlace place;
+  final List<ActivityDef> activities;
+  final Set<String> introduced;
+  final void Function(ActivityDef) onActivity;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = app.theme;
+    return FairyPanel(
+      tint: place.color,
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: FairyRibbon(
+                text: place.name,
+                color: Color.lerp(place.color, t.primary, 0.35)!,
+                fontSize: 20,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 10,
+            children: [
+              for (final a in activities)
+                _ActivityButton(
+                  def: a,
+                  color: place.color,
+                  theme: t,
+                  introduced: introduced.contains(a.id),
+                  onTap: () => onActivity(a),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ActivityButton extends StatefulWidget {
+  final ActivityDef def;
+  final Color color;
+  final KingdomTheme theme;
+  final bool introduced;
+  final VoidCallback onTap;
+  const _ActivityButton({
+    required this.def,
+    required this.color,
+    required this.theme,
+    required this.introduced,
+    required this.onTap,
+  });
+
+  @override
+  State<_ActivityButton> createState() => _ActivityButtonState();
+}
+
+class _ActivityButtonState extends State<_ActivityButton> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final on = widget.introduced;
+    return Semantics(
+      button: true,
+      label: widget.def.title,
+      child: GestureDetector(
+        key: ValueKey('act_${widget.def.id}'),
+        onTapDown: (_) => setState(() => _down = true),
+        onTapUp: (_) => setState(() => _down = false),
+        onTapCancel: () => setState(() => _down = false),
+        onTap: widget.onTap,
+        child: SizedBox(
+          width: 112,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AnimatedScale(
+                scale: _down ? 0.93 : (on ? 1.06 : 1),
+                duration: Fairy.fast,
+                child: Container(
+                  width: 96,
+                  height: 96,
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: on
+                        ? Fairy.goldGradient
+                        : const LinearGradient(
+                            colors: [Colors.white, Fairy.creme],
+                          ),
+                    boxShadow: [
+                      ...Fairy.softShadow(depth: 5, a: 0.2),
+                      if (on)
+                        BoxShadow(
+                          color: Fairy.or.withValues(alpha: 0.65),
+                          blurRadius: 18,
+                        ),
+                    ],
+                  ),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    alignment: Alignment.center,
+                    children: [
+                      ActivityIcon(
+                        id: widget.def.id,
+                        size: 86,
+                        color: widget.color,
+                      ),
+                      if (on)
+                        Positioned(
+                          right: -4,
+                          bottom: -4,
+                          child: Container(
+                            width: 38,
+                            height: 38,
+                            decoration: BoxDecoration(
+                              color: widget.theme.primary,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: Colors.white, width: 3),
+                            ),
+                            child: const Icon(
+                              Icons.play_arrow_rounded,
+                              color: Colors.white,
+                              size: 26,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                widget.def.title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: kidText(13.5, widget.theme.ink, bold: false),
+              ),
             ],
           ),
         ),
@@ -483,13 +1180,95 @@ class _SuggestionCardState extends State<_SuggestionCard> with SingleTickerProvi
   }
 }
 
+class _ExtraButton extends StatelessWidget {
+  const _ExtraButton({
+    required this.app,
+    required this.k,
+    required this.label,
+    required this.icon,
+    required this.route,
+    required this.onTap,
+  });
+  final AppController app;
+  final String k, label, route;
+  final PropKind icon;
+  final void Function(String key, String spoken, String route) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = app.theme;
+    return Semantics(
+      button: true,
+      label: label,
+      child: GestureDetector(
+        key: ValueKey('extra_$k'),
+        onTap: () => onTap('extra_$k', label, route),
+        child: SizedBox(
+          width: 112,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 96,
+                height: 96,
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: Fairy.goldGradient,
+                  boxShadow: Fairy.softShadow(depth: 5, a: 0.2),
+                ),
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      center: const Alignment(-0.3, -0.4),
+                      colors: [
+                        Colors.white,
+                        Color.lerp(Colors.white, t.primary, 0.4)!,
+                      ],
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: Prop(kind: icon, size: 60),
+                ),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: fairyTitle(16, t.ink),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NoActivities extends StatelessWidget {
+  final KingdomTheme theme;
+  const _NoActivities({required this.theme});
+  @override
+  Widget build(BuildContext context) => FairyPanel(
+    child: Text(
+      'Aucune activité n’est ouverte pour l’instant. Un parent peut les choisir dans l’espace parents.',
+      style: kidText(16, theme.ink, bold: false),
+    ),
+  );
+}
+
 // ------------------------------------------------------------------ pause
 
 class _PauseBanner extends StatelessWidget {
   final AppController app;
   final String text;
   final VoidCallback onListen;
-  const _PauseBanner({required this.app, required this.text, required this.onListen});
+  const _PauseBanner({
+    required this.app,
+    required this.text,
+    required this.onListen,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -508,214 +1287,21 @@ class _PauseBanner extends StatelessWidget {
           ),
           child: Row(
             children: [
-              LunaWidget(look: app.profile.lunaLook, size: 64, mood: LunaMood.encouraging, reduceMotion: true),
+              LunaWidget(
+                look: app.profile.lunaLook,
+                size: 64,
+                mood: LunaMood.encouraging,
+                reduceMotion: true,
+              ),
               const SizedBox(width: 8),
-              Expanded(child: Text(text, style: kidText(17, t.ink, bold: false))),
+              Expanded(
+                child: Text(text, style: kidText(17, t.ink, bold: false)),
+              ),
               const SpeakerIcon(size: 28, color: Color(0xFF6B5B7A)),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-// ------------------------------------------------------------------ lieux
-
-class _PlaceCard extends StatelessWidget {
-  final KingdomPlace place;
-  final KingdomTheme theme;
-  final List<ActivityDef> activities;
-  final Set<String> introduced;
-  final void Function(ActivityDef) onTap;
-  const _PlaceCard({
-    required this.place,
-    required this.theme,
-    required this.activities,
-    required this.introduced,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-    decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.82),
-      borderRadius: BorderRadius.circular(28),
-      border: Border.all(color: place.color, width: 4),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Prop(kind: place.icon, size: 36),
-            const SizedBox(width: 8),
-            Expanded(child: Text(place.name, style: kidText(20, theme.ink))),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 6,
-          runSpacing: 10,
-          children: [
-            for (final a in activities)
-              _ActivityButton(
-                def: a,
-                color: place.color,
-                theme: theme,
-                introduced: introduced.contains(a.id),
-                onTap: () => onTap(a),
-              ),
-          ],
-        ),
-      ],
-    ),
-  );
-}
-
-class _ActivityButton extends StatelessWidget {
-  final ActivityDef def;
-  final Color color;
-  final KingdomTheme theme;
-  final bool introduced;
-  final VoidCallback onTap;
-  const _ActivityButton({
-    required this.def,
-    required this.color,
-    required this.theme,
-    required this.introduced,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: def.title,
-    child: GestureDetector(
-      key: ValueKey('act_${def.id}'),
-      onTap: onTap,
-      child: SizedBox(
-        width: 100,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              width: 84,
-              height: 84,
-              decoration: BoxDecoration(
-                color: Color.lerp(Colors.white, color, 0.35),
-                shape: BoxShape.circle,
-                border: Border.all(color: introduced ? theme.accent : Colors.white, width: introduced ? 6 : 4),
-                boxShadow: [
-                  BoxShadow(
-                    color: introduced ? theme.accent.withValues(alpha: 0.7) : const Color(0x33000000),
-                    blurRadius: introduced ? 16 : 6,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Prop(kind: propOf(def.icon), size: 54),
-                  if (introduced)
-                    Positioned(
-                      right: 0,
-                      bottom: 0,
-                      child: Container(
-                        decoration: BoxDecoration(color: theme.primary, shape: BoxShape.circle),
-                        child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 26),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              def.title,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: kidText(13, theme.ink, bold: false),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-class _NoActivities extends StatelessWidget {
-  final KingdomTheme theme;
-  const _NoActivities({required this.theme});
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(20)),
-    child: Text(
-      'Aucune activité n’est ouverte pour l’instant. Un parent peut les choisir dans l’espace parents.',
-      style: kidText(16, theme.ink, bold: false),
-    ),
-  );
-}
-
-// ------------------------------------------------------------------ château, jardin, trophées
-
-class _ExtrasRow extends StatelessWidget {
-  final AppController app;
-  final Set<String> introduced;
-  final void Function(String key, String spoken, String route) onTap;
-  const _ExtrasRow({required this.app, required this.introduced, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final t = app.theme;
-    Widget btn(String key, String label, PropKind icon, String route, Color color) {
-      final k = 'extra_$key';
-      final on = introduced.contains(k);
-      return Semantics(
-        button: true,
-        label: label,
-        child: GestureDetector(
-          key: ValueKey(k),
-          onTap: () => onTap(k, label, route),
-          child: SizedBox(
-            width: 100,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 88,
-                  height: 88,
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: on ? t.accent : Colors.white, width: on ? 6 : 4),
-                    boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 8, offset: Offset(0, 4))],
-                  ),
-                  child: Center(child: Prop(kind: icon, size: 58)),
-                ),
-                const SizedBox(height: 4),
-                Text(label, textAlign: TextAlign.center, style: kidText(16, t.ink)),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 10,
-      runSpacing: 10,
-      children: [
-        btn('castle', 'Château', PropKind.castleSmall, '/castle', Color.lerp(Colors.white, t.primary, 0.45)!),
-        btn('garden', 'Jardin', PropKind.flower, '/garden', Color.lerp(Colors.white, const Color(0xFF5DBB7E), 0.5)!),
-        btn('trophies', 'Trophées', PropKind.crown, '/trophies', Color.lerp(Colors.white, t.accent, 0.5)!),
-      ],
     );
   }
 }

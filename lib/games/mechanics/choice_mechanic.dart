@@ -16,6 +16,7 @@ import '../../ui/widgets/common.dart';
 import '../../ui/widgets/face_view.dart';
 import '../activities.dart';
 import '../bridge.dart';
+import '../../ui/graphics/graphic_image.dart';
 import 'game_sprites.dart';
 import 'stimulus.dart';
 
@@ -128,16 +129,21 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
           children: [
             StimulusArea(bridge: widget.bridge, maxHeight: stimH),
             Expanded(
-              child: Center(
-                child: AnimatedBuilder(
-                  animation: _anim,
-                  builder: (_, _) => Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 16,
-                    runSpacing: 16,
-                    children: [for (var i = 0; i < n; i++) _choice(i, cardSide, t)],
+              child: Stack(
+                children: [
+                  if (_rod) _rodWidget(math.min(areaH * 0.5, box.maxWidth * 0.42)),
+                  Center(
+                    child: AnimatedBuilder(
+                      animation: _anim,
+                      builder: (_, _) => Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 16,
+                        runSpacing: 16,
+                        children: [for (var i = 0; i < n; i++) _choice(i, cardSide, t)],
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
             ),
             if (_needsConfirm)
@@ -153,6 +159,38 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
           ],
         );
       },
+    );
+  }
+
+  static const _canne = 'games/peche_lettres/peche_lettres_canne_magique';
+  bool get _rod => skin == Skin.fishing && FishSprite.available && gameArt(_canne);
+
+  /// Canne à pêche magique tenue au bord de l'étang : elle se balance
+  /// doucement et se relève quand Kenza attrape le bon poisson.
+  Widget _rodWidget(double size) {
+    final caught = _found.isNotEmpty;
+    return Positioned(
+      left: 0,
+      top: 0,
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _anim,
+          builder: (_, c) => Transform.rotate(
+            alignment: const Alignment(-0.8, 0.8),
+            angle:
+                (caught ? -0.18 : 0) +
+                (widget.bridge.reduceMotion ? 0 : math.sin(_anim.value * 2 * math.pi * 3) * 0.03),
+            child: c,
+          ),
+          child: GraphicImage(
+            _canne,
+            width: size,
+            height: size,
+            fit: BoxFit.contain,
+            fallback: (_) => const SizedBox(),
+          ),
+        ),
+      ),
     );
   }
 
@@ -315,7 +353,8 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
   Widget _fish(int i, double side, double phase, dynamic t, bool wrong, bool found, bool selected) {
     final c = ex.choices[i];
     final s = side / FishSprite.designW;
-    final glow = found || selected;
+    // Le poisson attrapé saute : un halo resté dans l'eau ferait une tache.
+    final glow = selected && !found;
     return _stateWrap(
       SizedBox(
         width: side,
@@ -346,16 +385,35 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
                   ),
                 ),
               ),
-            FishSprite(
-              width: side,
-              phase: wrong ? 0 : phase,
-              child: faceInSlot(c.face, FishSprite.belly.width * s, FishSprite.belly.height * s, t.ink as Color),
+            _leap(
+              found && !widget.bridge.reduceMotion,
+              side,
+              FishSprite(
+                width: side,
+                phase: wrong ? 0 : phase,
+                child: faceInSlot(c.face, FishSprite.belly.width * s, FishSprite.belly.height * s, t.ink as Color),
+              ),
             ),
           ],
         ),
       ),
       wrong,
       selected,
+    );
+  }
+
+  /// Le poisson attrapé saute hors de l'eau en tournant, puis replonge.
+  Widget _leap(bool on, double side, Widget fish) {
+    if (!on) return fish;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 700),
+      curve: Curves.easeInOut,
+      builder: (_, v, c) => Transform.translate(
+        offset: Offset(0, -side * 0.55 * math.sin(math.pi * v)),
+        child: Transform.rotate(angle: -0.45 * math.sin(2 * math.pi * v), child: c),
+      ),
+      child: fish,
     );
   }
 

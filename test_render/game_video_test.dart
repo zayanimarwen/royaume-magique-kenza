@@ -1,0 +1,123 @@
+// Vidéo de validation des mini-jeux à choix (vrai moteur de l'application) :
+// le jeu s'ouvre, on attend, puis la bonne réponse est donnée comme par la
+// voix (voiceSelection) et on filme la réaction (poisson qui saute, bulle qui
+// éclate, champignon qui chante…). Usage :
+//   mkfifo /tmp/jeux.fifo ; ffmpeg -f rawvideo -pix_fmt rgba -s 780x1688 -r 25 -i /tmp/jeux.fifo … &
+//   flutter test test_render/game_video_test.dart --dart-define=FIFO=/tmp/jeux.fifo --dart-define=GAMES=peche_lettres
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:royaume_kenza/app/app_controller.dart';
+import 'package:royaume_kenza/app/providers.dart';
+import 'package:royaume_kenza/app/router.dart';
+import 'package:royaume_kenza/core/pedagogy/exercise.dart';
+import 'package:royaume_kenza/games/mechanics/choice_mechanic.dart';
+import 'package:royaume_kenza/ui/graphics/asset_registry.dart';
+
+import '../test/screens_child/test_app.dart';
+
+const fifo = String.fromEnvironment('FIFO', defaultValue: '/tmp/scene.fifo');
+const games = String.fromEnvironment('GAMES', defaultValue: 'peche_lettres,bulles,foret_rimes,mot_disparu');
+const shots = String.fromEnvironment('SHOTS', defaultValue: '');
+const vw = int.fromEnvironment('W', defaultValue: 390);
+const vh = int.fromEnvironment('H', defaultValue: 844);
+const dpr = int.fromEnvironment('DPR', defaultValue: 2);
+
+Future<void> _fonts() async {
+  Future<void> load(String family, List<String> files) async {
+    final l = FontLoader(family);
+    for (final f in files) {
+      l.addFont(Future.value(ByteData.sublistView(File(f).readAsBytesSync())));
+    }
+    await l.load();
+  }
+
+  await load('Andika', ['assets/fonts/Andika-Regular.ttf', 'assets/fonts/Andika-Bold.ttf']);
+  await load('Fredoka', ['assets/fonts/Fredoka.ttf']);
+  final root = Platform.environment['FLUTTER_ROOT'] ?? '${Platform.environment['HOME']}/sdk/flutter';
+  final mi = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (mi.existsSync()) await load('MaterialIcons', [mi.path]);
+}
+
+void main() {
+  testWidgets('jeux', (tester) async {
+    await tester.runAsync(_fonts);
+    final reg = await tester.runAsync(() => AssetRegistry.load(rootBundle));
+    AssetRegistry.current.value = reg!;
+    await tester.runAsync(() => Future.wait([for (final id in reg.ids) reg.decode(id)]));
+    final AppController app = await makeApp();
+    // Profil un peu avancé : tous les jeux de lecture sont ouverts.
+    app.engine.model.introducedReadingCount = 16;
+    final logical = Size(vw.toDouble(), vh.toDouble());
+    final ratio = dpr.toDouble();
+    tester.view.physicalSize = logical * ratio;
+    tester.view.devicePixelRatio = ratio;
+    addTearDown(tester.view.reset);
+    final router = GoRouter(initialLocation: '/', routes: appRoutes());
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [appProvider.overrideWith((ref) => app)],
+        child: MaterialApp.router(
+          routerConfig: router,
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            fontFamily: 'Andika',
+            colorScheme: ColorScheme.fromSeed(seedColor: app.theme.primary),
+          ),
+        ),
+      ),
+    );
+    Future<Uint8List> grab(ui.ImageByteFormat f) async {
+      final layer = tester.binding.renderViews.first.debugLayer! as OffsetLayer;
+      return (await tester.runAsync(() async {
+        final img = await layer.toImage(Offset.zero & (logical * ratio));
+        final d = await img.toByteData(format: f);
+        img.dispose();
+        return d!.buffer.asUint8List();
+      }))!;
+    }
+
+    final sink = File(fifo).openSync(mode: FileMode.writeOnly);
+    var frames = 0;
+    final shotAt = {for (final s in shots.split(',').where((s) => s.isNotEmpty)) int.parse(s)};
+    Future<void> frame() async {
+      await tester.pump(const Duration(milliseconds: 40));
+      sink.writeFromSync(await grab(ui.ImageByteFormat.rawRgba));
+      if (shotAt.contains(frames)) {
+        File('/tmp/jeu_shot_$frames.png').writeAsBytesSync(await grab(ui.ImageByteFormat.png));
+      }
+      frames++;
+    }
+
+    Future<void> hold(double s) async {
+      for (var i = 0; i < (s * 25).round(); i++) {
+        await frame();
+      }
+    }
+
+    for (final id in games.split(',')) {
+      router.go('/play/$id');
+      await hold(3);
+      final f = find.byType(ChoiceMechanic);
+      if (f.evaluate().isNotEmpty) {
+        final m = tester.widget<ChoiceMechanic>(f.first);
+        final ex = m.bridge.exercise as ChoiceExercise;
+        final good = ex.choices.indexWhere((c) => c.correct);
+        (m.bridge.voiceSelection as ValueNotifier<int?>).value = good;
+      }
+      await hold(3);
+      router.go('/');
+      await hold(0.4);
+    }
+    sink.closeSync();
+    debugPrint('images : $frames');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+}

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-17T12:10:45Z",
+ "generated": "2026-12-17T12:20:52Z",
  "attendues": 603,
  "images": {
   "characters/kenza/kenza_tq_bouche_a": {
@@ -150,46 +150,109 @@
     1027
    ]
   },
-  "characters/kenza/kenza_tq_robe_haut": {
-   "path": "assets/graphics/characters/kenza/kenza_tq_robe_haut.webp",
+  "characters/kenza/kenza_tq_robe_bas": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_bas.webp",
    "size": [
-    296,
-    151
+    460,
+    676
    ],
    "alpha": true,
-   "bytes": 14188,
+   "bytes": 89380,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "1e7e1a39c6b2aade1a659e7538c6b026991492c3",
+   "sha1": "eb9aa174508ff5e4ae327a1314134792bd144c20",
+   "canvasRect": [
+    285,
+    654,
+    460,
+    676
+   ]
+  },
+  "characters/kenza/kenza_tq_robe_bas_gris": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_bas_gris.webp",
+   "size": [
+    460,
+    676
+   ],
+   "alpha": true,
+   "bytes": 56802,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "c6a186e6f02ba510e02fb7de44ab79485ed62bf0",
+   "canvasRect": [
+    285,
+    654,
+    460,
+    676
+   ]
+  },
+  "characters/kenza/kenza_tq_robe_haut": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_haut.webp",
+   "size": [
+    283,
+    137
+   ],
+   "alpha": true,
+   "bytes": 11136,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "71fa79bd80800d1f81aa3464e5386db819b74dab",
+   "canvasRect": [
+    387,
+    648,
+    283,
+    137
+   ]
+  },
+  "characters/kenza/kenza_tq_robe_haut_garniture": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_haut_garniture.webp",
+   "size": [
+    288,
+    151
+   ],
+   "alpha": true,
+   "bytes": 9566,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "d9fe52e2d4c71a96ae99131ced473db18dba7079",
    "canvasRect": [
     374,
     635,
-    296,
+    288,
     151
    ]
   },
   "characters/kenza/kenza_tq_robe_haut_gris": {
    "path": "assets/graphics/characters/kenza/kenza_tq_robe_haut_gris.webp",
    "size": [
-    296,
-    151
+    283,
+    137
    ],
    "alpha": true,
-   "bytes": 9272,
+   "bytes": 7378,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "ffbd2fe4bb7e76b09395fa33d638b7e138bd3f56",
+   "sha1": "0939a8ac34e8b56792397e5ff9e04815ecc66557",
    "canvasRect": [
-    374,
-    635,
-    296,
-    151
+    387,
+    648,
+    283,
+    137
    ]
   },
   "characters/kenza/kenza_tq_tete": {

@@ -20,6 +20,7 @@ import 'package:royaume_kenza/ui/graphics/rig/rig_animator.dart';
 const out = String.fromEnvironment('OUT', defaultValue: '/tmp/frames');
 const who = String.fromEnvironment('WHO', defaultValue: 'luna');
 const clip = String.fromEnvironment('CLIP', defaultValue: '65b4f165d891e318');
+const tint = int.fromEnvironment('TINT', defaultValue: 0);
 
 void main() {
   testWidgets('rendu', (tester) async {
@@ -63,6 +64,7 @@ void main() {
                     mood: m,
                     talking: t,
                     mouthLevel: level,
+                    tints: {if (tint != 0) 'look.dress': Color(tint)},
                     fallback: (_) => const SizedBox(),
                   ),
                 ),

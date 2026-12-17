@@ -67,7 +67,7 @@ Future<GoRouter> pumpScreen(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   Widget stub(String name) => Scaffold(body: Center(child: Text('ROUTE $name')));
-  final paths = ['/', '/onboarding', '/castle', '/garden', '/wardrobe', '/trophies', '/parents'];
+  final paths = ['/', '/onboarding', '/castle', '/garden', '/wardrobe', '/trophies', '/book', '/parents'];
   final router = GoRouter(
     initialLocation: path,
     routes: [

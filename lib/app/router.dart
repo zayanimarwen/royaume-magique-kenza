@@ -16,6 +16,7 @@ import '../screens/child/garden_screen.dart';
 import '../screens/child/home_screen.dart';
 import '../screens/child/onboarding_screen.dart';
 import '../screens/child/scene/scene_player.dart';
+import '../screens/child/book_screen.dart';
 import '../screens/child/trophies_screen.dart';
 import '../screens/child/wardrobe_screen.dart';
 import '../screens/parents/parent_gate.dart';
@@ -51,6 +52,7 @@ List<RouteBase> appRoutes() => [
       GoRoute(path: 'garden', pageBuilder: (_, s) => _page(s, const GardenScreen())),
       GoRoute(path: 'wardrobe', pageBuilder: (_, s) => _page(s, const WardrobeScreen())),
       GoRoute(path: 'trophies', pageBuilder: (_, s) => _page(s, const TrophiesScreen())),
+      GoRoute(path: 'book', pageBuilder: (_, s) => _page(s, const BookScreen())),
       GoRoute(
         path: 'scene/:id',
         pageBuilder: (_, s) => _page(

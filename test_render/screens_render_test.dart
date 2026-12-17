@@ -57,6 +57,7 @@ void main() {
     'jardin': '/garden',
     'garde_robe': '/wardrobe',
     'trophees': '/trophies',
+    'livre': '/book',
     'porte_parents': '/parents',
     'parents': '/parents/home',
     'premier_lancement': '/onboarding',
@@ -116,6 +117,12 @@ void main() {
           final now = DateTime.now();
           app.rewards.counters['quest_day'] = now.year * 10000 + now.month * 100 + now.day;
           app.rewards.counters['quest_today'] = quest;
+        }
+        if (r.key == 'livre') {
+          final st = app.rewards.story;
+          st.scenes.addAll({'S00', 'S01', 'S02', 'S03', 'S12'});
+          st.fragments.addAll({'jardin.1', 'jardin.2', 'jardin.3', 'gare.1', 'gare.2', 'gare.3'});
+          st.magic.add('gare');
         }
         if (const bool.fromEnvironment('AWAKE')) {
           app.rewards.story.gifted.addAll(storyWorlds.map((w) => w.id));

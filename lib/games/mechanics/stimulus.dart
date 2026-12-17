@@ -7,7 +7,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/pedagogy/exercise.dart';
 import '../../ui/art/props.dart';
 import '../../ui/art/shapes.dart';
+import '../../ui/graphics/graphic_image.dart';
 import '../../ui/widgets/face_view.dart';
+import 'game_sprites.dart';
 import '../bridge.dart';
 
 const syllableColors = [Color(0xFFD6336C), Color(0xFF1C7ED6), Color(0xFF2B8A3E), Color(0xFFE8590C)];
@@ -133,6 +135,8 @@ class StimulusArea extends StatelessWidget {
                 Flexible(
                   child: showSyl
                       ? SyllableText(syl, size: _fontFor(st.text!))
+                      : _gapArt(st.text!)
+                      ? _GapWord(st.text!, size: _fontFor(st.text!), color: t.ink, reduce: bridge.reduceMotion)
                       : ReadingText(st.text!, size: _fontFor(st.text!), color: t.ink),
                 ),
             ],
@@ -140,37 +144,63 @@ class StimulusArea extends StatelessWidget {
         },
       );
     }
+    // Mot à trou (le mot disparu) : le mot s'écrit sur le parchemin illustré.
+    final scroll = st?.text != null && _gapArt(st!.text!) && gameArt(_parchemin);
     return Container(
       constraints: BoxConstraints(maxHeight: maxHeight, minHeight: 80),
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.93),
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: t.secondary, width: 4),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: FittedBox(fit: BoxFit.scaleDown, child: content),
-          ),
-          if (canListen)
-            Padding(
-              padding: const EdgeInsets.only(left: 10),
-              child: GestureDetector(
-                onTap: () => bridge.speak(ex.stimulusSpeak ?? st!.speak!),
-                child: CircleAvatar(
-                  radius: 30,
-                  backgroundColor: t.primary,
-                  child: const Icon(Icons.hearing_rounded, color: Colors.white, size: 32),
-                ),
-              ),
+      padding: scroll
+          ? EdgeInsets.symmetric(horizontal: maxHeight * 0.3, vertical: maxHeight * 0.12)
+          : const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+      decoration: scroll
+          ? null
+          : BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.93),
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(color: t.secondary, width: 4),
             ),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          if (scroll)
+            Positioned(
+              left: -maxHeight * 0.3,
+              right: -maxHeight * 0.3,
+              top: -maxHeight * 0.12,
+              bottom: -maxHeight * 0.12,
+              child: GraphicImage(_parchemin, fit: BoxFit.fill, fallback: (_) => const SizedBox()),
+            ),
+          _row(content, canListen, t, st),
         ],
       ),
     );
   }
+
+  Widget _row(Widget content, bool canListen, dynamic t, Face? st) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: FittedBox(fit: BoxFit.scaleDown, child: content),
+        ),
+        if (canListen)
+          Padding(
+            padding: const EdgeInsets.only(left: 10),
+            child: GestureDetector(
+              onTap: () => bridge.speak(bridge.exercise.stimulusSpeak ?? st!.speak!),
+              child: CircleAvatar(
+                radius: 30,
+                backgroundColor: t.primary,
+                child: const Icon(Icons.hearing_rounded, color: Colors.white, size: 32),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  static const _parchemin = 'games/mot_disparu/mot_disparu_parchemin';
+  static bool _gapArt(String text) => text.contains('__') && gameArt(_GapWord.hole);
 
   double _fontFor(String text) {
     final l = text.length;
@@ -178,5 +208,56 @@ class StimulusArea extends StatelessWidget {
     if (l <= 12) return 48;
     if (l <= 30) return 34;
     return 26;
+  }
+}
+
+/// Mot dont une syllabe s'est envolée : le trou est un ovale lumineux illustré
+/// à la place des tirets.
+class _GapWord extends StatelessWidget {
+  final String text;
+  final double size;
+  final Color color;
+  final bool reduce;
+  const _GapWord(this.text, {required this.size, required this.color, required this.reduce});
+
+  static const hole = 'games/mot_disparu/mot_disparu_trou_magique';
+
+  @override
+  Widget build(BuildContext context) {
+    final i = text.indexOf('__');
+    final before = text.substring(0, i);
+    final after = text.substring(i + 2);
+    // L'anneau doré seul se perd sur le parchemin crème : un voile lavande
+    // en marque le creux.
+    final img = SizedBox(
+      width: size * 1.5,
+      height: size * 0.95,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.elliptical(size * 0.75, size * 0.475)),
+                gradient: const RadialGradient(colors: [Color(0xCCB49AEB), Color(0x66B49AEB)]),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: GraphicImage(hole, fit: BoxFit.fill, fallback: (_) => const SizedBox()),
+          ),
+        ],
+      ),
+    );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (before.isNotEmpty) ReadingText(before, size: size, color: color),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: size * 0.08),
+          child: img,
+        ),
+        if (after.isNotEmpty) ReadingText(after, size: size, color: color),
+      ],
+    );
   }
 }

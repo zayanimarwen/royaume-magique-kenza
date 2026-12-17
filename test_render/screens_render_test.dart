@@ -105,6 +105,10 @@ void main() {
         // Icônes des activités décodées d'avance, pour la même raison.
         await tester.runAsync(() => Future.wait(reg.ids.where((i) => i.startsWith('icons/')).map(reg.decode)));
         final AppController app = await makeApp();
+        // INTRO=n : profil plus avancé (n correspondances introduites), pour voir
+        // les jeux encore fermés sur un profil neuf.
+        const intro = int.fromEnvironment('INTRO');
+        if (intro > 0) app.engine.model.introducedReadingCount = intro;
         ParentAccess.grant();
         tester.view.physicalSize = s.value;
         tester.view.devicePixelRatio = 1;

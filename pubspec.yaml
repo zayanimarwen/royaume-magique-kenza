@@ -97,6 +97,8 @@ flutter:
     - assets/graphics/games/memory_mots/
     - assets/graphics/games/peche_lettres/
     - assets/graphics/games/train_syllabes/
+    - assets/graphics/games/mot_disparu/
+    - assets/graphics/games/labyrinthe/
     # graphics:end
   fonts:
     - family: Andika

@@ -3295,6 +3295,186 @@
    ],
    "lot": "lot_04a",
    "sha1": "31ac62a1d9c3d7a51522b32cbf2cc27dd437bfff"
+  },
+  "games/labyrinthe/labyrinthe_decor_droite": {
+   "path": "assets/graphics/games/labyrinthe/labyrinthe_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 100148,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "1021d90caafe752cc9147fbe00356ec8e9daa782"
+  },
+  "games/labyrinthe/labyrinthe_decor_gauche": {
+   "path": "assets/graphics/games/labyrinthe/labyrinthe_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 66458,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "1dc5726ee2434ef1cbfb4b92a87f9998b20a8594"
+  },
+  "games/labyrinthe/labyrinthe_drapeau_arrivee": {
+   "path": "assets/graphics/games/labyrinthe/labyrinthe_drapeau_arrivee.webp",
+   "size": [
+    256,
+    384
+   ],
+   "alpha": true,
+   "bytes": 11306,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "830c7ac9b34595980ec443ba5ecc3c7a6a094623"
+  },
+  "games/labyrinthe/labyrinthe_fond": {
+   "path": "assets/graphics/games/labyrinthe/labyrinthe_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 205696,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "f302ee5e453096f84d8664677b7e0b7b46c43f81"
+  },
+  "games/labyrinthe/labyrinthe_panneau_mot": {
+   "path": "assets/graphics/games/labyrinthe/labyrinthe_panneau_mot.webp",
+   "size": [
+    384,
+    256
+   ],
+   "alpha": true,
+   "bytes": 12130,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "0a1c8db7c014b4c7c6d834ad6562a64a0b4e213f"
+  },
+  "games/labyrinthe/labyrinthe_pion": {
+   "path": "assets/graphics/games/labyrinthe/labyrinthe_pion.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 7976,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "c929483ee337379b2fc0d93e3eb16f2065bf7df8"
+  },
+  "games/mot_disparu/mot_disparu_decor_droite": {
+   "path": "assets/graphics/games/mot_disparu/mot_disparu_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 66980,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "9ed09899eb76572877a16432dd4395a450c849fe"
+  },
+  "games/mot_disparu/mot_disparu_decor_gauche": {
+   "path": "assets/graphics/games/mot_disparu/mot_disparu_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 59408,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "26d8c08cc110a202104805646449a84e62db7635"
+  },
+  "games/mot_disparu/mot_disparu_fond": {
+   "path": "assets/graphics/games/mot_disparu/mot_disparu_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 190606,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "963c6508e516c078302c276d8cd9f9913ab0db2c"
+  },
+  "games/mot_disparu/mot_disparu_parchemin": {
+   "path": "assets/graphics/games/mot_disparu/mot_disparu_parchemin.webp",
+   "size": [
+    1024,
+    384
+   ],
+   "alpha": true,
+   "bytes": 22734,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "047d1a50691348bd67ad19ed78c756ba882b7bcd"
+  },
+  "games/mot_disparu/mot_disparu_plume": {
+   "path": "assets/graphics/games/mot_disparu/mot_disparu_plume.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 8004,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "d851317cf0bb3c1a78b8e2626948e956cc3583d6"
+  },
+  "games/mot_disparu/mot_disparu_trou_magique": {
+   "path": "assets/graphics/games/mot_disparu/mot_disparu_trou_magique.webp",
+   "size": [
+    256,
+    128
+   ],
+   "alpha": true,
+   "bytes": 11026,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "d09c72513f1396b2a64a13b0b4e496475b710a00"
   }
  },
  "scenes": [

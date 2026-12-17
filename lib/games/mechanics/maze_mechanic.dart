@@ -11,6 +11,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/pedagogy/exercise.dart';
 import '../../ui/art/luna.dart';
+import '../../ui/graphics/graphic_image.dart';
+import 'game_sprites.dart';
 import '../../ui/art/props.dart';
 import '../../ui/widgets/common.dart';
 import '../../ui/widgets/face_view.dart';
@@ -172,13 +174,28 @@ class _MazeMechanicState extends State<MazeMechanic> {
                   height: cell,
                   child: _Shake(tick: _shakes[i] ?? 0, enabled: !reduce, child: _cell(i, cell, glow == i)),
                 ),
-              Positioned(
-                left: goal.dx + cell * 0.62,
-                top: goal.dy - cell * 0.12,
-                child: IgnorePointer(
-                  child: Prop(kind: PropKind.castleSmall, size: cell * 0.5),
+              if (gameArt(_flag))
+                Positioned(
+                  left: goal.dx + cell * 0.58,
+                  top: goal.dy - cell * 0.42,
+                  child: IgnorePointer(
+                    child: GraphicImage(
+                      _flag,
+                      width: cell * 0.5,
+                      height: cell * 0.75,
+                      fit: BoxFit.contain,
+                      fallback: (_) => const SizedBox(),
+                    ),
+                  ),
+                )
+              else
+                Positioned(
+                  left: goal.dx + cell * 0.62,
+                  top: goal.dy - cell * 0.12,
+                  child: IgnorePointer(
+                    child: Prop(kind: PropKind.castleSmall, size: cell * 0.5),
+                  ),
                 ),
-              ),
               AnimatedPositioned(
                 duration: Duration(milliseconds: reduce ? 0 : 380),
                 curve: Curves.easeOutBack,
@@ -198,6 +215,8 @@ class _MazeMechanicState extends State<MazeMechanic> {
       ),
     );
   }
+
+  static const _flag = 'games/labyrinthe/labyrinthe_drapeau_arrivee';
 
   Widget _cell(int i, double side, bool glow) {
     final t = widget.bridge.theme;

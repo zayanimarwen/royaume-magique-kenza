@@ -78,6 +78,9 @@ flutter:
     - assets/audio/tts/siwis/
     - assets/audio/tts/tom/
     - assets/images/words/
+    # graphics:begin (bloc régénéré par tools/graphics/check_assets.py --apply)
+    - assets/graphics/
+    # graphics:end
   fonts:
     - family: Andika
       fonts:

@@ -5,6 +5,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../graphics/rig/character_view.dart';
+import '../graphics/rig/rig_animator.dart';
 import 'art_common.dart';
 
 /// Emotional state / pose of Luna.
@@ -127,11 +129,9 @@ class _LunaWidgetState extends State<LunaWidget> with SingleTickerProviderStateM
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: SizedBox.square(
-        dimension: widget.size,
+  Widget _painted(BuildContext context) => RepaintBoundary(
+        child: SizedBox.square(
+          dimension: widget.size,
         child: AnimatedBuilder(
           animation: _clock.controller,
           builder: (context, _) => CustomPaint(
@@ -146,7 +146,39 @@ class _LunaWidgetState extends State<LunaWidget> with SingleTickerProviderStateM
         ),
       ),
     );
+
+  @override
+  Widget build(BuildContext context) {
+    // Luna illustrée en calques dès que son rig est complet ; sinon le
+    // dessin programmatique.
+    if (!CharacterView.available(kLunaRig)) return _painted(context);
+    return CharacterView(
+      rig: kLunaRig,
+      width: widget.size,
+      height: widget.size,
+      mood: CharacterMood.values.byName(widget.mood.name),
+      talking: widget.talking || widget.mood == LunaMood.talking,
+      reduceMotion: widget.reduceMotion,
+      tints: lunaTints(widget.look),
+      choices: {'look.accessory': widget.look.accessory.name},
+      fallback: _painted,
+    );
   }
+}
+
+/// Rig de Luna de trois quarts.
+const String kLunaRig = 'luna_tq';
+
+/// Teintes à appliquer aux calques neutres : seulement les couleurs
+/// changées par rapport au modèle d'origine.
+Map<String, Color> lunaTints(LunaLook l) {
+  const d = LunaLook();
+  return {
+    if (l.body != d.body) 'look.body': l.body,
+    if (l.mane1 != d.mane1) 'look.mane1': l.mane1,
+    if (l.mane2 != d.mane2) 'look.mane2': l.mane2,
+    if (l.horn != d.horn) 'look.horn': l.horn,
+  };
 }
 
 /// Painter for Luna. [t] is the time in seconds, or null for a static pose.

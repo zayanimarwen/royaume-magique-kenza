@@ -4,7 +4,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../graphics/rig/character_view.dart';
+import '../graphics/rig/rig_animator.dart';
 import 'art_common.dart';
+
+/// Rig de Kenza de trois quarts.
+const String kKenzaRig = 'kenza_tq';
 
 enum HairStyle { long, bun, braids, curly, short }
 
@@ -152,6 +157,28 @@ class _PrincessAvatarState extends State<PrincessAvatar> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
+    if (!CharacterView.available(kKenzaRig)) return _painted(context);
+    final l = widget.look;
+    const d = AvatarLook();
+    return CharacterView(
+      rig: kKenzaRig,
+      width: widget.size * 200 / 280,
+      height: widget.size,
+      mood: widget.waving ? CharacterMood.waving : CharacterMood.idle,
+      reduceMotion: !widget.animate,
+      // Teint et cheveux de Kenza ne sont pas modifiables (décision du
+      // 17/12) : seule la robe se teinte.
+      tints: {if (l.dress != d.dress) 'look.dress': l.dress},
+      choices: {
+        'look.hairStyle': l.hairStyle.name,
+        'look.crown': l.crown.name,
+        'look.wand': l.wand.name,
+      },
+      fallback: _painted,
+    );
+  }
+
+  Widget _painted(BuildContext context) {
     final w = widget.size * 200 / 280;
     return RepaintBoundary(
       child: SizedBox(

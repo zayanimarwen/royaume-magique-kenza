@@ -30,7 +30,7 @@ L'APK est produit par GitHub Actions (workflow « Android ») : APK universel à
 
 ## Licences des ressources
 
-- Pictogrammes : OpenMoji (CC BY-SA 4.0), voir `assets/images/words/LICENSE.txt`.
+- Pictogrammes : OpenMoji (CC BY-SA 4.0), voir `assets/images/words/LICENSE_OpenMoji_CC-BY-SA-4.0.txt`.
 - Polices : Andika, Playwrite FR Moderne (SIL OFL 1.1).
-- Voix : modèles Piper (licences dans `assets/audio/tts/*/`), siwis CC BY 4.0 par défaut.
+- Voix : modèles Piper, licences résumées dans `assets/audio/tts/CREDITS_VOIX.md` (siwis CC BY 4.0 par défaut).
 - Musiques, effets, décors et personnages : générés pour le projet.

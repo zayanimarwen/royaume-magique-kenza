@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
+import '../../../ui/graphics/asset_registry.dart';
 import '../parents_common.dart';
 
 class DataSection extends ConsumerStatefulWidget {
@@ -110,12 +111,33 @@ class _DataSectionState extends ConsumerState<DataSection> {
           ),
         ]),
       ),
+      const SectionTitle('Illustrations'),
+      Card(
+        child: ListTile(
+          leading: const Icon(Icons.palette_outlined),
+          title: Text(AssetRegistry.instance.report.summary),
+          subtitle: const Text('Les dessins non encore livrés sont remplacés par les dessins actuels de l’application.'),
+        ),
+      ),
       if (kIsWeb)
         const InfoBanner(
           'Sur le web, les données sont conservées par le navigateur, qui peut les effacer (nettoyage, navigation '
           'privée, manque d’espace). Exportez régulièrement une sauvegarde.',
           warning: true,
         ),
+      const SectionTitle('Crédits'),
+      const Card(
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('• Pictogrammes des mots : OpenMoji (openmoji.org), licence CC BY-SA 4.0.'),
+            Text('• Polices : Andika (SIL International) et Playwrite France Moderne, licence SIL Open Font 1.1.'),
+            Text('• Voix de synthèse Piper. Données : SIWIS (CC BY 4.0), UPMC Pierre et Jessica (CC BY-SA 4.0), '
+                'Gilles (CC0), Tom (AGPLv3), CSS10.'),
+            Text('• Illustrations, décors et animations : créations originales pour cette application.'),
+          ]),
+        ),
+      ),
       const SectionTitle('Confidentialité'),
       const Card(
         child: Padding(

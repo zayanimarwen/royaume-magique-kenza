@@ -2,6 +2,7 @@
 library;
 
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;
 import 'package:material_ui/material_ui.dart';
@@ -10,11 +11,14 @@ import 'app/app_controller.dart';
 import 'app/providers.dart';
 import 'app/router.dart';
 import 'core/storage/local_store.dart';
+import 'ui/graphics/asset_registry.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = await LocalStore.open();
   final sources = await ContentSources.fromAssets();
+  // Illustrations remplaçables : registre vide tant qu'aucun lot n'est livré.
+  AssetRegistry.current.value = await AssetRegistry.load(rootBundle);
   final app = AppController(store: store, sources: sources);
   await app.init();
   runApp(ProviderScope(

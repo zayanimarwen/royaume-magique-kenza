@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../graphics/graphic_image.dart';
 import 'art_common.dart';
 
 enum PropKind {
@@ -139,15 +140,34 @@ class Prop extends StatelessWidget {
         PropKind.lantern => const Color(0xFFFFD86B),
       };
 
+  /// Identifiant de l'illustration remplaçable (`icons/props/<nom>`), ou
+  /// null quand le dessin programmatique doit rester : les pièces de
+  /// monnaie portent leur valeur, et quelques objets n'ont pas d'image.
+  static String? graphicId(PropKind kind) => switch (kind) {
+        PropKind.coin1 || PropKind.coin2 || PropKind.coin5 => null,
+        PropKind.crown || PropKind.dragon || PropKind.wand || PropKind.castleSmall => null,
+        PropKind.chestClosed => 'icons/props/chest_closed',
+        PropKind.chestOpen => 'icons/props/chest_open',
+        PropKind.mapPin => 'icons/props/map_pin',
+        PropKind.bridgePlank => 'icons/props/bridge_plank',
+        PropKind.stairStep => 'icons/props/stair_step',
+        _ => 'icons/props/${kind.name}',
+      };
+
+  Widget _painted(BuildContext context) => SizedBox.square(
+        dimension: size,
+        child: CustomPaint(
+          size: Size.square(size),
+          painter: PropPainter(kind, color ?? defaultColor(kind)),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
-    return SizedBox.square(
-      dimension: size,
-      child: CustomPaint(
-        size: Size.square(size),
-        painter: PropPainter(kind, color ?? defaultColor(kind)),
-      ),
-    );
+    final id = graphicId(kind);
+    // Une couleur imposée (trophée grisé…) garde le dessin programmatique.
+    if (id == null || color != null) return _painted(context);
+    return GraphicImage(id, size: size, fallback: _painted);
   }
 }
 

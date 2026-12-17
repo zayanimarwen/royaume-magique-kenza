@@ -1,0 +1,410 @@
+/// Définition d'un personnage en calques (fichier `*.rig.json`) et des clips
+/// d'animation communs. Voir GRAPHICS_INTEGRATION_PLAN.md, § 5.2 et § 5.7.
+library;
+
+import 'package:flutter/animation.dart';
+import 'package:flutter/foundation.dart';
+
+Offset? _off(Object? v) {
+  if (v is List && v.length == 2 && v[0] is num && v[1] is num) {
+    return Offset((v[0] as num).toDouble(), (v[1] as num).toDouble());
+  }
+  return null;
+}
+
+/// Une pièce du personnage.
+@immutable
+class RigPiece {
+  const RigPiece({required this.id, this.img, this.slot, this.parent, this.pivot, this.z = 0, this.tint, this.attach});
+
+  final String id;
+
+  /// Image fixe (identifiant du registre)…
+  final String? img;
+
+  /// … ou emplacement dont l'image change (yeux, bouche, bras…).
+  final String? slot;
+
+  /// La pièce suit les transformations de son parent.
+  final String? parent;
+
+  /// Pivot normalisé (0..1) sur la toile de la pose.
+  final Offset? pivot;
+  final double z;
+
+  /// Clé de teinte (`look.dress`…).
+  final String? tint;
+
+  /// Point d'attache nommé où se pose un objet dessiné sur sa propre toile.
+  final String? attach;
+
+  static RigPiece? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final id = j['id'];
+    if (id is! String) return null;
+    final img = j['img'] is String ? j['img'] as String : null;
+    final slot = j['emplacement'] is String ? j['emplacement'] as String : null;
+    if (img == null && slot == null) return null;
+    return RigPiece(
+      id: id,
+      img: img,
+      slot: slot,
+      parent: j['parent'] is String ? j['parent'] as String : null,
+      pivot: _off(j['pivot']),
+      z: (j['z'] as num?)?.toDouble() ?? 0,
+      tint: j['teinte'] is String ? j['teinte'] as String : null,
+      attach: j['attache'] is String ? j['attache'] as String : null,
+    );
+  }
+}
+
+/// Emplacement : plusieurs images possibles pour une même pièce.
+@immutable
+class RigSlot {
+  const RigSlot({required this.id, required this.images, this.defaultState, this.link, this.tint, this.grip});
+  final String id;
+  final Map<String, String> images;
+  final String? defaultState;
+
+  /// Valeur du profil qui choisit l'état (`look.hairStyle`…).
+  final String? link;
+  final String? tint;
+
+  /// Point de l'objet (normalisé sur son image) posé sur l'attache.
+  final Offset? grip;
+
+  String? imageFor(String? state) =>
+      images[state] ?? images[defaultState] ?? (images.isEmpty ? null : images.values.first);
+
+  static RigSlot? fromJson(String id, Object? j) {
+    if (j is! Map) return null;
+    final imgs = <String, String>{};
+    final raw = j['images'];
+    if (raw is Map) {
+      raw.forEach((k, v) {
+        if (k is String && v is String && !v.contains('…')) imgs[k] = v;
+      });
+    }
+    return RigSlot(
+      id: id,
+      images: imgs,
+      defaultState: j['defaut'] is String ? j['defaut'] as String : null,
+      link: j['lien'] is String ? j['lien'] as String : null,
+      tint: j['teinte'] is String ? j['teinte'] as String : null,
+      grip: _off(j['prise']),
+    );
+  }
+}
+
+/// Point d'attache (sommet de la tête, main…).
+@immutable
+class RigAttach {
+  const RigAttach({required this.parent, required this.pos, this.byState = const {}});
+  final String parent;
+  final Offset pos;
+
+  /// Position selon l'état de l'emplacement du parent (main levée…).
+  final Map<String, Offset> byState;
+}
+
+/// Définition complète d'une pose de personnage.
+@immutable
+class RigDef {
+  const RigDef({
+    required this.id,
+    required this.character,
+    required this.canvas,
+    required this.ground,
+    required this.pieces,
+    this.slots = const {},
+    this.attaches = const {},
+    this.expressions = const {},
+    this.visemes = const {},
+    this.required = const [],
+    this.flippable = true,
+    this.clipOverrides = const {},
+  });
+
+  final String id;
+  final String character;
+  final Size canvas;
+
+  /// Point au sol normalisé (sous les pieds / sabots).
+  final Offset ground;
+
+  /// Pièces triées par z croissant.
+  final List<RigPiece> pieces;
+  final Map<String, RigSlot> slots;
+  final Map<String, RigAttach> attaches;
+
+  /// Expression → état de chaque emplacement.
+  final Map<String, Map<String, String>> expressions;
+
+  /// Forme de bouche générique (ferme, m, e, a, o) → état de l'emplacement.
+  final Map<String, String> visemes;
+  final List<String> required;
+  final bool flippable;
+
+  /// Clip commun → clip propre à ce personnage.
+  final Map<String, String> clipOverrides;
+
+  RigPiece? piece(String id) {
+    for (final p in pieces) {
+      if (p.id == id) return p;
+    }
+    return null;
+  }
+
+  /// Image par défaut d'une pièce (pour la vérification de complétude).
+  String? defaultImage(RigPiece p) => p.img ?? slots[p.slot]?.imageFor(null);
+
+  /// Identifiants des ressources obligatoires absentes.
+  List<String> missingRequired(bool Function(String id) has) {
+    final out = <String>[];
+    for (final name in required) {
+      final p = piece(name);
+      if (p == null) {
+        out.add('$id:$name');
+        continue;
+      }
+      final img = defaultImage(p);
+      if (img == null || !has(img)) out.add(img ?? '$id:$name');
+    }
+    return out;
+  }
+
+  /// Toutes les images que ce rig peut afficher.
+  Set<String> get allImages => {
+    for (final p in pieces)
+      if (p.img != null) p.img!,
+    for (final s in slots.values) ...s.images.values,
+  };
+
+  static RigDef? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final id = j['id'];
+    final canvas = _off(j['canvas']);
+    if (id is! String || canvas == null) return null;
+    final pieces = <RigPiece>[for (final p in (j['pieces'] as List? ?? const [])) ?RigPiece.fromJson(p)]
+      ..sort((a, b) => a.z.compareTo(b.z));
+    if (pieces.isEmpty) return null;
+    final slots = <String, RigSlot>{};
+    final rawSlots = j['emplacements'];
+    if (rawSlots is Map) {
+      rawSlots.forEach((k, v) {
+        final s = k is String ? RigSlot.fromJson(k, v) : null;
+        if (s != null) slots[k as String] = s;
+      });
+    }
+    final attaches = <String, RigAttach>{};
+    final rawAtt = j['attaches'];
+    if (rawAtt is Map) {
+      rawAtt.forEach((k, v) {
+        if (k is! String || v is! Map || v['parent'] is! String) return;
+        final pos = _off(v['pos']);
+        if (pos == null) return;
+        final by = <String, Offset>{};
+        final sel = v['selon'];
+        if (sel is Map) {
+          sel.forEach((s, p) {
+            final o = _off(p);
+            if (s is String && o != null) by[s] = o;
+          });
+        }
+        attaches[k] = RigAttach(parent: v['parent'] as String, pos: pos, byState: by);
+      });
+    }
+    final expressions = <String, Map<String, String>>{};
+    final rawExp = j['expressions'];
+    if (rawExp is Map) {
+      rawExp.forEach((k, v) {
+        if (k is String && v is Map) {
+          expressions[k] = {
+            for (final e in v.entries)
+              if (e.key is String && e.value is String) e.key as String: e.value as String,
+          };
+        }
+      });
+    }
+    final visemes = <String, String>{};
+    final rawVis = j['visemes'];
+    if (rawVis is Map) {
+      rawVis.forEach((k, v) {
+        if (k is String && v is String) visemes[k] = v;
+      });
+    }
+    final overrides = <String, String>{};
+    final clips = j['clips'];
+    if (clips is Map && clips['remplace'] is Map) {
+      (clips['remplace'] as Map).forEach((k, v) {
+        if (k is String && v is String) overrides[k] = v;
+      });
+    }
+    return RigDef(
+      id: id,
+      character: j['personnage'] is String ? j['personnage'] as String : id,
+      canvas: Size(canvas.dx, canvas.dy),
+      ground: _off(j['sol']) ?? const Offset(0.5, 0.9),
+      pieces: pieces,
+      slots: slots,
+      attaches: attaches,
+      expressions: expressions,
+      visemes: visemes,
+      required: [
+        for (final r in (j['obligatoires'] as List? ?? const []))
+          if (r is String) r,
+      ],
+      flippable: j['retournable'] != false,
+      clipOverrides: overrides,
+    );
+  }
+}
+
+/// Propriétés animables d'une pièce.
+enum RigProp { rotation, dx, dy, scaleX, scaleY, opacity }
+
+RigProp? _prop(Object? s) => switch (s) {
+  'rotation' => RigProp.rotation,
+  'dx' => RigProp.dx,
+  'dy' => RigProp.dy,
+  'scaleX' => RigProp.scaleX,
+  'scaleY' => RigProp.scaleY,
+  'opacite' || 'opacity' => RigProp.opacity,
+  _ => null,
+};
+
+Curve _curve(Object? s) => switch (s) {
+  'lineaire' || 'linear' => Curves.linear,
+  'entree' || 'easeIn' => Curves.easeIn,
+  'sortie' || 'easeOut' => Curves.easeOut,
+  'rebond' || 'bounce' => Curves.easeOutBack,
+  _ => Curves.easeInOut,
+};
+
+/// Une piste : une propriété d'une pièce, par images clés.
+///
+/// Unités : rotation en degrés ; dx et dy en fraction de la hauteur de la
+/// toile (0,01 = 1 % de la hauteur) ; échelles en facteur ; opacité 0..1.
+/// Temps des clés normalisés 0..1 sur la durée du clip.
+@immutable
+class RigTrack {
+  const RigTrack(this.piece, this.prop, this.keys, {this.curve = Curves.easeInOut});
+  final String piece;
+  final RigProp prop;
+  final List<(double, double)> keys;
+  final Curve curve;
+
+  double valueAt(double u) {
+    if (keys.isEmpty) return 0;
+    if (u <= keys.first.$1) return keys.first.$2;
+    for (var i = 1; i < keys.length; i++) {
+      final (t1, v1) = keys[i];
+      if (u <= t1) {
+        final (t0, v0) = keys[i - 1];
+        final f = t1 == t0 ? 1.0 : curve.transform(((u - t0) / (t1 - t0)).clamp(0.0, 1.0));
+        return v0 + (v1 - v0) * f;
+      }
+    }
+    return keys.last.$2;
+  }
+}
+
+/// Clip d'animation commun à tous les personnages. Une piste dont la pièce
+/// n'existe pas dans un rig est ignorée (Luna n'a pas de bras, Kenza n'a pas
+/// de queue).
+@immutable
+class RigClip {
+  const RigClip({
+    required this.id,
+    required this.duration,
+    required this.tracks,
+    this.loop = true,
+    this.slots = const {},
+  });
+  final String id;
+  final double duration;
+  final bool loop;
+  final List<RigTrack> tracks;
+
+  /// États d'emplacement imposés pendant le clip.
+  final Map<String, String> slots;
+
+  static RigClip? fromJson(Object? j) {
+    if (j is! Map || j['id'] is! String) return null;
+    final dur = (j['duree'] as num?)?.toDouble() ?? 1.0;
+    final tracks = <RigTrack>[];
+    for (final t in (j['pistes'] as List? ?? const [])) {
+      if (t is! Map || t['piece'] is! String) continue;
+      final prop = _prop(t['prop']);
+      if (prop == null) continue;
+      final keys = <(double, double)>[
+        for (final k in (t['cles'] as List? ?? const []))
+          if (k is List && k.length == 2 && k[0] is num && k[1] is num)
+            ((k[0] as num).toDouble(), (k[1] as num).toDouble()),
+      ]..sort((a, b) => a.$1.compareTo(b.$1));
+      if (keys.isNotEmpty) tracks.add(RigTrack(t['piece'] as String, prop, keys, curve: _curve(t['courbe'])));
+    }
+    final slots = <String, String>{};
+    final s = j['emplacements'];
+    if (s is Map) {
+      s.forEach((k, v) {
+        if (k is String && v is String) slots[k] = v;
+      });
+    }
+    return RigClip(
+      id: j['id'] as String,
+      duration: dur <= 0 ? 1 : dur,
+      loop: j['boucle'] != false,
+      tracks: tracks,
+      slots: slots,
+    );
+  }
+}
+
+RigClip _clip(String id, double d, List<RigTrack> t) => RigClip(id: id, duration: d, tracks: t);
+RigTrack _tr(String p, RigProp prop, List<(double, double)> k) => RigTrack(p, prop, k);
+
+/// Clips de départ, repris des réglages de `luna.dart`. Un fichier
+/// `characters/clips_communs.json` peut remplacer n'importe lequel.
+final Map<String, RigClip> builtinClips = {
+  'respiration': _clip('respiration', 3.2, [
+    _tr('corps', RigProp.scaleY, [(0, 1), (0.5, 1.012), (1, 1)]),
+    _tr('tete', RigProp.dy, [(0, 0), (0.5, -0.004), (1, 0)]),
+  ]),
+  'respiration_sommeil': _clip('respiration_sommeil', 4.2, [
+    _tr('corps', RigProp.scaleY, [(0, 1), (0.5, 1.018), (1, 1)]),
+  ]),
+  'parole': _clip('parole', 1.4, [
+    _tr('tete', RigProp.rotation, [(0, 0), (0.25, 1.5), (0.75, -1.5), (1, 0)]),
+  ]),
+  'ecoute': _clip('ecoute', 2.6, [
+    _tr('tete', RigProp.rotation, [(0, 7), (0.5, 8.4), (1, 7)]),
+  ]),
+  'reflexion': _clip('reflexion', 3.0, [
+    _tr('tete', RigProp.rotation, [(0, -4), (0.5, -5), (1, -4)]),
+  ]),
+  'joie': _clip('joie', 1.0, [
+    _tr('racine', RigProp.dy, [(0, 0), (0.3, -0.03), (0.6, 0), (1, 0)]),
+  ]),
+  'celebration': _clip('celebration', 0.9, [
+    _tr('racine', RigProp.dy, [(0, 0), (0.45, -0.16), (0.9, 0), (1, 0)]),
+    _tr('racine', RigProp.scaleY, [(0, 0.92), (0.15, 1.06), (0.85, 1.0), (0.95, 0.92), (1, 0.92)]),
+    _tr('queue', RigProp.rotation, [(0, -12), (0.5, 12), (1, -12)]),
+    _tr('bras_d', RigProp.rotation, [(0, -20), (0.5, 15), (1, -20)]),
+  ]),
+  'encouragement': _clip('encouragement', 1.1, [
+    _tr('tete', RigProp.rotation, [(0, 0), (0.5, 3), (1, 0)]),
+  ]),
+  'danse': _clip('danse', 1.0, [
+    _tr('racine', RigProp.rotation, [(0, -6), (0.5, 6), (1, -6)]),
+    _tr('racine', RigProp.dy, [(0, 0), (0.25, -0.03), (0.5, 0), (0.75, -0.03), (1, 0)]),
+    _tr('queue', RigProp.rotation, [(0, 12), (0.5, -12), (1, 12)]),
+  ]),
+  'salut': _clip('salut', 1.2, [
+    _tr('bras_d', RigProp.rotation, [(0, -20), (0.5, 15), (1, -20)]),
+  ]),
+  'repos': _clip('repos', 6.0, [
+    _tr('queue', RigProp.rotation, [(0, -3), (0.5, 3), (1, -3)]),
+    _tr('oreille_g', RigProp.rotation, [(0, 0), (0.9, 0), (0.95, -6), (1, 0)]),
+  ]),
+};

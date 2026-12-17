@@ -300,6 +300,13 @@
    "dur": 3.18,
    "src": "7da68ede270e"
   },
+  "047661ffbd984a75": {
+   "file": "047661ffbd984a75.mp3",
+   "text": "Ce cadeau brillera dans la tour de Zakaria.",
+   "kind": "scene",
+   "dur": 2.24,
+   "src": "d627d75f98c2"
+  },
   "047939734ffa297a": {
    "file": "047939734ffa297a.mp3",
    "text": "On réessaie ? Regarde bien chaque lettre.",
@@ -2812,6 +2819,13 @@
    "dur": 0.82,
    "src": "0bb16ffd9536"
   },
+  "272891c6e0b544e1": {
+   "file": "272891c6e0b544e1.mp3",
+   "text": "Pistache t’offre la flûte des sons.",
+   "kind": "scene",
+   "dur": 1.85,
+   "src": "942e32d7e4e8"
+  },
   "2737ad4e347fe783": {
    "file": "2737ad4e347fe783.mp3",
    "text": "Prends ton temps pour bien comprendre.",
@@ -4207,6 +4221,13 @@
    "kind": "sentence",
    "dur": 1.01,
    "src": "97e4de158d9d"
+  },
+  "3a161ae5fca41d6a": {
+   "file": "3a161ae5fca41d6a.mp3",
+   "text": "La fée Virgule t’offre la plume d’étoile.",
+   "kind": "scene",
+   "dur": 2.18,
+   "src": "b0a6ca2e130b"
   },
   "3a7d3004421997bd": {
    "file": "3a7d3004421997bd.mp3",
@@ -7109,6 +7130,13 @@
    "kind": "sentence",
    "dur": 1.25,
    "src": "98f2bd829075"
+  },
+  "66fd9c2d046ddce6": {
+   "file": "66fd9c2d046ddce6.mp3",
+   "text": "Plume t’offre le marque-page lumineux.",
+   "kind": "scene",
+   "dur": 1.88,
+   "src": "100e9f1f76ed"
   },
   "6705388981d3d301": {
    "file": "6705388981d3d301.mp3",
@@ -10069,6 +10097,13 @@
    "dur": 1.43,
    "src": "3230482886b4"
   },
+  "92664d8f2f63f58c": {
+   "file": "92664d8f2f63f58c.mp3",
+   "text": "Madame Pomme t’offre la bourse enchantée.",
+   "kind": "scene",
+   "dur": 2.41,
+   "src": "111ef7356a59"
+  },
   "9267c31cf7982edb": {
    "file": "9267c31cf7982edb.mp3",
    "text": "vers le château",
@@ -11373,6 +11408,13 @@
    "dur": 0.74,
    "src": "539b5a64b5a7"
   },
+  "a489d3eb5b47ee61": {
+   "file": "a489d3eb5b47ee61.mp3",
+   "text": "Pinçon t’offre la boussole-étoile.",
+   "kind": "scene",
+   "dur": 1.76,
+   "src": "76f1b06bbfe0"
+  },
   "a48dba959914f11a": {
    "file": "a48dba959914f11a.mp3",
    "text": "Que fait Kénza en premier ?",
@@ -11498,6 +11540,13 @@
    "kind": "word",
    "dur": 0.81,
    "src": "9ec0ffd4e92a"
+  },
+  "a73221f0be2b86df": {
+   "file": "a73221f0be2b86df.mp3",
+   "text": "Monsieur Radis t’offre l’arrosoir des lettres.",
+   "kind": "scene",
+   "dur": 2.19,
+   "src": "655f847183aa"
   },
   "a73316b15e27f9ba": {
    "file": "a73316b15e27f9ba.mp3",
@@ -12472,6 +12521,13 @@
    "kind": "word",
    "dur": 0.36,
    "src": "b95863a33fab"
+  },
+  "b47df26e060ece27": {
+   "file": "b47df26e060ece27.mp3",
+   "text": "Chef Tchou-Tchou t’offre le sifflet d’or.",
+   "kind": "scene",
+   "dur": 1.97,
+   "src": "c0f387aab04b"
   },
   "b4a9dd6c42dbb45d": {
    "file": "b4a9dd6c42dbb45d.mp3",
@@ -16421,6 +16477,13 @@
    "kind": "dialogue",
    "dur": 3.1,
    "src": "335868b1e81a"
+  },
+  "ef69cbc1092678fa": {
+   "file": "ef69cbc1092678fa.mp3",
+   "text": "Lumi t’offre la lanterne de cristal.",
+   "kind": "scene",
+   "dur": 2.2,
+   "src": "83efec3bf74d"
   },
   "ef84ad4dfbdaf740": {
    "file": "ef84ad4dfbdaf740.mp3",
@@ -57713,6 +57776,13 @@
    "kind": "sentence",
    "dur": 0.92,
    "src": "7aef058fdcaa"
+  },
+  "f70f2b3b27523c63": {
+   "file": "f70f2b3b27523c63.mp3",
+   "text": "Tu sais vraiment bien le faire !",
+   "kind": "scene",
+   "dur": 1.54,
+   "src": "22eeb3e041fd"
   },
   "f71d35df3c3b9d4f": {
    "file": "f71d35df3c3b9d4f.mp3",

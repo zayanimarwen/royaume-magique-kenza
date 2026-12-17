@@ -23,6 +23,8 @@ import '../../../ui/art/princess.dart';
 import '../../../ui/art/props.dart';
 import '../../../ui/art/scenery.dart';
 import '../../../ui/design/fairy.dart';
+import '../../../ui/design/world_backdrop.dart';
+import '../../../ui/graphics/asset_registry.dart';
 import '../../../ui/graphics/graphic_image.dart';
 import '../../../ui/graphics/layered_scene.dart';
 import '../../../ui/graphics/rig/character_view.dart';
@@ -314,6 +316,24 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
         _ => LunaMood.idle,
       };
 
+  /// Décor d'un monde de l'aventure : le fond illustré d'un de ses jeux
+  /// (même lieu), sinon le paysage dessiné du thème.
+  Widget _worldDecor(String decor, Widget drawn) {
+    final sw = storyWorlds.where((w) => w.id == decor).firstOrNull;
+    if (sw == null) return drawn;
+    for (final a in sw.activities) {
+      final owner = illustratedSceneOwner(a, AssetRegistry.instance);
+      if (owner == null) continue;
+      return GraphicImage(
+        'games/$owner/${owner}_fond',
+        key: ValueKey('scene_decor_$owner'),
+        fit: BoxFit.cover,
+        fallback: (_) => drawn,
+      );
+    }
+    return drawn;
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = app.theme;
@@ -326,7 +346,7 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
             reduceMotion: _reduce,
             fallback: SceneryBackground.themed(kind: t.scene, animate: !_reduce),
           )
-        : SceneryBackground.themed(kind: t.scene, animate: !_reduce);
+        : _worldDecor(decor, SceneryBackground.themed(kind: t.scene, animate: !_reduce));
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (did, _) {
@@ -509,6 +529,19 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
           ),
         );
       }
+      if (plan.effect == 'objet_magique' && _world != null) {
+        children.add(
+          Positioned(
+            left: w * 0.5 - charH * 0.36,
+            top: ground - charH * 1.62,
+            width: charH * 0.72,
+            height: charH * 0.72,
+            child: IgnorePointer(
+              child: _MagicObjectReveal(key: ValueKey('objet_$_plan'), world: _world!, reduce: _reduce),
+            ),
+          ),
+        );
+      }
       if (plan.effect == 'bulles' && !_reduce) {
         children.add(Positioned.fill(child: const IgnorePointer(child: _SoapBubbles())));
       }
@@ -660,6 +693,108 @@ class _FlyingKey extends StatelessWidget {
         );
       },
     ),
+  );
+}
+
+/// Image de l'objet magique d'un monde (lot de narration, REQ-07) ; une
+/// baguette dessinée en attendant l'illustration.
+String magicObjectAsset(String world) =>
+    'items/objets_magiques/objet_${switch (world) {
+      'jardin' => 'arrosoir_lettres',
+      'foret' => 'flute_sons',
+      'gare' => 'sifflet_or',
+      'academie' => 'plume_etoile',
+      'bibliotheque' => 'marque_page',
+      'village' => 'bourse_enchantee',
+      'grotte' => 'lanterne_cristal',
+      _ => 'boussole_etoile',
+    }}';
+
+/// L'objet magique apparaît dans un halo doré, fait un tour sur lui-même,
+/// puis flotte doucement (S15).
+class _MagicObjectReveal extends StatefulWidget {
+  const _MagicObjectReveal({super.key, required this.world, required this.reduce});
+  final String world;
+  final bool reduce;
+  @override
+  State<_MagicObjectReveal> createState() => _MagicObjectRevealState();
+}
+
+class _MagicObjectRevealState extends State<_MagicObjectReveal> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400));
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.reduce) {
+      _c.value = 1;
+    } else {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final size = box.biggest.shortestSide;
+      final object = GraphicImage(
+        magicObjectAsset(widget.world),
+        width: size * 0.62,
+        height: size * 0.62,
+        fallback: (_) => Prop(kind: PropKind.wand, size: size * 0.55),
+      );
+      return TweenAnimationBuilder<double>(
+        // Entrée : l'objet grandit et fait un tour (une seule fois).
+        tween: Tween(begin: widget.reduce ? 1 : 0, end: 1),
+        duration: const Duration(milliseconds: 1300),
+        curve: Curves.easeOutBack,
+        builder: (_, k, _) => AnimatedBuilder(
+          animation: _c,
+          builder: (_, _) {
+            final t = _c.value * 2 * math.pi;
+            final pulse = widget.reduce ? 1.0 : 0.92 + 0.08 * math.sin(t);
+            final float = widget.reduce ? 0.0 : math.sin(t) * size * 0.03;
+            return Stack(
+              alignment: Alignment.center,
+              children: [
+                Opacity(
+                  opacity: k.clamp(0.0, 1.0),
+                  child: Container(
+                    width: size * pulse,
+                    height: size * pulse,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [Color(0xCCFFF1B8), Color(0x66FFC94A), Color(0x00FFC94A)],
+                        stops: [0.0, 0.55, 1.0],
+                      ),
+                    ),
+                  ),
+                ),
+                Transform.translate(
+                  offset: Offset(0, float),
+                  child: Transform.scale(
+                    scale: k.clamp(0.0, 1.2),
+                    child: Transform(
+                      alignment: Alignment.center,
+                      // Un tour sur l'axe vertical pendant l'entrée.
+                      transform: Matrix4.identity()..rotateY((1 - k.clamp(0.0, 1.0)) * 2 * math.pi),
+                      child: object,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      );
+    },
   );
 }
 

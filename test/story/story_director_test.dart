@@ -77,6 +77,15 @@ void main() {
       ], sceneForStage),
       '/scene/S12',
     );
+    // Objet magique (maîtrise) : avant le morceau du sort, après la clé.
+    expect(
+      app.storySceneRoute(const [FragmentFound('gare', 2), MagicObjectFound('gare')], sceneForStage),
+      '/scene/S15?monde=gare',
+    );
+    expect(
+      app.storySceneRoute(const [MagicObjectFound('gare'), KeyObtained('gare')], sceneForStage),
+      '/scene/S11?monde=gare',
+    );
     // Clé offerte (monde désactivé par le parent) : pas de scène.
     expect(app.storySceneRoute(const [KeyObtained('ile', gifted: true)], sceneForStage), isNull);
     app.autoStoryScenes = false;

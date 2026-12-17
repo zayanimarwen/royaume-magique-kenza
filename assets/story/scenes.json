@@ -446,6 +446,52 @@
     }
    ]
   },
+  "S15": {
+   "titre": "L'objet magique",
+   "plans": [
+    {
+     "decor": "{id}",
+     "cast": [
+      {
+       "qui": "kenza",
+       "x": 0.22,
+       "humeur": "listening"
+      },
+      {
+       "qui": "gardien",
+       "x": 0.5
+      },
+      {
+       "qui": "luna",
+       "x": 0.8,
+       "humeur": "happy"
+      }
+     ],
+     "effet": "objet_magique",
+     "repliques": [
+      {
+       "qui": "luna",
+       "texte": "Tu sais vraiment bien le faire !",
+       "humeur": "celebrating"
+      },
+      {
+       "qui": "narrateur",
+       "texte": "{gardien} t’offre {objet}."
+      },
+      {
+       "qui": "kenza",
+       "texte": "Oh, merci beaucoup !",
+       "humeur": "celebrating"
+      },
+      {
+       "qui": "luna",
+       "texte": "Ce cadeau brillera dans la tour de Zakaria.",
+       "humeur": "happy"
+      }
+     ]
+    }
+   ]
+  },
   "S16": {
    "titre": "Zakaria se réveille",
    "plans": [

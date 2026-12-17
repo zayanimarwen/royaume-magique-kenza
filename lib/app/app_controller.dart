@@ -316,6 +316,9 @@ class AppController extends ChangeNotifier {
       if (e case KeyObtained(:final world?, gifted: false)) return '/scene/S11?monde=$world';
     }
     for (final e in events.reversed) {
+      if (e case MagicObjectFound(:final world?)) return '/scene/S15?monde=$world';
+    }
+    for (final e in events.reversed) {
       if (e case FragmentFound(:final world?)) return '/scene/S10?monde=$world';
     }
     return null;

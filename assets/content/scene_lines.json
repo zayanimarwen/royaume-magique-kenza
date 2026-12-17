@@ -12,6 +12,7 @@
    "J'entends de la musique !",
    "Je suis là, Zakaria !",
    "Je vais écrire en magie !",
+   "Oh, merci beaucoup !",
    "On y va, Luna !",
    "Oui, on continue !",
    "Que de jolies fleurs !",
@@ -29,6 +30,7 @@
    "Bonjour Kenza ! Je suis Luna, ta licorne magique.",
    "Bravo à vous deux !",
    "C'est Pistache, le bébé dragon. Il adore les sons.",
+   "Ce cadeau brillera dans la tour de Zakaria.",
    "Chaque clé de cristal réveille un peu ton frère.",
    "Chut… c'est la bibliothèque enchantée.",
    "Dans chaque monde, en jouant, on réveille un morceau du sort.",
@@ -50,6 +52,7 @@
    "Plume connaît toutes les histoires du royaume.",
    "Tchou tchou ! Voici la gare des syllabes !",
    "Te revoilà, Kenza ! On continue l'aventure ?",
+   "Tu sais vraiment bien le faire !",
    "Un morceau du sort !",
    "Un sort de sommeil s'est posé sur le royaume.",
    "Voici le jardin des lettres !",
@@ -58,10 +61,18 @@
   ],
   "narrateur": [
    "Au sommet de la tour dort Zakaria, le grand frère de Kenza.",
+   "Chef Tchou-Tchou t’offre le sifflet d’or.",
    "Dans la tour, la bulle de cristal devient toute claire.",
    "Il était une fois, dans un royaume plein de lumière, une petite princesse qui s'appelait Kenza.",
    "La bulle éclate en mille bulles de savon !",
-   "Les huit clés touchent la bulle, et la bulle se met à briller."
+   "La fée Virgule t’offre la plume d’étoile.",
+   "Les huit clés touchent la bulle, et la bulle se met à briller.",
+   "Lumi t’offre la lanterne de cristal.",
+   "Madame Pomme t’offre la bourse enchantée.",
+   "Monsieur Radis t’offre l’arrosoir des lettres.",
+   "Pinçon t’offre la boussole-étoile.",
+   "Pistache t’offre la flûte des sons.",
+   "Plume t’offre le marque-page lumineux."
   ],
   "zakaria": [
    "Kenza… Luna… on joue ensemble…",

@@ -136,7 +136,7 @@ VOICES: dict[str, dict] = {
               "tokens": "vits-coqui-fr-css10/tokens.txt", "speaker": 0, "rate": 1.0,
               "name": "coqui-vits-fr-css10",
               "label": "CSS10 (voix masculine, lecteur LibriVox)", "gender": "m",
-              "license": "Domaine public (CSS10 / LibriVox)"},
+              "license": "Données CSS10 CC0 ; licence du modèle à vérifier (BSD-3-Clause selon Neon)"},
     "pierre": {"engine": "piper", "model": "vits-piper-fr_FR-upmc-medium/fr_FR-upmc-medium.onnx",
                "speaker": 1, "rate": 1.0, "name": "fr_FR-upmc-medium#pierre",
                "label": "Pierre (voix masculine)", "gender": "m",

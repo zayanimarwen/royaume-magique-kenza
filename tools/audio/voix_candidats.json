@@ -1,0 +1,19 @@
+{
+ "kenza_1_jessica_enfant":   ["kenza","jessica",1.17,300,1.3,1.0,"Jessica transformée en enfant (timbre +17 %, 300 Hz)"],
+ "kenza_2_jessica_douce":    ["kenza","jessica",1.12,285,1.2,1.05,"Jessica, enfant plus douce et posée"],
+ "kenza_3_jessica_petite":   ["kenza","jessica",1.22,320,1.35,1.0,"Jessica, plus petite et plus aiguë"],
+ "kenza_4_pierre_enfant":    ["kenza","pierre",1.35,295,1.4,1.0,"Pierre transformé (essai, voix masculine à l'origine)"],
+ "zakaria_1_tom_garcon":     ["zakaria","tom",1.16,215,1.15,1.0,"Tom transformé en garçon de 11 ans"],
+ "zakaria_2_pierre_garcon":  ["zakaria","pierre",1.15,210,1.15,1.0,"Pierre transformé en garçon"],
+ "zakaria_3_miro_garcon":    ["zakaria","miro",1.17,215,1.15,1.0,"Miro transformé en garçon"],
+ "zakaria_4_jessica_grave":  ["zakaria","jessica",0.97,195,0.9,1.0,"Jessica rendue plus grave (comme un doublage de dessin animé)"],
+ "luna_1_siwis_actuelle":    ["luna","siwis",1.0,0,1.0,1.0,"Siwis, voix actuelle de Luna"],
+ "luna_2_siwis_feerique":    ["luna","siwis",1.04,225,1.25,1.0,"Siwis plus claire et chantante"],
+ "luna_3_jessica":           ["luna","jessica",1.0,0,1.0,1.0,"Jessica sans retouche"],
+ "narrateur_1_tom":          ["narrateur","tom",1.0,0,1.0,1.0,"Tom, voix chaleureuse"],
+ "narrateur_2_css10":        ["narrateur","css10",1.0,0,1.0,1.0,"CSS10, lecteur de livres audio"],
+ "narrateur_3_pierre":       ["narrateur","pierre",1.0,0,1.0,1.08,"Pierre, un peu ralenti"],
+ "narrateur_4_miro":         ["narrateur","miro",1.0,0,1.0,1.0,"Miro (licence non commerciale)"],
+ "narrateur_5_gilles":       ["narrateur","gilles",1.0,0,1.0,1.0,"Gilles (qualité basse, 16 kHz)"],
+ "narrateur_6_mms":          ["narrateur","mms",1.0,0,1.0,1.0,"MMS de Meta (sans ponctuation)"]
+}

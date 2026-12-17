@@ -19,7 +19,7 @@
   "id": "css10",
   "label": "CSS10 (voix masculine, lecteur LibriVox)",
   "gender": "m",
-  "license": "Domaine public (CSS10 / LibriVox)",
+  "license": "Données CSS10 CC0 ; licence du modèle à vérifier (BSD-3-Clause selon Neon)",
   "engine": "sherpa-onnx",
   "reference": false
  },

@@ -47,6 +47,17 @@ class AudioManager {
   /// Vrai quand Luna parle (pour l'animation de la bouche).
   final ValueNotifier<bool> speaking = ValueNotifier(false);
 
+  /// Volume de la voix en cours (0..1), pour ouvrir la bouche des
+  /// personnages au rythme de la parole ; -1 quand il n'est pas connu
+  /// (voix du téléphone, enregistrement du parent) : la bouche bouge alors
+  /// selon un motif régulier. Suit le volume, pas les sons prononcés.
+  static final ValueNotifier<double> voiceLevel = ValueNotifier(-1);
+
+  /// Enveloppes par voix (`envelopes.json`, un chiffre 0..9 par tranche).
+  final Map<String, Future<Map<String, String>>> _envelopes = {};
+  int _envStepMs = 40;
+  Timer? _levelTimer;
+
   /// Dernière consigne (bouton « réécouter »).
   List<String> lastInstruction = const [];
 
@@ -268,7 +279,7 @@ class AudioManager {
     }
     final asset = _settings.voiceId == 'system' && !seg.startsWith('§') ? null : resolveAsset(seg);
     if (asset != null) {
-      await _playAndWait(AssetSource(asset), gen);
+      await _playAndWait(AssetSource(asset), gen, envelope: await _envelopeFor(asset));
       return;
     }
     final text = speakForm(_fallbackText(seg));
@@ -278,7 +289,46 @@ class AudioManager {
     } catch (_) {}
   }
 
-  Future<void> _playAndWait(Source src, int gen) async {
+  /// Enveloppe d'un fichier `audio/tts/<voix>/<clé>.mp3`, ou null.
+  Future<String?> _envelopeFor(String asset) async {
+    final parts = asset.split('/');
+    if (parts.length != 4) return null;
+    final voice = parts[2];
+    final key = parts[3].replaceAll('.mp3', '');
+    final env = await _envelopes.putIfAbsent(voice, () async {
+      try {
+        final j = jsonDecode(await rootBundle.loadString('assets/audio/tts/$voice/envelopes.json'));
+        _envStepMs = (j['pas_ms'] as num?)?.toInt() ?? 40;
+        return (j['e'] as Map).cast<String, String>();
+      } catch (_) {
+        return const <String, String>{};
+      }
+    });
+    return env[key];
+  }
+
+  void _startLevel(String? envelope) {
+    _levelTimer?.cancel();
+    if (envelope == null || envelope.isEmpty) {
+      voiceLevel.value = -1;
+      return;
+    }
+    final clock = Stopwatch()..start();
+    final rate = _settings.speechRate <= 0 ? 1.0 : _settings.speechRate;
+    voiceLevel.value = 0;
+    _levelTimer = Timer.periodic(const Duration(milliseconds: 40), (_) {
+      final i = (clock.elapsedMilliseconds * rate / _envStepMs).floor();
+      voiceLevel.value = i < envelope.length ? (envelope.codeUnitAt(i) - 48) / 9 : 0;
+    });
+  }
+
+  void _stopLevel() {
+    _levelTimer?.cancel();
+    _levelTimer = null;
+    voiceLevel.value = -1;
+  }
+
+  Future<void> _playAndWait(Source src, int gen, {String? envelope}) async {
     final done = Completer<void>();
     late StreamSubscription sub;
     sub = _voice.onPlayerComplete.listen((_) {
@@ -288,10 +338,12 @@ class AudioManager {
       await _voice.setVolume(_voiceVol());
       await _voice.setPlaybackRate(_settings.speechRate);
       await _voice.play(src);
+      _startLevel(envelope);
       await done.future.timeout(const Duration(seconds: 40), onTimeout: () {});
     } catch (e) {
       debugPrint('Lecture audio impossible: $e');
     } finally {
+      _stopLevel();
       await sub.cancel();
     }
   }
@@ -308,6 +360,7 @@ class AudioManager {
     if (silent) return;
 
     _generation++;
+    _stopLevel();
     _setSpeaking(false);
     try {
       await _voice.stop();

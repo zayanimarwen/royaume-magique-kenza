@@ -73,8 +73,15 @@ class RigSlot {
   /// Point de l'objet (normalisé sur son image) posé sur l'attache.
   final Offset? grip;
 
-  String? imageFor(String? state) =>
-      images[state] ?? images[defaultState] ?? (images.isEmpty ? null : images.values.first);
+  /// Image d'un état. Une image vide (`""`) = rien à dessiner : l'état est
+  /// déjà peint sur la pièce parente (yeux ouverts sur la tête, par exemple).
+  String? imageFor(String? state) {
+    final img = images[state] ?? images[defaultState] ?? (images.isEmpty ? null : images.values.first);
+    return img == null || img.isEmpty ? null : img;
+  }
+
+  /// L'état existe (y compris « rien à dessiner »).
+  bool hasState(String state) => images.containsKey(state);
 
   static RigSlot? fromJson(String id, Object? j) {
     if (j is! Map) return null;
@@ -123,6 +130,8 @@ class RigDef {
     this.required = const [],
     this.flippable = true,
     this.clipOverrides = const {},
+    this.rotationLimits = const {},
+    this.frame,
   });
 
   final String id;
@@ -148,6 +157,15 @@ class RigDef {
   /// Clip commun → clip propre à ce personnage.
   final Map<String, String> clipOverrides;
 
+  /// Rotation maximale (degrés) par pièce : une pièce découpée dans une
+  /// illustration à plat ne tourne que de quelques degrés sans montrer de
+  /// raccord.
+  final Map<String, double> rotationLimits;
+
+  /// Partie utile de la toile (normalisée) cadrée dans le widget ; toute la
+  /// toile si absent.
+  final Rect? frame;
+
   RigPiece? piece(String id) {
     for (final p in pieces) {
       if (p.id == id) return p;
@@ -167,17 +185,25 @@ class RigDef {
         out.add('$id:$name');
         continue;
       }
+      if (p.img == null && _emptyByDefault(p.slot)) continue;
       final img = defaultImage(p);
       if (img == null || !has(img)) out.add(img ?? '$id:$name');
     }
     return out;
   }
 
+  bool _emptyByDefault(String? slot) {
+    final s = slots[slot];
+    if (s == null) return false;
+    final d = s.images[s.defaultState];
+    return d != null && d.isEmpty;
+  }
+
   /// Toutes les images que ce rig peut afficher.
   Set<String> get allImages => {
     for (final p in pieces)
       if (p.img != null) p.img!,
-    for (final s in slots.values) ...s.images.values,
+    for (final s in slots.values) ...s.images.values.where((i) => i.isNotEmpty),
   };
 
   static RigDef? fromJson(Object? j) {
@@ -256,6 +282,14 @@ class RigDef {
       ],
       flippable: j['retournable'] != false,
       clipOverrides: overrides,
+      frame: switch (j['cadre']) {
+        [final num l, final num t, final num r, final num b] => Rect.fromLTRB(l.toDouble(), t.toDouble(), r.toDouble(), b.toDouble()),
+        _ => null,
+      },
+      rotationLimits: {
+        for (final e in ((j['limites_rotation'] as Map?) ?? const {}).entries)
+          if (e.key is String && e.value is num) e.key as String: (e.value as num).toDouble(),
+      },
     );
   }
 }

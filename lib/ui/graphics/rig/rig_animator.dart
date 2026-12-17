@@ -143,13 +143,19 @@ class RigAnimator {
 
     if (!sleeping && rig.slots.containsKey('yeux')) {
       final e = _blink(t);
-      if (e != null && rig.slots['yeux']!.images.containsKey(e)) slots['yeux'] = e;
+      if (e != null && rig.slots['yeux']!.hasState(e)) slots['yeux'] = e;
     }
     if ((talking || mood == CharacterMood.talking) && rig.slots.containsKey('bouche')) {
       final v = _viseme(t, mouthLevel, reduceMotion);
       final st = rig.visemes[v];
-      if (st != null && rig.slots['bouche']!.images.containsKey(st)) slots['bouche'] = st;
+      if (st != null && rig.slots['bouche']!.hasState(st)) slots['bouche'] = st;
     }
+    rig.rotationLimits.forEach((piece, max) {
+      final x = xf[piece];
+      if (x != null && x.rotation.abs() > max) {
+        xf[piece] = x.apply(RigProp.rotation, x.rotation.sign * max - x.rotation);
+      }
+    });
     return RigPose(xf, slots);
   }
 
@@ -180,9 +186,9 @@ class RigAnimator {
   static String _viseme(double t, double? level, bool reduceMotion) {
     if (level != null) {
       if (level < 0.12) return 'ferme';
-      if (level < 0.35) return 'e';
-      if (level < 0.65) return 'a';
-      return 'o';
+      if (level < 0.4) return 'e';
+      // Voix forte : bouche grande ouverte, parfois arrondie pour varier.
+      return _hash((t / 0.16).floor()) < 0.25 ? 'o' : 'a';
     }
     if (reduceMotion) return (t / 0.3).floor().isEven ? 'a' : 'ferme';
     final seg = (t / 0.115).floor();

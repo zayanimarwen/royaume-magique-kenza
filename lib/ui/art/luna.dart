@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../core/audio/audio_manager.dart';
 import '../graphics/rig/character_view.dart';
 import '../graphics/rig/rig_animator.dart';
 import 'art_common.dart';
@@ -159,6 +160,7 @@ class _LunaWidgetState extends State<LunaWidget> with SingleTickerProviderStateM
       mood: CharacterMood.values.byName(widget.mood.name),
       talking: widget.talking || widget.mood == LunaMood.talking,
       reduceMotion: widget.reduceMotion,
+      mouthLevel: AudioManager.voiceLevel,
       tints: lunaTints(widget.look),
       choices: {'look.accessory': widget.look.accessory.name},
       fallback: _painted,

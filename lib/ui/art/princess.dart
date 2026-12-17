@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../core/audio/audio_manager.dart';
 import '../graphics/rig/character_view.dart';
 import '../graphics/rig/rig_animator.dart';
 import 'art_common.dart';
@@ -165,6 +166,7 @@ class _PrincessAvatarState extends State<PrincessAvatar> with SingleTickerProvid
       width: widget.size * 200 / 280,
       height: widget.size,
       mood: widget.waving ? CharacterMood.waving : CharacterMood.idle,
+      mouthLevel: AudioManager.voiceLevel,
       reduceMotion: !widget.animate,
       // Teint et cheveux de Kenza ne sont pas modifiables (décision du
       // 17/12) : seule la robe se teinte.

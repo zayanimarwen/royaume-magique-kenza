@@ -116,24 +116,30 @@ class RigPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final level = mouthLevel?.value;
     final pose = animator.poseAt(
       time.value,
       mood: mood,
       talking: talking,
-      mouthLevel: mouthLevel?.value,
+      // Négatif = volume inconnu : motif de bouche par défaut.
+      mouthLevel: level == null || level < 0 ? null : level,
       reduceMotion: reduceMotion,
       choices: choices,
     );
     final geo = RigGeometry(rig, pose, (id) => registry.find(id)?.canvasRect);
     final cw = rig.canvas.width, ch = rig.canvas.height;
-    final s = math.min(size.width / cw, size.height / ch);
+    // Cadre utile de la toile, posé au sol et centré dans le widget.
+    final f = rig.frame ?? const Rect.fromLTRB(0, 0, 1, 1);
+    final fw = f.width * cw, fh = f.height * ch;
+    final s = math.min(size.width / fw, size.height / fh);
     canvas.save();
     if (flip && rig.flippable) {
       canvas.translate(size.width, 0);
       canvas.scale(-1, 1);
     }
-    canvas.translate((size.width - cw * s) / 2, size.height - ch * s);
+    canvas.translate((size.width - fw * s) / 2, size.height - fh * s);
     canvas.scale(s);
+    canvas.translate(-f.left * cw, -f.top * ch);
     final paint = Paint()..filterQuality = FilterQuality.medium;
     for (final p in rig.pieces) {
       final place = geo.placement(p);

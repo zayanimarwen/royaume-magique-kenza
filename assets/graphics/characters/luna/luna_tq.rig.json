@@ -1,0 +1,39 @@
+{
+  "format": "royaume-rig/1",
+  "id": "luna_tq",
+  "personnage": "luna",
+  "canvas": [1536, 1024],
+  "sol": [0.480, 0.906],
+  "cadre": [0.250, 0.040, 0.730, 0.915],
+  "retournable": true,
+  "note": "Découpé le 17/12 dans luna_tq_pose (lot 01). La queue reste solidaire du corps ; yeux fermés et bouches ouvertes provisoires, dessinés par programme en attendant des variantes générées.",
+  "pieces": [
+    {"id": "corps", "img": "characters/luna/luna_tq_corps", "pivot": [0.480, 0.906], "z": 1},
+    {"id": "tete", "img": "characters/luna/luna_tq_tete", "parent": "corps", "pivot": [0.6055, 0.5469], "z": 2},
+    {"id": "yeux", "emplacement": "yeux", "parent": "tete", "pivot": [0.6055, 0.5469], "z": 3},
+    {"id": "bouche", "emplacement": "bouche", "parent": "tete", "pivot": [0.6055, 0.5469], "z": 4}
+  ],
+  "emplacements": {
+    "yeux": {"defaut": "ouverts", "images": {
+      "ouverts": "",
+      "mi_clos": "characters/luna/luna_tq_yeux_mi_clos",
+      "fermes": "characters/luna/luna_tq_yeux_fermes"
+    }},
+    "bouche": {"defaut": "fermee_sourire", "images": {
+      "fermee_sourire": "",
+      "mi_ouverte": "characters/luna/luna_tq_bouche_mi_ouverte",
+      "ouverte": "characters/luna/luna_tq_bouche_ouverte",
+      "o": "characters/luna/luna_tq_bouche_o"
+    }}
+  },
+  "visemes": {"ferme": "fermee_sourire", "m": "fermee_sourire", "e": "mi_ouverte", "a": "ouverte", "o": "o"},
+  "expressions": {
+    "neutre": {"yeux": "ouverts", "bouche": "fermee_sourire"},
+    "sourire": {"yeux": "ouverts", "bouche": "fermee_sourire"},
+    "joie": {"yeux": "ouverts", "bouche": "ouverte"},
+    "tendresse": {"yeux": "mi_clos", "bouche": "fermee_sourire"},
+    "sommeil": {"yeux": "fermes", "bouche": "fermee_sourire"}
+  },
+  "limites_rotation": {"tete": 2.5},
+  "obligatoires": ["corps", "tete", "yeux", "bouche"]
+}

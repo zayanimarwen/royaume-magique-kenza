@@ -8,6 +8,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../../core/audio/lipsync.dart';
 import '../asset_registry.dart';
 import 'rig_animator.dart';
 import 'rig_def.dart';
@@ -23,6 +24,7 @@ class CharacterView extends StatefulWidget {
     this.mood = CharacterMood.idle,
     this.talking = false,
     this.mouthLevel,
+    this.viseme,
     this.reduceMotion = false,
     this.flip = false,
     this.tints = const {},
@@ -42,6 +44,9 @@ class CharacterView extends StatefulWidget {
   final CharacterMood mood;
   final bool talking;
   final ValueListenable<double>? mouthLevel;
+
+  /// Code de visème de la voix en cours ('' = pas de piste phonétique).
+  final ValueListenable<String>? viseme;
   final bool reduceMotion;
   final bool flip;
   final Map<String, Color> tints;
@@ -64,6 +69,7 @@ class _CharacterViewState extends State<CharacterView> with SingleTickerProvider
   RigAnimator? _animator;
   Map<String, ui.Image>? _images;
   int _generation = 0;
+  final MouthBlend _blend = MouthBlend();
 
   AssetRegistry get _registry => widget.registry ?? AssetRegistry.instance;
 
@@ -138,6 +144,8 @@ class _CharacterViewState extends State<CharacterView> with SingleTickerProvider
             mood: widget.mood,
             talking: widget.talking,
             mouthLevel: widget.mouthLevel,
+            viseme: widget.viseme,
+            mouthBlend: _blend,
             reduceMotion: widget.reduceMotion,
             flip: widget.flip,
             tints: widget.tints,

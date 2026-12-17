@@ -296,6 +296,26 @@ void main() {
       );
     });
 
+    test('visèmes : forme exacte, repli, fondu, silence', () {
+      final anim = RigAnimator(RigDef.fromJson(lunaRig())!, builtinClips);
+      String? at(String v) => anim.poseAt(1.0, talking: true, viseme: v).slots['bouche'];
+      expect(at('A'), 'ouverte');
+      expect(at('M'), 'm');
+      expect(at('X'), 'fermee_sourire');
+      // Pas de forme I, U, F, C ni S dans ce rig : repli.
+      expect(at('I'), 'mi_ouverte');
+      expect(at('U'), 'o');
+      expect(at('F'), 'm');
+      expect(at('C'), 'o');
+      // Sans parole, la piste n'agit pas (un autre personnage parle).
+      expect(anim.poseAt(1.0, viseme: 'A').slots['bouche'], 'fermee_sourire');
+      final p = anim.poseAt(1.0, talking: true, viseme: 'O', prevViseme: 'A', mouthBlend: 0.25);
+      expect(p.slots['bouche'], 'o');
+      expect(p.fades['bouche']!.$1, 'ouverte');
+      expect(p.fades['bouche']!.$2, closeTo(0.75, 1e-9));
+      expect(anim.poseAt(1.0, talking: true, viseme: 'O', prevViseme: 'A', mouthBlend: 1).fades, isEmpty);
+    });
+
     test('une pièce enfant suit la rotation de son parent', () {
       final rig = RigDef.fromJson(lunaRig())!;
       final pose = RigPose({'corps': const PieceXf(rotation: 90)}, const {});

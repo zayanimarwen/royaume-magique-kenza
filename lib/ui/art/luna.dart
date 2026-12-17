@@ -161,6 +161,7 @@ class _LunaWidgetState extends State<LunaWidget> with SingleTickerProviderStateM
       talking: widget.talking || widget.mood == LunaMood.talking,
       reduceMotion: widget.reduceMotion,
       mouthLevel: AudioManager.voiceLevel,
+      viseme: AudioManager.viseme,
       tints: lunaTints(widget.look),
       choices: {'look.accessory': widget.look.accessory.name},
       fallback: _painted,

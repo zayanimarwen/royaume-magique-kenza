@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import '../../../core/audio/lipsync.dart';
 import 'rig_def.dart';
 
 /// Humeurs communes à tous les personnages (mêmes valeurs que `LunaMood`,
@@ -50,9 +51,13 @@ class PieceXf {
 /// chaque emplacement.
 @immutable
 class RigPose {
-  const RigPose(this.xf, this.slots);
+  const RigPose(this.xf, this.slots, [this.fades = const {}]);
   final Map<String, PieceXf> xf;
   final Map<String, String> slots;
+
+  /// Fondu en cours par emplacement : état précédent et son opacité
+  /// restante (0..1). L'état courant est dessiné avec l'opacité complémentaire.
+  final Map<String, (String, double)> fades;
 
   PieceXf of(String piece) => xf[piece] ?? PieceXf.identity;
 }
@@ -98,14 +103,20 @@ class RigAnimator {
 
   /// Pose à l'instant [t] (secondes).
   ///
-  /// [mouthLevel] : amplitude de la voix (0..1) si elle est connue ; sinon
-  /// une alternance pseudo-aléatoire de formes de bouche pendant la parole.
-  /// Ce n'est pas une synchronisation labiale phonétique.
+  /// Bouche, par ordre de priorité :
+  /// - [viseme] : code de la piste phonétique (voir lipsync.dart), avec
+  ///   [prevViseme] et [mouthBlend] pour le fondu entre deux formes ;
+  /// - [mouthLevel] : amplitude de la voix (0..1), pour les enregistrements
+  ///   sans piste ;
+  /// - sinon une alternance pseudo-aléatoire pendant la parole.
   RigPose poseAt(
     double t, {
     CharacterMood mood = CharacterMood.idle,
     bool talking = false,
     double? mouthLevel,
+    String? viseme,
+    String? prevViseme,
+    double mouthBlend = 1,
     bool reduceMotion = false,
     Map<String, String> choices = const {},
   }) {
@@ -146,10 +157,22 @@ class RigAnimator {
       final e = _blink(t);
       if (e != null && rig.slots['yeux']!.hasState(e)) slots['yeux'] = e;
     }
-    if ((talking || mood == CharacterMood.talking) && rig.slots.containsKey('bouche')) {
-      final v = _viseme(t, mouthLevel, reduceMotion);
-      final st = rig.visemes[v];
-      if (st != null && rig.slots['bouche']!.hasState(st)) slots['bouche'] = st;
+    final fades = <String, (String, double)>{};
+    final mouth = rig.slots['bouche'];
+    final speaks = talking || mood == CharacterMood.talking;
+    if (speaks && mouth != null && viseme != null && viseme.isNotEmpty) {
+      // Piste phonétique : elle commande aussi la fermeture dans les silences.
+      final st = mouthState(viseme);
+      if (st != null) {
+        slots['bouche'] = st;
+        final prev = prevViseme == null || prevViseme.isEmpty ? null : mouthState(prevViseme);
+        if (!reduceMotion && prev != null && prev != slots['bouche'] && mouthBlend < 1) {
+          fades['bouche'] = (prev, 1 - mouthBlend);
+        }
+      }
+    } else if (speaks && mouth != null) {
+      final st = mouthState(_viseme(t, mouthLevel, reduceMotion));
+      if (st != null) slots['bouche'] = st;
     }
     rig.rotationLimits.forEach((piece, max) {
       final x = xf[piece];
@@ -157,7 +180,7 @@ class RigAnimator {
         xf[piece] = x.apply(RigProp.rotation, x.rotation.sign * max - x.rotation);
       }
     });
-    return RigPose(xf, slots);
+    return RigPose(xf, slots, fades);
   }
 
   /// Clignement : un par cycle de 4 s, à un moment pseudo-aléatoire,
@@ -183,20 +206,32 @@ class RigAnimator {
     return null;
   }
 
-  /// Forme de bouche générique : ferme, m, e, a, o.
+  /// État de l'emplacement `bouche` pour un code de visème, en suivant
+  /// l'ordre de repli quand le personnage n'a pas cette forme.
+  String? mouthState(String code) {
+    final mouth = rig.slots['bouche'];
+    if (mouth == null) return null;
+    for (final k in visemeFallback[code] ?? const <String>[]) {
+      final st = rig.visemes[k];
+      if (st != null && mouth.hasState(st)) return st;
+    }
+    return null;
+  }
+
+  /// Forme de bouche sans piste phonétique (code de visème).
   static String _viseme(double t, double? level, bool reduceMotion) {
     if (level != null) {
       // Grande bouche seulement sur les pics : une parole normale alterne
       // surtout bouche entrouverte et arrondie.
-      if (level < 0.12) return 'ferme';
-      if (level < 0.5) return 'e';
-      if (level < 0.85) return 'o';
-      return 'a';
+      if (level < 0.12) return 'X';
+      if (level < 0.5) return 'E';
+      if (level < 0.85) return 'O';
+      return 'A';
     }
-    if (reduceMotion) return (t / 0.3).floor().isEven ? 'a' : 'ferme';
+    if (reduceMotion) return (t / 0.3).floor().isEven ? 'A' : 'X';
     final seg = (t / 0.115).floor();
     final h = _hash(seg);
-    if (h < 0.15) return 'm';
-    return const ['e', 'a', 'o'][(_hash(seg + 104729) * 3).floor().clamp(0, 2)];
+    if (h < 0.15) return 'M';
+    return const ['E', 'A', 'O'][(_hash(seg + 104729) * 3).floor().clamp(0, 2)];
   }
 }

@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../../core/audio/lipsync.dart';
 import '../asset_registry.dart';
 import 'rig_animator.dart';
 import 'rig_def.dart';
@@ -95,6 +96,8 @@ class RigPainter extends CustomPainter {
     this.mood = CharacterMood.idle,
     this.talking = false,
     this.mouthLevel,
+    this.viseme,
+    this.mouthBlend,
     this.reduceMotion = false,
     this.flip = false,
     this.tints = const {},
@@ -109,6 +112,12 @@ class RigPainter extends CustomPainter {
   final CharacterMood mood;
   final bool talking;
   final ValueListenable<double>? mouthLevel;
+
+  /// Code de visème courant ('' = pas de piste phonétique).
+  final ValueListenable<String>? viseme;
+
+  /// Mémoire du fondu entre deux bouches (garde l'état d'une image à l'autre).
+  final MouthBlend? mouthBlend;
   final bool reduceMotion;
   final bool flip;
   final Map<String, Color> tints;
@@ -117,12 +126,18 @@ class RigPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final level = mouthLevel?.value;
+    final code = viseme?.value ?? '';
+    final blend = mouthBlend;
+    final a = code.isEmpty || blend == null ? 1.0 : blend.update(code, time.value);
     final pose = animator.poseAt(
       time.value,
       mood: mood,
       talking: talking,
       // Négatif = volume inconnu : motif de bouche par défaut.
       mouthLevel: level == null || level < 0 ? null : level,
+      viseme: code.isEmpty ? null : code,
+      prevViseme: blend?.previous,
+      mouthBlend: a,
       reduceMotion: reduceMotion,
       choices: choices,
     );
@@ -141,17 +156,17 @@ class RigPainter extends CustomPainter {
     canvas.scale(s);
     canvas.translate(-f.left * cw, -f.top * ch);
     final paint = Paint()..filterQuality = FilterQuality.medium;
-    for (final p in rig.pieces) {
-      final place = geo.placement(p);
-      if (place == null) continue;
-      final id = geo.imageOf(p)!;
+    void draw(RigPiece p, RigGeometry g, double opacity) {
+      final place = g.placement(p);
+      if (place == null) return;
+      final id = g.imageOf(p)!;
       final tintKey = p.tint ?? rig.slots[p.slot]?.tint;
       final tint = tintKey == null ? null : tints[tintKey];
       final img = (tint != null ? images['${id}_gris'] : null) ?? images[id];
-      if (img == null) continue;
+      if (img == null) return;
       final (m, dest) = place;
-      final op = pose.of(p.id).opacity.clamp(0.0, 1.0);
-      if (op <= 0) continue;
+      final op = (pose.of(p.id).opacity * opacity).clamp(0.0, 1.0);
+      if (op <= 0) return;
       paint
         ..colorFilter = tint == null ? null : ColorFilter.mode(tint, BlendMode.modulate)
         ..color = Color.fromRGBO(0, 0, 0, op);
@@ -159,6 +174,19 @@ class RigPainter extends CustomPainter {
       canvas.transform(m.storage);
       canvas.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), dest, paint);
       canvas.restore();
+    }
+
+    for (final p in rig.pieces) {
+      final fade = p.slot == null ? null : pose.fades[p.slot];
+      if (fade == null) {
+        draw(p, geo, 1);
+        continue;
+      }
+      // Fondu : l'ancienne forme s'efface pendant que la nouvelle apparaît.
+      final (prevState, prevOp) = fade;
+      final prevPose = RigPose(pose.xf, {...pose.slots, p.slot!: prevState});
+      draw(p, RigGeometry(rig, prevPose, geo.rectOf), prevOp);
+      draw(p, geo, 1 - prevOp);
     }
     canvas.restore();
   }

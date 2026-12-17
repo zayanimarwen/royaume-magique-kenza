@@ -27,7 +27,7 @@
       "o": "characters/luna/luna_tq_bouche_o"
     }}
   },
-  "visemes": {"ferme": "fermee_sourire", "m": "fermee_sourire", "e": "o", "a": "ouverte", "o": "o"},
+  "visemes": {"X": "fermee_sourire", "M": "fermee_sourire", "F": "fermee_sourire", "S": "fermee_sourire", "A": "ouverte", "E": "ouverte", "I": "ouverte", "O": "o", "U": "o", "C": "o", "ferme": "fermee_sourire", "m": "fermee_sourire", "e": "o", "a": "ouverte", "o": "o"},
   "expressions": {
     "neutre": {"yeux": "ouverts", "bouche": "fermee_sourire"},
     "sourire": {"yeux": "ouverts", "bouche": "fermee_sourire"},

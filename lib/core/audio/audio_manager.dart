@@ -10,6 +10,8 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+
+import 'lipsync.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../settings/settings.dart';
@@ -53,10 +55,29 @@ class AudioManager {
   /// selon un motif régulier. Suit le volume, pas les sons prononcés.
   static final ValueNotifier<double> voiceLevel = ValueNotifier(-1);
 
+  /// Forme de bouche de la voix en cours (code de visème, voir
+  /// lipsync.dart) ; '' quand aucune piste phonétique n'est disponible
+  /// (enregistrement du parent) : on retombe alors sur [voiceLevel].
+  static final ValueNotifier<String> viseme = ValueNotifier('');
+
+  /// Avance de la bouche sur le son (ms) : l'œil perçoit un léger retard de
+  /// l'image comme une désynchronisation, une avance de 30 à 50 ms non.
+  static const int visemeLeadMs = 40;
+
   /// Enveloppes par voix (`envelopes.json`, un chiffre 0..9 par tranche).
   final Map<String, Future<Map<String, String>>> _envelopes = {};
   int _envStepMs = 40;
   Timer? _levelTimer;
+
+  /// Pistes de visèmes par voix (`visemes.json`).
+  final Map<String, Future<Map<String, String>>> _visemeFiles = {};
+  Timer? _mouthTimer;
+  int _mouthGen = 0;
+
+  /// Synthèse du téléphone : piste estimée et horloge recalée sur les mots.
+  EstimatedTrack? _ttsTrack;
+  final Stopwatch _ttsClock = Stopwatch();
+  int _ttsBaseMs = 0;
 
   /// Dernière consigne (bouton « réécouter »).
   List<String> lastInstruction = const [];
@@ -123,6 +144,21 @@ class AudioManager {
               {'name': '${v['name']}', 'locale': '${v['locale']}'},
         ];
       }
+      _tts.setStartHandler(() {
+        _ttsBaseMs = 0;
+        _ttsClock
+          ..reset()
+          ..start();
+      });
+      // Chaque mot annoncé recale l'horloge de la piste estimée.
+      _tts.setProgressHandler((text, start, end, word) {
+        final est = _ttsTrack;
+        if (est == null || start < 0 || start >= est.charMs.length) return;
+        _ttsBaseMs = est.charMs[start];
+        _ttsClock
+          ..reset()
+          ..start();
+      });
       _ttsReady = true;
       await _applyTts();
     } catch (e) {
@@ -279,14 +315,92 @@ class AudioManager {
     }
     final asset = _settings.voiceId == 'system' && !seg.startsWith('§') ? null : resolveAsset(seg);
     if (asset != null) {
-      await _playAndWait(AssetSource(asset), gen, envelope: await _envelopeFor(asset));
+      final track = await _visemesFor(asset);
+      await _playAndWait(AssetSource(asset), gen, envelope: track == null ? await _envelopeFor(asset) : null, track: track);
       return;
     }
     final text = speakForm(_fallbackText(seg));
     if (text.isEmpty || !_ttsReady) return;
     try {
+      _startTtsMouth(text);
       await _tts.speak(text);
-    } catch (_) {}
+    } catch (_) {
+    } finally {
+      _stopMouth();
+    }
+  }
+
+  /// Piste de visèmes d'un fichier `audio/tts/<voix>/<clé>.mp3`, ou null.
+  Future<VisemeTrack?> _visemesFor(String asset) async {
+    final parts = asset.split('/');
+    if (parts.length != 4) return null;
+    final voice = parts[2];
+    final key = parts[3].replaceAll('.mp3', '');
+    final all = await _visemeFiles.putIfAbsent(voice, () async {
+      try {
+        final j = jsonDecode(await rootBundle.loadString('assets/audio/tts/$voice/visemes.json'));
+        return (j['v'] as Map).cast<String, String>();
+      } catch (_) {
+        return const <String, String>{};
+      }
+    });
+    final raw = all[key];
+    if (raw == null) return null;
+    final t = VisemeTrack.parse(raw);
+    return t.isEmpty ? null : t;
+  }
+
+  /// Bouche pilotée par la position réelle du lecteur : interpolation par
+  /// chronomètre entre deux lectures de position (toutes les 200 ms).
+  void _startMouth(VisemeTrack track) {
+    _stopMouth();
+    final gen = ++_mouthGen;
+    final rate = _settings.speechRate <= 0 ? 1.0 : _settings.speechRate;
+    final clock = Stopwatch()..start();
+    var base = 0;
+    var ticks = 0;
+    viseme.value = 'X';
+    _mouthTimer = Timer.periodic(const Duration(milliseconds: 20), (_) {
+      final pos = base + clock.elapsedMilliseconds * rate + visemeLeadMs;
+      viseme.value = track.at(pos);
+      if (++ticks % 10 == 0) {
+        _voice.getCurrentPosition().then((p) {
+          if (gen != _mouthGen || p == null || p.inMilliseconds <= 0) return;
+          base = p.inMilliseconds;
+          clock
+            ..reset()
+            ..start();
+        }, onError: (_) {});
+      }
+    });
+  }
+
+  /// Bouche de la synthèse du téléphone : piste estimée depuis le texte,
+  /// recalée sur chaque mot quand le système les annonce.
+  void _startTtsMouth(String text) {
+    _stopMouth();
+    final est = estimateFrench(text);
+    _ttsTrack = est;
+    _ttsBaseMs = 0;
+    _ttsClock
+      ..reset()
+      ..start();
+    final rate = _settings.speechRate <= 0 ? 1.0 : _settings.speechRate;
+    viseme.value = 'X';
+    _mouthTimer = Timer.periodic(const Duration(milliseconds: 20), (_) {
+      final pos = _ttsBaseMs + _ttsClock.elapsedMilliseconds * rate + visemeLeadMs;
+      // Au-delà de la fin estimée, on garde la bouche entrouverte tant que
+      // le système parle encore (fin réelle inconnue).
+      viseme.value = pos > est.track.end ? 'E' : est.track.at(pos);
+    });
+  }
+
+  void _stopMouth() {
+    _mouthGen++;
+    _mouthTimer?.cancel();
+    _mouthTimer = null;
+    _ttsTrack = null;
+    viseme.value = '';
   }
 
   /// Enveloppe d'un fichier `audio/tts/<voix>/<clé>.mp3`, ou null.
@@ -328,7 +442,7 @@ class AudioManager {
     voiceLevel.value = -1;
   }
 
-  Future<void> _playAndWait(Source src, int gen, {String? envelope}) async {
+  Future<void> _playAndWait(Source src, int gen, {String? envelope, VisemeTrack? track}) async {
     final done = Completer<void>();
     late StreamSubscription sub;
     sub = _voice.onPlayerComplete.listen((_) {
@@ -338,12 +452,17 @@ class AudioManager {
       await _voice.setVolume(_voiceVol());
       await _voice.setPlaybackRate(_settings.speechRate);
       await _voice.play(src);
-      _startLevel(envelope);
+      if (track != null) {
+        _startMouth(track);
+      } else {
+        _startLevel(envelope);
+      }
       await done.future.timeout(const Duration(seconds: 40), onTimeout: () {});
     } catch (e) {
       debugPrint('Lecture audio impossible: $e');
     } finally {
       _stopLevel();
+      _stopMouth();
       await sub.cancel();
     }
   }
@@ -361,6 +480,7 @@ class AudioManager {
 
     _generation++;
     _stopLevel();
+    _stopMouth();
     _setSpeaking(false);
     try {
       await _voice.stop();

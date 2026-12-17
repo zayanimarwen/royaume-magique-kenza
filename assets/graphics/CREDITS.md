@@ -19,3 +19,4 @@ docs/graphics/, validées par le parent, intégrées par tools/graphics/check_as
 - corps : 1 fichiers, intégré le 17/12/2026.
 - mouths : 10 fichiers, intégré le 17/12/2026.
 - mouths : 10 fichiers, intégré le 17/12/2026.
+- lot_02 : 16 fichiers, intégré le 17/12/2026.

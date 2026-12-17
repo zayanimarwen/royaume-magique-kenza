@@ -83,9 +83,7 @@ class VisemeTrack {
   }
 
   @override
-  String toString() =>
-      [for (var i = 0; i < starts.length; i++) '${codes[i]}${starts[i]}']
-          .join(' ');
+  String toString() => [for (var i = 0; i < starts.length; i++) '${codes[i]}${starts[i]}'].join(' ');
 }
 
 /// Piste estimée et position de chaque caractère du texte dans la piste
@@ -100,8 +98,7 @@ class EstimatedTrack {
 
 const _vowelMs = 105, _consMs = 65, _spaceMs = 25, _pauseMs = 260;
 
-bool _isVowelChar(String c) =>
-    c.length == 1 && 'aàâäeéèêëiîïoôöuùûüyœæ'.contains(c);
+bool _isVowelChar(String c) => c.length == 1 && 'aàâäeéèêëiîïoôöuùûüyœæ'.contains(c);
 
 /// Estimation des formes de bouche d'un texte français à partir de
 /// l'orthographe (règles simples : digrammes, nasales, consonnes finales
@@ -150,11 +147,7 @@ EstimatedTrack estimateFrench(String text) {
       continue;
     }
     // « -ts », « -ds », « -ps » finaux muets (« chats »).
-    if ('tdpx'.contains(c) &&
-        n == 's' &&
-        wordEndAfter(i + 2) &&
-        i > 0 &&
-        isLetter(at(i - 1))) {
+    if ('tdpx'.contains(c) && n == 's' && wordEndAfter(i + 2) && i > 0 && isLetter(at(i - 1))) {
       i += 2;
       continue;
     }
@@ -340,4 +333,3 @@ class MouthBlend {
     return a < 0 ? 0 : (a > 1 ? 1 : a);
   }
 }
-

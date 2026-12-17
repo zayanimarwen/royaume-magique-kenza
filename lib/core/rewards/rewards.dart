@@ -159,14 +159,19 @@ class RewardsState {
     Map<String, int>? counters,
     Set<String>? seenWorlds,
     StoryState? story,
-  })  : story = story ?? StoryState(),
-        owned = owned ?? {for (final i in shopItems) if (i.cost == 0) i.id},
-        trophiesWon = trophiesWon ?? {},
-        diplomas = diplomas ?? [],
-        placedDecorations = placedDecorations ?? {},
-        garden = garden ?? [],
-        counters = counters ?? {},
-        seenWorlds = seenWorlds ?? {};
+  }) : story = story ?? StoryState(),
+       owned =
+           owned ??
+           {
+             for (final i in shopItems)
+               if (i.cost == 0) i.id,
+           },
+       trophiesWon = trophiesWon ?? {},
+       diplomas = diplomas ?? [],
+       placedDecorations = placedDecorations ?? {},
+       garden = garden ?? [],
+       counters = counters ?? {},
+       seenWorlds = seenWorlds ?? {};
 
   int count(String k) => counters[k] ?? 0;
   void inc(String k, [int by = 1]) => counters[k] = count(k) + by;
@@ -189,25 +194,25 @@ class RewardsState {
   List<Trophy> checkTrophies({required int castleParts, required int soundsPracticed}) {
     final won = <Trophy>[];
     bool cond(String id) => switch (id) {
-          'first_game' => count('activities') >= 1,
-          'ten_games' => count('activities') >= 10,
-          'fifty_games' => count('activities') >= 50,
-          'persevere' => count('persevered') >= 10,
-          'first_story' => count('stories') >= 1,
-          'five_stories' => count('stories') >= 5,
-          'tracer' => count('traced') >= 10,
-          'reader' => count('read') >= 30,
-          'counter' => count('math_ok') >= 30,
-          'sounds5' => soundsPracticed >= 5,
-          'sounds15' => soundsPracticed >= 15,
-          'castle_half' => castleParts >= 6,
-          'castle_full' => castleParts >= 12,
-          'decorator' => placedDecorations.length >= 3,
-          'gardener' => garden.length >= 5,
-          'quest' => count('quests') >= 1,
-          'writer' => count('written') >= 10,
-          _ => false,
-        };
+      'first_game' => count('activities') >= 1,
+      'ten_games' => count('activities') >= 10,
+      'fifty_games' => count('activities') >= 50,
+      'persevere' => count('persevered') >= 10,
+      'first_story' => count('stories') >= 1,
+      'five_stories' => count('stories') >= 5,
+      'tracer' => count('traced') >= 10,
+      'reader' => count('read') >= 30,
+      'counter' => count('math_ok') >= 30,
+      'sounds5' => soundsPracticed >= 5,
+      'sounds15' => soundsPracticed >= 15,
+      'castle_half' => castleParts >= 6,
+      'castle_full' => castleParts >= 12,
+      'decorator' => placedDecorations.length >= 3,
+      'gardener' => garden.length >= 5,
+      'quest' => count('quests') >= 1,
+      'writer' => count('written') >= 10,
+      _ => false,
+    };
     for (final t in trophies) {
       if (!trophiesWon.containsKey(t.id) && cond(t.id)) {
         trophiesWon[t.id] = DateTime.now();
@@ -218,36 +223,42 @@ class RewardsState {
   }
 
   Map<String, dynamic> toJson() => {
-        'stars': stars,
-        'total': totalStarsEarned,
-        'owned': owned.toList(),
-        'trophies': {for (final e in trophiesWon.entries) e.key: e.value.toIso8601String()},
-        'diplomas': [for (final d in diplomas) {'id': d.id, 't': d.title, 'd': d.description}],
-        'placed': placedDecorations.toList(),
-        'garden': [for (final g in garden) g.toJson()],
-        'counters': counters,
-        'worlds': seenWorlds.toList(),
-        'story': story.toJson(),
-      };
+    'stars': stars,
+    'total': totalStarsEarned,
+    'owned': owned.toList(),
+    'trophies': {for (final e in trophiesWon.entries) e.key: e.value.toIso8601String()},
+    'diplomas': [
+      for (final d in diplomas) {'id': d.id, 't': d.title, 'd': d.description},
+    ],
+    'placed': placedDecorations.toList(),
+    'garden': [for (final g in garden) g.toJson()],
+    'counters': counters,
+    'worlds': seenWorlds.toList(),
+    'story': story.toJson(),
+  };
 
   factory RewardsState.fromJson(Map<String, dynamic> j) => RewardsState(
-        stars: (j['stars'] ?? 0) as int,
-        totalStarsEarned: (j['total'] ?? 0) as int,
-        owned: {...Set<String>.from(j['owned'] as List? ?? const []), for (final i in shopItems) if (i.cost == 0) i.id},
-        trophiesWon: {
-          for (final e in (j['trophies'] as Map? ?? const {}).entries)
-            e.key as String: DateTime.tryParse(e.value as String) ?? DateTime.now(),
-        },
-        diplomas: [
-          for (final d in (j['diplomas'] as List? ?? const []))
-            Diploma(d['id'] as String, d['t'] as String, d['d'] as String),
-        ],
-        placedDecorations: Set<String>.from(j['placed'] as List? ?? const []),
-        garden: [for (final g in (j['garden'] as List? ?? const [])) GardenItem.fromJson(g as Map<String, dynamic>)],
-        counters: Map<String, int>.from(j['counters'] as Map? ?? const {}),
-        seenWorlds: Set<String>.from(j['worlds'] as List? ?? const []),
-        story: StoryState.fromJson(j['story']),
-      );
+    stars: (j['stars'] ?? 0) as int,
+    totalStarsEarned: (j['total'] ?? 0) as int,
+    owned: {
+      ...Set<String>.from(j['owned'] as List? ?? const []),
+      for (final i in shopItems)
+        if (i.cost == 0) i.id,
+    },
+    trophiesWon: {
+      for (final e in (j['trophies'] as Map? ?? const {}).entries)
+        e.key as String: DateTime.tryParse(e.value as String) ?? DateTime.now(),
+    },
+    diplomas: [
+      for (final d in (j['diplomas'] as List? ?? const []))
+        Diploma(d['id'] as String, d['t'] as String, d['d'] as String),
+    ],
+    placedDecorations: Set<String>.from(j['placed'] as List? ?? const []),
+    garden: [for (final g in (j['garden'] as List? ?? const [])) GardenItem.fromJson(g as Map<String, dynamic>)],
+    counters: Map<String, int>.from(j['counters'] as Map? ?? const {}),
+    seenWorlds: Set<String>.from(j['worlds'] as List? ?? const []),
+    story: StoryState.fromJson(j['story']),
+  );
 }
 
 class GardenItem {

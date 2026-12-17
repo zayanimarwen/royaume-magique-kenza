@@ -14,10 +14,10 @@ const _vowels = 'aeiouy';
 
 /// Style de tracé associé à une compétence d'écriture.
 String traceStyleFor(String skillId) => switch (skillId) {
-      'write.trace_capitales' => 'capitale',
-      'write.trace_cursive' => 'cursive',
-      _ => 'script',
-    };
+  'write.trace_capitales' => 'capitale',
+  'write.trace_cursive' => 'cursive',
+  _ => 'script',
+};
 
 /// Lettres simples (a–z) des correspondances introduites, avec leur compétence.
 Map<String, String> _knownLetters(GenContext ctx) {
@@ -48,7 +48,9 @@ Exercise traceLetter(GenContext ctx, String skillId, int difficulty) {
     'cursive' => 'en attaché',
     _ => 'minuscule',
   };
-  final sound = _vowels.contains(letter) || skill == null ? 'Elle chante « $letter »' : 'Elle fait ${ctx.soundPhrase(skill)}';
+  final sound = _vowels.contains(letter) || skill == null
+      ? 'Elle chante « $letter »'
+      : 'Elle fait ${ctx.soundPhrase(skill)}';
   return TraceExercise(
     prompt: 'Trace la lettre $shown $styleWord avec ta baguette magique.',
     skills: [skillId, ?skill],
@@ -83,7 +85,11 @@ const _confusableLetters = {
 
 /// Copier un mot avec les lettres mobiles (modèle visible).
 Exercise copyWord(GenContext ctx, int difficulty) {
-  final maxLen = switch (difficulty) { <= 1 => 4, 2 => 6, _ => 8 };
+  final maxLen = switch (difficulty) {
+    <= 1 => 4,
+    2 => 6,
+    _ => 8,
+  };
   bool fits(ReadingItem w) =>
       w.text.length >= 2 && w.text.length <= maxLen && RegExp(r'^[a-zàâäéèêëîïôöùûüçœ]+$').hasMatch(w.text);
   var pool = ctx.decodableWords().where(fits).toList();
@@ -91,7 +97,11 @@ Exercise copyWord(GenContext ctx, int difficulty) {
   if (pool.isEmpty) throw GenerationException('Aucun mot à copier');
   final w = ctx.pickFresh(pool, 1, (x) => 'copy:${x.id}').first;
   final letters = w.text.split('');
-  final nDis = switch (difficulty) { <= 1 => 1, 2 => 2, _ => 3 };
+  final nDis = switch (difficulty) {
+    <= 1 => 1,
+    2 => 2,
+    _ => 3,
+  };
   final dis = <String>[];
   for (final l in letters) {
     for (final c in _confusableLetters[l] ?? const <String>[]) {

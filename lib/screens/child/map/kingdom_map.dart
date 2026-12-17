@@ -63,10 +63,7 @@ class KingdomMap extends StatefulWidget {
 
 class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
   final ScrollController _scroll = ScrollController();
-  late final AnimationController _ambient = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 40),
-  );
+  late final AnimationController _ambient = AnimationController(vsync: this, duration: const Duration(seconds: 40));
   late final AnimationController _walk = AnimationController(vsync: this);
   double _s = _lastAvatarS ?? mapPath.nearest(mapPlaces.first.stand);
   double _from = 0, _to = 0;
@@ -123,9 +120,7 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
     _from = _s;
     _to = target;
     setState(() => _facingLeft = target < _s);
-    _walk.duration = Duration(
-      milliseconds: (dist / 1.6 * 1000).clamp(500, 2200).round(),
-    );
+    _walk.duration = Duration(milliseconds: (dist / 1.6 * 1000).clamp(500, 2200).round());
     _walk.forward(from: 0);
   }
 
@@ -162,11 +157,8 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
         final viewH = c.maxHeight, viewW = c.maxWidth;
         final usable = viewH - widget.topInset - widget.bottomInset;
         final portrait = viewH > viewW * 1.15;
-        final mapH = portrait
-            ? math.min(usable * 0.98, math.max(380.0, viewW * 1.55))
-            : usable;
-        final bandTop =
-            widget.topInset + (usable - mapH) * (portrait ? 0.45 : 0.5);
+        final mapH = portrait ? math.min(usable * 0.98, math.max(380.0, viewW * 1.55)) : usable;
+        final bandTop = widget.topInset + (usable - mapH) * (portrait ? 0.45 : 0.5);
         final mapW = mapH * kMapAspect;
         _mapH = mapH;
         _viewW = viewW;
@@ -193,10 +185,7 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
                       child: GraphicImage(
                         'worlds/commun/ciel_royaume',
                         fit: BoxFit.cover,
-                        fallback: (_) => const CustomPaint(
-                          painter: SkyPainter(),
-                          size: Size.infinite,
-                        ),
+                        fallback: (_) => const CustomPaint(painter: SkyPainter(), size: Size.infinite),
                       ),
                     ),
                   );
@@ -219,15 +208,29 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
                       top: bandTop,
                       width: mapW,
                       height: mapH,
-                      child: _terrain(mapH),
+                      child: portrait
+                          ? ShaderMask(
+                              // Portrait : la bande entre en fondu dans les
+                              // collines et la prairie dessinées autour.
+                              blendMode: BlendMode.dstIn,
+                              shaderCallback: (r) => const LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [Color(0x00FFFFFF), Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+                                stops: [0, 0.05, 0.94, 1],
+                              ).createShader(r),
+                              child: _terrain(mapH),
+                            )
+                          : _terrain(mapH),
                     ),
                     Positioned(
                       left: 0,
-                      top: bandTop,
+                      top: bandTop - mapH * 0.08,
                       width: mapW,
-                      height: mapH,
-                      child: _actors(mapH),
+                      height: mapH * 0.5,
+                      child: IgnorePointer(child: _clouds(mapW, mapH)),
                     ),
+                    Positioned(left: 0, top: bandTop, width: mapW, height: mapH, child: _actors(mapH)),
                     if (!_reduce)
                       Positioned(
                         left: 0,
@@ -238,20 +241,11 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
                           child: RepaintBoundary(
                             child: AnimatedBuilder(
                               animation: _ambient,
-                              builder: (_, _) => CustomPaint(
-                                painter: _ButterflyPainter(_ambient.value * 40),
-                              ),
+                              builder: (_, _) => CustomPaint(painter: _ButterflyPainter(_ambient.value * 40)),
                             ),
                           ),
                         ),
                       ),
-                    Positioned(
-                      left: 0,
-                      top: bandTop - mapH * 0.06,
-                      width: mapW,
-                      height: mapH * 0.5,
-                      child: IgnorePointer(child: _clouds(mapW, mapH)),
-                    ),
                   ],
                 ),
               ),
@@ -262,12 +256,7 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
     );
   }
 
-  List<Widget> _bandEdges(
-    double mapW,
-    double mapH,
-    double bandTop,
-    double viewH,
-  ) => [
+  List<Widget> _bandEdges(double mapW, double mapH, double bandTop, double viewH) => [
     Positioned(
       left: 0,
       width: mapW,
@@ -290,17 +279,37 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
 
   Widget _terrain(double mapH) {
     final tileW = mapH * 1.5;
+    final overlap = mapH * kTileOverlap;
     // Les trois tuiles si elles sont toutes livrées, sinon le terrain dessiné.
+    // Les tuiles 2 et 3 recouvrent la précédente de [kTileOverlap] et y
+    // entrent en fondu : leurs bords ne se raccordent pas au pixel.
     if (_hasTiles) {
-      return Row(
+      Widget tile(int i) => GraphicImage(
+        'worlds/carte/carte_tile_0$i',
+        width: tileW,
+        height: mapH,
+        fit: BoxFit.cover,
+        fallback: (_) => SizedBox(width: tileW),
+      );
+      return Stack(
+        clipBehavior: Clip.hardEdge,
         children: [
           for (var i = 1; i <= 3; i++)
-            GraphicImage(
-              'worlds/carte/carte_tile_0$i',
+            Positioned(
+              left: (i - 1) * (tileW - overlap),
+              top: 0,
               width: tileW,
               height: mapH,
-              fit: BoxFit.cover,
-              fallback: (_) => SizedBox(width: tileW),
+              child: i == 1
+                  ? tile(i)
+                  : ShaderMask(
+                      blendMode: BlendMode.dstIn,
+                      shaderCallback: (r) => LinearGradient(
+                        colors: const [Color(0x00FFFFFF), Color(0xFFFFFFFF)],
+                        stops: [0, overlap / tileW],
+                      ).createShader(r),
+                      child: tile(i),
+                    ),
             ),
         ],
       );
@@ -313,35 +322,46 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
     );
   }
 
-  bool get _hasTiles => [
-    1,
-    2,
-    3,
-  ].every((i) => AssetRegistry.instance.has('worlds/carte/carte_tile_0$i'));
+  bool get _hasTiles => [1, 2, 3].every((i) => AssetRegistry.instance.has('worlds/carte/carte_tile_0$i'));
+
+  /// Nuages découpés du lot 02 : chacun dérive seul, en haut de la bande,
+  /// derrière les bâtiments (le château peut les dépasser).
+  bool get _hasCloudSprites => AssetRegistry.instance.has('worlds/carte/carte_nuage_1');
 
   Widget _clouds(double mapW, double mapH) {
+    if (_hasCloudSprites) {
+      final count = (mapW / (mapH * 0.62)).ceil();
+      return AnimatedBuilder(
+        animation: _ambient,
+        builder: (_, _) => Stack(
+          clipBehavior: Clip.none,
+          children: [
+            for (var j = 0; j < count; j++)
+              () {
+                final w = mapH * (0.24 + 0.05 * (j % 3));
+                final sway = _reduce ? 0.0 : math.sin(2 * math.pi * (_ambient.value * 6 + j * 0.37)) * mapH * 0.035;
+                return Positioned(
+                  left: j * mapH * 0.62 + (j % 3) * mapH * 0.08 + sway,
+                  top: mapH * (0.0 + 0.03 * (j % 4)),
+                  width: w,
+                  child: Opacity(
+                    opacity: 0.9,
+                    child: GraphicImage(
+                      'worlds/carte/carte_nuage_${1 + (j * 2) % 5}',
+                      width: w,
+                      fit: BoxFit.contain,
+                      fallback: (_) => const SizedBox(),
+                    ),
+                  ),
+                );
+              }(),
+          ],
+        ),
+      );
+    }
     return AnimatedBuilder(
       animation: _ambient,
-      builder: (_, _) {
-        final drift = _ambient.value * mapH * 1.2;
-        return AssetRegistry.instance.has('worlds/carte/carte_nuages')
-            ? Transform.translate(
-                offset: Offset(drift % (mapH * 1.5), 0),
-                child: Row(
-                  children: [
-                    for (var i = 0; i < 4; i++)
-                      GraphicImage(
-                        'worlds/carte/carte_nuages',
-                        width: mapH * 1.5,
-                        height: mapH * 0.5,
-                        fit: BoxFit.contain,
-                        fallback: (_) => const SizedBox(),
-                      ),
-                  ],
-                ),
-              )
-            : CustomPaint(painter: _CloudsPainter(drift), size: Size.infinite);
-      },
+      builder: (_, _) => CustomPaint(painter: _CloudsPainter(_ambient.value * mapH * 1.2), size: Size.infinite),
     );
   }
 
@@ -387,10 +407,7 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
             width: 0.18 * mapH,
             height: 0.06 * mapH,
             child: IgnorePointer(
-              child: _ProgressPlaque(
-                fragments: story.fragmentsOf(world),
-                hasKey: story.hasKey(world),
-              ),
+              child: _ProgressPlaque(fragments: story.fragmentsOf(world), hasKey: story.hasKey(world)),
             ),
           ),
         ));
@@ -412,9 +429,7 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
     }
     // Kenza et Luna.
     final kh = 0.20 * mapH;
-    final bob = _walk.isAnimating
-        ? (math.sin(_walk.value * math.pi * 10).abs() * 0.012 * mapH)
-        : 0.0;
+    final bob = _walk.isAnimating ? (math.sin(_walk.value * math.pi * 10).abs() * 0.012 * mapH) : 0.0;
     items.add((
       avatar.dy,
       Positioned(
@@ -441,11 +456,7 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
                 Positioned(
                   left: 0,
                   bottom: 0,
-                  child: PrincessAvatar(
-                    look: app.profile.avatarLook,
-                    size: kh,
-                    animate: !_reduce,
-                  ),
+                  child: PrincessAvatar(look: app.profile.avatarLook, size: kh, animate: !_reduce),
                 ),
               ],
             ),
@@ -454,27 +465,43 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
       ),
     ));
     items.sort((a, b) => a.$1.compareTo(b.$1));
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [for (final i in items) i.$2],
-    );
+    return Stack(clipBehavior: Clip.none, children: [for (final i in items) i.$2]);
   }
 }
 
 // ------------------------------------------------------------------ lieu
 
 class _PlaceArt extends StatelessWidget {
-  const _PlaceArt({
-    required this.place,
-    required this.app,
-    required this.ambient,
-  });
+  const _PlaceArt({required this.place, required this.app, required this.ambient});
   final MapPlace place;
   final AppController app;
   final Animation<double> ambient;
 
   @override
   Widget build(BuildContext context) {
+    // Lieu déjà peint dans les tuiles (grotte) : une lueur douce suffit.
+    if (place.drawnInTiles && AssetRegistry.instance.has('worlds/carte/carte_tile_03')) {
+      return IgnorePointer(
+        child: AnimatedBuilder(
+          animation: ambient,
+          builder: (_, _) {
+            final a = 0.18 + 0.12 * math.sin(ambient.value * 40 * 1.6);
+            return DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(0, 0.35),
+                  radius: 0.5,
+                  colors: [
+                    const Color(0xFFFFE9A8).withValues(alpha: a),
+                    const Color(0x00FFE9A8),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    }
     if (place.kind == PlaceKind.tower) {
       final stage = app.rewards.story.stage;
       return GraphicImage(
@@ -491,11 +518,7 @@ class _PlaceArt extends StatelessWidget {
         ),
       );
     }
-    return GraphicImage(
-      place.assetId,
-      fit: BoxFit.contain,
-      fallback: (_) => _fallback(),
-    );
+    return GraphicImage(place.assetId, fit: BoxFit.contain, fallback: (_) => _fallback());
   }
 
   Widget _fallback() => LayoutBuilder(
@@ -504,14 +527,11 @@ class _PlaceArt extends StatelessWidget {
       Widget mound(List<Widget> children) => Stack(
         clipBehavior: Clip.none,
         children: [
-          Positioned.fill(
-            child: CustomPaint(painter: MoundPainter(place.color)),
-          ),
+          Positioned.fill(child: CustomPaint(painter: MoundPainter(place.color))),
           ...children,
         ],
       );
-      Widget at(double x, double y, Widget w) =>
-          Positioned(left: s * x, top: s * y, child: w);
+      Widget at(double x, double y, Widget w) => Positioned(left: s * x, top: s * y, child: w);
       return switch (place.id) {
         'chateau_kenza' => mound([
           Positioned(
@@ -534,145 +554,46 @@ class _PlaceArt extends StatelessWidget {
           ),
         ]),
         'jardin_lettres' => mound([
-          at(
-            0.02,
-            0.30,
-            Prop(
-              kind: PropKind.tree,
-              size: s * 0.42,
-              color: const Color(0xFFF7A8C8),
-            ),
-          ),
-          at(
-            0.50,
-            0.32,
-            Prop(
-              kind: PropKind.tree,
-              size: s * 0.38,
-              color: const Color(0xFF8FD6A0),
-            ),
-          ),
+          at(0.02, 0.30, Prop(kind: PropKind.tree, size: s * 0.42, color: const Color(0xFFF7A8C8))),
+          at(0.50, 0.32, Prop(kind: PropKind.tree, size: s * 0.38, color: const Color(0xFF8FD6A0))),
           at(0.10, 0.62, Prop(kind: PropKind.flower, size: s * 0.24)),
-          at(
-            0.36,
-            0.58,
-            Prop(
-              kind: PropKind.flower,
-              size: s * 0.30,
-              color: const Color(0xFFFFC94A),
-            ),
-          ),
-          at(
-            0.64,
-            0.62,
-            Prop(
-              kind: PropKind.flower,
-              size: s * 0.24,
-              color: const Color(0xFFB49AEB),
-            ),
-          ),
+          at(0.36, 0.58, Prop(kind: PropKind.flower, size: s * 0.30, color: const Color(0xFFFFC94A))),
+          at(0.64, 0.62, Prop(kind: PropKind.flower, size: s * 0.24, color: const Color(0xFFB49AEB))),
         ]),
         'foret_sons' => mound([
-          at(
-            0.00,
-            0.12,
-            Prop(
-              kind: PropKind.tree,
-              size: s * 0.50,
-              color: const Color(0xFF6FD3C2),
-            ),
-          ),
-          at(
-            0.44,
-            0.04,
-            Prop(
-              kind: PropKind.tree,
-              size: s * 0.56,
-              color: const Color(0xFFB9A2EE),
-            ),
-          ),
+          at(0.00, 0.12, Prop(kind: PropKind.tree, size: s * 0.50, color: const Color(0xFF6FD3C2))),
+          at(0.44, 0.04, Prop(kind: PropKind.tree, size: s * 0.56, color: const Color(0xFFB9A2EE))),
           at(0.30, 0.30, Prop(kind: PropKind.bell, size: s * 0.20)),
           at(0.12, 0.62, Prop(kind: PropKind.mushroom, size: s * 0.22)),
-          at(
-            0.66,
-            0.64,
-            Prop(
-              kind: PropKind.mushroom,
-              size: s * 0.18,
-              color: const Color(0xFFB49AEB),
-            ),
-          ),
+          at(0.66, 0.64, Prop(kind: PropKind.mushroom, size: s * 0.18, color: const Color(0xFFB49AEB))),
         ]),
         'gare_syllabes' => mound([
           at(0.02, 0.36, Prop(kind: PropKind.locomotive, size: s * 0.52)),
           at(0.50, 0.44, Prop(kind: PropKind.wagon, size: s * 0.42)),
         ]),
         'academie_ecriture' => mound([
-          at(
-            0.18,
-            0.06,
-            Prop(
-              kind: PropKind.book,
-              size: s * 0.58,
-              color: const Color(0xFF9B7BE0),
-            ),
-          ),
+          at(0.18, 0.06, Prop(kind: PropKind.book, size: s * 0.58, color: const Color(0xFF9B7BE0))),
           at(0.58, 0.16, Prop(kind: PropKind.feather, size: s * 0.34)),
           at(0.04, 0.46, Prop(kind: PropKind.wand, size: s * 0.34)),
         ]),
         'bibliotheque' => mound([
-          at(
-            0.06,
-            0.40,
-            Prop(
-              kind: PropKind.book,
-              size: s * 0.40,
-              color: const Color(0xFF63D9C6),
-            ),
-          ),
-          at(
-            0.40,
-            0.30,
-            Prop(
-              kind: PropKind.book,
-              size: s * 0.46,
-              color: const Color(0xFFF49AC2),
-            ),
-          ),
-          at(
-            0.24,
-            0.06,
-            Prop(
-              kind: PropKind.book,
-              size: s * 0.40,
-              color: const Color(0xFFFFB74D),
-            ),
-          ),
+          at(0.06, 0.40, Prop(kind: PropKind.book, size: s * 0.40, color: const Color(0xFF63D9C6))),
+          at(0.40, 0.30, Prop(kind: PropKind.book, size: s * 0.46, color: const Color(0xFFF49AC2))),
+          at(0.24, 0.06, Prop(kind: PropKind.book, size: s * 0.40, color: const Color(0xFFFFB74D))),
           at(0.66, 0.10, Prop(kind: PropKind.feather, size: s * 0.24)),
         ]),
         'village_maths' => mound([
           at(0.04, 0.30, Prop(kind: PropKind.basket, size: s * 0.44)),
           at(0.44, 0.38, Prop(kind: PropKind.apple, size: s * 0.28)),
           at(0.64, 0.30, Prop(kind: PropKind.coin5, size: s * 0.26)),
-          at(
-            0.56,
-            0.58,
-            Prop(
-              kind: PropKind.apple,
-              size: s * 0.22,
-              color: const Color(0xFFA6DB92),
-            ),
-          ),
+          at(0.56, 0.58, Prop(kind: PropKind.apple, size: s * 0.22, color: const Color(0xFFA6DB92))),
         ]),
         'palais_recompenses' => mound([
           at(0.20, 0.06, Prop(kind: PropKind.crown, size: s * 0.60)),
           at(0.04, 0.50, Prop(kind: PropKind.gift, size: s * 0.28)),
           at(0.66, 0.50, Prop(kind: PropKind.star, size: s * 0.26)),
         ]),
-        'grotte_enigmes' => const CustomPaint(
-          painter: CavePainter(),
-          size: Size.infinite,
-        ),
+        'grotte_enigmes' => const CustomPaint(painter: CavePainter(), size: Size.infinite),
         'ile_tresors' => Stack(
           children: [
             const Positioned.fill(child: CustomPaint(painter: IslandPainter())),
@@ -697,17 +618,11 @@ class _ProgressPlaque extends StatelessWidget {
       final h = c.maxHeight;
       return Center(
         child: Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: h * 0.25,
-            vertical: h * 0.12,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: h * 0.25, vertical: h * 0.12),
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.88),
             borderRadius: BorderRadius.circular(h),
-            border: Border.all(
-              color: hasKey ? Fairy.or : Fairy.lavande.withValues(alpha: 0.7),
-              width: 2,
-            ),
+            border: Border.all(color: hasKey ? Fairy.or : Fairy.lavande.withValues(alpha: 0.7), width: 2),
             boxShadow: Fairy.softShadow(depth: 2, a: 0.14),
           ),
           child: Row(
@@ -718,10 +633,7 @@ class _ProgressPlaque extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: h * 0.05),
                   child: _Gem(size: h * 0.48, on: i < fragments),
                 ),
-              if (hasKey) ...[
-                SizedBox(width: h * 0.08),
-                Prop(kind: PropKind.key, size: h * 0.62),
-              ],
+              if (hasKey) ...[SizedBox(width: h * 0.08), Prop(kind: PropKind.key, size: h * 0.62)],
             ],
           ),
         ),
@@ -780,12 +692,7 @@ class _SuggestPin extends StatelessWidget {
             height: c.maxWidth * 0.9,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Fairy.or.withValues(alpha: 0.7),
-                  blurRadius: 18,
-                ),
-              ],
+              boxShadow: [BoxShadow(color: Fairy.or.withValues(alpha: 0.7), blurRadius: 18)],
             ),
           ),
           Prop(kind: PropKind.star, size: c.maxWidth * 0.95),
@@ -804,12 +711,7 @@ class _ButterflyPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size s) {
     final h = s.height;
-    const cols = [
-      Color(0xFFF49AC2),
-      Color(0xFFB49AEB),
-      Color(0xFFFFC94A),
-      Color(0xFF63D9C6),
-    ];
+    const cols = [Color(0xFFF49AC2), Color(0xFFB49AEB), Color(0xFFFFC94A), Color(0xFF63D9C6)];
     for (var i = 0; i < 9; i++) {
       final cx = (0.3 + i * 0.47) % kMapAspect;
       final c = Offset(
@@ -821,19 +723,11 @@ class _ButterflyPainter extends CustomPainter {
       final col = cols[i % cols.length];
       for (final side in [-1.0, 1.0]) {
         canvas.drawOval(
-          Rect.fromCenter(
-            center: c + Offset(side * w * 0.55 * flap, -w * 0.15),
-            width: w * flap,
-            height: w * 1.1,
-          ),
+          Rect.fromCenter(center: c + Offset(side * w * 0.55 * flap, -w * 0.15), width: w * flap, height: w * 1.1),
           Paint()..color = col,
         );
         canvas.drawOval(
-          Rect.fromCenter(
-            center: c + Offset(side * w * 0.40 * flap, w * 0.45),
-            width: w * 0.7 * flap,
-            height: w * 0.7,
-          ),
+          Rect.fromCenter(center: c + Offset(side * w * 0.40 * flap, w * 0.45), width: w * 0.7 * flap, height: w * 0.7),
           Paint()..color = Fairy.light(col, 0.08),
         );
       }
@@ -863,12 +757,7 @@ class _CloudsPainter extends CustomPainter {
     for (var i = 0; i < 8; i++) {
       final x = ((i * 0.58 * h + drift) % period) - 0.3 * h;
       final y = (0.05 + 0.12 * ((i * 0.61) % 1)) * h;
-      drawCloud(
-        canvas,
-        Offset(x, y),
-        (0.20 + 0.08 * ((i * 0.37) % 1)) * h,
-        alpha: 0.88,
-      );
+      drawCloud(canvas, Offset(x, y), (0.20 + 0.08 * ((i * 0.37) % 1)) * h, alpha: 0.88);
     }
   }
 
@@ -885,12 +774,7 @@ class _HillsPainter extends CustomPainter {
     final n = (s.width / (s.height * 3)).ceil() + 1;
     for (var i = 0; i <= n; i++) {
       final x = i * s.height * 3;
-      p.quadraticBezierTo(
-        x + s.height * 1.5,
-        -s.height * 0.3,
-        x + s.height * 3,
-        s.height * 0.75,
-      );
+      p.quadraticBezierTo(x + s.height * 1.5, -s.height * 0.3, x + s.height * 3, s.height * 0.75);
     }
     p
       ..lineTo(s.width, s.height)
@@ -901,10 +785,7 @@ class _HillsPainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            const Color(0xFFC6E7B6),
-            Color.lerp(const Color(0xFFC6E7B6), const Color(0xFF9BD88A), 0.6)!,
-          ],
+          colors: [const Color(0xFFC6E7B6), Color.lerp(const Color(0xFFC6E7B6), const Color(0xFF9BD88A), 0.6)!],
         ).createShader(Offset.zero & s),
     );
   }
@@ -941,16 +822,8 @@ class _MeadowPainter extends CustomPainter {
     }
     final rnd = math.Random(9);
     for (var i = 0; i < s.width / 14; i++) {
-      final c = Offset(
-        rnd.nextDouble() * s.width,
-        r * 1.6 + rnd.nextDouble() * (s.height - r * 1.6),
-      );
-      final col = [
-        Colors.white,
-        Fairy.rose,
-        Fairy.or,
-        Fairy.lavande,
-      ][rnd.nextInt(4)];
+      final c = Offset(rnd.nextDouble() * s.width, r * 1.6 + rnd.nextDouble() * (s.height - r * 1.6));
+      final col = [Colors.white, Fairy.rose, Fairy.or, Fairy.lavande][rnd.nextInt(4)];
       canvas.drawCircle(c, 3.2, Paint()..color = col);
     }
   }

@@ -68,6 +68,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/content/
+    - assets/story/
+    - assets/audio/cast/
     - assets/audio/music/
     - assets/audio/sfx/
     - assets/audio/tts/
@@ -82,6 +84,11 @@ flutter:
     - assets/graphics/
     - assets/graphics/characters/kenza/
     - assets/graphics/characters/luna/
+    - assets/graphics/characters/zakaria/
+    - assets/graphics/icons/lieux/
+    - assets/graphics/worlds/carte/
+    - assets/graphics/worlds/commun/
+    - assets/graphics/worlds/tour_zakaria/
     # graphics:end
   fonts:
     - family: Andika

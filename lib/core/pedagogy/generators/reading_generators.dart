@@ -20,14 +20,19 @@ class GenerationException implements Exception {
   String toString() => message;
 }
 
-Choice _wordChoice(ReadingItem w, {bool correct = false, String? skill, bool showText = true, bool picture = false,
-        String? speak}) =>
-    Choice(
-      Face(text: showText ? w.text : null, picture: picture ? w.picture : null, speak: speak),
-      correct: correct,
-      skill: skill,
-      itemId: w.id,
-    );
+Choice _wordChoice(
+  ReadingItem w, {
+  bool correct = false,
+  String? skill,
+  bool showText = true,
+  bool picture = false,
+  String? speak,
+}) => Choice(
+  Face(text: showText ? w.text : null, picture: picture ? w.picture : null, speak: speak),
+  correct: correct,
+  skill: skill,
+  itemId: w.id,
+);
 
 /// « Touche le son ou » : reconnaître le graphème d'un son entendu.
 /// Mécaniques : pêche aux lettres, bulles magiques, coffres.
@@ -46,7 +51,8 @@ Exercise letterForSound(GenContext ctx, String skill, int difficulty) {
     choices: choices,
     mode: ReadingMode.listening,
     stimulusSpeak: phonemeSpeak(skill),
-    hint: 'Écoute encore : ${ctx.soundPhrase(skill)}, comme dans ${ctx.curriculum.skill(skill).examples.firstOrNull ?? ''}.',
+    hint:
+        'Écoute encore : ${ctx.soundPhrase(skill)}, comme dans ${ctx.curriculum.skill(skill).examples.firstOrNull ?? ''}.',
     correction: 'Le son $g s’écrit ainsi : $g.',
   );
 }
@@ -59,8 +65,9 @@ Exercise wordWithSound(GenContext ctx, String skill, int difficulty, {bool multi
   final nChoices = ctx.choicesFor(difficulty);
   final disSkills = ctx.distractorSkills(skill, 3, difficulty: difficulty, onlyKnown: false);
   final skillIpa = ctx.curriculum.skill(skill).ipa;
-  bool hasSound(ReadingItem w) => w.decomposition.requiredSkills
-      .any((s) => s == skill || (skillIpa.isNotEmpty && ctx.curriculum.skills[s]?.ipa == skillIpa));
+  bool hasSound(ReadingItem w) => w.decomposition.requiredSkills.any(
+    (s) => s == skill || (skillIpa.isNotEmpty && ctx.curriculum.skills[s]?.ipa == skillIpa),
+  );
   final distractorPool = <ReadingItem>[];
   for (final d in disSkills) {
     distractorPool.addAll(ctx.anyWords(needPicture: true, containing: d).where((w) => !hasSound(w)));
@@ -71,15 +78,20 @@ Exercise wordWithSound(GenContext ctx, String skill, int difficulty, {bool multi
   final nTargets = multiple ? 2 : 1;
   final t = ctx.pickFresh(targets, nTargets, (w) => w.id);
   final d = ctx.pickFresh(distractorPool.toSet().toList(), nChoices - 1 + (multiple ? 1 : 0), (w) => w.id);
-  final dSkill = {for (final w in d) w.id: disSkills.firstWhere((s) => w.decomposition.requiredSkills.contains(s), orElse: () => '')};
+  final dSkill = {
+    for (final w in d) w.id: disSkills.firstWhere((s) => w.decomposition.requiredSkills.contains(s), orElse: () => ''),
+  };
   final choices = ctx.shuffled([
-    for (final w in t) _wordChoice(w, correct: true, skill: skill, showText: false, picture: true, speak: emphasisSpeak(skill, w.text)),
+    for (final w in t)
+      _wordChoice(w, correct: true, skill: skill, showText: false, picture: true, speak: emphasisSpeak(skill, w.text)),
     for (final w in d)
-      _wordChoice(w,
-          skill: dSkill[w.id]!.isEmpty ? null : dSkill[w.id],
-          showText: false,
-          picture: true,
-          speak: dSkill[w.id]!.isEmpty ? w.text : emphasisSpeak(dSkill[w.id]!, w.text)),
+      _wordChoice(
+        w,
+        skill: dSkill[w.id]!.isEmpty ? null : dSkill[w.id],
+        showText: false,
+        picture: true,
+        speak: dSkill[w.id]!.isEmpty ? w.text : emphasisSpeak(dSkill[w.id]!, w.text),
+      ),
   ]);
   return ChoiceExercise(
     prompt: multiple
@@ -103,7 +115,10 @@ Exercise readWordPickPicture(GenContext ctx, String skill, int difficulty) {
   final target = ctx.pickFresh(pool, 1, (w) => w.id).first;
   final n = ctx.choicesFor(difficulty);
   // Distracteurs : mots illustrés partageant des lettres (proches visuellement).
-  final others = ctx.anyWords(needPicture: true).where((w) => w.id != target.id && w.picture != target.picture).toList();
+  final others = ctx
+      .anyWords(needPicture: true)
+      .where((w) => w.id != target.id && w.picture != target.picture)
+      .toList();
   int similarity(ReadingItem w) {
     final a = target.decomposition.requiredSkills, b = w.decomposition.requiredSkills;
     return a.intersection(b).length * 2 - (w.text.length - target.text.length).abs();
@@ -117,7 +132,11 @@ Exercise readWordPickPicture(GenContext ctx, String skill, int difficulty) {
   ]);
   return ChoiceExercise(
     prompt: 'Lis le mot magique, puis touche la bonne image.',
-    skills: [...target.decomposition.requiredSkills.where((s) => s == skill), ...target.decomposition.structureSkills, if (!target.decomposition.requiredSkills.contains(skill)) skill],
+    skills: [
+      ...target.decomposition.requiredSkills.where((s) => s == skill),
+      ...target.decomposition.structureSkills,
+      if (!target.decomposition.requiredSkills.contains(skill)) skill,
+    ],
     itemId: target.id,
     choices: choices,
     mode: ReadingMode.autonomous,
@@ -154,12 +173,20 @@ Exercise readAndListen(GenContext ctx, String skill, int difficulty, {required b
   final head = candidates.take(difficulty >= 3 ? 6 : 15).toList()..shuffle(ctx.rng);
   String speakOf(ReadingItem w) => w.kind == ContentKind.pseudo ? pseudoSpeak(w) : w.text;
   final choices = ctx.shuffled([
-    Choice(Face(speak: speakOf(target), prop: 'bell'), correct: true, skill: skill, itemId: target.id),
+    Choice(
+      Face(speak: speakOf(target), prop: 'bell'),
+      correct: true,
+      skill: skill,
+      itemId: target.id,
+    ),
     for (final w in head.take(n - 1))
-      Choice(Face(speak: speakOf(w), prop: 'bell'), itemId: w.id,
-          skill: target.decomposition.requiredSkills.difference(w.decomposition.requiredSkills).isEmpty
-              ? null
-              : w.decomposition.requiredSkills.difference(target.decomposition.requiredSkills).firstOrNull),
+      Choice(
+        Face(speak: speakOf(w), prop: 'bell'),
+        itemId: w.id,
+        skill: target.decomposition.requiredSkills.difference(w.decomposition.requiredSkills).isEmpty
+            ? null
+            : w.decomposition.requiredSkills.difference(target.decomposition.requiredSkills).firstOrNull,
+      ),
   ]);
   return ChoiceExercise(
     prompt: pseudo
@@ -200,9 +227,18 @@ Exercise syllableHeard(GenContext ctx, String skill, int difficulty) {
     skills: [skill, 'struct.cv', 'phono.fusion'],
     itemId: target.id,
     choices: ctx.shuffled([
-      Choice(Face(text: target.text), correct: true, skill: skill, itemId: target.id),
+      Choice(
+        Face(text: target.text),
+        correct: true,
+        skill: skill,
+        itemId: target.id,
+      ),
       for (final s in head.take(n - 1))
-        Choice(Face(text: s.text), itemId: s.id, skill: s.decomposition.requiredSkills.difference(target.decomposition.requiredSkills).firstOrNull),
+        Choice(
+          Face(text: s.text),
+          itemId: s.id,
+          skill: s.decomposition.requiredSkills.difference(target.decomposition.requiredSkills).firstOrNull,
+        ),
     ]),
     mode: ReadingMode.listening,
     stimulusSpeak: target.text,
@@ -247,11 +283,12 @@ Exercise missingSyllable(GenContext ctx, String skill, int difficulty) {
   if (w.decomposition.syllables[gap].every((u) => u.type == UnitType.silent)) gap = 0;
   final missing = syl[gap];
   final n = ctx.choicesFor(difficulty);
-  final distract = ctx.bank.syllables
-      .where((s) => s.text != missing && ctx.engine.decodable(s, ctx.known))
-      .map((s) => s.text)
-      .toList()
-    ..shuffle(ctx.rng);
+  final distract =
+      ctx.bank.syllables
+          .where((s) => s.text != missing && ctx.engine.decodable(s, ctx.known))
+          .map((s) => s.text)
+          .toList()
+        ..shuffle(ctx.rng);
   return ChoiceExercise(
     prompt: 'Il manque un morceau au mot. Touche la syllabe qui manque.',
     skills: ['write.syllabe_manquante', skill],
@@ -277,7 +314,9 @@ Exercise dictation(GenContext ctx, String skill, int difficulty, {required bool 
   final pool = syllable
       ? ctx.decodableSyllables(containing: skill)
       : ctx.decodableWords(containing: skill).where((w) => w.decomposition.units.length <= 7).toList();
-  final fallback = syllable ? ctx.decodableSyllables() : ctx.decodableWords().where((w) => w.decomposition.units.length <= 7).toList();
+  final fallback = syllable
+      ? ctx.decodableSyllables()
+      : ctx.decodableWords().where((w) => w.decomposition.units.length <= 7).toList();
   final usable = pool.isNotEmpty ? pool : fallback;
   if (usable.isEmpty) throw GenerationException('Rien à dicter');
   final w = ctx.pickFresh(usable, 1, (x) => x.id).first;
@@ -289,7 +328,9 @@ Exercise dictation(GenContext ctx, String skill, int difficulty, {required bool 
     dis.add(Face(text: ctx.graphemeOf(ds)));
   }
   return OrderExercise(
-    prompt: syllable ? 'Écoute la syllabe et écris-la avec les lettres magiques.' : 'Écoute le mot et écris-le avec les lettres magiques.',
+    prompt: syllable
+        ? 'Écoute la syllabe et écris-la avec les lettres magiques.'
+        : 'Écoute le mot et écris-le avec les lettres magiques.',
     skills: [syllable ? 'write.encode_syllabe' : 'write.encode_mot', skill],
     itemId: w.id,
     pieces: pieces,
@@ -353,19 +394,29 @@ Exercise syllableCount(GenContext ctx, int difficulty) {
     prompt: 'Combien de syllabes entends-tu dans ce mot ? Tape dans tes mains.',
     skills: ['phono.syllabes'],
     itemId: w.id,
-    choices: [for (var i = 1; i <= 4; i++) Choice(Face(text: '$i', count: i, prop: 'star'), correct: i == k)],
+    choices: [
+      for (var i = 1; i <= 4; i++)
+        Choice(
+          Face(text: '$i', count: i, prop: 'star'),
+          correct: i == k,
+        ),
+    ],
     mode: ReadingMode.listening,
     stimulus: Face(picture: w.picture, speak: w.text),
     stimulusSpeak: w.text,
     hint: 'Dis le mot doucement en tapant dans tes mains.',
-    correction: '« ${w.text} » : ${w.decomposition.writtenSyllables.where((s) => s.isNotEmpty).join(' – ')}, $k syllabe${k > 1 ? 's' : ''}.',
+    correction:
+        '« ${w.text} » : ${w.decomposition.writtenSyllables.where((s) => s.isNotEmpty).join(' – ')}, $k syllabe${k > 1 ? 's' : ''}.',
   );
 }
 
 /// Premier son d'un mot (attaque).
 Exercise firstSound(GenContext ctx, String skill, int difficulty) {
   final pool = ctx.anyWords(needPicture: true).where((w) {
-    final first = w.decomposition.units.firstWhere((u) => u.type != UnitType.silent, orElse: () => w.decomposition.units.first);
+    final first = w.decomposition.units.firstWhere(
+      (u) => u.type != UnitType.silent,
+      orElse: () => w.decomposition.units.first,
+    );
     return first.skill == skill;
   }).toList();
   if (pool.isEmpty) throw GenerationException('Aucun mot commençant par $skill');
@@ -377,8 +428,16 @@ Exercise firstSound(GenContext ctx, String skill, int difficulty) {
     skills: ['phono.attaque', skill],
     itemId: w.id,
     choices: ctx.shuffled([
-      Choice(Face(text: ctx.graphemeOf(skill), speak: phonemeSpeak(skill)), correct: true, skill: skill),
-      for (final d in dis) Choice(Face(text: ctx.graphemeOf(d), speak: phonemeSpeak(d)), skill: d),
+      Choice(
+        Face(text: ctx.graphemeOf(skill), speak: phonemeSpeak(skill)),
+        correct: true,
+        skill: skill,
+      ),
+      for (final d in dis)
+        Choice(
+          Face(text: ctx.graphemeOf(d), speak: phonemeSpeak(d)),
+          skill: d,
+        ),
     ]),
     mode: ReadingMode.listening,
     stimulus: Face(picture: w.picture, speak: emphasisSpeak(skill, w.text)),
@@ -403,8 +462,15 @@ Exercise sameOrDifferent(GenContext ctx, String skill, int difficulty) {
     prompt: 'Écoute bien les deux sons. Sont-ils pareils ou différents ?',
     skills: ['phono.discrimination', skill],
     choices: [
-      Choice(const Face(text: 'Pareils', prop: 'heart'), correct: same),
-      Choice(const Face(text: 'Différents', prop: 'star'), correct: !same, skill: same ? null : dis.first),
+      Choice(
+        const Face(text: 'Pareils', prop: 'heart'),
+        correct: same,
+      ),
+      Choice(
+        const Face(text: 'Différents', prop: 'star'),
+        correct: !same,
+        skill: same ? null : dis.first,
+      ),
     ],
     mode: ReadingMode.listening,
     stimulusSpeak: '$s1… $s2',
@@ -439,7 +505,11 @@ Exercise readSentence(GenContext ctx, int difficulty) {
     skills: ['comp.phrase'],
     itemId: s.id,
     choices: [
-      for (var i = 0; i < q.choices.length; i++) Choice(Face(text: q.choices[i], speak: q.choices[i]), correct: i == q.answer),
+      for (var i = 0; i < q.choices.length; i++)
+        Choice(
+          Face(text: q.choices[i], speak: q.choices[i]),
+          correct: i == q.answer,
+        ),
     ],
     mode: usable.isNotEmpty ? ReadingMode.autonomous : ReadingMode.guided,
     stimulus: Face(text: s.text),
@@ -478,10 +548,12 @@ Exercise sentencePuzzle(GenContext ctx, int difficulty) {
 Exercise wordMaze(GenContext ctx, String skill, int difficulty) {
   const rows = 4, cols = 4;
   final good = ctx.shuffled(ctx.anyWords(containing: skill).where((w) => w.text.length <= 7));
-  final bad = ctx.shuffled(ctx.anyWords(excluding: skill).where((w) {
-    final ipa = ctx.curriculum.skill(skill).ipa;
-    return w.text.length <= 7 && !w.decomposition.requiredSkills.any((s) => ctx.curriculum.skills[s]?.ipa == ipa);
-  }));
+  final bad = ctx.shuffled(
+    ctx.anyWords(excluding: skill).where((w) {
+      final ipa = ctx.curriculum.skill(skill).ipa;
+      return w.text.length <= 7 && !w.decomposition.requiredSkills.any((s) => ctx.curriculum.skills[s]?.ipa == ipa);
+    }),
+  );
   if (good.length < 7 || bad.length < 9) throw GenerationException('Pas assez de mots pour le labyrinthe');
   // Chemin monotone de (0,0) à (3,3) : droite ou bas.
   final path = <int>[0];
@@ -505,7 +577,8 @@ Exercise wordMaze(GenContext ctx, String skill, int difficulty) {
     cells.add(Face(text: w.text, speak: w.text, picture: w.picture));
   }
   return MazeExercise(
-    prompt: 'Aide Luna à traverser le labyrinthe : marche seulement sur les mots où tu entends ${ctx.soundPhrase(skill)}.',
+    prompt:
+        'Aide Luna à traverser le labyrinthe : marche seulement sur les mots où tu entends ${ctx.soundPhrase(skill)}.',
     skills: [skill, 'phono.son_dans_mot'],
     rows: rows,
     cols: cols,
@@ -522,7 +595,8 @@ Exercise soundSort(GenContext ctx, String skill, int difficulty) {
   final ipa = ctx.curriculum.skill(skill).ipa;
   final dis = ctx.distractorSkills(skill, 1, difficulty: difficulty, onlyKnown: false);
   final yes = ctx.shuffled(ctx.anyWords(needPicture: true, containing: skill)).take(3).toList();
-  bool soundsDifferent(ReadingItem w) => !w.decomposition.requiredSkills.any((s) => ctx.curriculum.skills[s]?.ipa == ipa);
+  bool soundsDifferent(ReadingItem w) =>
+      !w.decomposition.requiredSkills.any((s) => ctx.curriculum.skills[s]?.ipa == ipa);
   var useDistractor = dis.isNotEmpty;
   var no = useDistractor
       ? ctx.shuffled(ctx.anyWords(needPicture: true, containing: dis.first).where(soundsDifferent)).take(3).toList()
@@ -534,12 +608,17 @@ Exercise soundSort(GenContext ctx, String skill, int difficulty) {
   }
   if (yes.length < 2 || no.length < 2) throw GenerationException('Pas assez de mots à trier');
   return SortExercise(
-    prompt: 'Le dragon ne mange que les mots où l’on entend ${ctx.soundPhrase(skill)}. Donne-lui les bons mots, et mets les autres dans le panier.',
+    prompt:
+        'Le dragon ne mange que les mots où l’on entend ${ctx.soundPhrase(skill)}. Donne-lui les bons mots, et mets les autres dans le panier.',
     skills: [skill, 'phono.son_dans_mot'],
-    bins: [Face(text: ctx.graphemeOf(skill), prop: 'dragon'), const Face(text: 'autre son', prop: 'basket')],
+    bins: [
+      Face(text: ctx.graphemeOf(skill), prop: 'dragon'),
+      const Face(text: 'autre son', prop: 'basket'),
+    ],
     items: ctx.shuffled([
       for (final w in yes) (Face(picture: w.picture, speak: emphasisSpeak(skill, w.text), text: w.text), 0),
-      for (final w in no) (Face(picture: w.picture, speak: useDistractor ? emphasisSpeak(dis.first, w.text) : w.text, text: w.text), 1),
+      for (final w in no)
+        (Face(picture: w.picture, speak: useDistractor ? emphasisSpeak(dis.first, w.text) : w.text, text: w.text), 1),
     ]),
     mode: ReadingMode.listening,
     stimulusSpeak: phonemeSpeak(skill),
@@ -556,7 +635,10 @@ Exercise wordMemory(GenContext ctx, String skill, int difficulty) {
   final rest = ctx.pickFresh(pool.where((w) => !ws.contains(w)).toList(), nPairs - ws.length, (w) => w.id);
   final all = [...ws, ...rest];
   final pics = <String>{};
-  final uniq = [for (final w in all) if (pics.add(w.picture!)) w];
+  final uniq = [
+    for (final w in all)
+      if (pics.add(w.picture!)) w,
+  ];
   return PairsExercise(
     prompt: 'Retourne les cartes et retrouve chaque mot avec son image.',
     skills: [skill, 'comp.phrase'],

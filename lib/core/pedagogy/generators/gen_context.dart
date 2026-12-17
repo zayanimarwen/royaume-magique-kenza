@@ -16,12 +16,8 @@ class GenContext {
   /// Items récemment utilisés (évite les répétitions).
   final Set<String> recentItems;
 
-  GenContext({
-    required this.bank,
-    required this.engine,
-    required this.rng,
-    Set<String>? recentItems,
-  }) : recentItems = recentItems ?? {};
+  GenContext({required this.bank, required this.engine, required this.rng, Set<String>? recentItems})
+    : recentItems = recentItems ?? {};
 
   Curriculum get curriculum => bank.curriculum;
 
@@ -46,57 +42,54 @@ class GenContext {
   bool playable(ReadingItem i) => bank.isPlayable(i.id);
 
   /// Mots déchiffrables avec les correspondances introduites.
-  List<ReadingItem> decodableWords({bool needPicture = false, String? containing, bool noFunctionWords = true}) =>
-      [
-        for (final w in bank.words)
-          if (playable(w) &&
-              engine.decodable(w, known) &&
-              (!needPicture || w.picture != null) &&
-              (!noFunctionWords || !w.isFunctionWord) &&
-              (containing == null || w.decomposition.requiredSkills.contains(containing)))
-            w,
-      ];
+  List<ReadingItem> decodableWords({bool needPicture = false, String? containing, bool noFunctionWords = true}) => [
+    for (final w in bank.words)
+      if (playable(w) &&
+          engine.decodable(w, known) &&
+          (!needPicture || w.picture != null) &&
+          (!noFunctionWords || !w.isFunctionWord) &&
+          (containing == null || w.decomposition.requiredSkills.contains(containing)))
+        w,
+  ];
 
   /// Tous les mots (écoute : la déchiffrabilité n'est pas requise).
   List<ReadingItem> anyWords({bool needPicture = false, String? containing, String? excluding}) => [
-        for (final w in bank.words)
-          if (playable(w) &&
-              !w.isFunctionWord &&
-              (!needPicture || w.picture != null) &&
-              (containing == null || w.decomposition.requiredSkills.contains(containing)) &&
-              (excluding == null || !w.decomposition.requiredSkills.contains(excluding)))
-            w,
-      ];
+    for (final w in bank.words)
+      if (playable(w) &&
+          !w.isFunctionWord &&
+          (!needPicture || w.picture != null) &&
+          (containing == null || w.decomposition.requiredSkills.contains(containing)) &&
+          (excluding == null || !w.decomposition.requiredSkills.contains(excluding)))
+        w,
+  ];
 
   List<ReadingItem> decodablePseudo({String? containing}) => [
-        for (final p in bank.pseudoWords)
-          if (playable(p) &&
-              engine.decodable(p, known) &&
-              (containing == null || p.decomposition.requiredSkills.contains(containing)))
-            p,
-      ];
+    for (final p in bank.pseudoWords)
+      if (playable(p) &&
+          engine.decodable(p, known) &&
+          (containing == null || p.decomposition.requiredSkills.contains(containing)))
+        p,
+  ];
 
   List<ReadingItem> decodableSyllables({String? containing}) => [
-        for (final s in bank.syllables)
-          if (playable(s) &&
-              engine.decodable(s, known) &&
-              (containing == null || s.decomposition.requiredSkills.contains(containing)))
-            s,
-      ];
+    for (final s in bank.syllables)
+      if (playable(s) &&
+          engine.decodable(s, known) &&
+          (containing == null || s.decomposition.requiredSkills.contains(containing)))
+        s,
+  ];
 
   /// Compétences « proches » pour les distracteurs : confusions observées,
   /// puis confusables du référentiel, puis autres compétences connues.
   List<String> distractorSkills(String skillId, int n, {int difficulty = 2, bool onlyKnown = true}) {
     final s = curriculum.skills[skillId];
-    final ordered = <String>[
-      ...engine.confusionsOf(skillId),
-      if (difficulty >= 2 && s != null) ...s.confusables,
-    ];
-    final others = curriculum.skills.values
-        .where((o) => o.isReading && o.id != skillId && o.ipa.isNotEmpty && o.ipa != s?.ipa)
-        .map((o) => o.id)
-        .toList()
-      ..shuffle(rng);
+    final ordered = <String>[...engine.confusionsOf(skillId), if (difficulty >= 2 && s != null) ...s.confusables];
+    final others =
+        curriculum.skills.values
+            .where((o) => o.isReading && o.id != skillId && o.ipa.isNotEmpty && o.ipa != s?.ipa)
+            .map((o) => o.id)
+            .toList()
+          ..shuffle(rng);
     ordered.addAll(others);
     final out = <String>[];
     for (final id in ordered) {
@@ -122,7 +115,11 @@ class GenContext {
   /// Texte à prononcer pour un son : « le son ou ».
   String soundPhrase(String skillId) => 'le son ${graphemeOf(skillId)}';
 
-  int choicesFor(int difficulty) => switch (difficulty) { 1 => 2, 2 => 3, _ => 4 };
+  int choicesFor(int difficulty) => switch (difficulty) {
+    1 => 2,
+    2 => 3,
+    _ => 4,
+  };
 }
 
 /// Clé du clip « mot avec son étiré » (voir docs/AUDIO.md).

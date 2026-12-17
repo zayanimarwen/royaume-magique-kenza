@@ -28,11 +28,19 @@ const trackSrc = String.fromEnvironment('TRACK');
 // Suite d'humeurs « humeur:secondes,… » (remplace le scénario par défaut) ;
 // « parole » = la réplique entière (« parole@happy » : en parlant, humeur donnée).
 const scriptSrc = String.fromEnvironment('SCRIPT');
+// Couleur du fond (ARGB) : contrôle des bords sur fond clair et sombre.
+const bg = int.fromEnvironment('BG', defaultValue: 0xFFFFF5E3);
+// Taille du rendu (côté du carré, px).
+const side = int.fromEnvironment('SIZE', defaultValue: 520);
 
 void main() {
   testWidgets('rendu', (tester) async {
     final reg = (await tester.runAsync(() => AssetRegistry.load(rootBundle)))!;
-    final rigId = who == 'luna' ? kLunaRig : kKenzaRig;
+    final rigId = switch (who) {
+      'luna' => kLunaRig,
+      'zakaria' => 'zakaria_tq',
+      _ => kKenzaRig,
+    };
     final rig = reg.rig(rigId);
     expect(rig, isNotNull, reason: 'rig $rigId incomplet : ${reg.report.fallbacks}');
     await tester.runAsync(() => Future.wait(rig!.allImages.map(reg.decode)));
@@ -41,8 +49,8 @@ void main() {
       final j = jsonDecode(await rootBundle.loadString('assets/audio/tts/siwis/envelopes.json'));
       return (j['e'] as Map)[clip] as String;
     }))!;
-    const size = 520.0;
-    tester.view.physicalSize = const Size(size + 40, size + 40);
+    final size = side.toDouble();
+    tester.view.physicalSize = Size(size + 40, size + 40);
     tester.view.devicePixelRatio = 1;
     final key = GlobalKey();
     final mood = ValueNotifier(CharacterMood.idle);
@@ -50,32 +58,34 @@ void main() {
     final level = ValueNotifier<double>(-1);
     final viseme = ValueNotifier<String>('');
     final track = trackSrc.isEmpty ? null : VisemeTrack.parse(trackSrc);
-    await tester.pumpWidget(Directionality(
-      textDirection: TextDirection.ltr,
-      child: ColoredBox(
-        color: const Color(0xFFFFF5E3),
-        child: Center(
-          child: RepaintBoundary(
-            key: key,
-            child: Container(
-              color: const Color(0xFFFFF5E3),
-              width: size,
-              height: size,
-              alignment: Alignment.center,
-              child: ValueListenableBuilder(
-                valueListenable: mood,
-                builder: (_, m, _) => ValueListenableBuilder(
-                  valueListenable: talking,
-                  builder: (_, t, _) => CharacterView(
-                    rig: rigId,
-                    width: who == 'luna' ? size : size * 0.62,
-                    height: size,
-                    mood: m,
-                    talking: t,
-                    mouthLevel: level,
-                    viseme: viseme,
-                    tints: {if (tint != 0) 'look.dress': Color(tint)},
-                    fallback: (_) => const SizedBox(),
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: ColoredBox(
+          color: const Color(bg),
+          child: Center(
+            child: RepaintBoundary(
+              key: key,
+              child: Container(
+                color: const Color(bg),
+                width: size,
+                height: size,
+                alignment: Alignment.center,
+                child: ValueListenableBuilder(
+                  valueListenable: mood,
+                  builder: (_, m, _) => ValueListenableBuilder(
+                    valueListenable: talking,
+                    builder: (_, t, _) => CharacterView(
+                      rig: rigId,
+                      width: who == 'luna' ? size : size * 0.667,
+                      height: size,
+                      mood: m,
+                      talking: t,
+                      mouthLevel: level,
+                      viseme: viseme,
+                      tints: {if (tint != 0) 'look.dress': Color(tint)},
+                      fallback: (_) => const SizedBox(),
+                    ),
                   ),
                 ),
               ),
@@ -83,7 +93,7 @@ void main() {
           ),
         ),
       ),
-    ));
+    );
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
     await tester.pump();
     expect(find.byType(CharacterView), findsOneWidget);
@@ -97,19 +107,26 @@ void main() {
         else if (part.contains(':'))
           (double.parse(part.split(':')[1]), CharacterMood.values.byName(part.split(':')[0]), false),
     ];
-    final script = custom.isNotEmpty ? custom : <(double, CharacterMood, bool)>[
-      (3, CharacterMood.idle, false),
-      (talkSecs, CharacterMood.idle, true),
-      if (who == 'kenza') ...[
-        (2.4, CharacterMood.waving, false),
-        (2.7, CharacterMood.celebrating, false),
-      ] else ...[
-        (2, CharacterMood.happy, false),
-        (2.7, CharacterMood.celebrating, false),
-        (2, CharacterMood.dancing, false),
-      ],
-      (2.5, CharacterMood.sleeping, false),
-    ];
+    final script = custom.isNotEmpty
+        ? custom
+        : <(double, CharacterMood, bool)>[
+            (3, CharacterMood.idle, false),
+            (talkSecs, CharacterMood.idle, true),
+            if (who == 'zakaria') ...[
+              (2.4, CharacterMood.waving, false),
+              (2.7, CharacterMood.celebrating, false),
+              (2.5, CharacterMood.dancing, false),
+              (2, CharacterMood.thinking, false),
+            ] else if (who == 'kenza') ...[
+              (2.4, CharacterMood.waving, false),
+              (2.7, CharacterMood.celebrating, false),
+            ] else ...[
+              (2, CharacterMood.happy, false),
+              (2.7, CharacterMood.celebrating, false),
+              (2, CharacterMood.dancing, false),
+            ],
+            (2.5, CharacterMood.sleeping, false),
+          ];
     var n = 0;
     final log = StringBuffer();
     for (final (secs, m, t) in script) {

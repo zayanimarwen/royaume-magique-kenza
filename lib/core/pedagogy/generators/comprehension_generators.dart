@@ -32,9 +32,9 @@ const instructionObjects = <String, String>{
 };
 
 List<Story> _playableStories(GenContext ctx) => [
-      for (final s in ctx.bank.stories)
-        if (ctx.bank.isPlayable(s.id)) s,
-    ];
+  for (final s in ctx.bank.stories)
+    if (ctx.bank.isPlayable(s.id)) s,
+];
 
 Story _story(GenContext ctx, String storyId) {
   final s = ctx.bank.story(storyId);
@@ -99,9 +99,9 @@ Exercise storyRead(GenContext ctx, int difficulty) {
 }
 
 String _questionSkill(StoryQuestion q, bool listen) => switch (q.type) {
-      'personnage' || 'action' => 'comp.personnages',
-      _ => listen ? 'comp.orale' : 'comp.histoire_lue',
-    };
+  'personnage' || 'action' => 'comp.personnages',
+  _ => listen ? 'comp.orale' : 'comp.histoire_lue',
+};
 
 ChoiceExercise _questionExercise(GenContext ctx, Story s, StoryQuestion q, {String? prefix}) {
   final listen = s.listenMode;
@@ -110,7 +110,13 @@ ChoiceExercise _questionExercise(GenContext ctx, Story s, StoryQuestion q, {Stri
   for (var i = 0; i < q.choices.length; i++) {
     final c = q.choices[i];
     if (!seen.add(c.toLowerCase()) && i != q.answer) continue;
-    choices.add(Choice(Face(text: c, speak: listen ? c : null), correct: i == q.answer, itemId: s.id));
+    choices.add(
+      Choice(
+        Face(text: c, speak: listen ? c : null),
+        correct: i == q.answer,
+        itemId: s.id,
+      ),
+    );
   }
   final answer = q.choices[q.answer];
   return ChoiceExercise(
@@ -130,7 +136,9 @@ ChoiceExercise _questionExercise(GenContext ctx, Story s, StoryQuestion q, {Stri
 /// (sauf s'il n'y a qu'elles) ; difficulté 2 : au plus 4 ; 3 : toutes.
 List<ChoiceExercise> storyQuestions(GenContext ctx, String storyId, int difficulty) {
   final s = _story(ctx, storyId);
-  final valid = s.questions.where((q) => q.answer >= 0 && q.answer < q.choices.length && q.choices.length >= 2).toList();
+  final valid = s.questions
+      .where((q) => q.answer >= 0 && q.answer < q.choices.length && q.choices.length >= 2)
+      .toList();
   var qs = valid;
   if (difficulty <= 1) {
     final literal = valid.where((q) => q.type != 'inference').toList();
@@ -139,7 +147,10 @@ List<ChoiceExercise> storyQuestions(GenContext ctx, String storyId, int difficul
   if (difficulty == 2 && qs.length > 4) {
     // Garder l'ordre de l'histoire, en retirant des questions au hasard.
     final keep = ctx.shuffled(List.generate(qs.length, (i) => i)).take(4).toSet();
-    qs = [for (var i = 0; i < qs.length; i++) if (keep.contains(i)) qs[i]];
+    qs = [
+      for (var i = 0; i < qs.length; i++)
+        if (keep.contains(i)) qs[i],
+    ];
   }
   if (qs.isEmpty) throw GenerationException('Pas de question pour $storyId');
   return [for (final q in qs) _questionExercise(ctx, s, q)];
@@ -168,7 +179,11 @@ Exercise chronology(GenContext ctx, [String? storyId]) {
   );
 }
 
-int _stepsFor(int difficulty) => switch (difficulty) { <= 1 => 2, 2 => 3, _ => 4 };
+int _stepsFor(int difficulty) => switch (difficulty) {
+  <= 1 => 2,
+  2 => 3,
+  _ => 4,
+};
 
 String _instructionPrompt(List<String> steps) {
   final names = [for (final k in steps) instructionObjects[k] ?? k];
@@ -176,7 +191,8 @@ String _instructionPrompt(List<String> steps) {
     1 => 'Touche ${names[0]}.',
     2 => 'Touche d’abord ${names[0]}, puis ${names[1]}.',
     3 => 'Touche d’abord ${names[0]}, puis ${names[1]}, et enfin ${names[2]}.',
-    _ => 'Touche d’abord ${names[0]}, puis ${names[1]}, ensuite ${names[2]}, et enfin ${names.sublist(3).join(', puis ')}.',
+    _ =>
+      'Touche d’abord ${names[0]}, puis ${names[1]}, ensuite ${names[2]}, et enfin ${names.sublist(3).join(', puis ')}.',
   };
 }
 
@@ -188,10 +204,7 @@ Exercise instructions(GenContext ctx, int difficulty) {
   final fromStories = <StoryInstruction>[
     for (final s in _playableStories(ctx))
       for (final i in s.instructions)
-        if (i.steps.length == n &&
-            i.steps.toSet().length == n &&
-            i.steps.every(instructionObjects.containsKey))
-          i,
+        if (i.steps.length == n && i.steps.toSet().length == n && i.steps.every(instructionObjects.containsKey)) i,
   ];
   late final List<String> steps;
   late final String prompt;

@@ -1,0 +1,222 @@
+{
+ "format": "royaume-rig/1",
+ "id": "zakaria_tq",
+ "personnage": "zakaria",
+ "canvas": [
+  1024,
+  1536
+ ],
+ "sol": [
+  0.53,
+  0.975
+ ],
+ "cadre": [
+  0.15,
+  0.02,
+  0.825,
+  0.978
+ ],
+ "retournable": true,
+ "note": "Lot 03 P1 (17/12). Pose officielle zakaria_tq_pose inchangée ; bouches et yeux = zones modifiées des retouches ChatGPT recalées (< 1,3 px), teinte corrigée sur l'anneau voisin, monture des lunettes de la pose conservée au-dessus des paupières. Bras découpés dans la pose en deux segments (épaule, coude) ; sous les bras, la cape et la tunique de la retouche « sans bras ». Recouvrements fixes (manche_g = bande dorée de la cape + manche courte, manche_d = manche courte) avec une bande de 10-12 px du haut du bras pour masquer l'articulation de l'épaule. Bras levé = retouche « bras levé » (côté droit de l'image), affiché à la place du bras droit pendant le salut.",
+ "pieces": [
+  {
+   "id": "corps",
+   "img": "characters/zakaria/zakaria_tq_corps",
+   "pivot": [
+    0.53,
+    0.975
+   ],
+   "z": 1
+  },
+  {
+   "id": "avant_bras_g",
+   "img": "characters/zakaria/zakaria_tq_avant_bras_g",
+   "parent": "bras_g",
+   "pivot": [
+    0.3301,
+    0.4349
+   ],
+   "z": 1.9
+  },
+  {
+   "id": "bras_g",
+   "img": "characters/zakaria/zakaria_tq_bras_g",
+   "parent": "corps",
+   "pivot": [
+    0.3955,
+    0.3841
+   ],
+   "z": 2
+  },
+  {
+   "id": "avant_bras_d",
+   "img": "characters/zakaria/zakaria_tq_avant_bras_d",
+   "parent": "bras_d",
+   "pivot": [
+    0.6836,
+    0.4349
+   ],
+   "z": 2.05
+  },
+  {
+   "id": "bras_d",
+   "img": "characters/zakaria/zakaria_tq_bras_d",
+   "parent": "corps",
+   "pivot": [
+    0.6396,
+    0.3841
+   ],
+   "z": 2.1
+  },
+  {
+   "id": "bras_leve",
+   "img": "characters/zakaria/zakaria_tq_bras_leve",
+   "parent": "corps",
+   "pivot": [
+    0.6836,
+    0.3568
+   ],
+   "z": 2.2,
+   "cache": true
+  },
+  {
+   "id": "manche_g",
+   "img": "characters/zakaria/zakaria_tq_manche_g",
+   "parent": "corps",
+   "pivot": [
+    0.3955,
+    0.3841
+   ],
+   "z": 3
+  },
+  {
+   "id": "manche_d",
+   "img": "characters/zakaria/zakaria_tq_manche_d",
+   "parent": "corps",
+   "pivot": [
+    0.6396,
+    0.3841
+   ],
+   "z": 3.05
+  },
+  {
+   "id": "tete",
+   "img": "characters/zakaria/zakaria_tq_tete",
+   "parent": "corps",
+   "pivot": [
+    0.498,
+    0.2279
+   ],
+   "z": 4
+  },
+  {
+   "id": "yeux",
+   "emplacement": "yeux",
+   "parent": "tete",
+   "pivot": [
+    0.498,
+    0.2279
+   ],
+   "z": 5
+  },
+  {
+   "id": "bouche",
+   "emplacement": "bouche",
+   "parent": "tete",
+   "pivot": [
+    0.498,
+    0.2279
+   ],
+   "z": 6
+  }
+ ],
+ "emplacements": {
+  "yeux": {
+   "defaut": "ouverts",
+   "images": {
+    "ouverts": "",
+    "mi_clos": "characters/zakaria/zakaria_tq_yeux_mi_clos",
+    "fermes": "characters/zakaria/zakaria_tq_yeux_fermes"
+   }
+  },
+  "bouche": {
+   "defaut": "fermee",
+   "images": {
+    "fermee": "",
+    "m": "characters/zakaria/zakaria_tq_bouche_m",
+    "e": "characters/zakaria/zakaria_tq_bouche_e",
+    "a": "characters/zakaria/zakaria_tq_bouche_a",
+    "o": "characters/zakaria/zakaria_tq_bouche_o",
+    "i": "characters/zakaria/zakaria_tq_bouche_i",
+    "u": "characters/zakaria/zakaria_tq_bouche_u",
+    "f": "characters/zakaria/zakaria_tq_bouche_f",
+    "ch": "characters/zakaria/zakaria_tq_bouche_ch",
+    "s": "characters/zakaria/zakaria_tq_bouche_s"
+   }
+  }
+ },
+ "visemes": {
+  "X": "fermee",
+  "M": "m",
+  "F": "f",
+  "A": "a",
+  "E": "e",
+  "I": "i",
+  "O": "o",
+  "U": "u",
+  "C": "ch",
+  "S": "s"
+ },
+ "expressions": {
+  "neutre": {
+   "yeux": "ouverts",
+   "bouche": "fermee"
+  },
+  "sourire": {
+   "yeux": "ouverts",
+   "bouche": "fermee"
+  },
+  "joie": {
+   "yeux": "ouverts",
+   "bouche": "e"
+  },
+  "tendresse": {
+   "yeux": "mi_clos",
+   "bouche": "fermee"
+  },
+  "reflexion": {
+   "yeux": "mi_clos",
+   "bouche": "m"
+  },
+  "sommeil": {
+   "yeux": "fermes",
+   "bouche": "fermee"
+  }
+ },
+ "clips": {
+  "remplace": {
+   "salut": "salut_zakaria",
+   "celebration": "celebration_zakaria",
+   "danse": "danse_zakaria"
+  }
+ },
+ "limites_rotation": {
+  "tete": 2.5,
+  "bras_g": 30,
+  "bras_d": 75,
+  "avant_bras_g": 40,
+  "avant_bras_d": 100
+ },
+ "obligatoires": [
+  "corps",
+  "tete",
+  "yeux",
+  "bouche",
+  "bras_g",
+  "bras_d",
+  "avant_bras_g",
+  "avant_bras_d",
+  "manche_g",
+  "manche_d"
+ ]
+}

@@ -22,9 +22,28 @@ const voiceCommandPhrases = <VoiceCommand, List<String>>{
 };
 
 const _numberWords = <String, int>{
-  'zero': 0, 'un': 1, 'une': 1, 'deux': 2, 'trois': 3, 'quatre': 4, 'cinq': 5, 'six': 6, 'sept': 7,
-  'huit': 8, 'neuf': 9, 'dix': 10, 'onze': 11, 'douze': 12, 'treize': 13, 'quatorze': 14,
-  'quinze': 15, 'seize': 16, 'dix sept': 17, 'dix huit': 18, 'dix neuf': 19, 'vingt': 20,
+  'zero': 0,
+  'un': 1,
+  'une': 1,
+  'deux': 2,
+  'trois': 3,
+  'quatre': 4,
+  'cinq': 5,
+  'six': 6,
+  'sept': 7,
+  'huit': 8,
+  'neuf': 9,
+  'dix': 10,
+  'onze': 11,
+  'douze': 12,
+  'treize': 13,
+  'quatorze': 14,
+  'quinze': 15,
+  'seize': 16,
+  'dix sept': 17,
+  'dix huit': 18,
+  'dix neuf': 19,
+  'vingt': 20,
 };
 
 String normalizeTranscript(String s) {
@@ -57,7 +76,7 @@ VoiceCommand? parseCommand(String transcript) {
   // Les plus longues expressions d'abord (« je ne sais pas » contient « pas »).
   final entries = [
     for (final e in voiceCommandPhrases.entries)
-      for (final p in e.value) (p, e.key)
+      for (final p in e.value) (p, e.key),
   ]..sort((a, b) => b.$1.length.compareTo(a.$1.length));
   for (final (p, c) in entries) {
     if (t == p || RegExp('\\b$p\\b').hasMatch(t)) return c;
@@ -80,7 +99,10 @@ int? matchChoice(String transcript, List<String> labels) {
   // Nombre affiché comme libellé.
   final n = parseNumber(t);
   if (n != null) {
-    final idx = [for (var i = 0; i < labels.length; i++) if (labels[i].trim() == '$n') i];
+    final idx = [
+      for (var i = 0; i < labels.length; i++)
+        if (labels[i].trim() == '$n') i,
+    ];
     if (idx.length == 1) return idx.first;
   }
   return null;

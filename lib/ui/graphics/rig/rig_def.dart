@@ -76,14 +76,7 @@ class RigPiece {
 /// Emplacement : plusieurs images possibles pour une même pièce.
 @immutable
 class RigSlot {
-  const RigSlot({
-    required this.id,
-    required this.images,
-    this.defaultState,
-    this.link,
-    this.tint,
-    this.grip,
-  });
+  const RigSlot({required this.id, required this.images, this.defaultState, this.link, this.tint, this.grip});
   final String id;
   final Map<String, String> images;
   final String? defaultState;
@@ -98,10 +91,7 @@ class RigSlot {
   /// Image d'un état. Une image vide (`""`) = rien à dessiner : l'état est
   /// déjà peint sur la pièce parente (yeux ouverts sur la tête, par exemple).
   String? imageFor(String? state) {
-    final img =
-        images[state] ??
-        images[defaultState] ??
-        (images.isEmpty ? null : images.values.first);
+    final img = images[state] ?? images[defaultState] ?? (images.isEmpty ? null : images.values.first);
     return img == null || img.isEmpty ? null : img;
   }
 
@@ -131,11 +121,7 @@ class RigSlot {
 /// Point d'attache (sommet de la tête, main…).
 @immutable
 class RigAttach {
-  const RigAttach({
-    required this.parent,
-    required this.pos,
-    this.byState = const {},
-  });
+  const RigAttach({required this.parent, required this.pos, this.byState = const {}});
   final String parent;
   final Offset pos;
 
@@ -240,9 +226,8 @@ class RigDef {
     final id = j['id'];
     final canvas = _off(j['canvas']);
     if (id is! String || canvas == null) return null;
-    final pieces = <RigPiece>[
-      for (final p in (j['pieces'] as List? ?? const [])) ?RigPiece.fromJson(p),
-    ]..sort((a, b) => a.z.compareTo(b.z));
+    final pieces = <RigPiece>[for (final p in (j['pieces'] as List? ?? const [])) ?RigPiece.fromJson(p)]
+      ..sort((a, b) => a.z.compareTo(b.z));
     if (pieces.isEmpty) return null;
     final slots = <String, RigSlot>{};
     final rawSlots = j['emplacements'];
@@ -267,11 +252,7 @@ class RigDef {
             if (s is String && o != null) by[s] = o;
           });
         }
-        attaches[k] = RigAttach(
-          parent: v['parent'] as String,
-          pos: pos,
-          byState: by,
-        );
+        attaches[k] = RigAttach(parent: v['parent'] as String, pos: pos, byState: by);
       });
     }
     final expressions = <String, Map<String, String>>{};
@@ -281,8 +262,7 @@ class RigDef {
         if (k is String && v is Map) {
           expressions[k] = {
             for (final e in v.entries)
-              if (e.key is String && e.value is String)
-                e.key as String: e.value as String,
+              if (e.key is String && e.value is String) e.key as String: e.value as String,
           };
         }
       });
@@ -328,8 +308,7 @@ class RigDef {
       },
       rotationLimits: {
         for (final e in ((j['limites_rotation'] as Map?) ?? const {}).entries)
-          if (e.key is String && e.value is num)
-            e.key as String: (e.value as num).toDouble(),
+          if (e.key is String && e.value is num) e.key as String: (e.value as num).toDouble(),
       },
     );
   }
@@ -365,12 +344,7 @@ Curve _curve(Object? s) => switch (s) {
 /// Temps des clés normalisés 0..1 sur la durée du clip.
 @immutable
 class RigTrack {
-  const RigTrack(
-    this.piece,
-    this.prop,
-    this.keys, {
-    this.curve = Curves.easeInOut,
-  });
+  const RigTrack(this.piece, this.prop, this.keys, {this.curve = Curves.easeInOut});
   final String piece;
   final RigProp prop;
   final List<(double, double)> keys;
@@ -383,9 +357,7 @@ class RigTrack {
       final (t1, v1) = keys[i];
       if (u <= t1) {
         final (t0, v0) = keys[i - 1];
-        final f = t1 == t0
-            ? 1.0
-            : curve.transform(((u - t0) / (t1 - t0)).clamp(0.0, 1.0));
+        final f = t1 == t0 ? 1.0 : curve.transform(((u - t0) / (t1 - t0)).clamp(0.0, 1.0));
         return v0 + (v1 - v0) * f;
       }
     }
@@ -427,14 +399,7 @@ class RigClip {
             ((k[0] as num).toDouble(), (k[1] as num).toDouble()),
       ]..sort((a, b) => a.$1.compareTo(b.$1));
       if (keys.isNotEmpty) {
-        tracks.add(
-          RigTrack(
-            t['piece'] as String,
-            prop,
-            keys,
-            curve: _curve(t['courbe']),
-          ),
-        );
+        tracks.add(RigTrack(t['piece'] as String, prop, keys, curve: _curve(t['courbe'])));
       }
     }
     final slots = <String, String>{};
@@ -454,10 +419,8 @@ class RigClip {
   }
 }
 
-RigClip _clip(String id, double d, List<RigTrack> t) =>
-    RigClip(id: id, duration: d, tracks: t);
-RigTrack _tr(String p, RigProp prop, List<(double, double)> k) =>
-    RigTrack(p, prop, k);
+RigClip _clip(String id, double d, List<RigTrack> t) => RigClip(id: id, duration: d, tracks: t);
+RigTrack _tr(String p, RigProp prop, List<(double, double)> k) => RigTrack(p, prop, k);
 
 /// Clips de départ, repris des réglages de `luna.dart`. Un fichier
 /// `characters/clips_communs.json` peut remplacer n'importe lequel.
@@ -484,57 +447,21 @@ final Map<String, RigClip> builtinClips = {
   'celebration': _clip('celebration', 0.9, [
     // Petit saut : assez bas pour rester dans le cadre des petites vignettes.
     _tr('racine', RigProp.dy, [(0, 0), (0.45, -0.06), (0.9, 0), (1, 0)]),
-    _tr('racine', RigProp.scaleY, [
-      (0, 0.95),
-      (0.15, 1.04),
-      (0.85, 1.0),
-      (0.95, 0.95),
-      (1, 0.95),
-    ]),
+    _tr('racine', RigProp.scaleY, [(0, 0.95), (0.15, 1.04), (0.85, 1.0), (0.95, 0.95), (1, 0.95)]),
     _tr('queue', RigProp.rotation, [(0, -12), (0.5, 12), (1, -12)]),
     // Applaudissements : coudes pliés, mains ramenées devant la poitrine ;
     // les avant-bras s'ouvrent et se referment (deux claps par saut).
-    _tr('bras_g', RigProp.rotation, [
-      (0, -38),
-      (0.25, 0),
-      (0.5, -38),
-      (0.75, 0),
-      (1, -38),
-    ]),
-    _tr('bras_d', RigProp.rotation, [
-      (0, 5),
-      (0.25, -28),
-      (0.5, 5),
-      (0.75, -28),
-      (1, 5),
-    ]),
-    _tr('avant_bras_g', RigProp.rotation, [
-      (0, -142),
-      (0.25, -132),
-      (0.5, -142),
-      (0.75, -132),
-      (1, -142),
-    ]),
-    _tr('avant_bras_d', RigProp.rotation, [
-      (0, 158),
-      (0.25, 148),
-      (0.5, 158),
-      (0.75, 148),
-      (1, 158),
-    ]),
+    _tr('bras_g', RigProp.rotation, [(0, -38), (0.25, 0), (0.5, -38), (0.75, 0), (1, -38)]),
+    _tr('bras_d', RigProp.rotation, [(0, 5), (0.25, -28), (0.5, 5), (0.75, -28), (1, 5)]),
+    _tr('avant_bras_g', RigProp.rotation, [(0, -142), (0.25, -132), (0.5, -142), (0.75, -132), (1, -142)]),
+    _tr('avant_bras_d', RigProp.rotation, [(0, 158), (0.25, 148), (0.5, 158), (0.75, 148), (1, 158)]),
   ]),
   'encouragement': _clip('encouragement', 1.1, [
     _tr('tete', RigProp.rotation, [(0, 0), (0.5, 3), (1, 0)]),
   ]),
   'danse': _clip('danse', 1.0, [
     _tr('racine', RigProp.rotation, [(0, -6), (0.5, 6), (1, -6)]),
-    _tr('racine', RigProp.dy, [
-      (0, 0),
-      (0.25, -0.03),
-      (0.5, 0),
-      (0.75, -0.03),
-      (1, 0),
-    ]),
+    _tr('racine', RigProp.dy, [(0, 0), (0.25, -0.03), (0.5, 0), (0.75, -0.03), (1, 0)]),
     _tr('queue', RigProp.rotation, [(0, 12), (0.5, -12), (1, 12)]),
     // Bras écartés qui se balancent en rythme, coudes souples.
     _tr('bras_g', RigProp.rotation, [(0, 18), (0.5, 28), (1, 18)]),
@@ -546,26 +473,51 @@ final Map<String, RigClip> builtinClips = {
   // recouvrir la pose illustrée « bras levé », qui le remplace alors sans
   // fondu ; tous deux s'agitent ensemble de 4° à l'épaule.
   'salut': _clip('salut', 1.2, [
-    _tr('bras_d', RigProp.rotation, [
-      (0, -94),
-      (0.25, -90),
-      (0.5, -94),
-      (0.75, -90),
-      (1, -94),
-    ]),
+    _tr('bras_d', RigProp.rotation, [(0, -94), (0.25, -90), (0.5, -94), (0.75, -90), (1, -94)]),
     _tr('avant_bras_d', RigProp.rotation, [(0, -42), (1, -42)]),
     _tr('bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
     _tr('avant_bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
     _tr('bras_leve', RigProp.show, [(0, 1), (1, 1)]),
     _tr('bras_leve_manche', RigProp.show, [(0, 1), (1, 1)]),
-    _tr('bras_leve', RigProp.rotation, [
-      (0, 0),
-      (0.25, 4),
-      (0.5, 0),
-      (0.75, 4),
-      (1, 0),
-    ]),
+    _tr('bras_leve', RigProp.rotation, [(0, 0), (0.25, 4), (0.5, 0), (0.75, 4), (1, 0)]),
     _tr('tete', RigProp.rotation, [(0, 1.5), (0.5, 2.2), (1, 1.5)]),
+  ]),
+  // Zakaria (rig `zakaria_tq`, bras écartés en A) : ses clips remplacent
+  // salut, célébration et danse (champ `clips.remplace` du rig). Le bras
+  // articulé monte vers la pose illustrée « bras levé » pendant la
+  // transition, puis celle-ci le remplace sans fondu, manche courte comprise.
+  'salut_zakaria': _clip('salut_zakaria', 1.2, [
+    _tr('bras_d', RigProp.rotation, [(0, -70), (1, -70)]),
+    _tr('avant_bras_d', RigProp.rotation, [(0, -93), (1, -93)]),
+    _tr('bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('avant_bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('manche_d', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('bras_leve', RigProp.show, [(0, 1), (1, 1)]),
+    _tr('bras_leve', RigProp.rotation, [(0, 0), (0.25, 5), (0.5, 0), (0.75, 5), (1, 0)]),
+    _tr('tete', RigProp.rotation, [(0, 1.5), (0.5, 2.2), (1, 1.5)]),
+  ]),
+  // Célébration : petit saut et grand salut joyeux (pas d'applaudissements :
+  // il faudrait une illustration « mains jointes », demandée à ChatGPT).
+  'celebration_zakaria': _clip('celebration_zakaria', 0.9, [
+    _tr('racine', RigProp.dy, [(0, 0), (0.45, -0.045), (0.9, 0), (1, 0)]),
+    _tr('racine', RigProp.scaleY, [(0, 0.97), (0.15, 1.03), (0.85, 1.0), (0.95, 0.97), (1, 0.97)]),
+    _tr('bras_d', RigProp.rotation, [(0, -70), (1, -70)]),
+    _tr('avant_bras_d', RigProp.rotation, [(0, -93), (1, -93)]),
+    _tr('bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('avant_bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('manche_d', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('bras_leve', RigProp.show, [(0, 1), (1, 1)]),
+    _tr('bras_leve', RigProp.rotation, [(0, -3), (0.5, 7), (1, -3)]),
+    _tr('bras_g', RigProp.rotation, [(0, 4), (0.5, 12), (1, 4)]),
+    _tr('avant_bras_g', RigProp.rotation, [(0, -6), (0.5, -18), (1, -6)]),
+  ]),
+  'danse_zakaria': _clip('danse_zakaria', 1.0, [
+    _tr('racine', RigProp.rotation, [(0, -4), (0.5, 4), (1, -4)]),
+    _tr('racine', RigProp.dy, [(0, 0), (0.25, -0.025), (0.5, 0), (0.75, -0.025), (1, 0)]),
+    _tr('bras_g', RigProp.rotation, [(0, 2), (0.5, 12), (1, 2)]),
+    _tr('bras_d', RigProp.rotation, [(0, -12), (0.5, -2), (1, -12)]),
+    _tr('avant_bras_g', RigProp.rotation, [(0, -4), (0.5, -16), (1, -4)]),
+    _tr('avant_bras_d', RigProp.rotation, [(0, 16), (0.5, 4), (1, 16)]),
   ]),
   // Joué en continu, sous toutes les humeurs : queue, crinière et bras
   // bougent doucement pour que le personnage ne soit jamais figé.

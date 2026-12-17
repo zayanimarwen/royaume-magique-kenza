@@ -12,6 +12,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'lipsync.dart';
+
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../settings/settings.dart';
@@ -83,6 +84,13 @@ class AudioManager {
   List<String> lastInstruction = const [];
 
   final Map<String, Set<String>> _manifests = {};
+
+  /// Voix des personnages des scènes (`assets/audio/cast/cast.json`) :
+  /// répliques enregistrées par personnage, et hauteur de la voix du
+  /// téléphone en repli.
+  final Map<String, Set<String>> _castClips = {};
+  final Map<String, double> _castPitch = {};
+  final Map<String, double> _castRate = {};
   final List<VoiceInfo> voices = [];
   Map<String, String> pronunciations = {'Kenza': 'Kénza'};
 
@@ -108,13 +116,19 @@ class AudioManager {
       final idx = jsonDecode(await rootBundle.loadString('assets/audio/tts/voices.json')) as List;
       for (final v in idx) {
         final m = v as Map<String, dynamic>;
-        voices.add(VoiceInfo(m['id'] as String, m['label'] as String, (m['license'] ?? '') as String,
-            (m['reference'] ?? false) as bool));
+        voices.add(
+          VoiceInfo(
+            m['id'] as String,
+            m['label'] as String,
+            (m['license'] ?? '') as String,
+            (m['reference'] ?? false) as bool,
+          ),
+        );
       }
       for (final v in voices) {
         try {
-          final man = jsonDecode(await rootBundle.loadString('assets/audio/tts/${v.id}/manifest.json'))
-              as Map<String, dynamic>;
+          final man =
+              jsonDecode(await rootBundle.loadString('assets/audio/tts/${v.id}/manifest.json')) as Map<String, dynamic>;
           _manifests[v.id] = (man['entries'] as Map<String, dynamic>).keys.toSet();
         } catch (e) {
           debugPrint('Manifeste audio absent pour ${v.id}: $e');
@@ -123,6 +137,7 @@ class AudioManager {
     } catch (e) {
       debugPrint('Index des voix absent: $e');
     }
+    await _loadCast();
     try {
       await _music.setReleaseMode(ReleaseMode.loop);
       await _voice.setReleaseMode(ReleaseMode.stop);
@@ -130,6 +145,76 @@ class AudioManager {
       await AudioPlayer.global.setAudioContext(ctx);
     } catch (_) {}
     await _initTts();
+  }
+
+  Future<void> _loadCast() async {
+    try {
+      final j = jsonDecode(await rootBundle.loadString('assets/audio/cast/cast.json')) as Map<String, dynamic>;
+      ((j['personnages'] ?? const {}) as Map).forEach((who, v) {
+        if (v is! Map) return;
+        _castPitch['$who'] = (v['pitch'] as num?)?.toDouble() ?? 1.0;
+        _castRate['$who'] = (v['rate'] as num?)?.toDouble() ?? 1.0;
+      });
+      ((j['fichiers'] ?? const {}) as Map).forEach((who, keys) {
+        if (keys is List) _castClips['$who'] = {for (final k in keys) '$k'};
+      });
+    } catch (e) {
+      debugPrint('Voix des personnages absentes: $e');
+    }
+  }
+
+  /// Fichier de la réplique [text] dite par [who], ou null.
+  String? castAsset(String who, String text) {
+    final key = textKey(speakForm(text));
+    return (_castClips[who]?.contains(key) ?? false) ? 'audio/cast/$who/$key.mp3' : null;
+  }
+
+  /// Réplique d'un personnage de scène (kenza, zakaria, luna, narrateur).
+  /// Ordre : voix propre du personnage ; pour Luna et le narrateur, la voix
+  /// choisie par le parent ; sinon la voix du téléphone, à la hauteur du
+  /// personnage (Kenza n'emprunte jamais la voix de Luna).
+  Future<void> sayAs(String who, String text) async {
+    if (silent) return;
+    final gen = ++_generation;
+    await _voice.stop();
+    if (_ttsReady) await _tts.stop();
+    if (!_settings.masterOn || !_settings.voiceOn) {
+      speaking.value = false;
+      return;
+    }
+    _setSpeaking(true);
+    try {
+      final own = castAsset(who, text);
+      if (own != null) {
+        final track = await _visemesFor(own);
+        await _playAndWait(
+          AssetSource(own),
+          gen,
+          envelope: track == null ? await _envelopeFor(own) : null,
+          track: track,
+        );
+        return;
+      }
+      if (who == 'luna' || who == 'narrateur') {
+        await _speakOne(text, gen);
+        return;
+      }
+      final spoken = speakForm(text);
+      if (spoken.isEmpty || !_ttsReady) return;
+      try {
+        await _tts.setPitch(_castPitch[who] ?? 1.08);
+        _startTtsMouth(spoken);
+        await _tts.speak(spoken);
+      } catch (_) {
+      } finally {
+        _stopMouth();
+        try {
+          await _tts.setPitch(1.08);
+        } catch (_) {}
+      }
+    } finally {
+      if (gen == _generation) _setSpeaking(false);
+    }
   }
 
   Future<void> _initTts() async {
@@ -190,7 +275,8 @@ class AudioManager {
   double _musicVol({bool ducked = false}) => _settings.masterOn && _settings.musicOn
       ? (_settings.masterVolume * _settings.musicVolume * (ducked ? 0.35 : 1)).clamp(0.0, 1.0)
       : 0;
-  double _sfxVol() => _settings.masterOn && _settings.sfxOn ? (_settings.masterVolume * _settings.sfxVolume).clamp(0.0, 1.0) : 0;
+  double _sfxVol() =>
+      _settings.masterOn && _settings.sfxOn ? (_settings.masterVolume * _settings.sfxVolume).clamp(0.0, 1.0) : 0;
 
   Future<void> applySettings(AudioSettings s) async {
     if (silent) {
@@ -217,8 +303,10 @@ class AudioManager {
   String speakForm(String text) {
     var out = text;
     pronunciations.forEach((written, spoken) {
-      out = out.replaceAllMapped(RegExp('\\b${RegExp.escape(written)}\\b', caseSensitive: false),
-          (m) => m.group(0)![0] == m.group(0)![0].toUpperCase() ? spoken : spoken.toLowerCase());
+      out = out.replaceAllMapped(
+        RegExp('\\b${RegExp.escape(written)}\\b', caseSensitive: false),
+        (m) => m.group(0)![0] == m.group(0)![0].toUpperCase() ? spoken : spoken.toLowerCase(),
+      );
     });
     return out;
   }
@@ -316,7 +404,12 @@ class AudioManager {
     final asset = _settings.voiceId == 'system' && !seg.startsWith('§') ? null : resolveAsset(seg);
     if (asset != null) {
       final track = await _visemesFor(asset);
-      await _playAndWait(AssetSource(asset), gen, envelope: track == null ? await _envelopeFor(asset) : null, track: track);
+      await _playAndWait(
+        AssetSource(asset),
+        gen,
+        envelope: track == null ? await _envelopeFor(asset) : null,
+        track: track,
+      );
       return;
     }
     final text = speakForm(_fallbackText(seg));
@@ -334,11 +427,11 @@ class AudioManager {
   Future<VisemeTrack?> _visemesFor(String asset) async {
     final parts = asset.split('/');
     if (parts.length != 4) return null;
-    final voice = parts[2];
+    final voice = '${parts[1]}/${parts[2]}';
     final key = parts[3].replaceAll('.mp3', '');
     final all = await _visemeFiles.putIfAbsent(voice, () async {
       try {
-        final j = jsonDecode(await rootBundle.loadString('assets/audio/tts/$voice/visemes.json'));
+        final j = jsonDecode(await rootBundle.loadString('assets/audio/$voice/visemes.json'));
         return (j['v'] as Map).cast<String, String>();
       } catch (_) {
         return const <String, String>{};
@@ -407,11 +500,11 @@ class AudioManager {
   Future<String?> _envelopeFor(String asset) async {
     final parts = asset.split('/');
     if (parts.length != 4) return null;
-    final voice = parts[2];
+    final voice = '${parts[1]}/${parts[2]}';
     final key = parts[3].replaceAll('.mp3', '');
     final env = await _envelopes.putIfAbsent(voice, () async {
       try {
-        final j = jsonDecode(await rootBundle.loadString('assets/audio/tts/$voice/envelopes.json'));
+        final j = jsonDecode(await rootBundle.loadString('assets/audio/$voice/envelopes.json'));
         _envStepMs = (j['pas_ms'] as num?)?.toInt() ?? 40;
         return (j['e'] as Map).cast<String, String>();
       } catch (_) {

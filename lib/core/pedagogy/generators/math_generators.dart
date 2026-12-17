@@ -87,34 +87,166 @@ const Map<String, int> mathSkillMax = {
 const mathTemplates = <MathTemplate>[
   MathTemplate(id: 'm01', skill: 'math.nombres_10', title: 'Le nombre entendu', mechanics: {'choice'}, generate: m01),
   MathTemplate(id: 'm02', skill: 'math.denombrer_10', title: 'Compte les objets', mechanics: {'choice'}, generate: m02),
-  MathTemplate(id: 'm03', skill: 'math.quantite_10', title: 'Remplis le panier', mechanics: {'quantity', 'basket'}, generate: m03),
+  MathTemplate(
+    id: 'm03',
+    skill: 'math.quantite_10',
+    title: 'Remplis le panier',
+    mechanics: {'quantity', 'basket'},
+    generate: m03,
+  ),
   MathTemplate(id: 'm04', skill: 'math.quantite_10', title: 'Le bon paquet', mechanics: {'choice'}, generate: m04),
   MathTemplate(id: 'm05', skill: 'math.comparer_10', title: 'Plus ou moins ?', mechanics: {'choice'}, generate: m05),
   MathTemplate(id: 'm06', skill: 'math.suite_10', title: 'Le voisin du nombre', mechanics: {'choice'}, generate: m06),
-  MathTemplate(id: 'm07', skill: 'math.suite_10', title: 'L’escalier des nombres', mechanics: {'order', 'stairs'}, generate: m07),
-  MathTemplate(id: 'm08', skill: 'math.decomposer_10', title: 'Les maisons des nombres', mechanics: {'choice'}, generate: m08),
-  MathTemplate(id: 'm09', skill: 'math.formes', title: 'Les formes magiques', mechanics: {'choice', 'shapes'}, generate: m09),
+  MathTemplate(
+    id: 'm07',
+    skill: 'math.suite_10',
+    title: 'L’escalier des nombres',
+    mechanics: {'order', 'stairs'},
+    generate: m07,
+  ),
+  MathTemplate(
+    id: 'm08',
+    skill: 'math.decomposer_10',
+    title: 'Les maisons des nombres',
+    mechanics: {'choice'},
+    generate: m08,
+  ),
+  MathTemplate(
+    id: 'm09',
+    skill: 'math.formes',
+    title: 'Les formes magiques',
+    mechanics: {'choice', 'shapes'},
+    generate: m09,
+  ),
   MathTemplate(id: 'm10', skill: 'math.formes', title: 'Le puzzle des formes', mechanics: {'shapes'}, generate: m10),
-  MathTemplate(id: 'm11', skill: 'math.motifs', title: 'Les colliers magiques', mechanics: {'choice', 'pattern'}, generate: m11),
-  MathTemplate(id: 'm12', skill: 'math.addition_10', title: 'Additions en images', mechanics: {'choice'}, generate: m12),
-  MathTemplate(id: 'm13', skill: 'math.addition_10', title: 'Le pont des calculs', mechanics: {'choice', 'bridge'}, generate: m13),
-  MathTemplate(id: 'm14', skill: 'math.soustraction_10', title: 'Le panier gourmand', mechanics: {'quantity', 'basket'}, generate: m14),
-  MathTemplate(id: 'm15', skill: 'math.probleme_10', title: 'Petits problèmes', mechanics: {'choice', 'story_problem'}, generate: m15),
-  MathTemplate(id: 'm16', skill: 'math.nombres_20', title: 'Les nombres jusqu’à 20', mechanics: {'choice'}, generate: m16),
-  MathTemplate(id: 'm17', skill: 'math.comparer_20', title: 'Le plus grand, le plus petit', mechanics: {'choice'}, generate: m17),
-  MathTemplate(id: 'm18', skill: 'math.complements_10', title: 'Les amoureux de 10', mechanics: {'choice', 'quantity', 'basket'}, generate: m18),
-  MathTemplate(id: 'm19', skill: 'math.addition_20', title: 'Additions jusqu’à 20', mechanics: {'choice'}, generate: m19),
-  MathTemplate(id: 'm20', skill: 'math.soustraction_20', title: 'Soustractions jusqu’à 20', mechanics: {'choice'}, generate: m20),
+  MathTemplate(
+    id: 'm11',
+    skill: 'math.motifs',
+    title: 'Les colliers magiques',
+    mechanics: {'choice', 'pattern'},
+    generate: m11,
+  ),
+  MathTemplate(
+    id: 'm12',
+    skill: 'math.addition_10',
+    title: 'Additions en images',
+    mechanics: {'choice'},
+    generate: m12,
+  ),
+  MathTemplate(
+    id: 'm13',
+    skill: 'math.addition_10',
+    title: 'Le pont des calculs',
+    mechanics: {'choice', 'bridge'},
+    generate: m13,
+  ),
+  MathTemplate(
+    id: 'm14',
+    skill: 'math.soustraction_10',
+    title: 'Le panier gourmand',
+    mechanics: {'quantity', 'basket'},
+    generate: m14,
+  ),
+  MathTemplate(
+    id: 'm15',
+    skill: 'math.probleme_10',
+    title: 'Petits problèmes',
+    mechanics: {'choice', 'story_problem'},
+    generate: m15,
+  ),
+  MathTemplate(
+    id: 'm16',
+    skill: 'math.nombres_20',
+    title: 'Les nombres jusqu’à 20',
+    mechanics: {'choice'},
+    generate: m16,
+  ),
+  MathTemplate(
+    id: 'm17',
+    skill: 'math.comparer_20',
+    title: 'Le plus grand, le plus petit',
+    mechanics: {'choice'},
+    generate: m17,
+  ),
+  MathTemplate(
+    id: 'm18',
+    skill: 'math.complements_10',
+    title: 'Les amoureux de 10',
+    mechanics: {'choice', 'quantity', 'basket'},
+    generate: m18,
+  ),
+  MathTemplate(
+    id: 'm19',
+    skill: 'math.addition_20',
+    title: 'Additions jusqu’à 20',
+    mechanics: {'choice'},
+    generate: m19,
+  ),
+  MathTemplate(
+    id: 'm20',
+    skill: 'math.soustraction_20',
+    title: 'Soustractions jusqu’à 20',
+    mechanics: {'choice'},
+    generate: m20,
+  ),
   MathTemplate(id: 'm21', skill: 'math.doubles', title: 'Doubles et moitiés', mechanics: {'choice'}, generate: m21),
-  MathTemplate(id: 'm22', skill: 'math.monnaie', title: 'Paie avec tes pièces', mechanics: {'quantity', 'merchant'}, generate: m22),
-  MathTemplate(id: 'm23', skill: 'math.monnaie', title: 'Au marché du royaume', mechanics: {'choice', 'merchant', 'story_problem'}, generate: m23),
+  MathTemplate(
+    id: 'm22',
+    skill: 'math.monnaie',
+    title: 'Paie avec tes pièces',
+    mechanics: {'quantity', 'merchant'},
+    generate: m22,
+  ),
+  MathTemplate(
+    id: 'm23',
+    skill: 'math.monnaie',
+    title: 'Au marché du royaume',
+    mechanics: {'choice', 'merchant', 'story_problem'},
+    generate: m23,
+  ),
   MathTemplate(id: 'm24', skill: 'math.nombres_100', title: 'Dizaines et unités', mechanics: {'choice'}, generate: m24),
-  MathTemplate(id: 'm25', skill: 'math.comparer_100', title: 'Le grand escalier', mechanics: {'order', 'stairs'}, generate: m25),
-  MathTemplate(id: 'm26', skill: 'math.addition_100', title: 'Additions jusqu’à 100', mechanics: {'choice', 'bridge'}, generate: m26),
-  MathTemplate(id: 'm27', skill: 'math.soustraction_100', title: 'Soustractions jusqu’à 100', mechanics: {'choice'}, generate: m27),
-  MathTemplate(id: 'm28', skill: 'math.probleme_20', title: 'Problèmes du royaume', mechanics: {'choice', 'story_problem'}, generate: m28),
-  MathTemplate(id: 'm29', skill: 'math.multiplication', title: 'Les paquets égaux', mechanics: {'choice', 'story_problem'}, generate: m29),
-  MathTemplate(id: 'm30', skill: 'math.nombres_1000', title: 'Les nombres jusqu’à 1000', mechanics: {'choice'}, generate: m30),
+  MathTemplate(
+    id: 'm25',
+    skill: 'math.comparer_100',
+    title: 'Le grand escalier',
+    mechanics: {'order', 'stairs'},
+    generate: m25,
+  ),
+  MathTemplate(
+    id: 'm26',
+    skill: 'math.addition_100',
+    title: 'Additions jusqu’à 100',
+    mechanics: {'choice', 'bridge'},
+    generate: m26,
+  ),
+  MathTemplate(
+    id: 'm27',
+    skill: 'math.soustraction_100',
+    title: 'Soustractions jusqu’à 100',
+    mechanics: {'choice'},
+    generate: m27,
+  ),
+  MathTemplate(
+    id: 'm28',
+    skill: 'math.probleme_20',
+    title: 'Problèmes du royaume',
+    mechanics: {'choice', 'story_problem'},
+    generate: m28,
+  ),
+  MathTemplate(
+    id: 'm29',
+    skill: 'math.multiplication',
+    title: 'Les paquets égaux',
+    mechanics: {'choice', 'story_problem'},
+    generate: m29,
+  ),
+  MathTemplate(
+    id: 'm30',
+    skill: 'math.nombres_1000',
+    title: 'Les nombres jusqu’à 1000',
+    mechanics: {'choice'},
+    generate: m30,
+  ),
 ];
 
 MathTemplate mathTemplate(String id) => mathTemplates.firstWhere((t) => t.id == id);
@@ -128,8 +260,14 @@ int _between(GenContext ctx, int lo, int hi) => lo + ctx.rng.nextInt(hi - lo + 1
 /// Distracteurs numériques distincts, dans [min, max], différents de [answer].
 /// Les valeurs de [prefer] passent d'abord (ordre mélangé), puis des voisins
 /// proches, puis n'importe quelle valeur de la plage.
-List<int> _distractors(GenContext ctx, int answer, int n,
-    {int min = 0, required int max, Iterable<int> prefer = const []}) {
+List<int> _distractors(
+  GenContext ctx,
+  int answer,
+  int n, {
+  int min = 0,
+  required int max,
+  Iterable<int> prefer = const [],
+}) {
   final out = <int>[];
   bool ok(int v) => v >= min && v <= max && v != answer && !out.contains(v);
   for (final v in ctx.shuffled(prefer.toSet())) {
@@ -153,10 +291,7 @@ Face _num(int v) => Face(text: '$v');
 
 List<Choice> _numberChoices(GenContext ctx, int answer, List<int> others, {Face Function(int)? face}) {
   final f = face ?? _num;
-  return ctx.shuffled([
-    Choice(f(answer), correct: true),
-    for (final v in others) Choice(f(v)),
-  ]);
+  return ctx.shuffled([Choice(f(answer), correct: true), for (final v in others) Choice(f(v))]);
 }
 
 /// Chiffres inversés d'un nombre à 2 chiffres (34 → 43), ou null.
@@ -213,8 +348,7 @@ const _girls = ['Kenza', 'Luna', 'Mila', 'Lina', 'Marina'];
 }
 
 /// Choix numériques ; en difficulté 1, les choix montrent aussi la quantité.
-Face Function(int) _numFace(int d, String prop) =>
-    d == 1 ? (int v) => Face(text: '$v', count: v, prop: prop) : _num;
+Face Function(int) _numFace(int d, String prop) => d == 1 ? (int v) => Face(text: '$v', count: v, prop: prop) : _num;
 
 // ============================================================== GS — nombres
 
@@ -223,9 +357,7 @@ Exercise m01(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
   final max = d == 1 ? 5 : 10;
   final n = _between(ctx, d == 3 ? 0 : 1, max);
-  final prefer = d == 1
-      ? [n + 2, n - 2, n + 3, n - 3]
-      : [n + 1, n - 1, if (n == 6) 9, if (n == 9) 6, n + 2, n - 2];
+  final prefer = d == 1 ? [n + 2, n - 2, n + 3, n - 3] : [n + 1, n - 1, if (n == 6) 9, if (n == 9) 6, n + 2, n - 2];
   final others = _distractors(ctx, n, ctx.choicesFor(d) - 1, min: d == 1 ? 1 : 0, max: max, prefer: prefer);
   return ChoiceExercise(
     prompt: 'Écoute bien et touche le nombre $n.',
@@ -242,7 +374,11 @@ Exercise m01(GenContext ctx, int difficulty) {
 Exercise m02(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
   final t = ctx.pickOne(_things);
-  final n = switch (d) { 1 => _between(ctx, 1, 5), 2 => _between(ctx, 2, 8), _ => _between(ctx, 4, 10) };
+  final n = switch (d) {
+    1 => _between(ctx, 1, 5),
+    2 => _between(ctx, 2, 8),
+    _ => _between(ctx, 4, 10),
+  };
   final others = _distractors(ctx, n, ctx.choicesFor(d) - 1, min: 1, max: 10, prefer: [n + 1, n - 1]);
   return ChoiceExercise(
     prompt: 'Compte les ${t.many}. Combien y en a-t-il ?',
@@ -258,7 +394,11 @@ Exercise m02(GenContext ctx, int difficulty) {
 Exercise m03(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
   final t = ctx.pickOne(_things);
-  final n = switch (d) { 1 => _between(ctx, 1, 5), 2 => _between(ctx, 3, 8), _ => _between(ctx, 5, 10) };
+  final n = switch (d) {
+    1 => _between(ctx, 1, 5),
+    2 => _between(ctx, 3, 8),
+    _ => _between(ctx, 5, 10),
+  };
   return QuantityExercise(
     prompt: 'Mets ${_qty(n, t)} dans le panier.',
     skills: const ['math.quantite_10'],
@@ -276,13 +416,22 @@ Exercise m03(GenContext ctx, int difficulty) {
 Exercise m04(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
   final t = ctx.pickOne(_things);
-  final n = switch (d) { 1 => _between(ctx, 1, 5), 2 => _between(ctx, 1, 8), _ => _between(ctx, 3, 10) };
+  final n = switch (d) {
+    1 => _between(ctx, 1, 5),
+    2 => _between(ctx, 1, 8),
+    _ => _between(ctx, 3, 10),
+  };
   final prefer = d == 1 ? [n + 2, n - 2, n + 3, n - 3] : [n + 1, n - 1];
   final others = _distractors(ctx, n, ctx.choicesFor(d) - 1, min: 1, max: 10, prefer: prefer);
   return ChoiceExercise(
     prompt: 'Touche le paquet qui a ${_qty(n, t)}.',
     skills: const ['math.quantite_10'],
-    choices: _numberChoices(ctx, n, others, face: (v) => Face(count: v, prop: t.prop)),
+    choices: _numberChoices(
+      ctx,
+      n,
+      others,
+      face: (v) => Face(count: v, prop: t.prop),
+    ),
     stimulus: Face(text: '$n'),
     hint: 'Compte les ${t.many} de chaque paquet.',
     correction: 'Ce paquet a ${_qty(n, t)}.',
@@ -307,8 +456,12 @@ Exercise m05(GenContext ctx, int difficulty) {
   return ChoiceExercise(
     prompt: most ? 'Quel panier a le plus ${_deMany(t)} ?' : 'Quel panier a le moins ${_deMany(t)} ?',
     skills: const ['math.comparer_10'],
-    choices: _numberChoices(ctx, answer, counts.where((c) => c != answer).toList(),
-        face: (v) => Face(count: v, prop: t.prop)),
+    choices: _numberChoices(
+      ctx,
+      answer,
+      counts.where((c) => c != answer).toList(),
+      face: (v) => Face(count: v, prop: t.prop),
+    ),
     hint: 'Compte les ${t.many} dans chaque panier.',
     correction: 'Ce panier a ${_qty(answer, t)} : c’est ${most ? 'le plus' : 'le moins'}.',
   );
@@ -338,8 +491,13 @@ Exercise m06(GenContext ctx, int difficulty) {
       prompt = 'Quel nombre est entre ${n - 1} et ${n + 1} ?';
       stim = '${n - 1}  ?  ${n + 1}';
   }
-  final others = _distractors(ctx, answer, ctx.choicesFor(d) - 1,
-      max: 10, prefer: [answer + 1, answer - 1, answer + 2, answer - 2]);
+  final others = _distractors(
+    ctx,
+    answer,
+    ctx.choicesFor(d) - 1,
+    max: 10,
+    prefer: [answer + 1, answer - 1, answer + 2, answer - 2],
+  );
   return ChoiceExercise(
     prompt: prompt,
     skills: const ['math.suite_10'],
@@ -376,11 +534,21 @@ Exercise m07(GenContext ctx, int difficulty) {
 /// m08 — Décomposer : « 5, c'est 3 et combien ? ».
 Exercise m08(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
-  final whole = switch (d) { 1 => _between(ctx, 3, 5), 2 => _between(ctx, 4, 8), _ => _between(ctx, 6, 10) };
+  final whole = switch (d) {
+    1 => _between(ctx, 3, 5),
+    2 => _between(ctx, 4, 8),
+    _ => _between(ctx, 6, 10),
+  };
   final a = _between(ctx, 1, whole - 1);
   final answer = whole - a;
-  final others = _distractors(ctx, answer, ctx.choicesFor(d) - 1,
-      min: d == 1 ? 1 : 0, max: 10, prefer: [answer + 1, answer - 1, whole, a]);
+  final others = _distractors(
+    ctx,
+    answer,
+    ctx.choicesFor(d) - 1,
+    min: d == 1 ? 1 : 0,
+    max: 10,
+    prefer: [answer + 1, answer - 1, whole, a],
+  );
   return ChoiceExercise(
     prompt: '$whole, c’est $a et combien ?',
     skills: const ['math.decomposer_10'],
@@ -491,7 +659,11 @@ Exercise m10(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
   final picture = ctx.pickFresh(_pictureShapes.keys.toList(), 1, (p) => 'puzzle:$p').first;
   final all = _pictureShapes[picture]!;
-  final shapes = switch (d) { 1 => all.take(3).toList(), 2 => all.take(5).toList(), _ => all.toList() };
+  final shapes = switch (d) {
+    1 => all.take(3).toList(),
+    2 => all.take(5).toList(),
+    _ => all.toList(),
+  };
   return ShapePuzzleExercise(
     prompt: 'Construis ${_pictureNames[picture]} : glisse chaque forme dans son ombre.',
     skills: const ['math.formes'],
@@ -504,14 +676,24 @@ Exercise m10(GenContext ctx, int difficulty) {
 // =================================================================== motifs
 
 const _colors = ['red', 'blue', 'yellow', 'green', 'purple', 'orange', 'pink'];
-const _patternProps = ['star', 'heart', 'flower', 'moon', 'sun', 'apple', 'candy', 'shell', 'butterfly', 'leaf', 'mushroom'];
+const _patternProps = [
+  'star',
+  'heart',
+  'flower',
+  'moon',
+  'sun',
+  'apple',
+  'candy',
+  'shell',
+  'butterfly',
+  'leaf',
+  'mushroom',
+];
 const _patternShapes = ['circle', 'square', 'triangle', 'star', 'heart', 'diamond', 'hexagon'];
 
 class _El {
   final String? prop, shape, color;
-  const _El.prop(this.prop)
-      : shape = null,
-        color = null;
+  const _El.prop(this.prop) : shape = null, color = null;
   const _El.shape(this.shape, this.color) : prop = null;
   String get token => prop != null ? 'prop:$prop' : 'shape:$shape:$color';
   Face get face => prop != null ? Face(prop: prop) : Face(shape: shape, color: color);
@@ -528,16 +710,16 @@ Exercise m11(GenContext ctx, int difficulty) {
   final motif = switch (d) {
     1 => [0, 1],
     2 => ctx.pickOne(const [
-        [0, 0, 1],
-        [0, 1, 1],
-        [0, 1, 2],
-      ]),
+      [0, 0, 1],
+      [0, 1, 1],
+      [0, 1, 2],
+    ]),
     _ => ctx.pickOne(const [
-        [0, 0, 1, 1],
-        [0, 1, 2],
-        [0, 1, 0, 2],
-        [0, 0, 1, 2],
-      ]),
+      [0, 0, 1, 1],
+      [0, 1, 2],
+      [0, 1, 0, 2],
+      [0, 0, 1, 2],
+    ]),
   };
   final nEl = motif.reduce((a, b) => a > b ? a : b) + 1;
   final useShapes = d == 3 || (d == 2 && ctx.rng.nextBool());
@@ -571,8 +753,10 @@ Exercise m11(GenContext ctx, int difficulty) {
   var guard = 0;
   while (others.length < n - 1 && guard++ < 200) {
     final e = useShapes
-        ? _El.shape(ctx.rng.nextBool() ? answer.shape : ctx.pickOne(_patternShapes),
-            ctx.rng.nextBool() ? answer.color : ctx.pickOne(_colors))
+        ? _El.shape(
+            ctx.rng.nextBool() ? answer.shape : ctx.pickOne(_patternShapes),
+            ctx.rng.nextBool() ? answer.color : ctx.pickOne(_colors),
+          )
         : _El.prop(ctx.pickOne(_patternProps));
     if (e != answer && !others.contains(e) && !els.contains(e)) others.add(e);
   }
@@ -580,10 +764,7 @@ Exercise m11(GenContext ctx, int difficulty) {
   return ChoiceExercise(
     prompt: 'Regarde le collier magique. Quel objet manque à la place du point d’interrogation ?',
     skills: const ['math.motifs'],
-    choices: ctx.shuffled([
-      Choice(answer.face, correct: true),
-      for (final e in others) Choice(e.face),
-    ]),
+    choices: ctx.shuffled([Choice(answer.face, correct: true), for (final e in others) Choice(e.face)]),
     stimulus: Face(text: tokens.join(' ')),
     hint: 'Dis la suite à voix haute : qu’est-ce qui revient toujours ?',
     correction: 'Le collier recommence toujours de la même façon.',
@@ -644,7 +825,11 @@ Exercise m13(GenContext ctx, int difficulty) {
     prompt: 'Pour traverser le pont, touche la planche qui fait ${target.$2}.',
     skills: const ['math.addition_10'],
     choices: ctx.shuffled([
-      for (var i = 0; i < planks.length; i++) Choice(Face(text: planks[i].$1, prop: 'bridgePlank'), correct: i == 0),
+      for (var i = 0; i < planks.length; i++)
+        Choice(
+          Face(text: planks[i].$1, prop: 'bridgePlank'),
+          correct: i == 0,
+        ),
     ]),
     stimulus: Face(text: '${target.$2}'),
     hint: 'Calcule chaque planche, une par une.',
@@ -656,7 +841,11 @@ Exercise m13(GenContext ctx, int difficulty) {
 Exercise m14(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
   final t = ctx.pickOne(_things);
-  final start = switch (d) { 1 => _between(ctx, 3, 5), 2 => _between(ctx, 4, 8), _ => _between(ctx, 6, 10) };
+  final start = switch (d) {
+    1 => _between(ctx, 3, 5),
+    2 => _between(ctx, 4, 8),
+    _ => _between(ctx, 6, 10),
+  };
   final remove = _between(ctx, 1, d == 1 ? 2 : start - 1);
   final left = start - remove;
   return QuantityExercise(
@@ -676,7 +865,12 @@ Exercise m14(GenContext ctx, int difficulty) {
 // ================================================================ problèmes
 
 /// Un petit problème additif ou soustractif : (énoncé, réponse, image de départ).
-({String text, int answer, int start, _Thing thing}) _problem(GenContext ctx, int max, {bool allowSub = true, bool allowCompare = false}) {
+({String text, int answer, int start, _Thing thing}) _problem(
+  GenContext ctx,
+  int max, {
+  bool allowSub = true,
+  bool allowCompare = false,
+}) {
   final t = ctx.pickOne(_things);
   final (p1, p2) = _twoNames(ctx);
   final kind = ctx.rng.nextInt(allowCompare ? 4 : (allowSub ? 2 : 1));
@@ -725,8 +919,14 @@ Exercise m14(GenContext ctx, int difficulty) {
 Exercise m15(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
   final p = _problem(ctx, d == 1 ? 5 : 10, allowSub: d >= 2);
-  final others = _distractors(ctx, p.answer, ctx.choicesFor(d) - 1,
-      min: 0, max: 10, prefer: [p.answer + 1, p.answer - 1, p.start]);
+  final others = _distractors(
+    ctx,
+    p.answer,
+    ctx.choicesFor(d) - 1,
+    min: 0,
+    max: 10,
+    prefer: [p.answer + 1, p.answer - 1, p.start],
+  );
   return ChoiceExercise(
     prompt: p.text,
     skills: const ['math.probleme_10'],
@@ -742,7 +942,11 @@ Exercise m15(GenContext ctx, int difficulty) {
 /// m16 — Reconnaître un nombre entendu jusqu'à 20.
 Exercise m16(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
-  final n = switch (d) { 1 => _between(ctx, 10, 15), 2 => _between(ctx, 0, 20), _ => _between(ctx, 11, 20) };
+  final n = switch (d) {
+    1 => _between(ctx, 10, 15),
+    2 => _between(ctx, 0, 20),
+    _ => _between(ctx, 11, 20),
+  };
   final prefer = [
     n + 1,
     n - 1,
@@ -807,8 +1011,7 @@ Exercise m18(GenContext ctx, int difficulty) {
       correction: '$a + $answer = 10.',
     );
   }
-  final others = _distractors(ctx, answer, ctx.choicesFor(d) - 1,
-      min: 0, max: 10, prefer: [answer + 1, answer - 1, a]);
+  final others = _distractors(ctx, answer, ctx.choicesFor(d) - 1, min: 0, max: 10, prefer: [answer + 1, answer - 1, a]);
   return ChoiceExercise(
     prompt: d == 2 ? 'Combien faut-il ajouter à $a pour faire 10 ?' : 'Complète : $a + ? = 10.',
     skills: const ['math.complements_10'],
@@ -838,8 +1041,14 @@ Exercise m19(GenContext ctx, int difficulty) {
       b = _between(ctx, 10 - a + 1, 9).clamp(1, 20 - a);
   }
   final s = a + b;
-  final others = _distractors(ctx, s, ctx.choicesFor(d) - 1,
-      min: 0, max: 20, prefer: [s + 1, s - 1, if (s >= 10) s - 10, if (s + 10 <= 20) s + 10]);
+  final others = _distractors(
+    ctx,
+    s,
+    ctx.choicesFor(d) - 1,
+    min: 0,
+    max: 20,
+    prefer: [s + 1, s - 1, if (s >= 10) s - 10, if (s + 10 <= 20) s + 10],
+  );
   return ChoiceExercise(
     prompt: 'Combien font $a + $b ?',
     skills: const ['math.addition_20'],
@@ -866,8 +1075,14 @@ Exercise m20(GenContext ctx, int difficulty) {
       b = _between(ctx, a % 10 + 1, 9);
   }
   final r = a - b;
-  final others = _distractors(ctx, r, ctx.choicesFor(d) - 1,
-      min: 0, max: 20, prefer: [r + 1, r - 1, if (r + 10 <= 20) r + 10, if (r >= 10) r - 10, a + b <= 20 ? a + b : r + 2]);
+  final others = _distractors(
+    ctx,
+    r,
+    ctx.choicesFor(d) - 1,
+    min: 0,
+    max: 20,
+    prefer: [r + 1, r - 1, if (r + 10 <= 20) r + 10, if (r >= 10) r - 10, a + b <= 20 ? a + b : r + 2],
+  );
   return ChoiceExercise(
     prompt: 'Combien font $a − $b ?',
     skills: const ['math.soustraction_20'],
@@ -882,7 +1097,10 @@ Exercise m20(GenContext ctx, int difficulty) {
 Exercise m21(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
   final half = d == 3 && ctx.rng.nextBool();
-  final n = switch (d) { 1 => _between(ctx, 1, 5), _ => _between(ctx, 2, 10) };
+  final n = switch (d) {
+    1 => _between(ctx, 1, 5),
+    _ => _between(ctx, 2, 10),
+  };
   final t = ctx.pickOne(_things);
   if (half) {
     final whole = n * 2;
@@ -897,8 +1115,14 @@ Exercise m21(GenContext ctx, int difficulty) {
     );
   }
   final ans = n * 2;
-  final others = _distractors(ctx, ans, ctx.choicesFor(d) - 1,
-      min: 0, max: 20, prefer: [ans + 1, ans - 1, n + 1, n, ans + 2]);
+  final others = _distractors(
+    ctx,
+    ans,
+    ctx.choicesFor(d) - 1,
+    min: 0,
+    max: 20,
+    prefer: [ans + 1, ans - 1, n + 1, n, ans + 2],
+  );
   return ChoiceExercise(
     prompt: 'Quel est le double de $n ?',
     skills: const ['math.doubles'],
@@ -956,7 +1180,8 @@ Exercise m23(GenContext ctx, int difficulty) {
     final p1 = d == 1 ? _between(ctx, 1, 3) : _between(ctx, 2, 6);
     final p2 = d == 1 ? _between(ctx, 1, 3) : _between(ctx, 1, 10 - p1);
     answer = p1 + p2;
-    prompt = '${_cap(items[0].$1)} coûte ${_stars(p1)} et ${items[1].$1} coûte ${_stars(p2)}. '
+    prompt =
+        '${_cap(items[0].$1)} coûte ${_stars(p1)} et ${items[1].$1} coûte ${_stars(p2)}. '
         'Combien faut-il payer pour les deux ?';
     prefer = [answer + 1, answer - 1, p1, p2];
   } else {
@@ -964,7 +1189,8 @@ Exercise m23(GenContext ctx, int difficulty) {
     final price = _between(ctx, 3, budget - 1);
     final (name, _) = _twoNames(ctx);
     answer = budget - price;
-    prompt = '$name a $budget étoiles. Elle achète ${items[0].$1} à ${_stars(price)}. '
+    prompt =
+        '$name a $budget étoiles. Elle achète ${items[0].$1} à ${_stars(price)}. '
         'Combien d’étoiles lui reste-t-il ?';
     prefer = [answer + 1, answer - 1, budget + price <= 20 ? budget + price : answer + 2, price];
   }
@@ -972,7 +1198,12 @@ Exercise m23(GenContext ctx, int difficulty) {
   return ChoiceExercise(
     prompt: prompt,
     skills: const ['math.monnaie'],
-    choices: _numberChoices(ctx, answer, others, face: (v) => Face(text: '$v', prop: 'coin1')),
+    choices: _numberChoices(
+      ctx,
+      answer,
+      others,
+      face: (v) => Face(text: '$v', prop: 'coin1'),
+    ),
     stimulus: Face(prop: items[0].$2),
     hint: d < 3 ? 'Ajoute les deux prix.' : 'Enlève le prix à ce que tu as.',
     correction: 'La réponse est ${_stars(answer)}.',
@@ -992,13 +1223,7 @@ Exercise m24(GenContext ctx, int difficulty) {
   if (d == 2) {
     // « 34, c'est … » → choix « 3 dizaines et 4 unités ».
     final opts = <(int, int)>[];
-    final cands = ctx.shuffled([
-      if (u != 0 && u != t) (u, t),
-      (t + 1, u),
-      (t - 1, u),
-      (t, u + 1),
-      (t, u - 1),
-    ]);
+    final cands = ctx.shuffled([if (u != 0 && u != t) (u, t), (t + 1, u), (t - 1, u), (t, u + 1), (t, u - 1)]);
     for (final c in cands) {
       if (opts.length >= k - 1) break;
       if (c.$1 >= 1 && c.$1 <= 9 && c.$2 >= 0 && c.$2 <= 9 && c != (t, u) && !opts.contains(c)) opts.add(c);
@@ -1098,12 +1323,23 @@ Exercise m26(GenContext ctx, int difficulty) {
       b = tb * 10 + ub;
   }
   final s = a + b;
-  final others = _distractors(ctx, s, ctx.choicesFor(d) - 1,
-      min: 0, max: 100, prefer: [s + 10, s - 10, s + 1, s - 1, ?_swap(s)]);
+  final others = _distractors(
+    ctx,
+    s,
+    ctx.choicesFor(d) - 1,
+    min: 0,
+    max: 100,
+    prefer: [s + 10, s - 10, s + 1, s - 1, ?_swap(s)],
+  );
   return ChoiceExercise(
     prompt: 'Combien font $a + $b ?',
     skills: const ['math.addition_100'],
-    choices: _numberChoices(ctx, s, others, face: (v) => Face(text: '$v', prop: 'bridgePlank')),
+    choices: _numberChoices(
+      ctx,
+      s,
+      others,
+      face: (v) => Face(text: '$v', prop: 'bridgePlank'),
+    ),
     stimulus: Face(text: '$a + $b'),
     hint: 'Ajoute les dizaines ensemble, puis les unités ensemble.',
     correction: '$a + $b = $s.',
@@ -1129,8 +1365,14 @@ Exercise m27(GenContext ctx, int difficulty) {
       b = _between(ctx, 0, ta - 2) * 10 + _between(ctx, ua + 1, 9);
   }
   final r = a - b;
-  final others = _distractors(ctx, r, ctx.choicesFor(d) - 1,
-      min: 0, max: 100, prefer: [r + 10, r - 10, r + 1, r - 1, ?_swap(r)]);
+  final others = _distractors(
+    ctx,
+    r,
+    ctx.choicesFor(d) - 1,
+    min: 0,
+    max: 100,
+    prefer: [r + 10, r - 10, r + 1, r - 1, ?_swap(r)],
+  );
   return ChoiceExercise(
     prompt: 'Combien font $a − $b ?',
     skills: const ['math.soustraction_100'],
@@ -1145,8 +1387,14 @@ Exercise m27(GenContext ctx, int difficulty) {
 Exercise m28(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
   final p = _problem(ctx, d == 1 ? 15 : 20, allowCompare: d == 3);
-  final others = _distractors(ctx, p.answer, ctx.choicesFor(d) - 1,
-      min: 0, max: 20, prefer: [p.answer + 1, p.answer - 1, p.start, p.answer + 10, p.answer - 10]);
+  final others = _distractors(
+    ctx,
+    p.answer,
+    ctx.choicesFor(d) - 1,
+    min: 0,
+    max: 20,
+    prefer: [p.answer + 1, p.answer - 1, p.start, p.answer + 10, p.answer - 10],
+  );
   return ChoiceExercise(
     prompt: p.text,
     skills: const ['math.probleme_20'],
@@ -1160,7 +1408,11 @@ Exercise m28(GenContext ctx, int difficulty) {
 /// m29 — Groupements : addition répétée puis multiplication (CE1).
 Exercise m29(GenContext ctx, int difficulty) {
   final d = _d(difficulty);
-  final groups = switch (d) { 1 => _between(ctx, 2, 4), 2 => _between(ctx, 2, 5), _ => _between(ctx, 2, 9) };
+  final groups = switch (d) {
+    1 => _between(ctx, 2, 4),
+    2 => _between(ctx, 2, 5),
+    _ => _between(ctx, 2, 9),
+  };
   final size = switch (d) {
     1 => _between(ctx, 2, 5),
     2 => ctx.pickOne(const [2, 3, 4, 5, 10]),
@@ -1168,8 +1420,14 @@ Exercise m29(GenContext ctx, int difficulty) {
   };
   final t = ctx.pickOne(_things);
   final p = groups * size;
-  final others = _distractors(ctx, p, ctx.choicesFor(d) - 1,
-      min: 1, max: 100, prefer: [p + size, p - size, groups + size, p + 1, p - 1]);
+  final others = _distractors(
+    ctx,
+    p,
+    ctx.choicesFor(d) - 1,
+    min: 1,
+    max: 100,
+    prefer: [p + size, p - size, groups + size, p + 1, p - 1],
+  );
   final stim = switch (d) {
     1 => List.filled(groups, '$size').join(' + '),
     2 => '$groups fois $size',
@@ -1223,7 +1481,8 @@ Exercise m30(GenContext ctx, int difficulty) {
     );
   }
   final c = n ~/ 100, t = (n ~/ 10) % 10, u = n % 10;
-  final desc = '${_nFem(c, 'centaine', 'centaines')}, ${_nFem(t, 'dizaine', 'dizaines')} et ${_nFem(u, 'unité', 'unités')}';
+  final desc =
+      '${_nFem(c, 'centaine', 'centaines')}, ${_nFem(t, 'dizaine', 'dizaines')} et ${_nFem(u, 'unité', 'unités')}';
   return ChoiceExercise(
     prompt: '${_cap(desc)} : quel nombre est-ce ?',
     skills: const ['math.nombres_1000'],

@@ -8,13 +8,13 @@ enum SkillKind { gpc, rule, struct, phono, write, comp, math }
 enum Domain { lecture, phonologie, ecriture, comprehension, maths }
 
 Domain domainFromString(String s) => switch (s) {
-      'lecture' => Domain.lecture,
-      'phonologie' => Domain.phonologie,
-      'ecriture' => Domain.ecriture,
-      'comprehension' => Domain.comprehension,
-      'maths' => Domain.maths,
-      _ => throw ArgumentError('Domaine inconnu: $s'),
-    };
+  'lecture' => Domain.lecture,
+  'phonologie' => Domain.phonologie,
+  'ecriture' => Domain.ecriture,
+  'comprehension' => Domain.comprehension,
+  'maths' => Domain.maths,
+  _ => throw ArgumentError('Domaine inconnu: $s'),
+};
 
 const domainLabels = {
   Domain.lecture: 'Lecture',
@@ -34,11 +34,11 @@ class GraphemeUnit {
   const GraphemeUnit(this.token, this.letters, this.skill, this.type);
 
   factory GraphemeUnit.fromJson(Map<String, dynamic> j) => GraphemeUnit(
-        j['token'] as String,
-        j['letters'] as String,
-        j['skill'] as String,
-        UnitType.values.byName(j['type'] as String),
-      );
+    j['token'] as String,
+    j['letters'] as String,
+    j['skill'] as String,
+    UnitType.values.byName(j['type'] as String),
+  );
 }
 
 class Skill {
@@ -72,17 +72,17 @@ class Skill {
   String get shortLabel => label.split(' ').first;
 
   factory Skill.fromJson(Map<String, dynamic> j) => Skill(
-        id: j['id'] as String,
-        kind: SkillKind.values.byName(j['kind'] as String),
-        domain: domainFromString(j['domain'] as String),
-        label: j['label'] as String,
-        ipa: (j['ipa'] ?? '') as String,
-        level: j['level'] as String,
-        defaultOrder: j['order'] as int,
-        prerequisites: List<String>.from(j['prerequisites'] ?? const []),
-        confusables: List<String>.from(j['confusables'] ?? const []),
-        examples: List<String>.from(j['examples'] ?? const []),
-      );
+    id: j['id'] as String,
+    kind: SkillKind.values.byName(j['kind'] as String),
+    domain: domainFromString(j['domain'] as String),
+    label: j['label'] as String,
+    ipa: (j['ipa'] ?? '') as String,
+    level: j['level'] as String,
+    defaultOrder: j['order'] as int,
+    prerequisites: List<String>.from(j['prerequisites'] ?? const []),
+    confusables: List<String>.from(j['confusables'] ?? const []),
+    examples: List<String>.from(j['examples'] ?? const []),
+  );
 }
 
 class Curriculum {

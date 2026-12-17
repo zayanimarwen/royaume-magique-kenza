@@ -27,8 +27,7 @@ class Decomposition {
   List<GraphemeUnit> get units => [for (final s in syllables) ...s];
 
   /// Texte écrit de chaque syllabe (« cha », « peau »).
-  List<String> get writtenSyllables =>
-      [for (final s in syllables) s.map((u) => u.letters).join()];
+  List<String> get writtenSyllables => [for (final s in syllables) s.map((u) => u.letters).join()];
 
   Set<String> get requiredSkills => {for (final u in units) u.skill};
 
@@ -57,8 +56,10 @@ class Decomposition {
   }
 
   /// Graphèmes non muets en ordre (pour le jeu des lettres mobiles).
-  List<String> get spokenGraphemes =>
-      [for (final u in units) if (u.type != UnitType.silent) u.letters];
+  List<String> get spokenGraphemes => [
+    for (final u in units)
+      if (u.type != UnitType.silent) u.letters,
+  ];
 
   static Decomposition parse(String gpcs, Curriculum c) {
     final syls = <List<GraphemeUnit>>[];
@@ -104,27 +105,23 @@ class ReadingItem {
     this.baseStatus = ContentStatus.controleAuto,
   });
 
-  Set<String> get requiredSkills => {
-        ...decomposition.requiredSkills,
-        ...decomposition.structureSkills,
-      };
+  Set<String> get requiredSkills => {...decomposition.requiredSkills, ...decomposition.structureSkills};
 
   bool get isFunctionWord => category == 'outil';
 
-  ReadingItem copyWith({String? text, String? gpcs, Decomposition? decomposition, String? picture}) =>
-      ReadingItem(
-        id: id,
-        text: text ?? this.text,
-        kind: kind,
-        gpcs: gpcs ?? this.gpcs,
-        decomposition: decomposition ?? this.decomposition,
-        picture: picture ?? this.picture,
-        category: category,
-        level: level,
-        ipa: ipa,
-        note: note,
-        baseStatus: baseStatus,
-      );
+  ReadingItem copyWith({String? text, String? gpcs, Decomposition? decomposition, String? picture}) => ReadingItem(
+    id: id,
+    text: text ?? this.text,
+    kind: kind,
+    gpcs: gpcs ?? this.gpcs,
+    decomposition: decomposition ?? this.decomposition,
+    picture: picture ?? this.picture,
+    category: category,
+    level: level,
+    ipa: ipa,
+    note: note,
+    baseStatus: baseStatus,
+  );
 }
 
 class SentenceQuestion {
@@ -132,11 +129,8 @@ class SentenceQuestion {
   final List<String> choices;
   final int answer;
   const SentenceQuestion(this.prompt, this.choices, this.answer);
-  factory SentenceQuestion.fromJson(Map<String, dynamic> j) => SentenceQuestion(
-        j['prompt'] as String,
-        List<String>.from(j['choices'] as List),
-        j['answer'] as int,
-      );
+  factory SentenceQuestion.fromJson(Map<String, dynamic> j) =>
+      SentenceQuestion(j['prompt'] as String, List<String>.from(j['choices'] as List), j['answer'] as int);
 }
 
 class Sentence {
@@ -211,27 +205,32 @@ class Story {
   });
 
   factory Story.fromJson(Map<String, dynamic> j) => Story(
-        id: j['id'] as String,
-        title: j['title'] as String,
-        level: j['level'] as int,
-        listenMode: j['mode'] == 'listen',
-        scene: (j['scene'] ?? 'castle') as String,
-        characters: [
-          for (final c in (j['characters'] as List? ?? const []))
-            StoryCharacter(c['id'] as String, c['name'] as String, (c['role'] ?? '') as String),
-        ],
-        pages: [
-          for (final p in j['pages'] as List) StoryPage(p['text'] as String, (p['scene'] ?? j['scene'] ?? 'castle') as String),
-        ],
-        questions: [
-          for (final q in (j['questions'] as List? ?? const []))
-            StoryQuestion((q['type'] ?? 'explicite') as String, q['prompt'] as String,
-                List<String>.from(q['choices'] as List), q['answer'] as int),
-        ],
-        events: List<String>.from(j['events'] as List? ?? const []),
-        instructions: [
-          for (final i in (j['instructions'] as List? ?? const []))
-            StoryInstruction(i['prompt'] as String, List<String>.from(i['steps'] as List)),
-        ],
-      );
+    id: j['id'] as String,
+    title: j['title'] as String,
+    level: j['level'] as int,
+    listenMode: j['mode'] == 'listen',
+    scene: (j['scene'] ?? 'castle') as String,
+    characters: [
+      for (final c in (j['characters'] as List? ?? const []))
+        StoryCharacter(c['id'] as String, c['name'] as String, (c['role'] ?? '') as String),
+    ],
+    pages: [
+      for (final p in j['pages'] as List)
+        StoryPage(p['text'] as String, (p['scene'] ?? j['scene'] ?? 'castle') as String),
+    ],
+    questions: [
+      for (final q in (j['questions'] as List? ?? const []))
+        StoryQuestion(
+          (q['type'] ?? 'explicite') as String,
+          q['prompt'] as String,
+          List<String>.from(q['choices'] as List),
+          q['answer'] as int,
+        ),
+    ],
+    events: List<String>.from(j['events'] as List? ?? const []),
+    instructions: [
+      for (final i in (j['instructions'] as List? ?? const []))
+        StoryInstruction(i['prompt'] as String, List<String>.from(i['steps'] as List)),
+    ],
+  );
 }

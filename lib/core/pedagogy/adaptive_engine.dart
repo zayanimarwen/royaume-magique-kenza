@@ -70,19 +70,18 @@ class EngineConfig {
     double? acquisitionRatio,
     double? revisionRatio,
     double? discoveryRatio,
-  }) =>
-      EngineConfig(
-        readingOrder: readingOrder ?? this.readingOrder,
-        enabledDomains: enabledDomains ?? this.enabledDomains,
-        focusSkills: focusSkills ?? this.focusSkills,
-        disabledSkills: disabledSkills ?? this.disabledSkills,
-        difficultyOffset: difficultyOffset ?? this.difficultyOffset,
-        acquisitionRatio: acquisitionRatio ?? this.acquisitionRatio,
-        revisionRatio: revisionRatio ?? this.revisionRatio,
-        discoveryRatio: discoveryRatio ?? this.discoveryRatio,
-        maxLevel: maxLevel ?? this.maxLevel,
-        maxActiveNew: maxActiveNew,
-      );
+  }) => EngineConfig(
+    readingOrder: readingOrder ?? this.readingOrder,
+    enabledDomains: enabledDomains ?? this.enabledDomains,
+    focusSkills: focusSkills ?? this.focusSkills,
+    disabledSkills: disabledSkills ?? this.disabledSkills,
+    difficultyOffset: difficultyOffset ?? this.difficultyOffset,
+    acquisitionRatio: acquisitionRatio ?? this.acquisitionRatio,
+    revisionRatio: revisionRatio ?? this.revisionRatio,
+    discoveryRatio: discoveryRatio ?? this.discoveryRatio,
+    maxLevel: maxLevel ?? this.maxLevel,
+    maxActiveNew: maxActiveNew,
+  );
 }
 
 const _levelRank = {'GS': 0, 'CP': 1, 'CE1': 2};
@@ -101,12 +100,7 @@ class AdaptiveEngine {
   final LearnerModel model;
   EngineConfig config;
 
-  AdaptiveEngine({
-    required this.curriculum,
-    required this.bank,
-    required this.model,
-    required this.config,
-  });
+  AdaptiveEngine({required this.curriculum, required this.bank, required this.model, required this.config});
 
   MasteryRules get rules => model.rules;
 
@@ -130,9 +124,9 @@ class AdaptiveEngine {
   /// grande section : elles restent entraînées mais ne bloquent pas l'arrivée
   /// des premières consonnes (sinon aucune syllabe CV n'est lisible au départ).
   List<String> activeAcquisitions() => [
-        for (final (i, id) in readingOrder.take(math.max(model.introducedReadingCount, 1)).indexed)
-          if (i >= startupCount && !model.state(id).practiced(rules)) id,
-      ];
+    for (final (i, id) in readingOrder.take(math.max(model.introducedReadingCount, 1)).indexed)
+      if (i >= startupCount && !model.state(id).practiced(rules)) id,
+  ];
 
   static const int startupCount = 6;
 
@@ -245,9 +239,8 @@ class AdaptiveEngine {
     return Bucket.revision;
   }
 
-  int reviewsThisSession() => model.decisions
-      .where((d) => d.session == model.currentSession && d.reason.startsWith('Révision'))
-      .length;
+  int reviewsThisSession() =>
+      model.decisions.where((d) => d.session == model.currentSession && d.reason.startsWith('Révision')).length;
 
   /// Difficulté 1..3 selon l'entraînement, ajustée par le réglage parent.
   int difficultyFor(String skillId) {
@@ -271,7 +264,8 @@ class AdaptiveEngine {
   }
 
   math.Random rngFor(String activityId) => math.Random(
-      Object.hash(model.currentSession, model.history.length, model.decisions.length, activityId) & 0x7fffffff);
+    Object.hash(model.currentSession, model.history.length, model.decisions.length, activityId) & 0x7fffffff,
+  );
 
   /// Choisit la compétence à travailler parmi [candidates] (compatibles avec
   /// l'activité). Déterministe pour un état donné. Journalise la décision.
@@ -292,7 +286,10 @@ class AdaptiveEngine {
       Bucket.revision: config.revisionRatio,
       Bucket.decouverte: config.discoveryRatio,
     };
-    final available = [for (final b in Bucket.values) if (buckets[b]!.isNotEmpty) b];
+    final available = [
+      for (final b in Bucket.values)
+        if (buckets[b]!.isNotEmpty) b,
+    ];
     final total = available.fold<double>(0, (s, b) => s + ratios[b]!);
     var r = rng.nextDouble() * total;
     var bucket = available.first;
@@ -366,21 +363,27 @@ class AdaptiveEngine {
     for (final e in pairs.take(3)) {
       if (e.value < 2) continue;
       final p = e.key.split('|').map((id) => curriculum.skills[id]?.label ?? id).toList();
-      out.add('Confusion fréquente entre « ${p[0]} » et « ${p[1]} » (${e.value} fois) : '
-          'proposer des jeux d’écoute et des paires minimales.');
+      out.add(
+        'Confusion fréquente entre « ${p[0]} » et « ${p[1]} » (${e.value} fois) : '
+        'proposer des jeux d’écoute et des paires minimales.',
+      );
     }
     for (final s in model.skills.values) {
       if (s.struggling()) {
-        out.add('« ${curriculum.skills[s.skillId]?.label ?? s.skillId} » : réussites récentes faibles, '
-            'à retravailler avec aide.');
+        out.add(
+          '« ${curriculum.skills[s.skillId]?.label ?? s.skillId} » : réussites récentes faibles, '
+          'à retravailler avec aide.',
+        );
       }
     }
     final due = model.skills.values.where((s) => s.reviewDue(model.currentSession + 1)).length;
     if (due > 0) out.add('$due notion(s) à réviser lors de la prochaine séance (révision espacée).');
     final unvalidated = bank.words.where((w) => !bank.isEvaluative(w.id)).length;
     if (unvalidated > 0) {
-      out.add('$unvalidated mots ne sont pas encore validés manuellement : '
-          'ils ne comptent pas pour la maîtrise. Utilisez « Validation des contenus ».');
+      out.add(
+        '$unvalidated mots ne sont pas encore validés manuellement : '
+        'ils ne comptent pas pour la maîtrise. Utilisez « Validation des contenus ».',
+      );
     }
     return out;
   }

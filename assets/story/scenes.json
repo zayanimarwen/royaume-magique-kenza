@@ -1,0 +1,104 @@
+{
+ "format": "royaume-scenes/1",
+ "notes": "Scènes narratives (STORYBOARD.md § 4). qui = luna | kenza | zakaria | narrateur. decor = monde de l'aventure, chateau, tour, carte. {monde}, {gardien}, {objet} sont remplacés. Une réplique : 12 mots maximum, 6 pour Kenza.",
+ "scenes": {
+  "S00": {"titre": "Le début de l'aventure", "plans": [
+   {"decor": "chateau", "cast": [{"qui": "kenza", "x": 0.3, "humeur": "waving"}, {"qui": "luna", "x": 0.7, "humeur": "happy", "entree": "gauche"}],
+    "repliques": [
+     {"qui": "narrateur", "texte": "Il était une fois, dans un royaume plein de lumière, une petite princesse qui s'appelait Kenza."},
+     {"qui": "luna", "texte": "Bonjour Kenza ! Je suis Luna, ta licorne magique.", "humeur": "happy"},
+     {"qui": "kenza", "texte": "Bonjour Luna !", "humeur": "happy"}]},
+   {"decor": "tour", "cast": [{"qui": "kenza", "x": 0.22, "humeur": "listening"}, {"qui": "zakaria", "x": 0.55, "etat": "bulle"}, {"qui": "luna", "x": 0.83, "humeur": "thinking"}],
+    "repliques": [
+     {"qui": "narrateur", "texte": "Au sommet de la tour dort Zakaria, le grand frère de Kenza."},
+     {"qui": "luna", "texte": "Un sort de sommeil s'est posé sur le royaume.", "humeur": "thinking"},
+     {"qui": "zakaria", "texte": "Mmm… quel beau rêve…", "humeur": "sleeping"},
+     {"qui": "kenza", "texte": "Il dort dans une bulle !", "humeur": "thinking"}]},
+   {"decor": "carte", "cast": [{"qui": "kenza", "x": 0.32, "humeur": "happy"}, {"qui": "luna", "x": 0.68, "humeur": "celebrating"}],
+    "repliques": [
+     {"qui": "luna", "texte": "Dans chaque monde, en jouant, on réveille un morceau du sort.", "humeur": "talking"},
+     {"qui": "luna", "texte": "Chaque clé de cristal réveille un peu ton frère."},
+     {"qui": "kenza", "texte": "On y va, Luna !", "humeur": "celebrating"}]}
+  ]},
+  "S_MONDE": {"titre": "Arrivée : {monde}", "modele": true, "plans": [
+   {"decor": "{id}", "cast": [{"qui": "kenza", "x": 0.3, "humeur": "happy", "entree": "gauche"}, {"qui": "luna", "x": 0.7, "humeur": "talking", "entree": "gauche"}],
+    "repliques": [
+     {"qui": "luna", "texte": "{accueil}", "humeur": "happy"},
+     {"qui": "kenza", "texte": "{kenza}", "humeur": "happy"}]},
+   {"decor": "{id}", "cast": [{"qui": "kenza", "x": 0.25, "humeur": "listening"}, {"qui": "gardien", "x": 0.5}, {"qui": "luna", "x": 0.78, "humeur": "talking"}],
+    "repliques": [
+     {"qui": "luna", "texte": "{presentation}", "humeur": "talking"}]}
+  ]},
+  "S09": {"titre": "Le retour de Luna", "plans": [
+   {"decor": "carte", "cast": [{"qui": "kenza", "x": 0.3, "humeur": "waving"}, {"qui": "luna", "x": 0.7, "humeur": "happy"}],
+    "repliques": [
+     {"qui": "luna", "texte": "Te revoilà, Kenza ! On continue l'aventure ?", "humeur": "happy"},
+     {"qui": "kenza", "texte": "Oui, on continue !", "humeur": "happy"}]}
+  ]},
+  "S10": {"titre": "Un morceau du sort", "plans": [
+   {"decor": "{id}", "cast": [{"qui": "kenza", "x": 0.3, "humeur": "celebrating"}, {"qui": "luna", "x": 0.7, "humeur": "happy"}], "effet": "fragment",
+    "repliques": [
+     {"qui": "luna", "texte": "Un morceau du sort !", "humeur": "happy"},
+     {"qui": "kenza", "texte": "Encore un morceau !", "humeur": "celebrating"}]}
+  ]},
+  "S11": {"titre": "La clé de cristal", "plans": [
+   {"decor": "{id}", "cast": [{"qui": "kenza", "x": 0.3, "humeur": "celebrating"}, {"qui": "luna", "x": 0.7, "humeur": "celebrating"}], "effet": "cle",
+    "repliques": [
+     {"qui": "luna", "texte": "Les trois morceaux font une clé !", "humeur": "celebrating"},
+     {"qui": "kenza", "texte": "Une clé de cristal !", "humeur": "happy"}]},
+   {"decor": "tour", "cast": [{"qui": "kenza", "x": 0.22, "humeur": "waving"}, {"qui": "zakaria", "x": 0.55, "etat": "bulle"}, {"qui": "luna", "x": 0.83, "humeur": "talking"}], "effet": "cle_vole",
+    "repliques": [
+     {"qui": "luna", "texte": "Elle part réveiller Zakaria.", "humeur": "talking"},
+     {"qui": "kenza", "texte": "Vole, petite clé !", "humeur": "waving"}]}
+  ]},
+  "S12": {"titre": "Le réveil, étape 1", "plans": [
+   {"decor": "tour", "cast": [{"qui": "kenza", "x": 0.22, "humeur": "happy"}, {"qui": "zakaria", "x": 0.55, "etat": "bulle"}, {"qui": "luna", "x": 0.83, "humeur": "happy"}],
+    "repliques": [
+     {"qui": "narrateur", "texte": "Dans la tour, la bulle de cristal devient toute claire."},
+     {"qui": "luna", "texte": "On voit son sourire !", "humeur": "happy"},
+     {"qui": "kenza", "texte": "Il a l'air tout content.", "humeur": "happy"}]}
+  ]},
+  "S13": {"titre": "Le réveil, étape 2", "plans": [
+   {"decor": "tour", "cast": [{"qui": "kenza", "x": 0.22, "humeur": "happy"}, {"qui": "zakaria", "x": 0.55, "etat": "bulle"}, {"qui": "luna", "x": 0.83, "humeur": "happy"}],
+    "repliques": [
+     {"qui": "zakaria", "texte": "Kenza… Luna… on joue ensemble…", "humeur": "sleeping"},
+     {"qui": "luna", "texte": "Il parle en rêvant… il rêve de toi !", "humeur": "happy"},
+     {"qui": "kenza", "texte": "Je suis là, Zakaria !", "humeur": "waving"}]}
+  ]},
+  "S14": {"titre": "Le réveil, étape 3", "plans": [
+   {"decor": "tour", "cast": [{"qui": "kenza", "x": 0.22, "humeur": "listening"}, {"qui": "zakaria", "x": 0.55, "etat": "bulle"}, {"qui": "luna", "x": 0.83, "humeur": "celebrating"}],
+    "repliques": [
+     {"qui": "zakaria", "texte": "Mmm… encore un petit peu…", "humeur": "sleeping"},
+     {"qui": "luna", "texte": "Il a ouvert un œil ! Il est presque réveillé.", "humeur": "celebrating"},
+     {"qui": "kenza", "texte": "Courage, Zakaria !", "humeur": "encouraging"}]}
+  ]},
+  "S16": {"titre": "Zakaria se réveille", "plans": [
+   {"decor": "tour", "cast": [{"qui": "kenza", "x": 0.22, "humeur": "listening"}, {"qui": "zakaria", "x": 0.55, "etat": "bulle"}, {"qui": "luna", "x": 0.83, "humeur": "happy"}], "effet": "cle_vole",
+    "repliques": [
+     {"qui": "luna", "texte": "La huitième clé !", "humeur": "celebrating"},
+     {"qui": "narrateur", "texte": "Les huit clés touchent la bulle, et la bulle se met à briller."}]},
+   {"decor": "tour", "cast": [{"qui": "kenza", "x": 0.25, "humeur": "celebrating"}, {"qui": "zakaria", "x": 0.55, "etat": "eveille", "humeur": "happy"}, {"qui": "luna", "x": 0.85, "humeur": "celebrating"}], "effet": "bulles",
+    "repliques": [
+     {"qui": "narrateur", "texte": "La bulle éclate en mille bulles de savon !"},
+     {"qui": "zakaria", "texte": "Merci, petite sœur ! Tu as appris plein de choses !", "humeur": "happy"},
+     {"qui": "kenza", "texte": "Zakaria ! Tu es réveillé !", "humeur": "celebrating"},
+     {"qui": "luna", "texte": "Bravo à vous deux !", "humeur": "dancing"}]}
+  ]},
+  "S18": {"titre": "On se repose", "plans": [
+   {"decor": "chateau_nuit", "cast": [{"qui": "kenza", "x": 0.3, "humeur": "waving"}, {"qui": "luna", "x": 0.7, "humeur": "sleeping"}],
+    "repliques": [
+     {"qui": "luna", "texte": "On se repose. Le royaume nous attend, tout est bien gardé.", "humeur": "sleeping"},
+     {"qui": "kenza", "texte": "À bientôt, Luna !", "humeur": "waving"}]}
+  ]}
+ },
+ "mondes": {
+  "jardin":       {"scene": "S01", "accueil": "Voici le jardin des lettres !", "kenza": "Que de jolies fleurs !", "presentation": "{gardien} fait pousser des lettres. Aidons-le !"},
+  "foret":        {"scene": "S02", "accueil": "Écoute… la forêt chante !", "kenza": "J'entends de la musique !", "presentation": "C'est Pistache, le bébé dragon. Il adore les sons."},
+  "gare":         {"scene": "S03", "accueil": "Tchou tchou ! Voici la gare des syllabes !", "kenza": "Un train magique !", "presentation": "Le chef de gare a besoin de wagons bien rangés."},
+  "academie":     {"scene": "S04", "accueil": "Bienvenue à l'académie de magie !", "kenza": "Je vais écrire en magie !", "presentation": "La fée Virgule t'apprend à écrire avec ta baguette."},
+  "bibliotheque": {"scene": "S05", "accueil": "Chut… c'est la bibliothèque enchantée.", "kenza": "Que de livres !", "presentation": "Plume connaît toutes les histoires du royaume."},
+  "village":      {"scene": "S06", "accueil": "Voici le village des mathématiques !", "kenza": "Il y a des pommes !", "presentation": "Madame Pomme compte ses pommes. Tu l'aides ?"},
+  "grotte":       {"scene": "S07", "accueil": "Oh, la grotte des énigmes !", "kenza": "Ça brille partout !", "presentation": "Lumi éclaire le chemin. Elle aime les mystères."},
+  "ile":          {"scene": "S08", "accueil": "Ohé, voici l'île aux trésors !", "kenza": "Un coffre au trésor !", "presentation": "Pinçon garde le coffre aux souvenirs."}
+ }
+}

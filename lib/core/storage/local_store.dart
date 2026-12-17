@@ -27,8 +27,7 @@ class LocalStore {
     }
   }
 
-  Future<void> writeDoc(String name, Map<String, dynamic> doc) =>
-      _prefs.setString('$prefix$name', jsonEncode(doc));
+  Future<void> writeDoc(String name, Map<String, dynamic> doc) => _prefs.setString('$prefix$name', jsonEncode(doc));
 
   Future<void> deleteDoc(String name) => _prefs.remove('$prefix$name');
 
@@ -41,13 +40,13 @@ class LocalStore {
 
   /// Export complet (sauvegarde) au format JSON.
   Map<String, dynamic> exportAll({bool includeAudio = true}) => {
-        'app': 'royaume_kenza',
-        'format': 1,
-        'exportedAt': DateTime.now().toIso8601String(),
-        for (final d in documents)
-          if (readDoc(d) != null) d: readDoc(d),
-        if (includeAudio) 'customAudio': {for (final id in customAudioIds()) id: customAudio(id)},
-      };
+    'app': 'royaume_kenza',
+    'format': 1,
+    'exportedAt': DateTime.now().toIso8601String(),
+    for (final d in documents)
+      if (readDoc(d) != null) d: readDoc(d),
+    if (includeAudio) 'customAudio': {for (final id in customAudioIds()) id: customAudio(id)},
+  };
 
   /// Restauration : remplace les documents présents dans la sauvegarde.
   Future<void> importAll(Map<String, dynamic> data) async {

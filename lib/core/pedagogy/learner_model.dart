@@ -55,44 +55,44 @@ class Attempt {
   bool get autonomousSuccess => correct && firstTry && hints == 0 && !assisted;
 
   Map<String, dynamic> toJson() => {
-        't': at.millisecondsSinceEpoch,
-        's': session,
-        'a': activityId,
-        'm': mechanic,
-        'k': skills,
-        if (itemId != null) 'i': itemId,
-        'c': correct,
-        if (!firstTry) 'f': false,
-        if (hints > 0) 'h': hints,
-        if (assisted) 'as': true,
-        if (evaluative) 'e': true,
-        if (pseudo) 'p': true,
-        if (parentValidated) 'pv': true,
-        if (speechUncertain) 'su': true,
-        if (response != null) 'r': response,
-        if (expected != null) 'x': expected,
-        if (confusedWith != null) 'cw': confusedWith,
-      };
+    't': at.millisecondsSinceEpoch,
+    's': session,
+    'a': activityId,
+    'm': mechanic,
+    'k': skills,
+    if (itemId != null) 'i': itemId,
+    'c': correct,
+    if (!firstTry) 'f': false,
+    if (hints > 0) 'h': hints,
+    if (assisted) 'as': true,
+    if (evaluative) 'e': true,
+    if (pseudo) 'p': true,
+    if (parentValidated) 'pv': true,
+    if (speechUncertain) 'su': true,
+    if (response != null) 'r': response,
+    if (expected != null) 'x': expected,
+    if (confusedWith != null) 'cw': confusedWith,
+  };
 
   factory Attempt.fromJson(Map<String, dynamic> j) => Attempt(
-        at: DateTime.fromMillisecondsSinceEpoch(j['t'] as int),
-        session: j['s'] as int,
-        activityId: j['a'] as String,
-        mechanic: j['m'] as String,
-        skills: List<String>.from(j['k'] as List),
-        itemId: j['i'] as String?,
-        correct: j['c'] as bool,
-        firstTry: (j['f'] ?? true) as bool,
-        hints: (j['h'] ?? 0) as int,
-        assisted: (j['as'] ?? false) as bool,
-        evaluative: (j['e'] ?? false) as bool,
-        pseudo: (j['p'] ?? false) as bool,
-        parentValidated: (j['pv'] ?? false) as bool,
-        speechUncertain: (j['su'] ?? false) as bool,
-        response: j['r'] as String?,
-        expected: j['x'] as String?,
-        confusedWith: j['cw'] as String?,
-      );
+    at: DateTime.fromMillisecondsSinceEpoch(j['t'] as int),
+    session: j['s'] as int,
+    activityId: j['a'] as String,
+    mechanic: j['m'] as String,
+    skills: List<String>.from(j['k'] as List),
+    itemId: j['i'] as String?,
+    correct: j['c'] as bool,
+    firstTry: (j['f'] ?? true) as bool,
+    hints: (j['h'] ?? 0) as int,
+    assisted: (j['as'] ?? false) as bool,
+    evaluative: (j['e'] ?? false) as bool,
+    pseudo: (j['p'] ?? false) as bool,
+    parentValidated: (j['pv'] ?? false) as bool,
+    speechUncertain: (j['su'] ?? false) as bool,
+    response: j['r'] as String?,
+    expected: j['x'] as String?,
+    confusedWith: j['cw'] as String?,
+  );
 }
 
 enum SkillStatus {
@@ -246,22 +246,22 @@ class SkillState {
   bool reviewDue(int session) => nextReviewSession != null && nextReviewSession! <= session;
 
   Map<String, dynamic> toJson() => {
-        'id': skillId,
-        'n': attempts,
-        'ok': successes,
-        'auto': autonomousSuccesses,
-        'help': assistedSuccesses,
-        'p': practice,
-        'r': recent.map((e) => e ? 1 : 0).toList(),
-        'ev': evidence.map((e) => e.toJson()).toList(),
-        'cf': confusions,
-        if (introducedSession != null) 'is': introducedSession,
-        if (lastSession != null) 'ls': lastSession,
-        'rs': reviewStage,
-        if (nextReviewSession != null) 'nr': nextReviewSession,
-        if (parentMarkedKnown) 'pk': true,
-        if (wasMastered) 'wm': true,
-      };
+    'id': skillId,
+    'n': attempts,
+    'ok': successes,
+    'auto': autonomousSuccesses,
+    'help': assistedSuccesses,
+    'p': practice,
+    'r': recent.map((e) => e ? 1 : 0).toList(),
+    'ev': evidence.map((e) => e.toJson()).toList(),
+    'cf': confusions,
+    if (introducedSession != null) 'is': introducedSession,
+    if (lastSession != null) 'ls': lastSession,
+    'rs': reviewStage,
+    if (nextReviewSession != null) 'nr': nextReviewSession,
+    if (parentMarkedKnown) 'pk': true,
+    if (wasMastered) 'wm': true,
+  };
 
   factory SkillState.fromJson(Map<String, dynamic> j) {
     final s = SkillState(j['id'] as String)
@@ -291,11 +291,20 @@ class EngineDecision {
   final String skillId;
   final String reason;
   const EngineDecision(this.at, this.session, this.activityId, this.skillId, this.reason);
-  Map<String, dynamic> toJson() =>
-      {'t': at.millisecondsSinceEpoch, 's': session, 'a': activityId, 'k': skillId, 'r': reason};
+  Map<String, dynamic> toJson() => {
+    't': at.millisecondsSinceEpoch,
+    's': session,
+    'a': activityId,
+    'k': skillId,
+    'r': reason,
+  };
   factory EngineDecision.fromJson(Map<String, dynamic> j) => EngineDecision(
-      DateTime.fromMillisecondsSinceEpoch(j['t'] as int), j['s'] as int, j['a'] as String, j['k'] as String,
-      j['r'] as String);
+    DateTime.fromMillisecondsSinceEpoch(j['t'] as int),
+    j['s'] as int,
+    j['a'] as String,
+    j['k'] as String,
+    j['r'] as String,
+  );
 }
 
 /// Séance de jeu (pour le temps de jeu et le bilan).
@@ -312,19 +321,20 @@ class SessionRecord {
   Duration get duration => end.difference(start);
 
   Map<String, dynamic> toJson() => {
-        'i': index,
-        's': start.millisecondsSinceEpoch,
-        'e': end.millisecondsSinceEpoch,
-        'a': activities,
-        'st': stars,
-        'c': correct,
-        'n': answers,
-      };
-  factory SessionRecord.fromJson(Map<String, dynamic> j) => SessionRecord(
-        j['i'] as int,
-        DateTime.fromMillisecondsSinceEpoch(j['s'] as int),
-        DateTime.fromMillisecondsSinceEpoch(j['e'] as int),
-      )
+    'i': index,
+    's': start.millisecondsSinceEpoch,
+    'e': end.millisecondsSinceEpoch,
+    'a': activities,
+    'st': stars,
+    'c': correct,
+    'n': answers,
+  };
+  factory SessionRecord.fromJson(Map<String, dynamic> j) =>
+      SessionRecord(
+          j['i'] as int,
+          DateTime.fromMillisecondsSinceEpoch(j['s'] as int),
+          DateTime.fromMillisecondsSinceEpoch(j['e'] as int),
+        )
         ..activities = (j['a'] ?? 0) as int
         ..stars = (j['st'] ?? 0) as int
         ..correct = (j['c'] ?? 0) as int
@@ -387,14 +397,14 @@ class LearnerModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'v': 1,
-        'skills': [for (final s in skills.values) s.toJson()],
-        'history': [for (final a in history) a.toJson()],
-        'decisions': [for (final d in decisions) d.toJson()],
-        'sessions': [for (final s in sessions) s.toJson()],
-        'pairs': pairConfusions,
-        'intro': introducedReadingCount,
-      };
+    'v': 1,
+    'skills': [for (final s in skills.values) s.toJson()],
+    'history': [for (final a in history) a.toJson()],
+    'decisions': [for (final d in decisions) d.toJson()],
+    'sessions': [for (final s in sessions) s.toJson()],
+    'pairs': pairConfusions,
+    'intro': introducedReadingCount,
+  };
 
   factory LearnerModel.fromJson(Map<String, dynamic> j, {MasteryRules rules = const MasteryRules()}) {
     final m = LearnerModel(rules: rules);
@@ -402,11 +412,15 @@ class LearnerModel {
       final st = SkillState.fromJson(s as Map<String, dynamic>);
       m.skills[st.skillId] = st;
     }
-    m.history.addAll([for (final a in (j['history'] as List? ?? const [])) Attempt.fromJson(a as Map<String, dynamic>)]);
-    m.decisions.addAll(
-        [for (final d in (j['decisions'] as List? ?? const [])) EngineDecision.fromJson(d as Map<String, dynamic>)]);
-    m.sessions.addAll(
-        [for (final s in (j['sessions'] as List? ?? const [])) SessionRecord.fromJson(s as Map<String, dynamic>)]);
+    m.history.addAll([
+      for (final a in (j['history'] as List? ?? const [])) Attempt.fromJson(a as Map<String, dynamic>),
+    ]);
+    m.decisions.addAll([
+      for (final d in (j['decisions'] as List? ?? const [])) EngineDecision.fromJson(d as Map<String, dynamic>),
+    ]);
+    m.sessions.addAll([
+      for (final s in (j['sessions'] as List? ?? const [])) SessionRecord.fromJson(s as Map<String, dynamic>),
+    ]);
     (j['pairs'] as Map? ?? const {}).forEach((k, v) => m.pairConfusions[k as String] = v as int);
     m.introducedReadingCount = (j['intro'] ?? 0) as int;
     return m;

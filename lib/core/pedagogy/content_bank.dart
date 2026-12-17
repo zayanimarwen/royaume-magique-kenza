@@ -28,33 +28,32 @@ class ContentOverride {
     String? gpcs,
     String? comment,
     bool? hasCustomAudio,
-  }) =>
-      ContentOverride(
-        status: status ?? this.status,
-        text: text ?? this.text,
-        gpcs: gpcs ?? this.gpcs,
-        comment: comment ?? this.comment,
-        hasCustomAudio: hasCustomAudio ?? this.hasCustomAudio,
-        updatedAt: DateTime.now(),
-      );
+  }) => ContentOverride(
+    status: status ?? this.status,
+    text: text ?? this.text,
+    gpcs: gpcs ?? this.gpcs,
+    comment: comment ?? this.comment,
+    hasCustomAudio: hasCustomAudio ?? this.hasCustomAudio,
+    updatedAt: DateTime.now(),
+  );
 
   Map<String, dynamic> toJson() => {
-        if (status != null) 'status': status!.name,
-        if (text != null) 'text': text,
-        if (gpcs != null) 'gpcs': gpcs,
-        if (comment != null) 'comment': comment,
-        if (hasCustomAudio) 'audio': true,
-        'at': updatedAt.toIso8601String(),
-      };
+    if (status != null) 'status': status!.name,
+    if (text != null) 'text': text,
+    if (gpcs != null) 'gpcs': gpcs,
+    if (comment != null) 'comment': comment,
+    if (hasCustomAudio) 'audio': true,
+    'at': updatedAt.toIso8601String(),
+  };
 
   factory ContentOverride.fromJson(Map<String, dynamic> j) => ContentOverride(
-        status: j['status'] == null ? null : ContentStatus.values.byName(j['status'] as String),
-        text: j['text'] as String?,
-        gpcs: j['gpcs'] as String?,
-        comment: j['comment'] as String?,
-        hasCustomAudio: j['audio'] == true,
-        updatedAt: DateTime.tryParse((j['at'] ?? '') as String) ?? DateTime.now(),
-      );
+    status: j['status'] == null ? null : ContentStatus.values.byName(j['status'] as String),
+    text: j['text'] as String?,
+    gpcs: j['gpcs'] as String?,
+    comment: j['comment'] as String?,
+    hasCustomAudio: j['audio'] == true,
+    updatedAt: DateTime.tryParse((j['at'] ?? '') as String) ?? DateTime.now(),
+  );
 }
 
 /// Anomalie détectée automatiquement.
@@ -101,10 +100,8 @@ class ContentBank {
     Map<String, ContentOverride>? overrides,
     this.audioKeys,
     this.audioKeyOf,
-  })  : dialogues = {
-          for (final e in dialoguesJson.entries) e.key: List<String>.from(e.value as List),
-        },
-        overrides = overrides ?? {} {
+  }) : dialogues = {for (final e in dialoguesJson.entries) e.key: List<String>.from(e.value as List)},
+       overrides = overrides ?? {} {
     _loadReading(wordsJson, ContentKind.word, _words);
     _loadReading(pseudoJson, ContentKind.pseudo, _pseudo);
     _buildSyllables();
@@ -157,9 +154,7 @@ class ContentBank {
   }
 
   static const _sylVowels = ['a', 'i', 'o', 'u', 'é', 'ou', 'e'];
-  static const _sylConsonants = [
-    'l', 'r', 'f', 's', 'ch', 'v', 'j', 'm', 'n', 'p', 't', 'b', 'd', 'c', 'g', 'z'
-  ];
+  static const _sylConsonants = ['l', 'r', 'f', 's', 'ch', 'v', 'j', 'm', 'n', 'p', 't', 'b', 'd', 'c', 'g', 'z'];
 
   /// Syllabes CV générées (et VC simples), avec la même décomposition que les mots.
   void _buildSyllables() {
@@ -211,12 +206,15 @@ class ContentBank {
       final letters = item.decomposition.units.map((u) => u.letters).join();
       final expected = item.text.toLowerCase().replaceAll(RegExp(r"[ '\-]"), '');
       if (item.decomposition.units.isNotEmpty && letters != expected) {
-        anomalies.add(ContentAnomaly(item.id, 'Décomposition « $letters » différente de l’orthographe « ${item.text} »'));
+        anomalies.add(
+          ContentAnomaly(item.id, 'Décomposition « $letters » différente de l’orthographe « ${item.text} »'),
+        );
       }
       if (audioKeys != null && audioKeyOf != null && item.kind != ContentKind.pseudo) {
         if (!audioKeys!.contains(audioKeyOf!(item.text))) {
-          anomalies.add(ContentAnomaly(item.id, 'Pas de fichier audio pré-enregistré (voix système utilisée)',
-              blocking: false));
+          anomalies.add(
+            ContentAnomaly(item.id, 'Pas de fichier audio pré-enregistré (voix système utilisée)', blocking: false),
+          );
         }
       }
     }
@@ -231,8 +229,9 @@ class ContentBank {
     for (final s in _sentences.values) {
       for (final w in s.words) {
         if (!lex.contains(w.toLowerCase())) {
-          anomalies.add(ContentAnomaly(s.id, 'Mot « $w » absent de la banque : déchiffrabilité inconnue',
-              blocking: false));
+          anomalies.add(
+            ContentAnomaly(s.id, 'Mot « $w » absent de la banque : déchiffrabilité inconnue', blocking: false),
+          );
         }
       }
       final q = s.question;
@@ -271,12 +270,13 @@ class ContentBank {
     return null;
   }
 
-  late final Map<String, ReadingItem> _lexicon = {
-    for (final w in _words.values) w.text.toLowerCase(): w,
-  };
+  late final Map<String, ReadingItem> _lexicon = {for (final w in _words.values) w.text.toLowerCase(): w};
   ReadingItem? lookup(String text) => _lexicon[text.toLowerCase()];
 
-  List<ContentAnomaly> anomaliesFor(String id) => [for (final a in anomalies) if (a.itemId == id) a];
+  List<ContentAnomaly> anomaliesFor(String id) => [
+    for (final a in anomalies)
+      if (a.itemId == id) a,
+  ];
 
   /// Statut effectif : surcharge parent > anomalie bloquante > contrôle auto.
   ContentStatus statusOf(String id) {
@@ -307,26 +307,40 @@ class ContentBank {
   }
 
   List<ReviewEntry> reviewEntries() => [
-        for (final w in _words.values)
-          ReviewEntry(w.id, ContentKind.word, w.text,
-              detail: '${w.decomposition.writtenSyllables.join(' - ')}   [${w.gpcs}]${w.note != null ? '  ${w.note}' : ''}',
-              audioText: w.text),
-        for (final p in _pseudo.values)
-          ReviewEntry(p.id, ContentKind.pseudo, p.text,
-              detail: '${p.decomposition.writtenSyllables.join(' - ')}   /${p.ipa}/', ipa: p.ipa),
-        for (final s in _syllables.values)
-          ReviewEntry(s.id, ContentKind.syllable, s.text, audioText: s.text),
-        for (final s in _sentences.values)
-          ReviewEntry(s.id, ContentKind.sentence, s.text,
-              detail: s.question == null
-                  ? null
-                  : '${s.question!.prompt} → ${s.question!.choices[s.question!.answer]}',
-              audioText: s.text),
-        for (final st in _stories.values)
-          ReviewEntry(st.id, ContentKind.story, st.title,
-              detail: '${st.pages.length} pages, ${st.questions.length} questions, ${st.listenMode ? 'racontée' : 'à lire'}',
-              audioText: st.pages.first.text),
-      ];
+    for (final w in _words.values)
+      ReviewEntry(
+        w.id,
+        ContentKind.word,
+        w.text,
+        detail: '${w.decomposition.writtenSyllables.join(' - ')}   [${w.gpcs}]${w.note != null ? '  ${w.note}' : ''}',
+        audioText: w.text,
+      ),
+    for (final p in _pseudo.values)
+      ReviewEntry(
+        p.id,
+        ContentKind.pseudo,
+        p.text,
+        detail: '${p.decomposition.writtenSyllables.join(' - ')}   /${p.ipa}/',
+        ipa: p.ipa,
+      ),
+    for (final s in _syllables.values) ReviewEntry(s.id, ContentKind.syllable, s.text, audioText: s.text),
+    for (final s in _sentences.values)
+      ReviewEntry(
+        s.id,
+        ContentKind.sentence,
+        s.text,
+        detail: s.question == null ? null : '${s.question!.prompt} → ${s.question!.choices[s.question!.answer]}',
+        audioText: s.text,
+      ),
+    for (final st in _stories.values)
+      ReviewEntry(
+        st.id,
+        ContentKind.story,
+        st.title,
+        detail: '${st.pages.length} pages, ${st.questions.length} questions, ${st.listenMode ? 'racontée' : 'à lire'}',
+        audioText: st.pages.first.text,
+      ),
+  ];
 
   /// Réplique de Luna (sans variables substituées).
   List<String> lines(String context) => dialogues[context] ?? const [];

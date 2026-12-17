@@ -42,6 +42,7 @@ void main() {
           ],
         },
     ];
-    File(out).writeAsStringSync(const JsonEncoder.withIndent(' ').convert({'format': 'royaume-clips/1', 'clips': clips}));
+    File(out)
+        .writeAsStringSync(const JsonEncoder.withIndent(' ').convert({'format': 'royaume-clips/1', 'clips': clips}));
   });
 }

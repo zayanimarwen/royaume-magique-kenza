@@ -424,7 +424,9 @@ final Map<String, RigClip> builtinClips = {
     _tr('racine', RigProp.dy, [(0, 0), (0.45, -0.16), (0.9, 0), (1, 0)]),
     _tr('racine', RigProp.scaleY, [(0, 0.92), (0.15, 1.06), (0.85, 1.0), (0.95, 0.92), (1, 0.92)]),
     _tr('queue', RigProp.rotation, [(0, -12), (0.5, 12), (1, -12)]),
-    _tr('bras_d', RigProp.rotation, [(0, -20), (0.5, 15), (1, -20)]),
+    // Applaudissements : les deux bras se rejoignent devant la robe.
+    _tr('bras_g', RigProp.rotation, [(0, -12), (0.25, -30), (0.5, -12), (0.75, -30), (1, -12)]),
+    _tr('bras_d', RigProp.rotation, [(0, 12), (0.25, 30), (0.5, 12), (0.75, 30), (1, 12)]),
   ]),
   'encouragement': _clip('encouragement', 1.1, [
     _tr('tete', RigProp.rotation, [(0, 0), (0.5, 3), (1, 0)]),
@@ -434,11 +436,20 @@ final Map<String, RigClip> builtinClips = {
     _tr('racine', RigProp.dy, [(0, 0), (0.25, -0.03), (0.5, 0), (0.75, -0.03), (1, 0)]),
     _tr('queue', RigProp.rotation, [(0, 12), (0.5, -12), (1, 12)]),
   ]),
+  // Bras levé (côté droit de l'image) qui s'agite.
   'salut': _clip('salut', 1.2, [
-    _tr('bras_d', RigProp.rotation, [(0, -20), (0.5, 15), (1, -20)]),
+    _tr('bras_d', RigProp.rotation, [(0, -108), (0.25, -126), (0.5, -108), (0.75, -126), (1, -108)]),
+    _tr('tete', RigProp.rotation, [(0, 1.5), (0.5, 2.2), (1, 1.5)]),
+  ]),
+  // Joué en continu, sous toutes les humeurs : queue, crinière et bras
+  // bougent doucement pour que le personnage ne soit jamais figé.
+  'secondaire': _clip('secondaire', 3.6, [
+    _tr('queue', RigProp.rotation, [(0, -4), (0.5, 4), (1, -4)]),
+    _tr('criniere', RigProp.rotation, [(0, 1.2), (0.5, -1.2), (1, 1.2)]),
+    _tr('bras_g', RigProp.rotation, [(0, 1.5), (0.5, -1), (1, 1.5)]),
+    _tr('bras_d', RigProp.rotation, [(0, -1.5), (0.5, 1), (1, -1.5)]),
   ]),
   'repos': _clip('repos', 6.0, [
-    _tr('queue', RigProp.rotation, [(0, -3), (0.5, 3), (1, -3)]),
     _tr('oreille_g', RigProp.rotation, [(0, 0), (0.9, 0), (0.95, -6), (1, 0)]),
   ]),
 };

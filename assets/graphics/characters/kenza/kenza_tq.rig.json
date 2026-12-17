@@ -1,0 +1,44 @@
+{
+  "format": "royaume-rig/1",
+  "id": "kenza_tq",
+  "personnage": "kenza",
+  "canvas": [1024, 1536],
+  "sol": [0.500, 0.8685],
+  "cadre": [0.240, 0.190, 0.810, 0.875],
+  "retournable": true,
+  "note": "Lot 01 b (17/12), pose v2 avec diadème. Bras découpés par Claude dans la pose (bras_d_bas = côté gauche de l'image, bras_g_bas = côté droit) et glissés sous les manches (fichier robe_haut = les deux manches du corps sans bras). Yeux et bouches = zones modifiées des retouches.",
+  "pieces": [
+    {"id": "corps", "img": "characters/kenza/kenza_tq_corps", "pivot": [0.500, 0.8685], "z": 1},
+    {"id": "bras_g", "img": "characters/kenza/kenza_tq_bras_d_bas", "parent": "corps", "pivot": [0.4297, 0.4896], "z": 2},
+    {"id": "bras_d", "img": "characters/kenza/kenza_tq_bras_g_bas", "parent": "corps", "pivot": [0.6250, 0.4987], "z": 2.1},
+    {"id": "manches", "img": "characters/kenza/kenza_tq_robe_haut", "parent": "corps", "pivot": [0.5, 0.45], "z": 3},
+    {"id": "tete", "img": "characters/kenza/kenza_tq_tete", "parent": "corps", "pivot": [0.5469, 0.4167], "z": 4},
+    {"id": "yeux", "emplacement": "yeux", "parent": "tete", "pivot": [0.5469, 0.4167], "z": 5},
+    {"id": "bouche", "emplacement": "bouche", "parent": "tete", "pivot": [0.5469, 0.4167], "z": 6}
+  ],
+  "emplacements": {
+    "yeux": {"defaut": "ouverts", "images": {
+      "ouverts": "",
+      "mi_clos": "characters/kenza/kenza_tq_yeux_mi_clos",
+      "fermes": "characters/kenza/kenza_tq_yeux_fermes"
+    }},
+    "bouche": {"defaut": "fermee", "images": {
+      "fermee": "",
+      "m": "characters/kenza/kenza_tq_bouche_m",
+      "e": "characters/kenza/kenza_tq_bouche_e",
+      "a": "characters/kenza/kenza_tq_bouche_a",
+      "o": "characters/kenza/kenza_tq_bouche_o"
+    }}
+  },
+  "visemes": {"ferme": "fermee", "m": "m", "e": "e", "a": "a", "o": "o"},
+  "expressions": {
+    "neutre": {"yeux": "ouverts", "bouche": "fermee"},
+    "sourire": {"yeux": "ouverts", "bouche": "fermee"},
+    "joie": {"yeux": "ouverts", "bouche": "a"},
+    "tendresse": {"yeux": "mi_clos", "bouche": "fermee"},
+    "reflexion": {"yeux": "mi_clos", "bouche": "m"},
+    "sommeil": {"yeux": "fermes", "bouche": "fermee"}
+  },
+  "limites_rotation": {"tete": 2.5},
+  "obligatoires": ["corps", "tete", "yeux", "bouche", "bras_g", "bras_d", "manches"]
+}

@@ -150,7 +150,7 @@ void main() {
           isNotNull,
           reason: 'rig de Luna livré et complet (lot 01)',
         );
-        expect(luna!.rotationLimits['tete'], lessThanOrEqualTo(3));
+        expect(luna!.rotationLimits['tete'], lessThanOrEqualTo(5));
         expect(luna.frame, isNotNull);
       },
     );

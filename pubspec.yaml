@@ -80,6 +80,7 @@ flutter:
     - assets/images/words/
     # graphics:begin (bloc régénéré par tools/graphics/check_assets.py --apply)
     - assets/graphics/
+    - assets/graphics/characters/kenza/
     - assets/graphics/characters/luna/
     # graphics:end
   fonts:

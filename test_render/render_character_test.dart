@@ -1,6 +1,9 @@
 // Rendu image par image d'un personnage illustré, pour contrôle visuel
 // (hors de la suite de tests). Usage :
 //   flutter test test_render/render_character_test.dart --dart-define=OUT=/tmp/frames --dart-define=WHO=luna
+// La parole est pilotée par l'enveloppe d'une vraie réplique enregistrée
+// (voix Siwis, clé CLIP) : la vidéo peut ensuite être montée avec ce son.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -12,9 +15,11 @@ import 'package:royaume_kenza/ui/art/luna.dart';
 import 'package:royaume_kenza/ui/art/princess.dart';
 import 'package:royaume_kenza/ui/graphics/asset_registry.dart';
 import 'package:royaume_kenza/ui/graphics/rig/character_view.dart';
+import 'package:royaume_kenza/ui/graphics/rig/rig_animator.dart';
 
 const out = String.fromEnvironment('OUT', defaultValue: '/tmp/frames');
 const who = String.fromEnvironment('WHO', defaultValue: 'luna');
+const clip = String.fromEnvironment('CLIP', defaultValue: '65b4f165d891e318');
 
 void main() {
   testWidgets('rendu', (tester) async {
@@ -24,27 +29,42 @@ void main() {
     expect(rig, isNotNull, reason: 'rig $rigId incomplet : ${reg.report.fallbacks}');
     await tester.runAsync(() => Future.wait(rig!.allImages.map(reg.decode)));
     AssetRegistry.current.value = reg;
-    tester.view.physicalSize = const Size(480, 480);
+    final env = (await tester.runAsync(() async {
+      final j = jsonDecode(await rootBundle.loadString('assets/audio/tts/siwis/envelopes.json'));
+      return (j['e'] as Map)[clip] as String;
+    }))!;
+    const size = 520.0;
+    tester.view.physicalSize = const Size(size + 40, size + 40);
     tester.view.devicePixelRatio = 1;
     final key = GlobalKey();
-    final mood = ValueNotifier(LunaMood.idle);
+    final mood = ValueNotifier(CharacterMood.idle);
     final talking = ValueNotifier(false);
+    final level = ValueNotifier<double>(-1);
     await tester.pumpWidget(Directionality(
       textDirection: TextDirection.ltr,
       child: ColoredBox(
-        color: const Color(0xFFEDE6FA),
+        color: const Color(0xFFFFF5E3),
         child: Center(
           child: RepaintBoundary(
             key: key,
-            child: ColoredBox(
-              color: const Color(0xFFEDE6FA),
+            child: Container(
+              color: const Color(0xFFFFF5E3),
+              width: size,
+              height: size,
+              alignment: Alignment.center,
               child: ValueListenableBuilder(
                 valueListenable: mood,
                 builder: (_, m, _) => ValueListenableBuilder(
                   valueListenable: talking,
-                  builder: (_, t, _) => who == 'luna'
-                      ? LunaWidget(size: 440, mood: m, talking: t)
-                      : PrincessAvatar(size: 440, waving: t),
+                  builder: (_, t, _) => CharacterView(
+                    rig: rigId,
+                    width: who == 'luna' ? size : size * 0.62,
+                    height: size,
+                    mood: m,
+                    talking: t,
+                    mouthLevel: level,
+                    fallback: (_) => const SizedBox(),
+                  ),
                 ),
               ),
             ),
@@ -52,24 +72,35 @@ void main() {
         ),
       ),
     ));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
     await tester.pump();
     expect(find.byType(CharacterView), findsOneWidget);
     Directory(out).createSync(recursive: true);
-    // Script : repos 4 s, parole 4 s, joie 2 s, célébration 2 s, sommeil 2 s.
-    final script = <(double, LunaMood, bool)>[
-      (4, LunaMood.idle, false),
-      (4, LunaMood.idle, true),
-      (2, LunaMood.happy, false),
-      (2.7, LunaMood.celebrating, false),
-      (2, LunaMood.sleeping, false),
+    final talkSecs = env.length * 0.04 + 0.4;
+    // (durée, humeur, parole) : la parole dure le temps de la réplique.
+    final script = <(double, CharacterMood, bool)>[
+      (3, CharacterMood.idle, false),
+      (talkSecs, CharacterMood.idle, true),
+      if (who == 'kenza') ...[
+        (2.4, CharacterMood.waving, false),
+        (2.7, CharacterMood.celebrating, false),
+      ] else ...[
+        (2, CharacterMood.happy, false),
+        (2.7, CharacterMood.celebrating, false),
+        (2, CharacterMood.dancing, false),
+      ],
+      (2.5, CharacterMood.sleeping, false),
     ];
     var n = 0;
+    final log = StringBuffer();
     for (final (secs, m, t) in script) {
       mood.value = m;
       talking.value = t;
+      log.writeln('${(n / 25).toStringAsFixed(2)} ${m.name}${t ? ' parole' : ''}');
       final frames = (secs * 25).round();
       for (var i = 0; i < frames; i++) {
+        // 40 ms par image = une tranche d'enveloppe.
+        level.value = !t ? -1 : (i < env.length ? (env.codeUnitAt(i) - 48) / 9 : 0);
         await tester.pump(const Duration(milliseconds: 40));
         final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
         final bytes = await tester.runAsync(() async {
@@ -80,6 +111,8 @@ void main() {
         File('$out/f${(n++).toString().padLeft(4, '0')}.png').writeAsBytesSync(bytes!);
       }
     }
+    File('$out/script.txt').writeAsStringSync(log.toString());
+    debugPrint(log.toString());
     tester.view.reset();
   });
 }

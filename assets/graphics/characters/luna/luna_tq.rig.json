@@ -6,12 +6,14 @@
   "sol": [0.480, 0.906],
   "cadre": [0.250, 0.040, 0.730, 0.915],
   "retournable": true,
-  "note": "Découpé le 17/12 dans luna_tq_pose (lot 01). La queue reste solidaire du corps ; yeux fermés et bouches ouvertes provisoires, dessinés par programme en attendant des variantes générées.",
+  "note": "Lot 01 b (17/12) : retouches ChatGPT de la pose recalées par Claude. Corps et tête sans crinière ni queue ; crinière entière (fichier criniere_avant_t1) et queue (queue_t1) animées à part. Yeux et bouches = zones modifiées des retouches.",
   "pieces": [
+    {"id": "queue", "img": "characters/luna/luna_tq_queue_t1", "parent": "corps", "pivot": [0.4232, 0.5859], "z": 0},
     {"id": "corps", "img": "characters/luna/luna_tq_corps", "pivot": [0.480, 0.906], "z": 1},
     {"id": "tete", "img": "characters/luna/luna_tq_tete", "parent": "corps", "pivot": [0.6055, 0.5469], "z": 2},
     {"id": "yeux", "emplacement": "yeux", "parent": "tete", "pivot": [0.6055, 0.5469], "z": 3},
-    {"id": "bouche", "emplacement": "bouche", "parent": "tete", "pivot": [0.6055, 0.5469], "z": 4}
+    {"id": "bouche", "emplacement": "bouche", "parent": "tete", "pivot": [0.6055, 0.5469], "z": 4},
+    {"id": "criniere", "img": "characters/luna/luna_tq_criniere_avant_t1", "parent": "tete", "pivot": [0.5534, 0.2344], "z": 5}
   ],
   "emplacements": {
     "yeux": {"defaut": "ouverts", "images": {
@@ -21,19 +23,19 @@
     }},
     "bouche": {"defaut": "fermee_sourire", "images": {
       "fermee_sourire": "",
-      "mi_ouverte": "characters/luna/luna_tq_bouche_mi_ouverte",
       "ouverte": "characters/luna/luna_tq_bouche_ouverte",
       "o": "characters/luna/luna_tq_bouche_o"
     }}
   },
-  "visemes": {"ferme": "fermee_sourire", "m": "fermee_sourire", "e": "mi_ouverte", "a": "ouverte", "o": "o"},
+  "visemes": {"ferme": "fermee_sourire", "m": "fermee_sourire", "e": "o", "a": "ouverte", "o": "o"},
   "expressions": {
     "neutre": {"yeux": "ouverts", "bouche": "fermee_sourire"},
     "sourire": {"yeux": "ouverts", "bouche": "fermee_sourire"},
     "joie": {"yeux": "ouverts", "bouche": "ouverte"},
     "tendresse": {"yeux": "mi_clos", "bouche": "fermee_sourire"},
+    "reflexion": {"yeux": "mi_clos", "bouche": "fermee_sourire"},
     "sommeil": {"yeux": "fermes", "bouche": "fermee_sourire"}
   },
-  "limites_rotation": {"tete": 2.5},
-  "obligatoires": ["corps", "tete", "yeux", "bouche"]
+  "limites_rotation": {"tete": 4, "criniere": 3, "queue": 15},
+  "obligatoires": ["corps", "tete", "yeux", "bouche", "queue", "criniere"]
 }

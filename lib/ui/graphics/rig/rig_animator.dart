@@ -123,6 +123,7 @@ class RigAnimator {
     final sleeping = mood == CharacterMood.sleeping;
     if (!reduceMotion) {
       play(clip(sleeping ? 'respiration_sommeil' : 'respiration'));
+      if (!sleeping) play(clip('secondaire'));
       final name = _moodClip[mood];
       if (name != null) play(clip(name));
       if (talking && mood != CharacterMood.talking) play(clip('parole'));
@@ -185,10 +186,12 @@ class RigAnimator {
   /// Forme de bouche générique : ferme, m, e, a, o.
   static String _viseme(double t, double? level, bool reduceMotion) {
     if (level != null) {
+      // Grande bouche seulement sur les pics : une parole normale alterne
+      // surtout bouche entrouverte et arrondie.
       if (level < 0.12) return 'ferme';
-      if (level < 0.4) return 'e';
-      // Voix forte : bouche grande ouverte, parfois arrondie pour varier.
-      return _hash((t / 0.16).floor()) < 0.25 ? 'o' : 'a';
+      if (level < 0.5) return 'e';
+      if (level < 0.85) return 'o';
+      return 'a';
     }
     if (reduceMotion) return (t / 0.3).floor().isEven ? 'a' : 'ferme';
     final seg = (t / 0.115).floor();

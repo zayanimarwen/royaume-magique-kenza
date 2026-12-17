@@ -1,200 +1,516 @@
 {
  "version": 1,
- "generated": "2026-12-17T10:52:26Z",
+ "generated": "2026-12-17T12:10:45Z",
  "attendues": 603,
  "images": {
-  "characters/luna/luna_tq_bouche_mi_ouverte": {
-   "path": "assets/graphics/characters/luna/luna_tq_bouche_mi_ouverte.webp",
+  "characters/kenza/kenza_tq_bouche_a": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_a.webp",
    "size": [
-    51,
-    28
+    141,
+    121
    ],
    "alpha": true,
-   "bytes": 474,
+   "bytes": 6348,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "324b20ed3cdd8337d749c37a5a638ee44a450bc2",
+   "sha1": "601f84084dc1789372dbdfebd0fda8a9a7d3da16",
    "canvasRect": [
-    993,
-    446,
-    51,
-    28
+    513,
+    546,
+    141,
+    121
+   ]
+  },
+  "characters/kenza/kenza_tq_bouche_e": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_e.webp",
+   "size": [
+    137,
+    121
+   ],
+   "alpha": true,
+   "bytes": 6624,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "80ff680773ba99c093f9bf2de52d4aab1ea809ee",
+   "canvasRect": [
+    525,
+    546,
+    137,
+    121
+   ]
+  },
+  "characters/kenza/kenza_tq_bouche_m": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_m.webp",
+   "size": [
+    134,
+    121
+   ],
+   "alpha": true,
+   "bytes": 4760,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "08b43a34451f2758043029ac423170d06e5a5655",
+   "canvasRect": [
+    528,
+    546,
+    134,
+    121
+   ]
+  },
+  "characters/kenza/kenza_tq_bouche_o": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bouche_o.webp",
+   "size": [
+    142,
+    121
+   ],
+   "alpha": true,
+   "bytes": 5722,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "1d8b28d86ce2eb866813d08287858132129bc04b",
+   "canvasRect": [
+    513,
+    546,
+    142,
+    121
+   ]
+  },
+  "characters/kenza/kenza_tq_bras_d_bas": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bras_d_bas.webp",
+   "size": [
+    179,
+    274
+   ],
+   "alpha": true,
+   "bytes": 8930,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "b57c161fea538e6a416301acf77c9cd802af2cb0",
+   "canvasRect": [
+    277,
+    720,
+    179,
+    274
+   ]
+  },
+  "characters/kenza/kenza_tq_bras_g_bas": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bras_g_bas.webp",
+   "size": [
+    174,
+    221
+   ],
+   "alpha": true,
+   "bytes": 6416,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "02f9611abdf3bb80c295b2e12ad31918bc307ed1",
+   "canvasRect": [
+    600,
+    758,
+    174,
+    221
+   ]
+  },
+  "characters/kenza/kenza_tq_corps": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_corps.webp",
+   "size": [
+    475,
+    1027
+   ],
+   "alpha": true,
+   "bytes": 121116,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "20bc387ce4da3ef05aa73461c9e87ba7d747e667",
+   "canvasRect": [
+    276,
+    310,
+    475,
+    1027
+   ]
+  },
+  "characters/kenza/kenza_tq_robe_haut": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_haut.webp",
+   "size": [
+    296,
+    151
+   ],
+   "alpha": true,
+   "bytes": 14188,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "1e7e1a39c6b2aade1a659e7538c6b026991492c3",
+   "canvasRect": [
+    374,
+    635,
+    296,
+    151
+   ]
+  },
+  "characters/kenza/kenza_tq_robe_haut_gris": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_haut_gris.webp",
+   "size": [
+    296,
+    151
+   ],
+   "alpha": true,
+   "bytes": 9272,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "ffbd2fe4bb7e76b09395fa33d638b7e138bd3f56",
+   "canvasRect": [
+    374,
+    635,
+    296,
+    151
+   ]
+  },
+  "characters/kenza/kenza_tq_tete": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_tete.webp",
+   "size": [
+    314,
+    349
+   ],
+   "alpha": true,
+   "bytes": 31568,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "30f8c7a47de604ffc3759701c462e672042597b8",
+   "canvasRect": [
+    345,
+    310,
+    314,
+    349
+   ]
+  },
+  "characters/kenza/kenza_tq_yeux_fermes": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_yeux_fermes.webp",
+   "size": [
+    159,
+    86
+   ],
+   "alpha": true,
+   "bytes": 5396,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "5635b32106720f2a59da3d9d9f4d61529a9c6f4b",
+   "canvasRect": [
+    486,
+    476,
+    159,
+    86
+   ]
+  },
+  "characters/kenza/kenza_tq_yeux_mi_clos": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_yeux_mi_clos.webp",
+   "size": [
+    155,
+    75
+   ],
+   "alpha": true,
+   "bytes": 4912,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "ac3b9e0f60619255df884f729cb20cc37708e26f",
+   "canvasRect": [
+    487,
+    487,
+    155,
+    75
    ]
   },
   "characters/luna/luna_tq_bouche_o": {
    "path": "assets/graphics/characters/luna/luna_tq_bouche_o.webp",
    "size": [
-    27,
-    29
+    90,
+    69
    ],
    "alpha": true,
-   "bytes": 476,
+   "bytes": 2064,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "6fc67571a4b2dc34180ceb03e4899b74ad61b4dd",
+   "sha1": "f7ad15f3ef71dbaae024b7e3403de9737d3458fb",
    "canvasRect": [
-    1002,
-    448,
-    27,
-    29
+    971,
+    425,
+    90,
+    69
    ]
   },
   "characters/luna/luna_tq_bouche_ouverte": {
    "path": "assets/graphics/characters/luna/luna_tq_bouche_ouverte.webp",
    "size": [
-    51,
-    38
+    111,
+    96
    ],
    "alpha": true,
-   "bytes": 672,
+   "bytes": 3824,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "24c8c871da6c4c739d4c72277c5f33dc8fe5331b",
+   "sha1": "8341946d2b3ff5aa535cf4cc540f2bb70dc0e61d",
    "canvasRect": [
-    993,
-    446,
-    51,
-    38
+    958,
+    418,
+    111,
+    96
    ]
   },
   "characters/luna/luna_tq_corps": {
    "path": "assets/graphics/characters/luna/luna_tq_corps.webp",
    "size": [
-    602,
-    463
+    418,
+    504
    ],
    "alpha": true,
-   "bytes": 52600,
+   "bytes": 34514,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "634c4d46d12e553e4cf483871bfeef8ca4f6fa0f",
+   "sha1": "ad91bc2629daffbe6e576f5f980e54950d9ca871",
    "canvasRect": [
-    401,
-    468,
-    602,
-    463
+    585,
+    428,
+    418,
+    504
    ]
   },
   "characters/luna/luna_tq_corps_gris": {
    "path": "assets/graphics/characters/luna/luna_tq_corps_gris.webp",
    "size": [
-    602,
-    463
+    418,
+    504
    ],
    "alpha": true,
-   "bytes": 32124,
+   "bytes": 21460,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "f62f1f5d25cf012f5a12ff54806e9353a6a8c3c5",
+   "sha1": "41b54c74435413fbe8f67eefca132f7d67e2d9a0",
    "canvasRect": [
-    401,
-    468,
-    602,
-    463
+    585,
+    428,
+    418,
+    504
+   ]
+  },
+  "characters/luna/luna_tq_criniere_avant_t1": {
+   "path": "assets/graphics/characters/luna/luna_tq_criniere_avant_t1.webp",
+   "size": [
+    391,
+    475
+   ],
+   "alpha": true,
+   "bytes": 35582,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "39d73a4c064cae9606ea8a86c0cee14f64035012",
+   "canvasRect": [
+    640,
+    169,
+    391,
+    475
+   ]
+  },
+  "characters/luna/luna_tq_criniere_avant_t1_gris": {
+   "path": "assets/graphics/characters/luna/luna_tq_criniere_avant_t1_gris.webp",
+   "size": [
+    391,
+    475
+   ],
+   "alpha": true,
+   "bytes": 21952,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "27e19c38b4da074bf2db80e5304c208d7d78dfdd",
+   "canvasRect": [
+    640,
+    169,
+    391,
+    475
+   ]
+  },
+  "characters/luna/luna_tq_queue_t1": {
+   "path": "assets/graphics/characters/luna/luna_tq_queue_t1.webp",
+   "size": [
+    297,
+    364
+   ],
+   "alpha": true,
+   "bytes": 21572,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "36565c1ee0851cd4c85f19a3a5ecbe1e40125b78",
+   "canvasRect": [
+    399,
+    511,
+    297,
+    364
+   ]
+  },
+  "characters/luna/luna_tq_queue_t1_gris": {
+   "path": "assets/graphics/characters/luna/luna_tq_queue_t1_gris.webp",
+   "size": [
+    297,
+    364
+   ],
+   "alpha": true,
+   "bytes": 13284,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_01",
+   "sha1": "d19ed1cdfbf91ea5461e21f7b4c28364a6265f0c",
+   "canvasRect": [
+    399,
+    511,
+    297,
+    364
    ]
   },
   "characters/luna/luna_tq_tete": {
    "path": "assets/graphics/characters/luna/luna_tq_tete.webp",
    "size": [
-    423,
-    595
+    417,
+    539
    ],
    "alpha": true,
-   "bytes": 51864,
+   "bytes": 30602,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "c66c65b6dc11527518091d7ad817ccb84fc29e4a",
+   "sha1": "156616907fe79132f9aab5a8d7ec6ef166f1af1b",
    "canvasRect": [
-    644,
-    64,
-    423,
-    595
+    653,
+    57,
+    417,
+    539
    ]
   },
   "characters/luna/luna_tq_tete_gris": {
    "path": "assets/graphics/characters/luna/luna_tq_tete_gris.webp",
    "size": [
-    423,
-    595
+    417,
+    539
    ],
    "alpha": true,
-   "bytes": 31482,
+   "bytes": 19632,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "ca8379b3182346423fda3347a0db99ef1256fe7e",
+   "sha1": "324ac5ae73391b6ffce85ad9cece1557fc6eba81",
    "canvasRect": [
-    644,
-    64,
-    423,
-    595
+    653,
+    57,
+    417,
+    539
    ]
   },
   "characters/luna/luna_tq_yeux_fermes": {
    "path": "assets/graphics/characters/luna/luna_tq_yeux_fermes.webp",
    "size": [
-    155,
-    104
+    202,
+    144
    ],
    "alpha": true,
-   "bytes": 5436,
+   "bytes": 7748,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "2b7f8b3def466d708d7b9c3416da6e9ee5470403",
+   "sha1": "82f3f63b7f0da401511da123d826a35abd89e22c",
    "canvasRect": [
-    876,
-    325,
-    155,
-    104
+    860,
+    288,
+    202,
+    144
    ]
   },
   "characters/luna/luna_tq_yeux_mi_clos": {
    "path": "assets/graphics/characters/luna/luna_tq_yeux_mi_clos.webp",
    "size": [
-    153,
-    101
+    199,
+    144
    ],
    "alpha": true,
-   "bytes": 4878,
+   "bytes": 11244,
    "anchor": [
     0.5,
     0.898
    ],
    "lot": "lot_01",
-   "sha1": "249422297309ba93b882dc6641feaade61e15164",
+   "sha1": "f7a215768eb96fde8361c062bbeb625244bed364",
    "canvasRect": [
-    876,
-    325,
-    153,
-    101
+    860,
+    288,
+    199,
+    144
    ]
   }
  },
  "scenes": [],
  "rigs": [
+  "characters/kenza/kenza_tq",
   "characters/luna/luna_tq"
  ]
 }

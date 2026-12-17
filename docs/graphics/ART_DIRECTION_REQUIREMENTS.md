@@ -149,7 +149,7 @@ Hauteur de référence : Kenza debout = 1,00 (pieds au sommet de la tête, sans 
 | Personnage | Hauteur relative |
 |---|---|
 | Kenza | 1,00 |
-| Zakaria debout | 1,20 par défaut (nettement plus grand, environ une tête de plus dans la scène de groupe ; à ajuster selon l'âge réel, décision ouverte) |
+| Zakaria debout | **1,30** (Zakaria a 11 ans, Kenza 5 ans : décision de Marwen du 17/12) |
 | Luna (sabots → pointe de la corne) | 0,85 |
 | Fée Virgule, Chef Tchou-Tchou, Madame Pomme | 0,85 à 0,95 |
 | Plume (chouette), Pistache (dragon) | 0,60 à 0,70 |
@@ -221,10 +221,10 @@ Hors périmètre volontaire : chaussures, ailes et bijoux **à choisir** n'exist
 
 <!-- bloc:DESCRIPTION_ZAKARIA -->
 ```text
-Zakaria, grand frère de Kenza, garçon d'âge scolaire nettement plus grand que sa sœur (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
+Zakaria, grand frère de Kenza, garçon de 11 ans nettement plus grand que sa sœur de 5 ans (environ 4 têtes de haut, silhouette plus élancée), en 3D stylisée, même famille de visage stylisé que Kenza : grands yeux brun foncé à deux reflets, sourcils bruns droits, petit nez, sourire calme et bienveillant bouche fermée, joues légèrement rosées ; teint doré clair comme sa sœur ; cheveux brun foncé courts et épais, un peu en bataille sur le dessus, petite mèche sur le front, côtés courts ; lunettes à fine monture transparente gris clair, verres sans reflet qui laissent bien voir les yeux ; tenue de prince : tunique bleu roi satinée à col montant crème, passepoils et broderies de feuillages dorés sur la poitrine, fermoir doré à pierre bleue au col, manches crème à brassards bleu roi bordés d'or, ceinture de cuir brun à grande boucle dorée carrée, pantalon bleu roi à bandes dorées, bottines brunes ; cape bleu roi doublée de violet prune, bordée d'un galon doré, attachée aux deux épaules ; blason en écu bleu bordé d'or orné d'une petite couronne dorée sur l'épaule ; pas de couronne sur la tête.
 ```
 
-**Proportions** : 4 têtes, détail chiffré au § 2.3. Debout : **1 300 px** sur toile 1024×1536, pieds à y = 1 400 (même échelle de pixels que Kenza : 1 300 = 1,20 × 1 080).
+**Proportions** : 4 têtes, détail chiffré au § 2.3. Debout : **1 300 px** sur toile 1024×1536, pieds à y = 1 400 Il est dessiné à 1 300 px pour tenir dans la toile avec la marge ; Flutter l'agrandit de 1,08 pour obtenir 1,30 × la hauteur de Kenza (1 300 × 1,08 = 1 404 ≈ 1,30 × 1 080).
 
 **Palette** : tunique et cape bleu roi (proche `#2E4AA8`, hors palette officielle : couleur propre du personnage), doublure violet prune (proche `#5A2A6E`), or `#FFC94A`, col et manches crème `#FFF5E3`, cuir brun.
 
@@ -421,7 +421,7 @@ Les prompts de `IMAGE_GENERATION_PROMPTS.md` ont déjà ces textes insérés.
 
 **Formats** : PNG RGBA 8 bits sRGB, fond transparent réel, tailles natives ChatGPT uniquement (§ 1.1). Fiches de référence : jamais converties, jamais embarquées. Calques : WebP q90 à l'intégration, plafonds de poids du § 1.1.
 
-**Tailles relatives** (réglées dans Flutter, § 1.7) : Kenza 1,00 ; Zakaria 1,20 ; Luna 0,85 (sabots → pointe de la corne ; 0,70 jusqu'au sommet de la tête). Kenza (1 080 px) et Zakaria (1 300 px) sont dessinés **à la même échelle de pixels** ; Luna (800 px) est dessinée à 0,871 de cette échelle et Flutter l'agrandit de 1,148 pour la mettre à 0,85. Le contrôle se fait par Claude sur un montage des trois poses 3/4 validées (aucune image à générer pour cela). Les turnarounds n'ont pas besoin d'être à la même échelle entre personnages (chaque planche a sa propre hauteur, imposée par la place disponible).
+**Tailles relatives** (réglées dans Flutter, § 1.7) : Kenza 1,00 ; Zakaria 1,30 (dessiné à 1 300 px, agrandi ×1,08 par Flutter) ; Luna 0,85 (sabots → pointe de la corne ; 0,70 jusqu'au sommet de la tête). Kenza (1 080 px) et Zakaria (1 300 px) sont dessinés **à la même échelle de pixels** ; Luna (800 px) est dessinée à 0,871 de cette échelle et Flutter l'agrandit de 1,148 pour la mettre à 0,85. Le contrôle se fait par Claude sur un montage des trois poses 3/4 validées (aucune image à générer pour cela). Les turnarounds n'ont pas besoin d'être à la même échelle entre personnages (chaque planche a sa propre hauteur, imposée par la place disponible).
 
 ### 2.2 Kenza — fiche officielle
 
@@ -496,7 +496,7 @@ Les prompts de `IMAGE_GENERATION_PROMPTS.md` ont déjà ces textes insérés.
 | Bouche | à 82 % de la hauteur de la tête |
 | Largeur d'épaules (articulation à articulation, face) | 1,0 tête ; 1,15 tête avec la cape |
 | Entrejambe | à 2,5 têtes du sommet ; jambes 1,5 tête |
-| Taille relative | 1,20 × Kenza (âge apparent : décision ouverte, change seulement ce réglage) |
+| Taille relative | 1,30 × Kenza (11 ans ; décision close) |
 
 **Pivots** (pose 3/4, toile 1024×1536) :
 

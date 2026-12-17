@@ -274,15 +274,88 @@
     "characters/kenza/kenza_tq_bras_g_avant",
     "characters/kenza/kenza_tq_bras_d_menton",
     "characters/luna/luna_tq_yeux_brillants",
-    "characters/luna/luna_tq_bouche_rire"
+    "characters/luna/luna_tq_bouche_rire",
+    "references/planche_objets_style"
    ]
   },
   {
    "id": "lot_03",
+   "nom": "Zakaria et la tour",
+   "objectif": "Zakaria, bulle de cristal, scènes de la tour, fragments, objets magiques, Pompon : débloque S00 et S10–S16.",
+   "ressources": [
+    "references/pompon_reference",
+    "characters/zakaria/zakaria_dort_corps",
+    "characters/zakaria/zakaria_dort_tete",
+    "characters/zakaria/zakaria_dort_expr_sourire",
+    "characters/zakaria/zakaria_dort_expr_murmure",
+    "characters/zakaria/zakaria_dort_expr_baille",
+    "characters/zakaria/zakaria_dort_expr_oeil_ouvert",
+    "characters/zakaria/zakaria_dort_lunettes",
+    "characters/zakaria/zakaria_tq_corps",
+    "characters/zakaria/zakaria_tq_cape",
+    "characters/zakaria/zakaria_tq_tete",
+    "characters/zakaria/zakaria_tq_cheveux_avant",
+    "characters/zakaria/zakaria_tq_bras_g_bas",
+    "characters/zakaria/zakaria_tq_bras_g_tendu",
+    "characters/zakaria/zakaria_tq_bras_d_bas",
+    "characters/zakaria/zakaria_tq_bras_d_salut",
+    "characters/zakaria/zakaria_tq_lunettes",
+    "characters/zakaria/zakaria_couronne",
+    "references/poses/zakaria_dort_pose",
+    "references/poses/zakaria_tq_pose",
+    "characters/zakaria/bulle_arriere",
+    "characters/zakaria/bulle_avant",
+    "characters/zakaria/bulle_voile",
+    "characters/zakaria/bulle_coussin_nuage",
+    "characters/pnj/pompon/pompon_tq_corps",
+    "characters/pnj/pompon/pompon_tq_expr_sourire",
+    "characters/pnj/pompon/pompon_tq_expr_chante",
+    "characters/pnj/pompon/pompon_tq_expr_rire",
+    "references/poses/pompon_tq_pose",
+    "worlds/commun/ciel_soir",
+    "worlds/tour_zakaria/tour_zakaria_brume",
+    "references/compositions/tour_zakaria_composition",
+    "worlds/tour_zakaria/tour_zakaria_far",
+    "worlds/tour_zakaria/tour_zakaria_near",
+    "references/compositions/tour_zakaria_sommet_composition",
+    "worlds/tour_zakaria_sommet/tour_zakaria_sommet_bg",
+    "worlds/tour_zakaria_sommet/tour_zakaria_sommet_mid",
+    "worlds/tour_zakaria_sommet/tour_zakaria_sommet_near",
+    "ui/progression/medaillon_fragments",
+    "story/narration/fragment_sort",
+    "story/narration/reve_nuage",
+    "story/narration/nuage_couchette",
+    "items/objets_magiques/objet_arrosoir_lettres",
+    "items/objets_magiques/objet_flute_sons",
+    "items/objets_magiques/objet_sifflet_or",
+    "items/objets_magiques/objet_plume_etoile",
+    "items/objets_magiques/objet_marque_page",
+    "items/objets_magiques/objet_bourse_enchantee",
+    "items/objets_magiques/objet_lanterne_cristal",
+    "items/objets_magiques/objet_boussole_etoile",
+    "characters/zakaria/zakaria_tq_jambe_g",
+    "characters/zakaria/zakaria_tq_jambe_d",
+    "characters/zakaria/zakaria_tq_bras_d_avant",
+    "characters/zakaria/zakaria_tq_bras_g_avant",
+    "characters/zakaria/zakaria_tq_yeux_ouverts",
+    "characters/zakaria/zakaria_tq_yeux_mi_clos",
+    "characters/zakaria/zakaria_tq_yeux_fermes",
+    "characters/zakaria/zakaria_tq_yeux_joie",
+    "characters/zakaria/zakaria_tq_yeux_surpris",
+    "characters/zakaria/zakaria_tq_yeux_clin",
+    "characters/zakaria/zakaria_tq_bouche_fermee",
+    "characters/zakaria/zakaria_tq_bouche_a",
+    "characters/zakaria/zakaria_tq_bouche_o",
+    "characters/zakaria/zakaria_tq_bouche_e",
+    "characters/zakaria/zakaria_tq_bouche_m",
+    "characters/zakaria/zakaria_tq_bouche_rire"
+   ]
+  },
+  {
+   "id": "lot_04",
    "nom": "Objets, trophées et onglets",
    "objectif": "Remplacer les 41 PropKind (35 images), les 18 trophées, le badge de diplôme et les onglets de la garde-robe.",
    "ressources": [
-    "references/planche_objets_style",
     "icons/navigation/onglet_robe",
     "icons/navigation/onglet_coiffure",
     "icons/navigation/onglet_peau",
@@ -343,7 +416,7 @@
    ]
   },
   {
-   "id": "lot_04",
+   "id": "lot_05",
    "nom": "Garde-robe et palais",
    "objectif": "Kenza de face, couronnes, baguettes, accessoires et Luna arc-en-ciel, palais des récompenses, jardin, Étincelle.",
    "ressources": [
@@ -414,7 +487,7 @@
    ]
   },
   {
-   "id": "lot_05",
+   "id": "lot_06",
    "nom": "Château de Kenza",
    "objectif": "Château en calques (socle, ruine, 12 parties, 12 décorations), décor du château, tapis des ordres de la reine.",
    "ressources": [
@@ -449,79 +522,6 @@
     "items/decorations_chateau/statue_unicorn",
     "items/decorations_chateau/pond_swans",
     "games/ordres_reine/ordres_reine_tapis"
-   ]
-  },
-  {
-   "id": "lot_06",
-   "nom": "Zakaria et la tour",
-   "objectif": "Zakaria, bulle de cristal, scènes de la tour, fragments, objets magiques, Pompon : débloque S00 et S10–S16.",
-   "ressources": [
-    "references/pompon_reference",
-    "characters/zakaria/zakaria_dort_corps",
-    "characters/zakaria/zakaria_dort_tete",
-    "characters/zakaria/zakaria_dort_expr_sourire",
-    "characters/zakaria/zakaria_dort_expr_murmure",
-    "characters/zakaria/zakaria_dort_expr_baille",
-    "characters/zakaria/zakaria_dort_expr_oeil_ouvert",
-    "characters/zakaria/zakaria_dort_lunettes",
-    "characters/zakaria/zakaria_tq_corps",
-    "characters/zakaria/zakaria_tq_cape",
-    "characters/zakaria/zakaria_tq_tete",
-    "characters/zakaria/zakaria_tq_cheveux_avant",
-    "characters/zakaria/zakaria_tq_bras_g_bas",
-    "characters/zakaria/zakaria_tq_bras_g_tendu",
-    "characters/zakaria/zakaria_tq_bras_d_bas",
-    "characters/zakaria/zakaria_tq_bras_d_salut",
-    "characters/zakaria/zakaria_tq_lunettes",
-    "characters/zakaria/zakaria_couronne",
-    "references/poses/zakaria_dort_pose",
-    "references/poses/zakaria_tq_pose",
-    "characters/zakaria/bulle_arriere",
-    "characters/zakaria/bulle_avant",
-    "characters/zakaria/bulle_voile",
-    "characters/zakaria/bulle_coussin_nuage",
-    "characters/pnj/pompon/pompon_tq_corps",
-    "characters/pnj/pompon/pompon_tq_expr_sourire",
-    "characters/pnj/pompon/pompon_tq_expr_chante",
-    "characters/pnj/pompon/pompon_tq_expr_rire",
-    "references/poses/pompon_tq_pose",
-    "worlds/commun/ciel_soir",
-    "worlds/tour_zakaria/tour_zakaria_brume",
-    "references/compositions/tour_zakaria_composition",
-    "worlds/tour_zakaria/tour_zakaria_far",
-    "worlds/tour_zakaria/tour_zakaria_near",
-    "references/compositions/tour_zakaria_sommet_composition",
-    "worlds/tour_zakaria_sommet/tour_zakaria_sommet_bg",
-    "worlds/tour_zakaria_sommet/tour_zakaria_sommet_mid",
-    "worlds/tour_zakaria_sommet/tour_zakaria_sommet_near",
-    "ui/progression/medaillon_fragments",
-    "story/narration/fragment_sort",
-    "story/narration/reve_nuage",
-    "story/narration/nuage_couchette",
-    "items/objets_magiques/objet_arrosoir_lettres",
-    "items/objets_magiques/objet_flute_sons",
-    "items/objets_magiques/objet_sifflet_or",
-    "items/objets_magiques/objet_plume_etoile",
-    "items/objets_magiques/objet_marque_page",
-    "items/objets_magiques/objet_bourse_enchantee",
-    "items/objets_magiques/objet_lanterne_cristal",
-    "items/objets_magiques/objet_boussole_etoile",
-    "characters/zakaria/zakaria_tq_jambe_g",
-    "characters/zakaria/zakaria_tq_jambe_d",
-    "characters/zakaria/zakaria_tq_bras_d_avant",
-    "characters/zakaria/zakaria_tq_bras_g_avant",
-    "characters/zakaria/zakaria_tq_yeux_ouverts",
-    "characters/zakaria/zakaria_tq_yeux_mi_clos",
-    "characters/zakaria/zakaria_tq_yeux_fermes",
-    "characters/zakaria/zakaria_tq_yeux_joie",
-    "characters/zakaria/zakaria_tq_yeux_surpris",
-    "characters/zakaria/zakaria_tq_yeux_clin",
-    "characters/zakaria/zakaria_tq_bouche_fermee",
-    "characters/zakaria/zakaria_tq_bouche_a",
-    "characters/zakaria/zakaria_tq_bouche_o",
-    "characters/zakaria/zakaria_tq_bouche_e",
-    "characters/zakaria/zakaria_tq_bouche_m",
-    "characters/zakaria/zakaria_tq_bouche_rire"
    ]
   },
   {
@@ -9522,7 +9522,7 @@
    "path": "/mnt/project-files/graphics-references/feuilles/planche_objets_style.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_02",
    "depends_on": [
     "references/planche_icones_style"
    ],
@@ -9563,7 +9563,7 @@
    "path": "assets/graphics/icons/navigation/onglet_robe.webp",
    "max_kb": 40,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_icones_style"
    ],
@@ -9609,7 +9609,7 @@
    "path": "assets/graphics/icons/navigation/onglet_coiffure.webp",
    "max_kb": 40,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_icones_style"
    ],
@@ -9655,7 +9655,7 @@
    "path": "assets/graphics/icons/navigation/onglet_peau.webp",
    "max_kb": 40,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_icones_style"
    ],
@@ -9701,7 +9701,7 @@
    "path": "assets/graphics/icons/navigation/onglet_cheveux.webp",
    "max_kb": 40,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_icones_style"
    ],
@@ -9747,7 +9747,7 @@
    "path": "assets/graphics/icons/navigation/onglet_luna_couleur.webp",
    "max_kb": 40,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_icones_style"
    ],
@@ -9795,7 +9795,7 @@
    "path": "assets/graphics/icons/props/heart.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -9838,7 +9838,7 @@
    "path": "assets/graphics/icons/props/flower.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -9881,7 +9881,7 @@
    "path": "assets/graphics/icons/props/apple.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -9924,7 +9924,7 @@
    "path": "assets/graphics/icons/props/basket.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -9965,7 +9965,7 @@
    "path": "assets/graphics/icons/props/coin.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10007,7 +10007,7 @@
    "path": "assets/graphics/icons/props/fish.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10048,7 +10048,7 @@
    "path": "assets/graphics/icons/props/bubble.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10091,7 +10091,7 @@
    "path": "assets/graphics/icons/props/wagon.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10132,7 +10132,7 @@
    "path": "assets/graphics/icons/props/locomotive.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10176,7 +10176,7 @@
    "path": "assets/graphics/icons/props/chest_closed.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10217,7 +10217,7 @@
    "path": "assets/graphics/icons/props/chest_open.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10262,7 +10262,7 @@
    "path": "assets/graphics/icons/props/key.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10304,7 +10304,7 @@
    "path": "assets/graphics/icons/props/tree.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10347,7 +10347,7 @@
    "path": "assets/graphics/icons/props/mushroom.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10388,7 +10388,7 @@
    "path": "assets/graphics/icons/props/moon.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10429,7 +10429,7 @@
    "path": "assets/graphics/icons/props/sun.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10471,7 +10471,7 @@
    "path": "assets/graphics/icons/props/cloud.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10515,7 +10515,7 @@
    "path": "assets/graphics/icons/props/butterfly.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10558,7 +10558,7 @@
    "path": "assets/graphics/icons/props/shell.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10600,7 +10600,7 @@
    "path": "assets/graphics/icons/props/snowflake.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10642,7 +10642,7 @@
    "path": "assets/graphics/icons/props/candy.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10683,7 +10683,7 @@
    "path": "assets/graphics/icons/props/map_pin.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10725,7 +10725,7 @@
    "path": "assets/graphics/icons/props/lock.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10767,7 +10767,7 @@
    "path": "assets/graphics/icons/props/gift.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10810,7 +10810,7 @@
    "path": "assets/graphics/icons/props/bridge_plank.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10851,7 +10851,7 @@
    "path": "assets/graphics/icons/props/stair_step.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10894,7 +10894,7 @@
    "path": "assets/graphics/icons/props/magnifier.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10936,7 +10936,7 @@
    "path": "assets/graphics/icons/props/book.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -10977,7 +10977,7 @@
    "path": "assets/graphics/icons/props/feather.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11019,7 +11019,7 @@
    "path": "assets/graphics/icons/props/egg.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11060,7 +11060,7 @@
    "path": "assets/graphics/icons/props/leaf.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11101,7 +11101,7 @@
    "path": "assets/graphics/icons/props/door.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11146,7 +11146,7 @@
    "path": "assets/graphics/icons/props/bell.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11188,7 +11188,7 @@
    "path": "assets/graphics/icons/props/lantern.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11228,7 +11228,7 @@
    "path": "assets/graphics/ui/progression/badge_diplome.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_ui_style"
    ],
@@ -11269,7 +11269,7 @@
    "path": "assets/graphics/icons/trophees/trophee_first_game.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11310,7 +11310,7 @@
    "path": "assets/graphics/icons/trophees/trophee_ten_games.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11351,7 +11351,7 @@
    "path": "assets/graphics/icons/trophees/trophee_fifty_games.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11392,7 +11392,7 @@
    "path": "assets/graphics/icons/trophees/trophee_persevere.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11433,7 +11433,7 @@
    "path": "assets/graphics/icons/trophees/trophee_first_story.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11474,7 +11474,7 @@
    "path": "assets/graphics/icons/trophees/trophee_five_stories.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11515,7 +11515,7 @@
    "path": "assets/graphics/icons/trophees/trophee_tracer.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11556,7 +11556,7 @@
    "path": "assets/graphics/icons/trophees/trophee_reader.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11597,7 +11597,7 @@
    "path": "assets/graphics/icons/trophees/trophee_counter.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11638,7 +11638,7 @@
    "path": "assets/graphics/icons/trophees/trophee_sounds5.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11679,7 +11679,7 @@
    "path": "assets/graphics/icons/trophees/trophee_sounds15.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11720,7 +11720,7 @@
    "path": "assets/graphics/icons/trophees/trophee_castle_half.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11761,7 +11761,7 @@
    "path": "assets/graphics/icons/trophees/trophee_castle_full.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11802,7 +11802,7 @@
    "path": "assets/graphics/icons/trophees/trophee_decorator.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11843,7 +11843,7 @@
    "path": "assets/graphics/icons/trophees/trophee_gardener.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11884,7 +11884,7 @@
    "path": "assets/graphics/icons/trophees/trophee_writer.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11925,7 +11925,7 @@
    "path": "assets/graphics/icons/trophees/trophee_reveil_zakaria.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_03",
+   "lot": "lot_04",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -11965,7 +11965,7 @@
    "path": "/mnt/project-files/graphics-references/feuilles/etincelle_reference.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround"
    ],
@@ -12006,7 +12006,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_corps.webp",
    "max_kb": 250,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12048,7 +12048,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_tete.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12090,7 +12090,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_bras_d_bas.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12132,7 +12132,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_bras_d_haut.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12174,7 +12174,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_bras_d_tenir.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12216,7 +12216,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_bras_g_bas.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12258,7 +12258,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_bras_g_haut.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12300,7 +12300,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_bras_g_coeur.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12343,7 +12343,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_cheveux_long_arriere.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12386,7 +12386,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_cheveux_long_avant.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12429,7 +12429,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_cheveux_chignon_arriere.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12472,7 +12472,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_cheveux_chignon_avant.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12515,7 +12515,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_cheveux_tresses_arriere.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12558,7 +12558,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_cheveux_tresses_avant.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12601,7 +12601,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_cheveux_boucles_arriere.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12644,7 +12644,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_cheveux_boucles_avant.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12687,7 +12687,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_cheveux_courts_arriere.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12730,7 +12730,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_cheveux_courts_avant.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -12768,10 +12768,10 @@
    "screens": [
     "production"
    ],
-   "path": "/mnt/project-files/graphics-inbox/lot_04/poses/kenza_f_pose.png (hors dépôt)",
+   "path": "/mnt/project-files/graphics-inbox/lot_05/poses/kenza_f_pose.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_tq_pose"
@@ -12814,7 +12814,7 @@
    "path": "assets/graphics/characters/kenza/kenza_couronne_diademe.webp",
    "max_kb": 100,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround"
    ],
@@ -12859,7 +12859,7 @@
    "path": "assets/graphics/characters/kenza/kenza_couronne_royale.webp",
    "max_kb": 100,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround"
    ],
@@ -12901,7 +12901,7 @@
    "path": "assets/graphics/characters/kenza/kenza_couronne_fleurs.webp",
    "max_kb": 100,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround"
    ],
@@ -12943,7 +12943,7 @@
    "path": "assets/graphics/characters/kenza/kenza_couronne_etoile.webp",
    "max_kb": 100,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround"
    ],
@@ -12989,7 +12989,7 @@
    "path": "assets/graphics/characters/kenza/kenza_baguette_etoile.webp",
    "max_kb": 100,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround"
    ],
@@ -13032,7 +13032,7 @@
    "path": "assets/graphics/characters/kenza/kenza_baguette_coeur.webp",
    "max_kb": 100,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround"
    ],
@@ -13075,7 +13075,7 @@
    "path": "assets/graphics/characters/kenza/kenza_baguette_lune.webp",
    "max_kb": 100,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround"
    ],
@@ -13118,7 +13118,7 @@
    "path": "assets/graphics/characters/kenza/kenza_baguette_fleur.webp",
    "max_kb": 100,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround"
    ],
@@ -13160,7 +13160,7 @@
    "path": "assets/graphics/characters/luna/luna_tq_criniere_arriere_aec.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/luna_turnaround",
     "references/poses/luna_tq_pose"
@@ -13203,7 +13203,7 @@
    "path": "assets/graphics/characters/luna/luna_tq_criniere_avant_aec.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/luna_turnaround",
     "references/poses/luna_tq_pose"
@@ -13246,7 +13246,7 @@
    "path": "assets/graphics/characters/luna/luna_tq_queue_aec.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/luna_turnaround",
     "references/poses/luna_tq_pose"
@@ -13288,7 +13288,7 @@
    "path": "assets/graphics/characters/luna/luna_vol_queue_aec.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/luna_turnaround",
     "references/poses/luna_vol_pose"
@@ -13331,7 +13331,7 @@
    "path": "assets/graphics/characters/luna/luna_acc_noeud.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/luna_turnaround",
     "references/poses/luna_tq_pose"
@@ -13374,7 +13374,7 @@
    "path": "assets/graphics/characters/luna/luna_acc_couronne.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/luna_turnaround",
     "references/poses/luna_tq_pose"
@@ -13417,7 +13417,7 @@
    "path": "assets/graphics/characters/luna/luna_acc_fleurs.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/luna_turnaround",
     "references/poses/luna_tq_pose"
@@ -13460,7 +13460,7 @@
    "path": "assets/graphics/characters/luna/luna_acc_echarpe.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/luna_turnaround",
     "references/poses/luna_tq_pose"
@@ -13503,7 +13503,7 @@
    "path": "assets/graphics/characters/luna/luna_acc_lunettes.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/luna_turnaround",
     "references/poses/luna_tq_pose"
@@ -13546,7 +13546,7 @@
    "path": "assets/graphics/characters/luna/luna_acc_etoile.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/luna_turnaround",
     "references/poses/luna_tq_pose"
@@ -13590,7 +13590,7 @@
    "path": "assets/graphics/characters/pnj/etincelle/etincelle_tq_corps.webp",
    "max_kb": 250,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/etincelle_reference",
     "references/poses/etincelle_tq_pose"
@@ -13634,7 +13634,7 @@
    "path": "assets/graphics/characters/pnj/etincelle/etincelle_tq_expr_sourire.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/etincelle_reference",
     "references/poses/etincelle_tq_pose"
@@ -13678,7 +13678,7 @@
    "path": "assets/graphics/characters/pnj/etincelle/etincelle_tq_expr_parle.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/etincelle_reference",
     "references/poses/etincelle_tq_pose"
@@ -13722,7 +13722,7 @@
    "path": "assets/graphics/characters/pnj/etincelle/etincelle_tq_expr_joie.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/etincelle_reference",
     "references/poses/etincelle_tq_pose"
@@ -13766,7 +13766,7 @@
    "path": "assets/graphics/characters/pnj/etincelle/etincelle_tq_bras_repos.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/etincelle_reference",
     "references/poses/etincelle_tq_pose"
@@ -13810,7 +13810,7 @@
    "path": "assets/graphics/characters/pnj/etincelle/etincelle_tq_bras_salut.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/etincelle_reference",
     "references/poses/etincelle_tq_pose"
@@ -13848,10 +13848,10 @@
    "screens": [
     "production"
    ],
-   "path": "/mnt/project-files/graphics-inbox/lot_04/poses/etincelle_tq_pose.png (hors dépôt)",
+   "path": "/mnt/project-files/graphics-inbox/lot_05/poses/etincelle_tq_pose.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/etincelle_reference"
    ],
@@ -13890,10 +13890,10 @@
    "screens": [
     "production"
    ],
-   "path": "/mnt/project-files/graphics-inbox/lot_04/compositions/palais_recompenses_composition.png (hors dépôt)",
+   "path": "/mnt/project-files/graphics-inbox/lot_05/compositions/palais_recompenses_composition.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/planche_decor_style"
    ],
@@ -13935,7 +13935,7 @@
    "path": "assets/graphics/worlds/palais_recompenses/palais_recompenses_bg.webp",
    "max_kb": 450,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/compositions/palais_recompenses_composition"
    ],
@@ -13977,7 +13977,7 @@
    "path": "assets/graphics/worlds/palais_recompenses/palais_recompenses_mid.webp",
    "max_kb": 300,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/compositions/palais_recompenses_composition"
    ],
@@ -14019,7 +14019,7 @@
    "path": "assets/graphics/worlds/palais_recompenses/palais_recompenses_near.webp",
    "max_kb": 300,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/compositions/palais_recompenses_composition"
    ],
@@ -14059,7 +14059,7 @@
    "path": "assets/graphics/worlds/palais_recompenses/palais_recompenses_jardin_bg.webp",
    "max_kb": 450,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/planche_decor_style"
    ],
@@ -14100,7 +14100,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_robe_haut.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -14142,7 +14142,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_robe_haut_garniture.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -14184,7 +14184,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_robe_bas.webp",
    "max_kb": 250,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -14226,7 +14226,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_robe_bas_garniture.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -14268,7 +14268,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_pied_g.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -14310,7 +14310,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_pied_d.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose"
@@ -14352,7 +14352,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_yeux_ouverts.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose",
@@ -14395,7 +14395,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_yeux_mi_clos.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose",
@@ -14438,7 +14438,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_yeux_fermes.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose",
@@ -14481,7 +14481,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_yeux_joie.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose",
@@ -14524,7 +14524,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_yeux_surpris.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose",
@@ -14567,7 +14567,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_bouche_fermee.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose",
@@ -14610,7 +14610,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_bouche_rire.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose",
@@ -14653,7 +14653,7 @@
    "path": "assets/graphics/characters/kenza/kenza_f_bouche_o.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_04",
+   "lot": "lot_05",
    "depends_on": [
     "references/kenza_turnaround",
     "references/poses/kenza_f_pose",
@@ -14692,10 +14692,10 @@
    "screens": [
     "production"
    ],
-   "path": "/mnt/project-files/graphics-inbox/lot_05/compositions/chateau_kenza_composition.png (hors dépôt)",
+   "path": "/mnt/project-files/graphics-inbox/lot_06/compositions/chateau_kenza_composition.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/planche_decor_style",
     "worlds/commun/ciel_royaume"
@@ -14741,7 +14741,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_kenza_far.webp",
    "max_kb": 300,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/compositions/chateau_kenza_composition"
    ],
@@ -14786,7 +14786,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_kenza_near.webp",
    "max_kb": 300,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/compositions/chateau_kenza_composition"
    ],
@@ -14823,10 +14823,10 @@
    "screens": [
     "production"
    ],
-   "path": "/mnt/project-files/graphics-inbox/lot_05/poses/chateau_pose.png (hors dépôt)",
+   "path": "/mnt/project-files/graphics-inbox/lot_06/poses/chateau_pose.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/planche_decor_style"
    ],
@@ -14870,7 +14870,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_socle.webp",
    "max_kb": 300,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -14914,7 +14914,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_ruine.webp",
    "max_kb": 300,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -14958,7 +14958,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_01_porte.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15002,7 +15002,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_02_mur_gauche.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15046,7 +15046,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_03_mur_droite.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15090,7 +15090,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_04_tour_gauche.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15134,7 +15134,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_05_tour_droite.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15178,7 +15178,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_06_donjon.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15222,7 +15222,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_07_toits.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15266,7 +15266,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_08_fenetres.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15310,7 +15310,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_09_pont_levis.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15354,7 +15354,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_10_drapeaux.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15398,7 +15398,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_11_fontaine.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15442,7 +15442,7 @@
    "path": "assets/graphics/worlds/chateau_kenza/chateau_partie_12_arc_en_ciel.webp",
    "max_kb": 200,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15482,7 +15482,7 @@
    "path": "assets/graphics/items/decorations_chateau/flags_hearts.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15522,7 +15522,7 @@
    "path": "assets/graphics/items/decorations_chateau/flags_stars.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15562,7 +15562,7 @@
    "path": "assets/graphics/items/decorations_chateau/lanterns.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15602,7 +15602,7 @@
    "path": "assets/graphics/items/decorations_chateau/flower_boxes.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15642,7 +15642,7 @@
    "path": "assets/graphics/items/decorations_chateau/fountain.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15682,7 +15682,7 @@
    "path": "assets/graphics/items/decorations_chateau/rainbow.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15723,7 +15723,7 @@
    "path": "assets/graphics/items/decorations_chateau/fireworks.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15763,7 +15763,7 @@
    "path": "assets/graphics/items/decorations_chateau/balloons.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15803,7 +15803,7 @@
    "path": "assets/graphics/items/decorations_chateau/garland.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15843,7 +15843,7 @@
    "path": "assets/graphics/items/decorations_chateau/topiary.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15883,7 +15883,7 @@
    "path": "assets/graphics/items/decorations_chateau/statue_unicorn.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15923,7 +15923,7 @@
    "path": "assets/graphics/items/decorations_chateau/pond_swans.webp",
    "max_kb": 150,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/poses/chateau_pose"
    ],
@@ -15964,7 +15964,7 @@
    "path": "assets/graphics/games/ordres_reine/ordres_reine_tapis.webp",
    "max_kb": 300,
    "priority": "P1",
-   "lot": "lot_05",
+   "lot": "lot_06",
    "depends_on": [
     "references/compositions/chateau_kenza_composition"
    ],
@@ -16004,7 +16004,7 @@
    "path": "/mnt/project-files/graphics-references/feuilles/pompon_reference.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/kenza_turnaround"
    ],
@@ -16050,7 +16050,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_dort_corps.webp",
    "max_kb": 250,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_dort_pose"
@@ -16097,7 +16097,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_dort_tete.webp",
    "max_kb": 120,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_dort_pose"
@@ -16144,7 +16144,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_dort_expr_sourire.webp",
    "max_kb": 50,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_dort_pose"
@@ -16191,7 +16191,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_dort_expr_murmure.webp",
    "max_kb": 50,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_dort_pose"
@@ -16238,7 +16238,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_dort_expr_baille.webp",
    "max_kb": 50,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_dort_pose"
@@ -16285,7 +16285,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_dort_expr_oeil_ouvert.webp",
    "max_kb": 50,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_dort_pose"
@@ -16332,7 +16332,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_dort_lunettes.webp",
    "max_kb": 50,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_dort_pose"
@@ -16375,7 +16375,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_corps.webp",
    "max_kb": 250,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -16418,7 +16418,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_cape.webp",
    "max_kb": 250,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -16461,7 +16461,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_tete.webp",
    "max_kb": 120,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -16504,7 +16504,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_cheveux_avant.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -16547,7 +16547,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bras_g_bas.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -16590,7 +16590,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bras_g_tendu.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -16633,7 +16633,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bras_d_bas.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -16676,7 +16676,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bras_d_salut.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -16719,7 +16719,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_lunettes.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -16762,7 +16762,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_couronne.webp",
    "max_kb": 100,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround"
    ],
@@ -16799,10 +16799,10 @@
    "screens": [
     "production"
    ],
-   "path": "/mnt/project-files/graphics-inbox/lot_06/poses/zakaria_dort_pose.png (hors dépôt)",
+   "path": "/mnt/project-files/graphics-inbox/lot_03/poses/zakaria_dort_pose.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround"
    ],
@@ -16839,10 +16839,10 @@
    "screens": [
     "production"
    ],
-   "path": "/mnt/project-files/graphics-inbox/lot_06/poses/zakaria_tq_pose.png (hors dépôt)",
+   "path": "/mnt/project-files/graphics-inbox/lot_03/poses/zakaria_tq_pose.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround"
    ],
@@ -16887,7 +16887,7 @@
    "path": "assets/graphics/characters/zakaria/bulle_arriere.webp",
    "max_kb": 150,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround"
    ],
@@ -16932,7 +16932,7 @@
    "path": "assets/graphics/characters/zakaria/bulle_avant.webp",
    "max_kb": 150,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround"
    ],
@@ -16977,7 +16977,7 @@
    "path": "assets/graphics/characters/zakaria/bulle_voile.webp",
    "max_kb": 150,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround"
    ],
@@ -17022,7 +17022,7 @@
    "path": "assets/graphics/characters/zakaria/bulle_coussin_nuage.webp",
    "max_kb": 150,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround"
    ],
@@ -17064,7 +17064,7 @@
    "path": "assets/graphics/characters/pnj/pompon/pompon_tq_corps.webp",
    "max_kb": 250,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/pompon_reference",
     "references/poses/pompon_tq_pose"
@@ -17107,7 +17107,7 @@
    "path": "assets/graphics/characters/pnj/pompon/pompon_tq_expr_sourire.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/pompon_reference",
     "references/poses/pompon_tq_pose"
@@ -17150,7 +17150,7 @@
    "path": "assets/graphics/characters/pnj/pompon/pompon_tq_expr_chante.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/pompon_reference",
     "references/poses/pompon_tq_pose"
@@ -17193,7 +17193,7 @@
    "path": "assets/graphics/characters/pnj/pompon/pompon_tq_expr_rire.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/pompon_reference",
     "references/poses/pompon_tq_pose"
@@ -17231,10 +17231,10 @@
    "screens": [
     "production"
    ],
-   "path": "/mnt/project-files/graphics-inbox/lot_06/poses/pompon_tq_pose.png (hors dépôt)",
+   "path": "/mnt/project-files/graphics-inbox/lot_03/poses/pompon_tq_pose.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/pompon_reference"
    ],
@@ -17276,7 +17276,7 @@
    "path": "assets/graphics/worlds/commun/ciel_soir.webp",
    "max_kb": 450,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "worlds/commun/ciel_royaume"
    ],
@@ -17320,7 +17320,7 @@
    "path": "assets/graphics/worlds/tour_zakaria/tour_zakaria_brume.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "worlds/tour_zakaria/tour_zakaria_t0"
    ],
@@ -17357,10 +17357,10 @@
    "screens": [
     "production"
    ],
-   "path": "/mnt/project-files/graphics-inbox/lot_06/compositions/tour_zakaria_composition.png (hors dépôt)",
+   "path": "/mnt/project-files/graphics-inbox/lot_03/compositions/tour_zakaria_composition.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_decor_style",
     "worlds/commun/ciel_royaume"
@@ -17405,7 +17405,7 @@
    "path": "assets/graphics/worlds/tour_zakaria/tour_zakaria_far.webp",
    "max_kb": 300,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/compositions/tour_zakaria_composition"
    ],
@@ -17449,7 +17449,7 @@
    "path": "assets/graphics/worlds/tour_zakaria/tour_zakaria_near.webp",
    "max_kb": 300,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/compositions/tour_zakaria_composition"
    ],
@@ -17488,10 +17488,10 @@
    "screens": [
     "production"
    ],
-   "path": "/mnt/project-files/graphics-inbox/lot_06/compositions/tour_zakaria_sommet_composition.png (hors dépôt)",
+   "path": "/mnt/project-files/graphics-inbox/lot_03/compositions/tour_zakaria_sommet_composition.png (hors dépôt)",
    "max_kb": 0,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_decor_style"
    ],
@@ -17538,7 +17538,7 @@
    "path": "assets/graphics/worlds/tour_zakaria_sommet/tour_zakaria_sommet_bg.webp",
    "max_kb": 450,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/compositions/tour_zakaria_sommet_composition"
    ],
@@ -17585,7 +17585,7 @@
    "path": "assets/graphics/worlds/tour_zakaria_sommet/tour_zakaria_sommet_mid.webp",
    "max_kb": 300,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/compositions/tour_zakaria_sommet_composition"
    ],
@@ -17632,7 +17632,7 @@
    "path": "assets/graphics/worlds/tour_zakaria_sommet/tour_zakaria_sommet_near.webp",
    "max_kb": 300,
    "priority": "P0",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/compositions/tour_zakaria_sommet_composition"
    ],
@@ -17676,7 +17676,7 @@
    "path": "assets/graphics/ui/progression/medaillon_fragments.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_ui_style"
    ],
@@ -17721,7 +17721,7 @@
    "path": "assets/graphics/story/narration/fragment_sort.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -17761,7 +17761,7 @@
    "path": "assets/graphics/story/narration/reve_nuage.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -17805,7 +17805,7 @@
    "path": "assets/graphics/story/narration/nuage_couchette.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -17848,7 +17848,7 @@
    "path": "assets/graphics/items/objets_magiques/objet_arrosoir_lettres.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -17891,7 +17891,7 @@
    "path": "assets/graphics/items/objets_magiques/objet_flute_sons.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -17934,7 +17934,7 @@
    "path": "assets/graphics/items/objets_magiques/objet_sifflet_or.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -17977,7 +17977,7 @@
    "path": "assets/graphics/items/objets_magiques/objet_plume_etoile.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -18020,7 +18020,7 @@
    "path": "assets/graphics/items/objets_magiques/objet_marque_page.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -18063,7 +18063,7 @@
    "path": "assets/graphics/items/objets_magiques/objet_bourse_enchantee.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -18106,7 +18106,7 @@
    "path": "assets/graphics/items/objets_magiques/objet_lanterne_cristal.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -18149,7 +18149,7 @@
    "path": "assets/graphics/items/objets_magiques/objet_boussole_etoile.webp",
    "max_kb": 60,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/planche_objets_style"
    ],
@@ -18191,7 +18191,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_jambe_g.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -18234,7 +18234,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_jambe_d.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -18277,7 +18277,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bras_d_avant.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -18320,7 +18320,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bras_g_avant.webp",
    "max_kb": 80,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose"
@@ -18363,7 +18363,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_yeux_ouverts.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18407,7 +18407,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_yeux_mi_clos.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18451,7 +18451,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_yeux_fermes.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18495,7 +18495,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_yeux_joie.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18539,7 +18539,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_yeux_surpris.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18583,7 +18583,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_yeux_clin.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18627,7 +18627,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bouche_fermee.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18671,7 +18671,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bouche_a.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18715,7 +18715,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bouche_o.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18759,7 +18759,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bouche_e.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18803,7 +18803,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bouche_m.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",
@@ -18847,7 +18847,7 @@
    "path": "assets/graphics/characters/zakaria/zakaria_tq_bouche_rire.webp",
    "max_kb": 50,
    "priority": "P1",
-   "lot": "lot_06",
+   "lot": "lot_03",
    "depends_on": [
     "references/zakaria_turnaround",
     "references/poses/zakaria_tq_pose",

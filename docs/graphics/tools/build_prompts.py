@@ -686,15 +686,15 @@ Demande : couche d'icône adaptative Android. Joindre l'emblème validé.
 CONTRAINTES : 1024×1024 px exactement ; premier plan en PNG à fond transparent réel ; arrière-plan opaque ; lumière en haut à gauche ; aucun texte.
 ''' + EVITER, note='Une image par couche, avec la ligne correspondante à la place de [SUJET].')
 
-# =============================================================================== LOT 03
-W('## Lot 03 — Objets, trophées et onglets')
-W()
-prompt('03.01', 'planche de style des objets', ['references/planche_objets_style'], '''
+prompt('02.20', 'planche de style des objets', ['references/planche_objets_style'], '''
 [STYLE]
 Demande : planche de style d'objets (non destinée à l'application). Joindre la planche d'icônes validée.
 Sujet : huit objets isolés sur deux rangées : étoile dorée, cœur rose, pomme rouge, coffre en bois fermé, clé de cristal, clochette dorée,
 lanterne ronde, coquillage nacré ; même taille visuelle, même lumière, bien séparés.
 ''' + C_TR(1536, 1024) + '\n' + EVITER)
+# =============================================================================== LOT 04
+W('## Lot 04 — Objets, trophées et onglets')
+W()
 OBJ = '''
 [STYLE]
 Demande : objet seul pour une application d'enfants de 5 ans. Joindre la planche d'objets validée.
@@ -702,24 +702,24 @@ Sujet : [SUJET]
 Cadrage : objet centré, vu de face légèrement en 3/4, occupe environ 70 % de l'image ; s'il est recoloré par l'application, couleur claire unie
 sans motif.
 ''' + C_TR(1024, 1024) + '\n' + EVITER
-table('03.02', 'objets du jeu (PropKind)', OBJ, sel(lambda r: r['id'].startswith('icons/props/') and r['lot'] == 'lot_03'),
+table('04.02', 'objets du jeu (PropKind)', OBJ, sel(lambda r: r['id'].startswith('icons/props/') and r['lot'] == 'lot_04'),
       note='Le coffre ouvert (`chest_open`) se fait en reprenant l\'image du coffre fermé validée : « même coffre, même position, couvercle relevé ».')
-table('03.03', 'trophées', '''
+table('04.03', 'trophées', '''
 [STYLE]
 Demande : trophée pour enfant, sans aucun texte. Joindre la planche d'objets validée ; tous les trophées partagent la même médaille ronde dorée à ruban,
 seul l'emblème change.
 Sujet : [SUJET]
-''' + C_TR(1024, 1024) + '\n' + EVITER, sel(lambda r: r['id'].startswith('icons/trophees/') and r['lot'] == 'lot_03'))
-table('03.04', 'onglets de la garde-robe et badge de diplôme', '''
+''' + C_TR(1024, 1024) + '\n' + EVITER, sel(lambda r: r['id'].startswith('icons/trophees/') and r['lot'] == 'lot_04'))
+table('04.04', 'onglets de la garde-robe et badge de diplôme', '''
 [STYLE]
 Demande : icône d'interface, sans aucun texte. Joindre la planche d'interface validée.
 Sujet : [SUJET]
-''' + C_TR(1024, 1024) + '\n' + EVITER, sel(lambda r: r['lot'] == 'lot_03' and (r['id'].startswith('icons/navigation/onglet_') or r['id'] == 'ui/progression/badge_diplome')))
+''' + C_TR(1024, 1024) + '\n' + EVITER, sel(lambda r: r['lot'] == 'lot_04' and (r['id'].startswith('icons/navigation/onglet_') or r['id'] == 'ui/progression/badge_diplome')))
 
 # =============================================================================== LOT 04
-W('## Lot 04 — Garde-robe et palais')
+W('## Lot 05 — Garde-robe et palais')
 W()
-prompt('04.01', 'image de pose entière de Kenza de face', ['references/poses/kenza_f_pose'], '''
+prompt('05.01', 'image de pose entière de Kenza de face', ['references/poses/kenza_f_pose'], '''
 [STYLE]
 [DESCRIPTION_KENZA]
 Demande : image de pose entière, de face. Joindre la feuille de référence et la pose de 3/4 validées.
@@ -727,14 +727,14 @@ Pose : Kenza debout de face, bras le long du corps, sourire, robe rose unie sans
 demi-attachés), sans diadème ni baguette.
 Hauteur des pieds au sommet du crâne : 1080 px ; pieds à 1380 px du haut de l'image, centrée.
 ''' + C_TR(1024, 1536) + '\n' + EVITER)
-char_tables('characters/kenza/kenza_f_', 'lot_04', '[DESCRIPTION_KENZA]', '04.02', [('Kenza de face', 'references/poses/kenza_f_pose')], KZ)
-table('04.03', 'couronnes et baguettes de Kenza', '''
+char_tables('characters/kenza/kenza_f_', 'lot_05', '[DESCRIPTION_KENZA]', '05.02', [('Kenza de face', 'references/poses/kenza_f_pose')], KZ)
+table('05.03', 'couronnes et baguettes de Kenza', '''
 [STYLE]
 Demande : accessoire de princesse seul. Joindre la feuille de référence de Kenza validée (mêmes dorures).
 Sujet : [SUJET]
 Cadrage : objet centré, entier ; la couronne est vue comme posée sur une tête invisible ; la baguette est verticale, poignée en bas.
 ''' + C_TR(1024, 1024) + '\n' + EVITER, sel(lambda r: re.match(r'characters/kenza/kenza_(couronne|baguette)_', r['id'])))
-char_tables('characters/luna/', 'lot_04', '[DESCRIPTION_LUNA]', '04.04',
+char_tables('characters/luna/', 'lot_05', '[DESCRIPTION_LUNA]', '05.04',
             [('Luna debout', 'references/poses/luna_tq_pose'), ('Luna en vol', 'references/poses/luna_vol_pose')], lambda r: 'B')
 
 # =============================================================================== GARDIENS + DÉCORS génériques
@@ -784,13 +784,13 @@ CONTRAINTES : 1536×1024 px exactement ; aucun texte, aucune lettre ; lumière e
 
 W('### Palais des récompenses et Étincelle')
 W()
-monde('palais_recompenses', '04.05', interior=True)
-prompt('04.06', 'jardin du palais (écran Jardin)', ['worlds/palais_recompenses/palais_recompenses_jardin_bg'], '''
+monde('palais_recompenses', '05.05', interior=True)
+prompt('05.06', 'jardin du palais (écran Jardin)', ['worlds/palais_recompenses/palais_recompenses_jardin_bg'], '''
 [STYLE]
 Demande : fond plein cadre de l'écran où l'enfant plante ses fleurs. Joindre la vue type validée.
 Sujet : %s
 ''' % by_id['worlds/palais_recompenses/palais_recompenses_jardin_bg']['description_visuelle'] + C_OP('La pelouse centrale doit rester uniforme et vide.') + '\n' + EVITER)
-gardien('etincelle', '04.07', 'lot_04')
+gardien('etincelle', '05.07', 'lot_05')
 
 MINI = '''
 [STYLE]
@@ -804,28 +804,28 @@ CONTRAINTES : taille de la colonne « Toile » exactement ; fond transparent ré
 ''' + EVITER
 
 # =============================================================================== LOT 05
-W('## Lot 05 — Château de Kenza')
+W('## Lot 06 — Château de Kenza')
 W()
-monde('chateau_kenza', '05.01')
-prompt('05.02', 'image entière du château restauré', ['references/poses/chateau_pose'], '''
+monde('chateau_kenza', '06.01')
+prompt('06.02', 'image entière du château restauré', ['references/poses/chateau_pose'], '''
 [STYLE]
 Demande : château entier, objet seul, servira à découper les parties. Joindre la vue type et la composition du château validées.
 Sujet : %s Décorations visibles : fanions à cœurs et à étoiles, lanternes, jardinières, fontaine à vasques, arc-en-ciel, ballons, guirlande,
 arbustes taillés, statue de licorne, étang aux cygnes, feu d'artifice dans le ciel.
 ''' % by_id['references/poses/chateau_pose']['description_visuelle'] + C_TR(1536, 1024) + '\n' + EVITER)
 castle_a = sel(lambda r: r['id'].startswith(('worlds/chateau_kenza/chateau_socle', 'worlds/chateau_kenza/chateau_partie_', 'items/decorations_chateau/')))
-table('05.03', 'parties restaurées et décorations du château', SOUS.replace('[ADN]\n', '').replace('pivoter sans trou', 'se superposer sans trou') + C_TR(1536, 1024, 'La pièce sera superposée aux autres : elle doit tomber exactement à sa place.') + '\n' + EVITER, castle_a,
+table('06.03', 'parties restaurées et décorations du château', SOUS.replace('[ADN]\n', '').replace('pivoter sans trou', 'se superposer sans trou') + C_TR(1536, 1024, 'La pièce sera superposée aux autres : elle doit tomber exactement à sa place.') + '\n' + EVITER, castle_a,
       note='Joindre l\'image entière du château validée. Les toits et les drapeaux en couleur unie claire (ils seront teintés selon le thème).')
-prompt('05.04', 'château non restauré', ['worlds/chateau_kenza/chateau_ruine'], VAR.replace('[ADN]\n', '').replace('[SUJET]', by_id['worlds/chateau_kenza/chateau_ruine']['description_visuelle']) + C_TR(1536, 1024) + '\n' + EVITER,
+prompt('06.04', 'château non restauré', ['worlds/chateau_kenza/chateau_ruine'], VAR.replace('[ADN]\n', '').replace('[SUJET]', by_id['worlds/chateau_kenza/chateau_ruine']['description_visuelle']) + C_TR(1536, 1024) + '\n' + EVITER,
        note='Joindre l\'image entière du château validée : la ruine doit rester sous l\'emprise du château restauré (chaque partie restaurée la recouvre).')
-table('05.05', 'support de jeu du château', MINI, sel(lambda r: r['lot'] == 'lot_05' and r['categorie'] == 'mini_jeu'))
+table('06.05', 'support de jeu du château', MINI, sel(lambda r: r['lot'] == 'lot_06' and r['categorie'] == 'mini_jeu'))
 
 # =============================================================================== LOT 06
-W('## Lot 06 — Zakaria et la tour')
+W('## Lot 03 — Zakaria et la tour')
 W()
 W('Les fiches de référence officielles de Zakaria (`references/zakaria_turnaround`, `references/zakaria_expressions`, `references/zakaria_bouches_yeux`) sont produites au lot 01. Les joindre à chaque prompt de Zakaria.')
 W()
-prompt('06.02', 'images de pose de Zakaria', ['references/poses/zakaria_dort_pose', 'references/poses/zakaria_tq_pose'], '''
+prompt('03.02', 'images de pose de Zakaria', ['references/poses/zakaria_dort_pose', 'references/poses/zakaria_tq_pose'], '''
 [STYLE]
 [DESCRIPTION_ZAKARIA]
 Demande : image de pose entière. Joindre la feuille de référence validée.
@@ -836,23 +836,23 @@ Demande : image de pose entière. Joindre la feuille de référence validée.
 CONTRAINTES : taille indiquée exactement ; fond transparent réel ; marge vide de 64 px ; aucun texte ; pas d'ombre au sol ; lumière en haut à gauche.
 ''' + EVITER, note='Une image par pose.')
 ZK = lambda r: 'A' if re.search(r'_(dort_corps|dort_tete|dort_expr_sourire|tq_corps|tq_jambe_g|tq_jambe_d|tq_cape|tq_tete|tq_cheveux_avant|tq_bras_g_bas|tq_bras_d_bas|tq_yeux_ouverts|tq_bouche_fermee|dort_lunettes|tq_lunettes)$', r['id']) else 'B'
-char_tables('characters/zakaria/zakaria_', 'lot_06', '[DESCRIPTION_ZAKARIA]', '06.03',
+char_tables('characters/zakaria/zakaria_', 'lot_03', '[DESCRIPTION_ZAKARIA]', '03.03',
             [('endormie', 'references/poses/zakaria_dort_pose'), ('debout', 'references/poses/zakaria_tq_pose')], ZK)
-table('06.04', 'couronne de Zakaria et bulle de cristal', '''
+table('03.04', 'couronne de Zakaria et bulle de cristal', '''
 [STYLE]
 Demande : objet seul. Joindre la feuille de Zakaria validée. Pour les quatre calques de la bulle : même toile, même centre, même diamètre
 (sphère d'environ 820 px de diamètre centrée) ; transparences partielles autorisées et nécessaires.
 Sujet : [SUJET]
 ''' + C_TR(1024, 1024) + '\n' + EVITER, sel(lambda r: r['id'] == 'characters/zakaria/zakaria_couronne' or r['id'].startswith('characters/zakaria/bulle_')))
-monde('tour_zakaria', '06.05')
-monde('tour_zakaria_sommet', '06.06', interior=True)
-table('06.07', 'objets de la narration', OBJ, sel(lambda r: r['lot'] == 'lot_06' and (r['id'].startswith(('story/narration/', 'items/objets_magiques/', 'ui/progression/')) or r['id'] == 'worlds/tour_zakaria/tour_zakaria_brume')))
-prompt('06.08', 'ciel du soir', ['worlds/commun/ciel_soir'], '''
+monde('tour_zakaria', '03.05')
+monde('tour_zakaria_sommet', '03.06', interior=True)
+table('03.07', 'objets de la narration', OBJ, sel(lambda r: r['lot'] == 'lot_03' and (r['id'].startswith(('story/narration/', 'items/objets_magiques/', 'ui/progression/')) or r['id'] == 'worlds/tour_zakaria/tour_zakaria_brume')))
+prompt('03.08', 'ciel du soir', ['worlds/commun/ciel_soir'], '''
 [STYLE]
 Demande : variante du ciel commun validé (joint), même horizon, même cadrage.
 Sujet : %s
 ''' % by_id['worlds/commun/ciel_soir']['description_visuelle'] + C_OP() + '\n' + EVITER)
-gardien('pompon', '06.09', 'lot_06')
+gardien('pompon', '03.09', 'lot_03')
 
 # =============================================================================== LOTS 07–09
 for lot, code, title, mondes, gardiens in [
@@ -942,6 +942,11 @@ lumière en haut à gauche ; joindre l'élément validé dont il dérive (emblè
 # =============================================================================== contrôle
 missing = [r['id'] for r in rows if r['statut_existant'] != 'conserver' and r['id'] not in used]
 assert not missing, missing
+_txt = '\n'.join(out)
+_parts = re.split(r'(?m)^(?=## Lot \d\d)', _txt)
+_head, _secs = _parts[0], _parts[1:]
+_secs.sort(key=lambda t: int(t[7:9]))
+out = [_head + ''.join(_secs)]
 lines, in_code, left = [], False, set()
 for line in '\n'.join(out).split('\n'):
     if line.startswith('```'):

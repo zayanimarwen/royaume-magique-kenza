@@ -72,8 +72,8 @@ Après toute modification du CSV ou des blocs : `python3 docs/graphics/tools/bui
 ### Ouvertes (à soumettre à Marwen)
 
 1. **Choix des visages stylisés** : Marwen choisit l'une des trois propositions pour Kenza (01.01) puis pour Zakaria (01.05) ; rien d'autre n'est lancé avant ces validations.
-2. **Âge et taille de Zakaria** : âge apparent non confirmé ; défaut retenu « garçon d'âge scolaire », 4 têtes, 1,20 × la hauteur de Kenza (ART § 2.3). Un âge précis change seulement le réglage de taille dans Flutter.
-3. **Peau et cheveux personnalisables** pour une Kenza ressemblante : (a) retirer les onglets « Couleur de peau » et « Couleur des cheveux » pour l'héroïne illustrée et garder coiffures, robes, couronnes, baguettes (recommandé) ; (b) garder la teinte par Flutter (inventaire actuel, testée sur la découpe du lot 01) ; (c) 7 variantes de tête, corps et bras (coût ×7, non inventorié).
+2. ~~Âge et taille de Zakaria~~ **CLOS (17/12)** : Zakaria a 11 ans, Kenza 5 ans ; 4 têtes, 1,30 × la hauteur de Kenza (ART § 2.3). Ancienne note : un âge précis change seulement le réglage de taille dans Flutter.
+3. **CLOS (17/12) : option (a) retenue, traits, teint et cheveux de Kenza conservés.** Peau et cheveux personnalisables pour une Kenza ressemblante : (a) retirer les onglets « Couleur de peau » et « Couleur des cheveux » pour l'héroïne illustrée et garder coiffures, robes, couronnes, baguettes (recommandé) ; (b) garder la teinte par Flutter (inventaire actuel, testée sur la découpe du lot 01) ; (c) 7 variantes de tête, corps et bras (coût ×7, non inventorié).
 4. **Voix de Kenza et de Zakaria** dans les scènes : voix d'enfant de synthèse, voix enregistrée par la famille, ou répliques rapportées par Luna (`STORYBOARD.md` § 3.5). En attendant : bulle affichée et voix existante.
 5. **Yeux et bouches séparés ou têtes entières** : décidé sur la découpe test du lot 01 (raccord de teinte sur la tête 3D, plan § 5.6).
 6. **Rive plus tard pour Luna** : seulement si l'essai sur appareil montre un rig trop raide et si un humain anime dans l'éditeur Rive (plan § 5.7.2).
@@ -123,11 +123,11 @@ Chaque lot est intégrable seul : un rig (personnage, château) n'est activé qu
 |---|---|---|---|---|---|---|
 | lot_00 | Existant conservé | 0 | 0 | — | 0.0 Mo | Ressources déjà présentes et gardées telles quelles (rien à produire). |
 | lot_01 | Validation des personnages | 54 | 41 | P0 54 | 3.7 Mo | Uniquement ce qu'il faut pour valider Kenza, Zakaria et Luna avant toute autre image : propositions de visage stylisé (Kenza, Zakaria), fiches de référence officielles (turnaround, planche d'expressions, planche bouches + yeux) des trois personnages, et première découpe test en calques (Luna 3/4 et Kenza 3/4) pour valider la méthode d'animation sur appareil. |
-| lot_02 | Accueil et compagnons | 117 | 110 | P0 105 / P1 12 | 9.2 Mo | Planches de style, Luna complète (hors garde-robe), Kenza de 3/4 complète, carte du royaume avec les lieux et la tour, 28 icônes d'activités, navigation, interface de base, logo et icône de l'application. |
-| lot_03 | Objets, trophées et onglets | 58 | 57 | P1 58 | 3.2 Mo | Remplacer les 41 PropKind (35 images), les 18 trophées, le badge de diplôme et les onglets de la garde-robe. |
-| lot_04 | Garde-robe et palais | 64 | 60 | P1 64 | 6.6 Mo | Kenza de face, couronnes, baguettes, accessoires et Luna arc-en-ciel, palais des récompenses, jardin, Étincelle. |
-| lot_05 | Château de Kenza | 31 | 29 | P1 31 | 5.6 Mo | Château en calques (socle, ruine, 12 parties, 12 décorations), décor du château, tapis des ordres de la reine. |
-| lot_06 | Zakaria et la tour | 66 | 60 | P0 16 / P1 50 | 6.5 Mo | Zakaria, bulle de cristal, scènes de la tour, fragments, objets magiques, Pompon : débloque S00 et S10–S16. |
+| lot_02 | Accueil et compagnons | 118 | 110 | P0 105 / P1 13 | 9.2 Mo | Planches de style, Luna complète (hors garde-robe), Kenza de 3/4 complète, carte du royaume avec les lieux et la tour, 28 icônes d'activités, navigation, interface de base, logo et icône de l'application. |
+| lot_03 | Zakaria et la tour | 66 | 60 | P0 16 / P1 50 | 6.5 Mo | Zakaria, bulle de cristal, scènes de la tour, fragments, objets magiques, Pompon : débloque S00 et S10–S16. |
+| lot_04 | Objets, trophées et onglets | 57 | 57 | P1 57 | 3.2 Mo | Remplacer les 41 PropKind (35 images), les 18 trophées, le badge de diplôme et les onglets de la garde-robe. |
+| lot_05 | Garde-robe et palais | 64 | 60 | P1 64 | 6.6 Mo | Kenza de face, couronnes, baguettes, accessoires et Luna arc-en-ciel, palais des récompenses, jardin, Étincelle. |
+| lot_06 | Château de Kenza | 31 | 29 | P1 31 | 5.6 Mo | Château en calques (socle, ruine, 12 parties, 12 décorations), décor du château, tapis des ordres de la reine. |
 | lot_07 | Jardin des lettres et forêt des sons | 37 | 31 | P1 37 | 4.3 Mo | Deux premiers mondes, Monsieur Radis, Pistache, objets de la pêche, du memory, des rimes et du labyrinthe. |
 | lot_08 | Gare des syllabes et académie | 32 | 26 | P1 32 | 3.7 Mo | Mondes 3 et 4, Chef Tchou-Tchou, fée Virgule, rails, supports d'écriture communs. |
 | lot_09 | Bibliothèque et village | 30 | 24 | P1 30 | 4.1 Mo | Mondes 5 et 6, Plume, Madame Pomme, livre ouvert, pommier, étal, rivière. |

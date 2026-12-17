@@ -323,7 +323,7 @@ Après le final : diplôme « Réveil de Zakaria » (même mécanisme que `dip_c
 ### 5.1 Principaux
 | Personnage | Rôle |
 |---|---|
-| **Princesse Kenza** (5 ans) | Héroïne, personnalisable (robe, couronne, baguette, coiffure, peau, cheveux : `wardrobe_screen.dart`). L'enfant joue Kenza : elle ne parle jamais à la place de l'enfant pendant les exercices ; dans les scènes, elle dit de courtes répliques (§ 3.5). |
+| **Princesse Kenza** (5 ans) | Héroïne, personnalisable (robe, couronne, baguette, coiffure, accessoires) ; ses traits naturels, son teint et la couleur de ses cheveux sont conservés et ne se personnalisent pas (décision de Marwen du 17/12). L'enfant joue Kenza : elle ne parle jamais à la place de l'enfant pendant les exercices ; dans les scènes, elle dit de courtes répliques (§ 3.5). |
 | **Prince Zakaria** (grand frère) | Endormi dans la bulle, puis réveillé ; second compagnon après le final. Apparence (référence du parent) : nettement plus grand que Kenza, lunettes à fine monture transparente, cheveux bruns courts, tenue de prince bleu roi et or, cape bleue doublée violet, blason à couronne sur l'épaule, ceinture de cuir à boucle dorée ; endormi, ses lunettes sont un peu de travers. Âge apparent à confirmer par Marwen. |
 | **Luna** | Licorne blanche « peluche » en 3D, grands yeux violets brillants, crinière et queue rose et lavande, corne dorée torsadée, fleur rose à l'oreille, collier doré à cœur violet. Licorne magique qui parle : guide, explique les missions (`intro` de chaque activité), encourage, raconte. Humeurs existantes : `idle`, `talking`, `listening`, `thinking`, `happy`, `celebrating`, `encouraging`, `sleeping`. Personnalisable (5 couleurs, 6 accessoires). |
 

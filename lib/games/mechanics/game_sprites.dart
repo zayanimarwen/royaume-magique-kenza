@@ -1,0 +1,492 @@
+/// Objets illustrés des mini-jeux (lot 04) : poisson, bulle, champignon…
+///
+/// Chaque objet n'est utilisé que si ses images sont dans le registre ; sinon
+/// la mécanique garde son habillage dessiné (tests, lots pas encore livrés).
+/// Le texte (lettre, syllabe, mot) n'est jamais dans l'image : il est posé
+/// par Flutter dans la zone vierge prévue par l'illustration.
+library;
+
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/pedagogy/exercise.dart';
+import '../../ui/graphics/asset_registry.dart';
+import '../../ui/graphics/graphic_image.dart';
+import '../../ui/widgets/face_view.dart';
+
+bool gameArt(String id) => AssetRegistry.instance.has(id);
+
+Widget _img(String id, {double? width, double? height, BoxFit fit = BoxFit.fill}) =>
+    GraphicImage(id, width: width, height: height, fit: fit, fallback: (_) => const SizedBox());
+
+/// Contenu d'un choix posé dans une zone vierge : une lettre ou une syllabe
+/// seule est écrite en grand ; une image ou un mot passe par [FaceView].
+Widget faceInSlot(Face face, double w, double h, Color ink) {
+  final text = face.text;
+  if (text != null && face.picture == null && face.prop == null && face.count == null && face.shape == null) {
+    final len = text.characters.length;
+    final fs = math.min(h * 0.78, w * (len <= 2 ? 0.62 : 1.5 / len));
+    return SizedBox(
+      width: w,
+      height: h,
+      child: Center(
+        child: ReadingText(text, size: fs, color: ink),
+      ),
+    );
+  }
+  return SizedBox(
+    width: w,
+    height: h,
+    child: FittedBox(child: FaceView(face, size: 110, textColor: ink)),
+  );
+}
+
+// ------------------------------------------------------------------ poisson
+
+/// Poisson de la pêche aux lettres : queue qui bat, nageoire dorsale, ventre
+/// clair où s'écrit la lettre. Assemblage recalé sur les anneaux d'attache
+/// (boîte de dessin 560 × 325, toiles ChatGPT de 512 × 384).
+class FishSprite extends StatelessWidget {
+  const FishSprite({super.key, required this.width, required this.child, this.phase = 0});
+
+  final double width;
+  final Widget child;
+
+  /// Phase de nage, de 0 à 1 (la queue bat six fois par cycle).
+  final double phase;
+
+  static const _dir = 'games/peche_lettres/peche_lettres_poisson';
+  static bool get available => gameArt('${_dir}_corps') && gameArt('${_dir}_queue');
+  static const designW = 560.0, designH = 325.0;
+
+  /// Zone vierge du ventre, dans la boîte de dessin.
+  static const belly = Rect.fromLTWH(250, 128, 190, 135);
+
+  @override
+  Widget build(BuildContext context) {
+    final s = width / designW;
+    Widget part(String name, double x, double y) => Positioned(
+      left: x * s,
+      top: y * s,
+      child: _img('${_dir}_$name', width: 512 * s, height: 384 * s),
+    );
+    return SizedBox(
+      width: width,
+      height: designH * s,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          if (gameArt('${_dir}_nageoire')) part('nageoire', 107, -90),
+          Positioned(
+            left: -84 * s,
+            top: 3 * s,
+            child: Transform.rotate(
+              // Pivot = anneau d'attache de la queue (297, 197 sur 512 × 384).
+              alignment: const Alignment(297 / 256 - 1, 197 / 192 - 1),
+              angle: math.sin(phase * 2 * math.pi * 6) * 0.16,
+              child: _img('${_dir}_queue', width: 512 * s, height: 384 * s),
+            ),
+          ),
+          part('corps', 70, -20),
+          Positioned(
+            left: belly.left * s,
+            top: belly.top * s,
+            width: belly.width * s,
+            height: belly.height * s,
+            child: child,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Ronds dans l'eau sous un poisson.
+class WaterRings extends StatelessWidget {
+  const WaterRings({super.key, required this.width, this.opacity = 0.7});
+  final double width;
+  final double opacity;
+  static const id = 'games/peche_lettres/peche_lettres_ronds_eau';
+  @override
+  Widget build(BuildContext context) => Opacity(
+    opacity: opacity,
+    child: _img(id, width: width, height: width / 2),
+  );
+}
+
+// ------------------------------------------------------------------- bulle
+
+/// Bulle magique : transparente, avec un voile clair derrière la syllabe
+/// pour qu'elle se lise sur n'importe quel décor. Quand elle est trouvée,
+/// elle éclate (deux images) puis laisse des étincelles autour du texte.
+class BubbleSprite extends StatelessWidget {
+  const BubbleSprite({super.key, required this.size, required this.child, this.popped = false, this.reduce = false});
+
+  final double size;
+  final Widget child;
+  final bool popped;
+  final bool reduce;
+
+  static const _dir = 'games/bulles/bulles';
+  static bool get available => gameArt('${_dir}_bulle');
+
+  @override
+  Widget build(BuildContext context) {
+    final veil = Container(
+      width: size * 0.64,
+      height: size * 0.64,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.62)),
+    );
+    if (!popped) {
+      return SizedBox(
+        width: size,
+        height: size,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            veil,
+            _img('${_dir}_bulle', width: size, height: size),
+            child,
+          ],
+        ),
+      );
+    }
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: reduce ? 1 : 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      builder: (_, t, _) {
+        final frame = t < 0.3 ? '${_dir}_bulle_eclat_1' : (t < 0.6 ? '${_dir}_bulle_eclat_2' : null);
+        return SizedBox(
+          width: size,
+          height: size,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              if (frame != null) _img(frame, width: size, height: size),
+              if (t >= 0.45)
+                Opacity(
+                  opacity: ((t - 0.45) / 0.3).clamp(0.0, 1.0),
+                  child: Transform.scale(
+                    scale: 0.7 + 0.5 * t,
+                    child: _img('${_dir}_etincelles', width: size, height: size),
+                  ),
+                ),
+              Container(
+                width: size * 0.7,
+                height: size * 0.7,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFFFFF3C4).withValues(alpha: 0.9),
+                  boxShadow: const [BoxShadow(color: Color(0x66FFC94A), blurRadius: 18)],
+                ),
+              ),
+              child,
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+// --------------------------------------------------------------- champignon
+
+/// Champignon chanteur de la forêt des rimes, posé à côté d'une carte.
+class MushroomSprite extends StatelessWidget {
+  const MushroomSprite({super.key, required this.height, this.singing = false, this.phase = 0});
+
+  final double height;
+  final bool singing;
+  final double phase;
+
+  static const _dir = 'games/foret_rimes/foret_rimes';
+  static bool get available => gameArt('${_dir}_champignon');
+
+  @override
+  Widget build(BuildContext context) {
+    final w = height * 0.8;
+    final note = math.sin(phase * 2 * math.pi * 3);
+    return SizedBox(
+      width: w,
+      height: height,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          _img(singing ? '${_dir}_champignon_chante' : '${_dir}_champignon', width: w, height: height),
+          if (singing)
+            Positioned(
+              left: -w * 0.25,
+              top: -height * (0.12 + 0.05 * note),
+              child: Transform.rotate(
+                angle: note * 0.2,
+                child: _img('${_dir}_note_musique', width: w * 0.36, height: w * 0.36),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------------- dragon
+
+/// Bébé dragon du « dragon des sons », en calques : ailes (battement), queue
+/// (balancement), corps (respiration), tête (repos / bouche ouverte quand il
+/// mange / contente). Boîte de dessin 1024 × 1100 ; toiles ChatGPT 1024².
+/// Tête recalée à 85 % et remontée de 160 px pour que son cou entre dans le
+/// col du corps.
+class DragonSprite extends StatefulWidget {
+  const DragonSprite({super.key, required this.height, this.eating = false, this.happy = false, this.reduce = false});
+
+  final double height;
+  final bool eating;
+  final bool happy;
+  final bool reduce;
+
+  static const _dir = 'games/dragon_sons/dragon_sons_dragon';
+  static bool get available => gameArt('${_dir}_corps') && gameArt('${_dir}_tete');
+  static const designW = 1024.0, designH = 1100.0;
+
+  @override
+  State<DragonSprite> createState() => _DragonSpriteState();
+}
+
+class _DragonSpriteState extends State<DragonSprite> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 3));
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.reduce) _c.repeat();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.height / DragonSprite.designH;
+    const d = DragonSprite._dir;
+    final head = widget.eating ? '${d}_tete_bouche_ouverte' : (widget.happy ? '${d}_tete_contente' : '${d}_tete');
+    return SizedBox(
+      width: DragonSprite.designW * s,
+      height: widget.height,
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (_, _) {
+          final p = _c.value * 2 * math.pi;
+          final flap = math.sin(p * 2);
+          Widget layer(String id, {double y = 120, double x = 0, double size = 1024}) => Positioned(
+            left: x * s,
+            top: y * s,
+            child: _img(id, width: size * s, height: size * s),
+          );
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              // Ailes : léger battement (une seule image pour les deux ailes).
+              Positioned(
+                left: 0,
+                top: 120 * s,
+                child: Transform(
+                  alignment: const Alignment(0, -0.02),
+                  transform: Matrix4.diagonal3Values(1 + 0.05 * flap, 1 - 0.03 * flap, 1),
+                  child: _img('${d}_ailes', width: 1024 * s, height: 1024 * s),
+                ),
+              ),
+              // Queue : balancement autour de sa base (vers 600, 760).
+              Positioned(
+                left: 0,
+                top: 120 * s,
+                child: Transform.rotate(
+                  alignment: const Alignment(600 / 512 - 1, 760 / 512 - 1),
+                  angle: math.sin(p) * 0.09,
+                  child: _img('${d}_queue', width: 1024 * s, height: 1024 * s),
+                ),
+              ),
+              layer('${d}_corps'),
+              // Tête : petit hochement ; plus marqué quand il mange.
+              Positioned(
+                left: 77 * s,
+                top: (-40 + (widget.eating ? -18 : 6 * math.sin(p))) * s,
+                child: Transform.rotate(
+                  alignment: const Alignment(0, 0.6),
+                  angle: widget.eating ? -0.05 : 0.025 * math.sin(p),
+                  child: _img(head, width: 870 * s, height: 870 * s),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Panier de tri du dragon des sons (« autre son »).
+class SortBasketSprite extends StatelessWidget {
+  const SortBasketSprite({super.key, required this.size});
+  final double size;
+  static const id = 'games/dragon_sons/dragon_sons_panier_tri';
+  static bool get available => gameArt(id);
+  @override
+  Widget build(BuildContext context) => _img(id, width: size, height: size);
+}
+
+// -------------------------------------------------------------------- train
+
+/// Roues qui tournent pendant [rolling] (départ du train).
+class _Wheel extends StatelessWidget {
+  const _Wheel(this.id, this.size, this.rolling);
+  final String id;
+  final double size;
+  final bool rolling;
+  @override
+  Widget build(BuildContext context) {
+    final wheel = _img(id, width: size, height: size);
+    if (!rolling) return wheel;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: -5),
+      duration: const Duration(milliseconds: 1500),
+      curve: Curves.easeInCubic,
+      builder: (_, turns, child) => Transform.rotate(angle: turns * 2 * math.pi, child: child),
+      child: wheel,
+    );
+  }
+}
+
+/// Locomotive du train des syllabes (tournée vers la gauche) : trois grandes
+/// roues derrière les arches, fumée quand le train part.
+/// Boîte de dessin = toile ChatGPT 768 × 512.
+class LocomotiveSprite extends StatelessWidget {
+  const LocomotiveSprite({super.key, required this.height, this.rolling = false});
+  final double height;
+  final bool rolling;
+
+  static const _dir = 'games/train_syllabes/train_syllabes';
+  static bool get available => gameArt('${_dir}_locomotive') && gameArt('${_dir}_wagon');
+
+  @override
+  Widget build(BuildContext context) {
+    final s = height / 512;
+    return SizedBox(
+      width: 768 * s,
+      height: height,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (final cx in const [292.0, 460.0, 612.0])
+            Positioned(
+              left: (cx - 66) * s,
+              top: (445 - 66) * s,
+              child: _Wheel('${_dir}_locomotive_roue', 132 * s, rolling),
+            ),
+          _img('${_dir}_locomotive', width: 768 * s, height: height),
+          if (rolling)
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: const Duration(milliseconds: 1400),
+              builder: (_, t, _) => Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  for (var k = 0; k < 3; k++)
+                    if (t > k * 0.2)
+                      Positioned(
+                        left: (150 + (t - k * 0.2) * 260) * s,
+                        top: (-60 - (t - k * 0.2) * 160) * s,
+                        child: Opacity(
+                          opacity: (1 - (t - k * 0.2)).clamp(0.0, 1.0),
+                          child: _img('${_dir}_fumee', width: (150 + k * 30) * s, height: (150 + k * 30) * s),
+                        ),
+                      ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Wagon illustré : la syllabe s'écrit dans le cartouche crème.
+/// Toile 512 × 384 ; wagon utile 16–495 × 93–295, cartouche 120,165 – 390,260.
+class WagonSprite extends StatelessWidget {
+  const WagonSprite({
+    super.key,
+    required this.width,
+    required this.child,
+    this.rolling = false,
+    this.glow,
+    this.dim = false,
+  });
+
+  final double width;
+  final Widget child;
+  final bool rolling;
+  final Color? glow;
+  final bool dim;
+
+  static const _dir = 'games/train_syllabes/train_syllabes';
+
+  /// Hauteur utile (wagon + roues) pour une largeur donnée.
+  static double heightFor(double width) => width * 250 / 480;
+
+  /// Cartouche du texte, en fractions de la largeur utile.
+  static const slot = Rect.fromLTWH(120, 165, 270, 95);
+
+  @override
+  Widget build(BuildContext context) {
+    final s = width / 480;
+    return SizedBox(
+      width: width,
+      height: heightFor(width),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          // Halo qui épouse la silhouette du wagon (et non un rectangle).
+          if (glow != null)
+            Positioned(
+              left: -16 * s,
+              top: -93 * s,
+              child: ImageFiltered(
+                imageFilter: ui.ImageFilter.blur(sigmaX: 6 + 10 * s, sigmaY: 6 + 10 * s),
+                child: ColorFiltered(
+                  colorFilter: ColorFilter.mode(glow!, BlendMode.srcIn),
+                  child: Transform.scale(
+                    scale: 1.06,
+                    child: _img('${_dir}_wagon', width: 512 * s, height: 384 * s),
+                  ),
+                ),
+              ),
+            ),
+          for (final cx in const [150.0, 360.0])
+            Positioned(
+              left: (cx - 16 - 50) * s,
+              top: (300 - 93 - 50) * s,
+              child: _Wheel('${_dir}_wagon_roue', 100 * s, rolling),
+            ),
+          Positioned(
+            left: -16 * s,
+            top: -93 * s,
+            child: Opacity(
+              opacity: dim ? 0.55 : 1,
+              child: _img('${_dir}_wagon', width: 512 * s, height: 384 * s),
+            ),
+          ),
+          Positioned(
+            left: (slot.left - 16) * s,
+            top: (slot.top - 93) * s,
+            width: slot.width * s,
+            height: slot.height * s,
+            child: child,
+          ),
+        ],
+      ),
+    );
+  }
+}

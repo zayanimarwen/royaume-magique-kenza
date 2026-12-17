@@ -21,6 +21,7 @@ import '../../ui/art/props.dart';
 import '../../ui/widgets/face_view.dart';
 import '../activities.dart';
 import '../bridge.dart';
+import 'game_sprites.dart';
 import 'stimulus.dart';
 
 /// Graine stable (indépendante de la plateforme et de l'exécution) pour des
@@ -307,24 +308,31 @@ class _OrderMechanicState extends State<OrderMechanic> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(right: 4),
-                  child: Prop(kind: PropKind.locomotive, size: g.tileH * 1.25),
+                  child: _trainArt
+                      ? LocomotiveSprite(
+                          height: WagonSprite.heightFor(g.tileW) * 1.4,
+                          rolling: _done && !b.reduceMotion,
+                        )
+                      : Prop(kind: PropKind.locomotive, size: g.tileH * 1.25),
                 ),
                 for (final f in ex.fixedPrefix ?? const <Face>[]) _gap(_fixedTile(f, g)),
                 for (var i = 0; i < n; i++) _gap(_slot(i, g)),
                 for (final f in ex.fixedSuffix ?? const <Face>[]) _gap(_fixedTile(f, g)),
               ],
             ),
-            Container(
-              height: 8,
-              width: g.tileW * (n + (ex.fixedPrefix?.length ?? 0) + (ex.fixedSuffix?.length ?? 0) + 1.6) + 16,
-              margin: const EdgeInsets.only(top: 2),
-              decoration: BoxDecoration(color: const Color(0xFF9C6B4E), borderRadius: BorderRadius.circular(4)),
-            ),
+            if (!_trainArt)
+              Container(
+                height: 8,
+                width: g.tileW * (n + (ex.fixedPrefix?.length ?? 0) + (ex.fixedSuffix?.length ?? 0) + 1.6) + 16,
+                margin: const EdgeInsets.only(top: 2),
+                decoration: BoxDecoration(color: const Color(0xFF9C6B4E), borderRadius: BorderRadius.circular(4)),
+              ),
           ],
         );
         return _fit(
           AnimatedSlide(
-            offset: _done && !b.reduceMotion ? const Offset(1.8, 0) : Offset.zero,
+            // La locomotive illustrée regarde à gauche : le train part à gauche.
+            offset: _done && !b.reduceMotion ? Offset(_trainArt ? -1.8 : 1.8, 0) : Offset.zero,
             duration: const Duration(milliseconds: 1500),
             curve: Curves.easeInCubic,
             child: row,
@@ -555,6 +563,11 @@ class _OrderMechanicState extends State<OrderMechanic> {
   Widget _emptySlot(int i, Size size, bool hover) {
     final border = hover ? t.accent : t.secondary.withValues(alpha: 0.8);
     switch (skin) {
+      case Skin.train when _trainArt:
+        return _wagonBox(
+          size,
+          WagonSprite(width: size.width, dim: !hover, glow: hover ? t.accent : null, child: const SizedBox()),
+        );
       case Skin.train:
         return _wagonShape(
           size,
@@ -614,6 +627,54 @@ class _OrderMechanicState extends State<OrderMechanic> {
     ];
     Widget body;
     switch (skin) {
+      case Skin.train when _trainArt:
+        final sw = size.width / 480;
+        // Sur téléphone, le cartouche du wagon est trop petit pour une enfant
+        // de 5 ans : la syllabe voyage alors sur une pancarte posée sur le wagon.
+        final cargo = WagonSprite.slot.height * sw < 30;
+        body = _wagonBox(
+          size,
+          WagonSprite(
+            width: size.width,
+            glow: outline ?? (lifted ? t.accent : null),
+            dim: fixed,
+            rolling: _done && !b.reduceMotion,
+            child: cargo
+                ? const SizedBox.shrink()
+                : _label(f, WagonSprite.slot.width * sw, WagonSprite.slot.height * sw, t.ink),
+          ),
+        );
+        if (cargo) {
+          final ch = size.height - WagonSprite.heightFor(size.width) * 0.55;
+          body = Stack(
+            clipBehavior: Clip.none,
+            children: [
+              body,
+              Positioned(
+                left: size.width * 0.1,
+                top: 0,
+                child: Opacity(
+                  opacity: fixed ? 0.7 : 1,
+                  child: Container(
+                    width: size.width * 0.8,
+                    height: ch,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF5E3),
+                      borderRadius: BorderRadius.circular(ch * 0.28),
+                      border: Border.all(color: outline ?? const Color(0xFFFFC94A), width: outline != null ? 4 : 3),
+                      boxShadow: [
+                        const BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 3)),
+                        if (outline != null) BoxShadow(color: outline.withValues(alpha: 0.7), blurRadius: 14),
+                      ],
+                    ),
+                    child: _label(f, size.width * 0.7, ch * 0.78, t.ink),
+                  ),
+                ),
+              ),
+            ],
+          );
+        }
       case Skin.train:
         body = _wagonShape(
           size,
@@ -759,6 +820,15 @@ class _OrderMechanicState extends State<OrderMechanic> {
     ),
   );
 
+  bool get _trainArt => skin == Skin.train && LocomotiveSprite.available;
+
+  /// Wagon illustré posé en bas de sa case (la case garde sa taille).
+  Widget _wagonBox(Size size, Widget wagon) => SizedBox(
+    width: size.width,
+    height: size.height,
+    child: Align(alignment: Alignment.bottomCenter, child: wagon),
+  );
+
   Widget _wagonShape(
     Size size, {
     required Color body,
@@ -823,10 +893,14 @@ class _Geo {
     final usableW = w - 24;
     switch (s.skin) {
       case Skin.train:
-        final tw = (usableW / (nAll + 1.5) - 8).clamp(64.0, 150.0);
-        final th = math.min(tw * 0.85, boardH * 0.7).clamp(64.0, 130.0);
-        final sz = Size(tw, th);
-        return _Geo(tw, th, usableW, usableW, sz, (_) => sz);
+        // Wagons illustrés : plus plats que les wagons dessinés, donc plus larges.
+        final art = s._trainArt;
+        final tw = (usableW / (nAll + 1.5) - 8).clamp(64.0, art ? 210.0 : 150.0);
+        final th = math.min(tw * 0.85, boardH * 0.7).clamp(64.0, art ? 180.0 : 130.0);
+        // Le wagon illustré (roues comprises) doit tenir dans la hauteur de la
+        // case, sinon il déborde du bac en paysage sur téléphone.
+        final sz = Size(art ? math.min(tw, th / 0.56) : tw, th);
+        return _Geo(sz.width, th, usableW, usableW, sz, (_) => sz);
       case Skin.letters:
         final side = math.min(usableW / nAll - 10, boardH * 0.7).clamp(64.0, 110.0);
         final sz = Size(side, side * 1.1);

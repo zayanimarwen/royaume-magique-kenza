@@ -16,8 +16,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/themes.dart';
 import '../../core/pedagogy/exercise.dart';
 import '../../ui/art/props.dart';
+import '../../ui/graphics/graphic_image.dart';
 import '../../ui/widgets/face_view.dart';
 import '../bridge.dart';
+import 'game_sprites.dart';
 import 'order_mechanic.dart' show stableSeed;
 import 'stimulus.dart';
 
@@ -212,43 +214,129 @@ class _PairsMechanicState extends State<PairsMechanic> {
     );
   }
 
-  Widget _back(double w, double h) => Container(
-    width: w,
-    height: h,
-    decoration: BoxDecoration(
-      gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [t.primary, t.secondary]),
-      borderRadius: BorderRadius.circular(22),
-      border: Border.all(color: Colors.white, width: 4),
-      boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 10, offset: Offset(0, 5))],
-    ),
-    child: Stack(
-      alignment: Alignment.center,
-      children: [
-        Container(
-          width: w * 0.66,
-          height: w * 0.66,
-          decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.22)),
-        ),
-        Prop(kind: PropKind.crown, size: w * 0.42),
-        Positioned(
-          top: 8,
-          left: 8,
-          child: Prop(kind: PropKind.star, size: w * 0.16),
-        ),
-        Positioned(
-          bottom: 8,
-          right: 8,
-          child: Prop(kind: PropKind.star, size: w * 0.16),
-        ),
-      ],
-    ),
-  );
+  static const _dos = 'games/memory_mots/memory_mots_carte_dos';
+  static const _faceArt = 'games/memory_mots/memory_mots_carte_face';
+  bool get _art => b.activity.id == 'memory_mots' && gameArt(_dos) && gameArt(_faceArt);
+
+  /// Carte illustrée (toile 384 × 512, carte de 307 × 381 à partir de 37, 58) :
+  /// l'image est agrandie pour que la carte elle-même remplisse [w] × [h].
+  Widget _artCard(String id, double w, double h, {Widget? child, bool glow = false}) {
+    final sx = w / 307, sy = h / 381;
+    return SizedBox(
+      width: w,
+      height: h,
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: [
+          if (glow)
+            Container(
+              width: w,
+              height: h,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(w * 0.12),
+                boxShadow: [BoxShadow(color: t.accent.withValues(alpha: 0.7), blurRadius: 18, spreadRadius: 3)],
+              ),
+            ),
+          Positioned(
+            left: -37 * sx,
+            top: -58 * sy,
+            child: GraphicImage(
+              id,
+              width: 384 * sx,
+              height: 512 * sy,
+              fit: BoxFit.fill,
+              fallback: (_) => const SizedBox(),
+            ),
+          ),
+          ?child,
+        ],
+      ),
+    );
+  }
+
+  Widget _back(double w, double h) => _art
+      ? _artCard(_dos, w, h)
+      : Container(
+          width: w,
+          height: h,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [t.primary, t.secondary],
+            ),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: Colors.white, width: 4),
+            boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 10, offset: Offset(0, 5))],
+          ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: w * 0.66,
+                height: w * 0.66,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.22)),
+              ),
+              Prop(kind: PropKind.crown, size: w * 0.42),
+              Positioned(
+                top: 8,
+                left: 8,
+                child: Prop(kind: PropKind.star, size: w * 0.16),
+              ),
+              Positioned(
+                bottom: 8,
+                right: 8,
+                child: Prop(kind: PropKind.star, size: w * 0.16),
+              ),
+            ],
+          ),
+        );
 
   Widget _front(int i, double w, double h) {
     final card = _cards[i];
     final matched = _matched.contains(i);
     final f = card.face;
     final soundOnly = f.text == null && f.picture == null && f.count == null && f.prop == null && f.shape == null;
+    if (_art) {
+      return AnimatedScale(
+        scale: matched && !b.reduceMotion ? 1.04 : 1,
+        duration: const Duration(milliseconds: 300),
+        child: _artCard(
+          _faceArt,
+          w,
+          h,
+          glow: matched,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              if (soundOnly)
+                Icon(Icons.volume_up_rounded, size: w * 0.5, color: t.primary)
+              else
+                FaceView(f, size: w * 0.72, textColor: t.ink),
+              if (f.speak != null && !soundOnly && ex.mode != ReadingMode.autonomous)
+                Positioned(
+                  right: w * 0.1,
+                  bottom: h * 0.08,
+                  child: Icon(Icons.volume_up_rounded, size: w * 0.15, color: t.primary),
+                ),
+              if (_sparkle.contains(i))
+                Positioned(
+                  top: -h * 0.06,
+                  right: -w * 0.06,
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: b.reduceMotion ? 1 : 0.2, end: 1),
+                    duration: const Duration(milliseconds: 500),
+                    curve: Curves.elasticOut,
+                    builder: (_, s, child) => Transform.scale(scale: s, child: child),
+                    child: Prop(kind: PropKind.star, size: w * 0.24),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+    }
     return AnimatedScale(
       scale: matched && !b.reduceMotion ? 1.04 : 1,
       duration: const Duration(milliseconds: 300),

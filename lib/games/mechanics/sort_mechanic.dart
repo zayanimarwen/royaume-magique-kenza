@@ -15,6 +15,7 @@ import '../../core/pedagogy/exercise.dart';
 import '../../ui/art/props.dart';
 import '../../ui/widgets/face_view.dart';
 import '../bridge.dart';
+import 'game_sprites.dart';
 import 'stimulus.dart';
 
 class SortMechanic extends StatefulWidget {
@@ -188,7 +189,7 @@ class _SortMechanicState extends State<SortMechanic> {
                             scale: munch ? 1.18 : (hover ? 1.08 : 1),
                             duration: const Duration(milliseconds: 180),
                             curve: Curves.easeOutBack,
-                            child: Prop(kind: kind, size: propSize),
+                            child: _binArt(kind, propSize, munch),
                           ),
                         ),
                         if (bin.text != null)
@@ -219,6 +220,17 @@ class _SortMechanicState extends State<SortMechanic> {
         );
       },
     );
+  }
+
+  /// Bac illustré (lot 04A) pour le dragon des sons, dessin sinon.
+  Widget _binArt(PropKind kind, double size, bool munch) {
+    if (b.activity.id == 'dragon_sons') {
+      if (kind == PropKind.dragon && DragonSprite.available) {
+        return DragonSprite(height: size * 1.25, eating: munch, happy: _done, reduce: b.reduceMotion);
+      }
+      if (kind == PropKind.basket && SortBasketSprite.available) return SortBasketSprite(size: size);
+    }
+    return Prop(kind: kind, size: size);
   }
 
   Widget _mini(Face f, double s) => Container(

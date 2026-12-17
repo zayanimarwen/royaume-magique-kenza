@@ -16,6 +16,7 @@ import '../../ui/widgets/common.dart';
 import '../../ui/widgets/face_view.dart';
 import '../activities.dart';
 import '../bridge.dart';
+import 'game_sprites.dart';
 import 'stimulus.dart';
 
 class ChoiceMechanic extends StatefulWidget {
@@ -166,8 +167,21 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
     final content = FaceView(c.face, size: side * 0.78, textColor: t.ink as Color);
     Widget card;
     switch (skin) {
+      case Skin.fishing when FishSprite.available:
+        card = _fish(i, side, phase, t, isWrong, isFound, selected);
       case Skin.fishing:
         card = _decorated(i, side, content, PropKind.fish, t, isWrong, isFound, selected, propBehind: true);
+      case Skin.bubbles when BubbleSprite.available:
+        card = _stateWrap(
+          BubbleSprite(
+            size: side,
+            popped: isFound,
+            reduce: reduce,
+            child: faceInSlot(c.face, side * 0.6, side * 0.5, t.ink as Color),
+          ),
+          isWrong,
+          selected,
+        );
       case Skin.bubbles:
         card = _bubble(side, content, isWrong, isFound, selected);
       case Skin.chests:
@@ -209,6 +223,18 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
         );
       case Skin.bridge:
         card = _decorated(i, side, content, PropKind.bridgePlank, t, isWrong, isFound, selected, propBehind: true);
+      case Skin.forest when MushroomSprite.available:
+        card = _decorated(
+          i,
+          side,
+          content,
+          null,
+          t,
+          isWrong,
+          isFound,
+          selected,
+          art: MushroomSprite(height: side * 0.62, singing: isFound, phase: phase),
+        );
       case Skin.forest:
         card = _decorated(i, side, content, PropKind.tree, t, isWrong, isFound, selected, propBehind: true);
       case Skin.treasure:
@@ -237,6 +263,7 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
     bool found,
     bool selected, {
     bool propBehind = false,
+    Widget? art,
   }) {
     final base = ChoiceCard(
       onTap: null,
@@ -248,6 +275,19 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
       dimmed: wrong,
       child: content,
     );
+    if (art != null) {
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          base,
+          Positioned(
+            right: -side * 0.16,
+            top: -side * 0.3,
+            child: IgnorePointer(child: art),
+          ),
+        ],
+      );
+    }
     if (prop == null) return base;
     return Stack(
       clipBehavior: Clip.none,
@@ -261,6 +301,61 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
           ),
         ),
       ],
+    );
+  }
+
+  /// États communs aux objets illustrés : réponse écartée estompée, choix
+  /// sélectionné un peu plus gros avec un halo.
+  Widget _stateWrap(Widget child, bool wrong, bool selected) => AnimatedOpacity(
+    duration: const Duration(milliseconds: 300),
+    opacity: wrong ? 0.3 : 1,
+    child: AnimatedScale(duration: const Duration(milliseconds: 250), scale: selected ? 1.08 : 1, child: child),
+  );
+
+  Widget _fish(int i, double side, double phase, dynamic t, bool wrong, bool found, bool selected) {
+    final c = ex.choices[i];
+    final s = side / FishSprite.designW;
+    final glow = found || selected;
+    return _stateWrap(
+      SizedBox(
+        width: side,
+        height: side * 0.78,
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.topCenter,
+          children: [
+            Positioned(
+              bottom: 0,
+              child: WaterRings(width: side * 0.8, opacity: found ? 1 : 0.6),
+            ),
+            if (glow)
+              Positioned(
+                top: side * 0.12,
+                child: Container(
+                  width: side * 0.7,
+                  height: side * 0.36,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(side),
+                    boxShadow: [
+                      BoxShadow(
+                        color: (found ? const Color(0xFFFFC94A) : t.primary as Color).withValues(alpha: 0.7),
+                        blurRadius: 28,
+                        spreadRadius: 4,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            FishSprite(
+              width: side,
+              phase: wrong ? 0 : phase,
+              child: faceInSlot(c.face, FishSprite.belly.width * s, FishSprite.belly.height * s, t.ink as Color),
+            ),
+          ],
+        ),
+      ),
+      wrong,
+      selected,
     );
   }
 

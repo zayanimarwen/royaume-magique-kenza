@@ -53,11 +53,10 @@ void main() {
           _checkChoices(q, '${s.id} d$d', spoken: s.listenMode);
           expect(q.skills.length, 1);
           expect(
-              q.skills.single,
-              isIn(s.listenMode
-                  ? ['comp.orale', 'comp.personnages']
-                  : ['comp.histoire_lue', 'comp.personnages']),
-              reason: s.id);
+            q.skills.single,
+            isIn(s.listenMode ? ['comp.orale', 'comp.personnages'] : ['comp.histoire_lue', 'comp.personnages']),
+            reason: s.id,
+          );
           expect(q.mode, s.listenMode ? ReadingMode.listening : ReadingMode.autonomous);
         }
       }

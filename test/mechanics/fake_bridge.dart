@@ -9,7 +9,7 @@ import 'package:royaume_kenza/games/bridge.dart';
 /// Pont de jeu factice : enregistre tous les appels des mécaniques.
 class FakeBridge implements GameBridge {
   FakeBridge(this.exercise, {required String activityId, this.reduceMotion = false, this.coloredSyllables = false})
-      : activity = activities.firstWhere((a) => a.id == activityId);
+    : activity = activities.firstWhere((a) => a.id == activityId);
 
   @override
   final Exercise exercise;
@@ -65,7 +65,15 @@ Future<void> pumpMechanic(WidgetTester tester, Widget child, Size size) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(MaterialApp(home: Scaffold(body: SafeArea(child: KeyedSubtree(key: UniqueKey(), child: child)))));
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: SafeArea(
+          child: KeyedSubtree(key: UniqueKey(), child: child),
+        ),
+      ),
+    ),
+  );
   await tester.pump(const Duration(milliseconds: 100));
 }
 

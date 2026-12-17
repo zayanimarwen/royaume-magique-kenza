@@ -1599,13 +1599,13 @@
     329
    ],
    "alpha": true,
-   "bytes": 10662,
+   "bytes": 9800,
    "anchor": [
     0.5,
     0.968
    ],
    "lot": "lot_03",
-   "sha1": "e59704959de49533206b543e330ab2fcf87f8a4f",
+   "sha1": "aae0dd7d2f2f9a9a6114d77e744dfcd364a31b50",
    "canvasRect": [
     240,
     631,
@@ -2536,6 +2536,90 @@
    ],
    "lot": "lot_02b",
    "sha1": "7d2e184a3a6c51fa478c3be56393350d2285c0ce"
+  },
+  "characters/zakaria/zakaria_dort_bouche_a": {
+   "path": "assets/graphics/characters/zakaria/zakaria_dort_bouche_a.webp",
+   "size": [
+    122,
+    103
+   ],
+   "alpha": true,
+   "bytes": 4390,
+   "anchor": [
+    0.5,
+    0.905
+   ],
+   "lot": "lot_03d",
+   "sha1": "a41f5867ef2870a98038cdc2ff4e57830d02d419",
+   "canvasRect": [
+    347,
+    407,
+    122,
+    103
+   ]
+  },
+  "characters/zakaria/zakaria_dort_bouche_o": {
+   "path": "assets/graphics/characters/zakaria/zakaria_dort_bouche_o.webp",
+   "size": [
+    135,
+    106
+   ],
+   "alpha": true,
+   "bytes": 3820,
+   "anchor": [
+    0.5,
+    0.905
+   ],
+   "lot": "lot_03d",
+   "sha1": "1ee401ce7d7c3dc058fb9a51625bd8c1b3fb6b39",
+   "canvasRect": [
+    346,
+    407,
+    135,
+    106
+   ]
+  },
+  "characters/zakaria/zakaria_dort_bouche_e": {
+   "path": "assets/graphics/characters/zakaria/zakaria_dort_bouche_e.webp",
+   "size": [
+    105,
+    100
+   ],
+   "alpha": true,
+   "bytes": 3950,
+   "anchor": [
+    0.5,
+    0.905
+   ],
+   "lot": "lot_03d",
+   "sha1": "1098f8d79b6178154fa291836e396d0766492d4d",
+   "canvasRect": [
+    356,
+    409,
+    105,
+    100
+   ]
+  },
+  "characters/zakaria/zakaria_tq_mains_ecartees": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_mains_ecartees.webp",
+   "size": [
+    394,
+    291
+   ],
+   "alpha": true,
+   "bytes": 32354,
+   "anchor": [
+    0.5,
+    0.968
+   ],
+   "lot": "lot_03d",
+   "sha1": "b7b652c7de04b3e44d5d63321277bcf1052dbe4a",
+   "canvasRect": [
+    345,
+    416,
+    394,
+    291
+   ]
   }
  },
  "scenes": [

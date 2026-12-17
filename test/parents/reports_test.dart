@@ -18,35 +18,41 @@ LearnerModel _model() {
   final m = LearnerModel();
   final now = _now;
   final s = m.startSession(now.subtract(const Duration(minutes: 12)));
-  m.record(Attempt(
-    at: now.subtract(const Duration(minutes: 10)),
-    session: 1,
-    activityId: 'peche_lettres',
-    mechanic: 'choice',
-    skills: const ['gpc.a'],
-    itemId: 'w_ami',
-    correct: true,
-  ));
-  m.record(Attempt(
-    at: now.subtract(const Duration(minutes: 9)),
-    session: 1,
-    activityId: 'peche_lettres',
-    mechanic: 'choice',
-    skills: const ['gpc.an'],
-    correct: false,
-    firstTry: true,
-    confusedWith: 'gpc.on',
-  ));
-  m.record(Attempt(
-    at: now.subtract(const Duration(minutes: 8)),
-    session: 1,
-    activityId: 'peche_lettres',
-    mechanic: 'choice',
-    skills: const ['gpc.an'],
-    correct: true,
-    firstTry: false,
-    hints: 1,
-  ));
+  m.record(
+    Attempt(
+      at: now.subtract(const Duration(minutes: 10)),
+      session: 1,
+      activityId: 'peche_lettres',
+      mechanic: 'choice',
+      skills: const ['gpc.a'],
+      itemId: 'w_ami',
+      correct: true,
+    ),
+  );
+  m.record(
+    Attempt(
+      at: now.subtract(const Duration(minutes: 9)),
+      session: 1,
+      activityId: 'peche_lettres',
+      mechanic: 'choice',
+      skills: const ['gpc.an'],
+      correct: false,
+      firstTry: true,
+      confusedWith: 'gpc.on',
+    ),
+  );
+  m.record(
+    Attempt(
+      at: now.subtract(const Duration(minutes: 8)),
+      session: 1,
+      activityId: 'peche_lettres',
+      mechanic: 'choice',
+      skills: const ['gpc.an'],
+      correct: true,
+      firstTry: false,
+      hints: 1,
+    ),
+  );
   s.end = now;
   return m;
 }
@@ -79,8 +85,12 @@ void main() {
 
     test('historique : en-tête et lignes', () {
       final c = _curriculum();
-      final csv = attemptsCsv(_model().history, c,
-          activityTitle: (id) => 'Titre; avec "guillemets"', itemText: (id) => id == 'w_ami' ? 'ami' : null);
+      final csv = attemptsCsv(
+        _model().history,
+        c,
+        activityTitle: (id) => 'Titre; avec "guillemets"',
+        itemText: (id) => id == 'w_ami' ? 'ami' : null,
+      );
       final lines = csv.split('\r\n');
       expect(lines.first, attemptsHeader.join(';'));
       expect(lines.length, 1 + 3 + 1); // en-tête + 3 réponses + fin
@@ -144,7 +154,11 @@ void main() {
       final trace = await buildTracingWorksheetPdf(letters: const ['a', 'é', 'ou', 'ch'], childName: 'Kenza', fonts: f);
       expect(String.fromCharCodes(trace.sublist(0, 4)), '%PDF');
       final read = await buildReadingWorksheetPdf(
-          words: const ['ami', 'lola', 'été'], pseudoWords: const ['lifo'], childName: 'Kenza', fonts: f);
+        words: const ['ami', 'lola', 'été'],
+        pseudoWords: const ['lifo'],
+        childName: 'Kenza',
+        fonts: f,
+      );
       expect(String.fromCharCodes(read.sublist(0, 4)), '%PDF');
     });
   });

@@ -17,7 +17,11 @@ void main() {
     testWidgets('build the house, one wrong slot first ($size)', (tester) async {
       final b = FakeBridge2(
         const ShapePuzzleExercise(
-            prompt: 'Construis la maison.', skills: ['math.formes'], shapes: ['square', 'triangle', 'rectangle'], picture: 'house'),
+          prompt: 'Construis la maison.',
+          skills: ['math.formes'],
+          shapes: ['square', 'triangle', 'rectangle'],
+          picture: 'house',
+        ),
         activityId: 'puzzle_geo',
       );
       await pumpHost(tester, ShapesMechanic(bridge: b), size: size);
@@ -53,9 +57,15 @@ void main() {
     };
     for (final e in pictures.entries) {
       for (final size in [phone, tablet]) {
-        final b = FakeBridge2(ShapePuzzleExercise(prompt: 'p', skills: const ['math.formes'], shapes: e.value, picture: e.key),
-            activityId: 'puzzle_geo');
-        await pumpHost(tester, ShapesMechanic(key: ValueKey('${e.key}$size'), bridge: b), size: size);
+        final b = FakeBridge2(
+          ShapePuzzleExercise(prompt: 'p', skills: const ['math.formes'], shapes: e.value, picture: e.key),
+          activityId: 'puzzle_geo',
+        );
+        await pumpHost(
+          tester,
+          ShapesMechanic(key: ValueKey('${e.key}$size'), bridge: b),
+          size: size,
+        );
         for (var i = 0; i < e.value.length; i++) {
           expect(find.byKey(ValueKey('slot_$i')), findsOneWidget, reason: '${e.key} $size $i');
           expect(find.byKey(ValueKey('piece_$i')), findsOneWidget);

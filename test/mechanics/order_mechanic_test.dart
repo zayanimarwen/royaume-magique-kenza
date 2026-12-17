@@ -8,7 +8,11 @@ import 'fake_bridge.dart';
 const train = OrderExercise(
   prompt: 'Écoute le mot et accroche les wagons dans l’ordre.',
   skills: ['read.p'],
-  pieces: [Face(text: 'pa'), Face(text: 'pi'), Face(text: 'llon')],
+  pieces: [
+    Face(text: 'pa'),
+    Face(text: 'pi'),
+    Face(text: 'llon'),
+  ],
   distractors: [Face(text: 'po')],
   mode: ReadingMode.listening,
   stimulusSpeak: 'papillon',
@@ -17,7 +21,11 @@ const train = OrderExercise(
 const sentence = OrderExercise(
   prompt: 'Écoute la phrase et range les mots dans l’ordre.',
   skills: ['write.phrase'],
-  pieces: [Face(text: 'Le', speak: 'le'), Face(text: 'chat'), Face(text: 'dort.')],
+  pieces: [
+    Face(text: 'Le', speak: 'le'),
+    Face(text: 'chat'),
+    Face(text: 'dort.'),
+  ],
   joiner: ' ',
   mode: ReadingMode.listening,
   stimulusSpeak: 'Le chat dort.',
@@ -50,14 +58,22 @@ const events = OrderExercise(
 );
 
 OrderExercise letters({required bool model}) => OrderExercise(
-      prompt: model ? 'Copie le mot « lune ».' : 'Écoute le mot et écris-le avec les lettres magiques.',
-      skills: const ['write.encode_mot'],
-      pieces: const [Face(text: 'l'), Face(text: 'u'), Face(text: 'n'), Face(text: 'e')],
-      distractors: const [Face(text: 'm'), Face(text: 'o')],
-      showModel: model,
-      mode: ReadingMode.listening,
-      stimulusSpeak: 'lune',
-    );
+  prompt: model ? 'Copie le mot « lune ».' : 'Écoute le mot et écris-le avec les lettres magiques.',
+  skills: const ['write.encode_mot'],
+  pieces: const [
+    Face(text: 'l'),
+    Face(text: 'u'),
+    Face(text: 'n'),
+    Face(text: 'e'),
+  ],
+  distractors: const [
+    Face(text: 'm'),
+    Face(text: 'o'),
+  ],
+  showModel: model,
+  mode: ReadingMode.listening,
+  stimulusSpeak: 'lune',
+);
 
 Future<void> tapText(WidgetTester tester, String text) async {
   await tester.tap(find.text(text).first);
@@ -171,7 +187,10 @@ void main() {
     const auto = OrderExercise(
       prompt: 'Range les mots.',
       skills: ['write.phrase'],
-      pieces: [Face(text: 'Le', speak: 'le'), Face(text: 'chat')],
+      pieces: [
+        Face(text: 'Le', speak: 'le'),
+        Face(text: 'chat'),
+      ],
       joiner: ' ',
       mode: ReadingMode.autonomous,
     );

@@ -8,8 +8,7 @@ void main() {
   final all = <String, Stroke>{
     for (final style in LetterStyle.values)
       for (final l in tracingAlphabet.split(''))
-        for (final (i, s) in strokesFor(l, style).indexed)
-          '${style.name} $l #${i + 1}': s,
+        for (final (i, s) in strokesFor(l, style).indexed) '${style.name} $l #${i + 1}': s,
   };
 
   test('tolerances per difficulty', () {
@@ -20,8 +19,7 @@ void main() {
     expect(TraceDifficulty.easy.easier, TraceDifficulty.easy);
   });
 
-  test('tracing exactly the target is accepted (every stroke, every level)',
-      () {
+  test('tracing exactly the target is accepted (every stroke, every level)', () {
     for (final d in TraceDifficulty.values) {
       for (final MapEntry(:key, :value) in all.entries) {
         final r = evaluateTrace(value.points, value, difficulty: d);
@@ -61,9 +59,7 @@ void main() {
     final rnd = math.Random(42);
     for (final MapEntry(:key, :value) in all.entries) {
       if (value.isDot) continue;
-      final scribble = [
-        for (var i = 0; i < 40; i++) P(rnd.nextDouble(), rnd.nextDouble()),
-      ];
+      final scribble = [for (var i = 0; i < 40; i++) P(rnd.nextDouble(), rnd.nextDouble())];
       final r = evaluateTrace(scribble, value);
       expect(r.accepted, isFalse, reason: '$key $r');
       expect(r.feedbackKey, isNotNull);
@@ -76,8 +72,7 @@ void main() {
       for (var trial = 0; trial < 3; trial++) {
         final jittered = [
           for (final p in value.points)
-            P(p.x + (rnd.nextDouble() * 2 - 1) * 0.05,
-                p.y + (rnd.nextDouble() * 2 - 1) * 0.05),
+            P(p.x + (rnd.nextDouble() * 2 - 1) * 0.05, p.y + (rnd.nextDouble() * 2 - 1) * 0.05),
         ];
         final r = evaluateTrace(jittered, value);
         expect(r.accepted, isTrue, reason: '$key $r');
@@ -87,10 +82,7 @@ void main() {
 
   test('speed does not matter: sparse and dense samplings agree', () {
     final s = strokesFor('s', LetterStyle.capitale).single;
-    final sparse = [
-      for (var i = 0; i < s.points.length; i += 4) s.points[i],
-      s.end,
-    ];
+    final sparse = [for (var i = 0; i < s.points.length; i += 4) s.points[i], s.end];
     expect(evaluateTrace(sparse, s).accepted, isTrue);
   });
 

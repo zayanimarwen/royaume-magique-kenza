@@ -25,15 +25,16 @@ const story = Story(
 );
 
 StoryExercise storyEx(bool narrated) => StoryExercise(
-      prompt: 'Écoute l’histoire.',
-      skills: const ['comp.orale'],
-      storyId: 's_test',
-      narrated: narrated,
-      mode: narrated ? ReadingMode.listening : ReadingMode.autonomous,
-    );
+  prompt: 'Écoute l’histoire.',
+  skills: const ['comp.orale'],
+  storyId: 's_test',
+  narrated: narrated,
+  mode: narrated ? ReadingMode.listening : ReadingMode.autonomous,
+);
 
-Widget mech(FakeBridge2 b) =>
-    ProviderScope(child: StoryMechanic(bridge: b, storyLookup: (id) => id == story.id ? story : null));
+Widget mech(FakeBridge2 b) => ProviderScope(
+  child: StoryMechanic(bridge: b, storyLookup: (id) => id == story.id ? story : null),
+);
 
 void main() {
   for (final size in [phone, tablet]) {

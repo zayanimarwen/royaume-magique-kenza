@@ -2,7 +2,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:royaume_kenza/core/pedagogy/learner_model.dart';
 
-Attempt at(int session, {
+Attempt at(
+  int session, {
   String skill = 'gpc.ou',
   String mechanic = 'choice',
   bool correct = true,
@@ -13,22 +14,21 @@ Attempt at(int session, {
   bool pseudo = false,
   bool speechUncertain = false,
   String? confusedWith,
-}) =>
-    Attempt(
-      at: DateTime(2027, 1, 1).add(Duration(minutes: session * 60)),
-      session: session,
-      activityId: 'a',
-      mechanic: mechanic,
-      skills: [skill],
-      correct: correct,
-      firstTry: firstTry,
-      hints: hints,
-      assisted: assisted,
-      evaluative: evaluative,
-      pseudo: pseudo,
-      speechUncertain: speechUncertain,
-      confusedWith: confusedWith,
-    );
+}) => Attempt(
+  at: DateTime(2027, 1, 1).add(Duration(minutes: session * 60)),
+  session: session,
+  activityId: 'a',
+  mechanic: mechanic,
+  skills: [skill],
+  correct: correct,
+  firstTry: firstTry,
+  hints: hints,
+  assisted: assisted,
+  evaluative: evaluative,
+  pseudo: pseudo,
+  speechUncertain: speechUncertain,
+  confusedWith: confusedWith,
+);
 
 void main() {
   const rules = MasteryRules();

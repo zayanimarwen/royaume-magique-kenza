@@ -6,15 +6,15 @@ import 'package:royaume_kenza/games/mechanics/maze_mechanic.dart';
 import 'fake_bridge2.dart';
 
 MazeExercise mazeEx() => MazeExercise(
-      prompt: 'Marche sur les mots avec le son a.',
-      skills: const ['gpc.a'],
-      rows: 3,
-      cols: 3,
-      cells: [for (var i = 0; i < 9; i++) Face(text: 'm$i', speak: 'm$i')],
-      path: const [0, 1, 4, 7, 8],
-      mode: ReadingMode.listening,
-      stimulusSpeak: 'a',
-    );
+  prompt: 'Marche sur les mots avec le son a.',
+  skills: const ['gpc.a'],
+  rows: 3,
+  cols: 3,
+  cells: [for (var i = 0; i < 9; i++) Face(text: 'm$i', speak: 'm$i')],
+  path: const [0, 1, 4, 7, 8],
+  mode: ReadingMode.listening,
+  stimulusSpeak: 'a',
+);
 
 void main() {
   Future<void> tapCell(WidgetTester tester, int i) async {

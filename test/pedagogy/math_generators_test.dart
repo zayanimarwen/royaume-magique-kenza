@@ -14,17 +14,73 @@ import 'package:royaume_kenza/core/pedagogy/learner_model.dart';
 dynamic _json(String f) => jsonDecode(File('assets/content/$f').readAsStringSync());
 
 const _mechanics = {
-  'choice', 'quantity', 'order', 'pairs', 'sort', 'shapes', 'pattern', 'bridge', 'stairs', 'merchant', 'basket',
+  'choice',
+  'quantity',
+  'order',
+  'pairs',
+  'sort',
+  'shapes',
+  'pattern',
+  'bridge',
+  'stairs',
+  'merchant',
+  'basket',
   'story_problem',
 };
 const _props = {
-  'star', 'heart', 'flower', 'crown', 'apple', 'basket', 'coin1', 'coin2', 'coin5', 'fish', 'bubble', 'wagon',
-  'locomotive', 'chestClosed', 'chestOpen', 'key', 'dragon', 'tree', 'mushroom', 'moon', 'sun', 'cloud', 'butterfly',
-  'shell', 'snowflake', 'candy', 'wand', 'mapPin', 'lock', 'gift', 'bridgePlank', 'stairStep', 'magnifier', 'book',
-  'feather', 'egg', 'leaf', 'castleSmall', 'door', 'bell', 'lantern',
+  'star',
+  'heart',
+  'flower',
+  'crown',
+  'apple',
+  'basket',
+  'coin1',
+  'coin2',
+  'coin5',
+  'fish',
+  'bubble',
+  'wagon',
+  'locomotive',
+  'chestClosed',
+  'chestOpen',
+  'key',
+  'dragon',
+  'tree',
+  'mushroom',
+  'moon',
+  'sun',
+  'cloud',
+  'butterfly',
+  'shell',
+  'snowflake',
+  'candy',
+  'wand',
+  'mapPin',
+  'lock',
+  'gift',
+  'bridgePlank',
+  'stairStep',
+  'magnifier',
+  'book',
+  'feather',
+  'egg',
+  'leaf',
+  'castleSmall',
+  'door',
+  'bell',
+  'lantern',
 };
 const _shapes = {
-  'circle', 'square', 'triangle', 'rectangle', 'star', 'heart', 'hexagon', 'oval', 'diamond', 'semicircle',
+  'circle',
+  'square',
+  'triangle',
+  'rectangle',
+  'star',
+  'heart',
+  'hexagon',
+  'oval',
+  'diamond',
+  'semicircle',
 };
 const _pictures = {'castle', 'rocket', 'house', 'tree', 'boat', 'flower', 'robot', 'unicorn'};
 
@@ -42,7 +98,8 @@ int? _minCoins(int target, List<int> tokens) {
   return best[target];
 }
 
-Iterable<int> _ints(String? s) => s == null ? const [] : RegExp(r'\d+').allMatches(s).map((m) => int.parse(m.group(0)!));
+Iterable<int> _ints(String? s) =>
+    s == null ? const [] : RegExp(r'\d+').allMatches(s).map((m) => int.parse(m.group(0)!));
 
 Iterable<int> _faceInts(Face f) => [..._ints(f.text), if (f.count != null) f.count!];
 
@@ -117,7 +174,9 @@ void main() {
                     expect(int.parse(c.face.text!) == v, c.correct, reason: '$why $stim');
                   }
                 }
-                if (t.mechanics.contains('bridge') && e.choices.first.face.prop == 'bridgePlank' && stim != null &&
+                if (t.mechanics.contains('bridge') &&
+                    e.choices.first.face.prop == 'bridgePlank' &&
+                    stim != null &&
                     _eval(e.choices.first.face.text!) != null) {
                   final target = int.parse(stim);
                   for (final c in e.choices) {
@@ -173,14 +232,15 @@ void main() {
   test('difficulty changes the exercises (ranges or number of choices)', () {
     for (final t in mathTemplates) {
       String sig(int d) => [
-            for (var s = 0; s < 30; s++)
-              switch (t.generate(ctxFor(s), d)) {
-                ChoiceExercise(:final choices, :final prompt, :final stimulus) =>
-                  '${choices.length}|$prompt|${stimulus?.key}',
-                final e => '${e.prompt}|${e.stimulus?.key}|${e is OrderExercise ? e.pieces.length : ''}'
-                    '${e is ShapePuzzleExercise ? e.shapes.length : ''}${e is QuantityExercise ? e.tokens : ''}',
-              },
-          ].join('/');
+        for (var s = 0; s < 30; s++)
+          switch (t.generate(ctxFor(s), d)) {
+            ChoiceExercise(:final choices, :final prompt, :final stimulus) =>
+              '${choices.length}|$prompt|${stimulus?.key}',
+            final e =>
+              '${e.prompt}|${e.stimulus?.key}|${e is OrderExercise ? e.pieces.length : ''}'
+                  '${e is ShapePuzzleExercise ? e.shapes.length : ''}${e is QuantityExercise ? e.tokens : ''}',
+          },
+      ].join('/');
       expect(sig(1) == sig(3), isFalse, reason: t.id);
     }
   });

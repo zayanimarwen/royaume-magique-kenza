@@ -39,8 +39,24 @@ void main() {
   }
 
   test('every instruction key has a drawing', () {
-    for (final k in ['etoile', 'fleur', 'couronne', 'coeur', 'lune', 'soleil', 'pomme', 'cle', 'coffre', 'baguette', 'papillon',
-      'champignon', 'nuage', 'coquillage', 'flocon', 'bonbon']) {
+    for (final k in [
+      'etoile',
+      'fleur',
+      'couronne',
+      'coeur',
+      'lune',
+      'soleil',
+      'pomme',
+      'cle',
+      'coffre',
+      'baguette',
+      'papillon',
+      'champignon',
+      'nuage',
+      'coquillage',
+      'flocon',
+      'bonbon',
+    ]) {
       expect(instructionPropKinds.containsKey(k), isTrue, reason: k);
     }
   });

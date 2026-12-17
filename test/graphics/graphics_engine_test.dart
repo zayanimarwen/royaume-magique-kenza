@@ -33,19 +33,14 @@ class MemBundle extends CachingAssetBundle {
   }
 }
 
-Map<String, dynamic> img(
-  String id, {
-  List<num> rect = const [0, 0, 100, 100],
-}) => {
+Map<String, dynamic> img(String id, {List<num> rect = const [0, 0, 100, 100]}) => {
   'path': 'assets/graphics/$id.webp',
   'size': [1, 1],
   'canvasRect': rect,
 };
 
 /// Rig minimal de Luna : corps, tête (enfant du corps), yeux et bouche.
-Map<String, dynamic> lunaRig({
-  List<String> required = const ['corps', 'tete', 'yeux', 'bouche'],
-}) => {
+Map<String, dynamic> lunaRig({List<String> required = const ['corps', 'tete', 'yeux', 'bouche']}) => {
   'format': 'royaume-rig/1',
   'id': 'luna_tq',
   'personnage': 'luna',
@@ -88,13 +83,7 @@ Map<String, dynamic> lunaRig({
       },
     },
   },
-  'visemes': {
-    'ferme': 'fermee_sourire',
-    'm': 'm',
-    'e': 'mi_ouverte',
-    'a': 'ouverte',
-    'o': 'o',
-  },
+  'visemes': {'ferme': 'fermee_sourire', 'm': 'm', 'e': 'mi_ouverte', 'a': 'ouverte', 'o': 'o'},
   'expressions': {
     'neutre': {'yeux': 'ouverts', 'bouche': 'fermee_sourire'},
     'sommeil': {'yeux': 'fermes'},
@@ -137,42 +126,27 @@ void main() {
   tearDown(() => AssetRegistry.current.value = AssetRegistry.empty);
 
   group('registre', () {
-    test(
-      'le manifeste embarqué se lit et chaque fichier déclaré existe',
-      () async {
-        TestWidgetsFlutterBinding.ensureInitialized();
-        final reg = await AssetRegistry.load(rootBundle);
-        expect(reg.expected, 618);
-        expect(reg.report.summary, contains('/ 618 attendues'));
-        final luna = reg.rig('luna_tq');
-        expect(
-          luna,
-          isNotNull,
-          reason: 'rig de Luna livré et complet (lot 01)',
-        );
-        expect(luna!.rotationLimits['tete'], lessThanOrEqualTo(5));
-        expect(luna.frame, isNotNull);
-      },
-    );
+    test('le manifeste embarqué se lit et chaque fichier déclaré existe', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final reg = await AssetRegistry.load(rootBundle);
+      expect(reg.expected, 618);
+      expect(reg.report.summary, contains('/ 618 attendues'));
+      final luna = reg.rig('luna_tq');
+      expect(luna, isNotNull, reason: 'rig de Luna livré et complet (lot 01)');
+      expect(luna!.rotationLimits['tete'], lessThanOrEqualTo(5));
+      expect(luna.frame, isNotNull);
+    });
 
-    test(
-      'manifeste absent ou illisible → registre vide, sans erreur',
-      () async {
-        expect((await AssetRegistry.load(MemBundle({}))).isEmpty, isTrue);
-        final bad = MemBundle({
-          kGraphicsManifest: Uint8List.fromList(utf8.encode('{pas du json')),
-        });
-        expect((await AssetRegistry.load(bad)).isEmpty, isTrue);
-      },
-    );
+    test('manifeste absent ou illisible → registre vide, sans erreur', () async {
+      expect((await AssetRegistry.load(MemBundle({}))).isEmpty, isTrue);
+      final bad = MemBundle({kGraphicsManifest: Uint8List.fromList(utf8.encode('{pas du json'))});
+      expect((await AssetRegistry.load(bad)).isEmpty, isTrue);
+    });
 
     test('une entrée dont le fichier n’est pas embarqué est ignorée', () {
       final reg = AssetRegistry.fromData(
         manifest: {
-          'images': {
-            'icons/props/star': img('icons/props/star'),
-            'icons/props/heart': img('icons/props/heart'),
-          },
+          'images': {'icons/props/star': img('icons/props/star'), 'icons/props/heart': img('icons/props/heart')},
         },
         available: {'assets/graphics/icons/props/star.webp'},
       );
@@ -181,10 +155,7 @@ void main() {
     });
 
     test('surcharge de thème, puis ressource neutre ; replis comptés', () {
-      final reg = registryWith([
-        'worlds/jardin/jardin_near',
-        'themes/neiges/worlds/jardin/neiges_jardin_near',
-      ]);
+      final reg = registryWith(['worlds/jardin/jardin_near', 'themes/neiges/worlds/jardin/neiges_jardin_near']);
       expect(
         AssetRegistry.themedId('worlds/jardin/jardin_near', 'neiges'),
         'themes/neiges/worlds/jardin/neiges_jardin_near',
@@ -193,10 +164,7 @@ void main() {
         reg.find('worlds/jardin/jardin_near', theme: 'neiges')!.id,
         'themes/neiges/worlds/jardin/neiges_jardin_near',
       );
-      expect(
-        reg.find('worlds/jardin/jardin_near', theme: 'bonbons')!.id,
-        'worlds/jardin/jardin_near',
-      );
+      expect(reg.find('worlds/jardin/jardin_near', theme: 'bonbons')!.id, 'worlds/jardin/jardin_near');
       expect(reg.find('icons/props/star'), isNull);
       expect(reg.report.fallbacks, contains('icons/props/star'));
     });
@@ -218,42 +186,25 @@ void main() {
   });
 
   group('rig', () {
-    test(
-      'un rig incomplet n’est jamais activé (pas de personnage mi-illustré)',
-      () {
-        final partial = registryWith(
-          lunaImages.where((i) => !i.endsWith('_tete')).toList(),
-          rigs: {'characters/luna/luna_tq': lunaRig()},
-        );
-        expect(partial.rig('luna_tq'), isNull);
-        expect(
-          partial.report.fallbacks,
-          contains('characters/luna/luna_tq_tete'),
-        );
-        final full = registryWith(
-          lunaImages,
-          rigs: {'characters/luna/luna_tq': lunaRig()},
-        );
-        expect(full.rig('luna_tq'), isNotNull);
-      },
-    );
+    test('un rig incomplet n’est jamais activé (pas de personnage mi-illustré)', () {
+      final partial = registryWith(
+        lunaImages.where((i) => !i.endsWith('_tete')).toList(),
+        rigs: {'characters/luna/luna_tq': lunaRig()},
+      );
+      expect(partial.rig('luna_tq'), isNull);
+      expect(partial.report.fallbacks, contains('characters/luna/luna_tq_tete'));
+      final full = registryWith(lunaImages, rigs: {'characters/luna/luna_tq': lunaRig()});
+      expect(full.rig('luna_tq'), isNotNull);
+    });
 
     test('les clips communs ignorent les pièces absentes et superposent les couches', () {
       final rig = RigDef.fromJson(lunaRig())!;
       final anim = RigAnimator(rig, builtinClips);
       final p = anim.poseAt(0.8, mood: CharacterMood.celebrating);
-      expect(
-        p.xf.containsKey('bras_d'),
-        isFalse,
-        reason: 'Luna n’a pas de bras',
-      );
+      expect(p.xf.containsKey('bras_d'), isFalse, reason: 'Luna n’a pas de bras');
       expect(p.of('racine').dy, lessThan(0), reason: 'saut');
       expect(p.of('corps').scaleY, greaterThan(1), reason: 'respiration');
-      final still = anim.poseAt(
-        0.8,
-        mood: CharacterMood.celebrating,
-        reduceMotion: true,
-      );
+      final still = anim.poseAt(0.8, mood: CharacterMood.celebrating, reduceMotion: true);
       expect(still.xf, isEmpty);
     });
 
@@ -267,33 +218,18 @@ void main() {
         expect(closed, isTrue, reason: 'cycle $cycle');
       }
       for (var t = 0.0; t < 8; t += 0.05) {
-        expect(
-          anim.poseAt(t, mood: CharacterMood.sleeping).slots['yeux'],
-          'fermes',
-        );
+        expect(anim.poseAt(t, mood: CharacterMood.sleeping).slots['yeux'], 'fermes');
       }
     });
 
     test('parole : la bouche change de forme, puis se referme', () {
       final anim = RigAnimator(RigDef.fromJson(lunaRig())!, builtinClips);
-      final shapes = {
-        for (var t = 0.0; t < 3; t += 0.05)
-          anim.poseAt(t, talking: true).slots['bouche'],
-      };
+      final shapes = {for (var t = 0.0; t < 3; t += 0.05) anim.poseAt(t, talking: true).slots['bouche']};
       expect(shapes.length, greaterThanOrEqualTo(3));
       expect(anim.poseAt(1.0).slots['bouche'], 'fermee_sourire');
-      expect(
-        anim.poseAt(1.0, talking: true, mouthLevel: 0.0).slots['bouche'],
-        'fermee_sourire',
-      );
-      expect(
-        {'ouverte', 'o'},
-        contains(anim.poseAt(1.0, talking: true, mouthLevel: 0.9).slots['bouche']),
-      );
-      expect(
-        anim.poseAt(1.0, talking: true, mouthLevel: 0.25).slots['bouche'],
-        'mi_ouverte',
-      );
+      expect(anim.poseAt(1.0, talking: true, mouthLevel: 0.0).slots['bouche'], 'fermee_sourire');
+      expect({'ouverte', 'o'}, contains(anim.poseAt(1.0, talking: true, mouthLevel: 0.9).slots['bouche']));
+      expect(anim.poseAt(1.0, talking: true, mouthLevel: 0.25).slots['bouche'], 'mi_ouverte');
     });
 
     test('visèmes : forme exacte, repli, fondu, silence', () {
@@ -319,11 +255,7 @@ void main() {
     test('une pièce enfant suit la rotation de son parent', () {
       final rig = RigDef.fromJson(lunaRig())!;
       final pose = RigPose({'corps': const PieceXf(rotation: 90)}, const {});
-      final geo = RigGeometry(
-        rig,
-        pose,
-        (_) => const Rect.fromLTWH(0, 0, 100, 100),
-      );
+      final geo = RigGeometry(rig, pose, (_) => const Rect.fromLTWH(0, 0, 100, 100));
       // Le pivot du corps est (768, 921.6) ; un point de la tête placé à
       // 100 px à droite du pivot passe 100 px en dessous après 90°.
       final m = geo.world('tete');
@@ -379,28 +311,18 @@ void main() {
       },
     })!;
 
-    test(
-      'cover : un seul facteur d’échelle, décalage selon le point focal',
-      () {
-        final tf = SceneTransform.cover(def, const Size(915, 412));
-        expect(tf.scale, closeTo(math.max(915 / 1536, 412 / 1024), 1e-9));
-        expect(tf.offset.dx, closeTo(0, 1e-9));
-        expect(tf.offset.dy, closeTo((412 - 1024 * tf.scale) * 0.62, 1e-9));
-      },
-    );
+    test('cover : un seul facteur d’échelle, décalage selon le point focal', () {
+      final tf = SceneTransform.cover(def, const Size(915, 412));
+      expect(tf.scale, closeTo(math.max(915 / 1536, 412 / 1024), 1e-9));
+      expect(tf.offset.dx, closeTo(0, 1e-9));
+      expect(tf.offset.dy, closeTo((412 - 1024 * tf.scale) * 0.62, 1e-9));
+    });
 
     test('ancres : position portrait et maintien dans l’écran', () {
       final land = SceneTransform.cover(def, const Size(1280, 800));
       final port = SceneTransform.cover(def, const Size(412, 915));
-      expect(
-        port.anchor(def.anchors['luna']!),
-        isNot(land.anchor(def.anchors['luna']!)),
-      );
-      for (final tf in [
-        land,
-        port,
-        SceneTransform.cover(def, const Size(1920, 1080)),
-      ]) {
+      expect(port.anchor(def.anchors['luna']!), isNot(land.anchor(def.anchors['luna']!)));
+      for (final tf in [land, port, SceneTransform.cover(def, const Size(1920, 1080))]) {
         final p = tf.anchor(def.anchors['portail']!);
         expect(p.dx, inInclusiveRange(24, tf.screen.width - 24));
         expect(p.dy, inInclusiveRange(24, tf.screen.height - 24));
@@ -427,74 +349,63 @@ void main() {
           child: LayeredScene(
             scene: 'worlds/jardin',
             registry: reg,
-            fallback: const ColoredBox(
-              key: Key('repli'),
-              color: Color(0xFF00FF00),
-            ),
+            fallback: const ColoredBox(key: Key('repli'), color: Color(0xFF00FF00)),
           ),
         ),
       );
       expect(find.byKey(const Key('repli')), findsOneWidget);
     });
 
-    testWidgets(
-      'scène complète → calques en images, personnages sur leurs ancres',
-      (tester) async {
-        final reg = registryWith(
-          ['worlds/jardin/jardin_bg'],
-          scenes: {
-            'worlds/jardin': {
-              'layers': [
-                {'img': 'worlds/jardin/jardin_bg', 'required': true},
-              ],
-              'anchors': {
-                'luna': {
-                  'pos': [330, 850],
-                },
+    testWidgets('scène complète → calques en images, personnages sur leurs ancres', (tester) async {
+      final reg = registryWith(
+        ['worlds/jardin/jardin_bg'],
+        scenes: {
+          'worlds/jardin': {
+            'layers': [
+              {'img': 'worlds/jardin/jardin_bg', 'required': true},
+            ],
+            'anchors': {
+              'luna': {
+                'pos': [330, 850],
               },
             },
           },
-        );
-        await tester.pumpWidget(
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: LayeredScene(
-              scene: 'worlds/jardin',
-              registry: reg,
-              reduceMotion: true,
-              fallback: const SizedBox(key: Key('repli')),
-              characters: const {'luna': SizedBox(key: Key('luna'))},
-            ),
+        },
+      );
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: LayeredScene(
+            scene: 'worlds/jardin',
+            registry: reg,
+            reduceMotion: true,
+            fallback: const SizedBox(key: Key('repli')),
+            characters: const {'luna': SizedBox(key: Key('luna'))},
           ),
-        );
-        expect(find.byKey(const Key('repli')), findsNothing);
-        expect(find.byType(Image), findsOneWidget);
-        expect(find.byKey(const Key('luna')), findsOneWidget);
-      },
-    );
+        ),
+      );
+      expect(find.byKey(const Key('repli')), findsNothing);
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.byKey(const Key('luna')), findsOneWidget);
+    });
   });
 
   group('branchement des widgets existants', () {
-    testWidgets(
-      'Prop : dessin actuel sans illustration, image dès qu’elle est livrée',
-      (tester) async {
-        Widget app() => const Directionality(
-          textDirection: TextDirection.ltr,
-          child: Center(child: Prop(kind: PropKind.star, size: 60)),
-        );
-        await tester.pumpWidget(app());
-        expect(find.byType(Image), findsNothing);
-        AssetRegistry.current.value = registryWith(['icons/props/star']);
-        await tester.pumpWidget(const SizedBox());
-        await tester.pumpWidget(app());
-        expect(find.byType(Image), findsOneWidget);
-        expect(tester.getSize(find.byType(GraphicImage)), const Size(60, 60));
-      },
-    );
+    testWidgets('Prop : dessin actuel sans illustration, image dès qu’elle est livrée', (tester) async {
+      Widget app() => const Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(child: Prop(kind: PropKind.star, size: 60)),
+      );
+      await tester.pumpWidget(app());
+      expect(find.byType(Image), findsNothing);
+      AssetRegistry.current.value = registryWith(['icons/props/star']);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(app());
+      expect(find.byType(Image), findsOneWidget);
+      expect(tester.getSize(find.byType(GraphicImage)), const Size(60, 60));
+    });
 
-    testWidgets('Prop : les pièces de monnaie gardent leur valeur dessinée', (
-      tester,
-    ) async {
+    testWidgets('Prop : les pièces de monnaie gardent leur valeur dessinée', (tester) async {
       AssetRegistry.current.value = registryWith(['icons/props/coin']);
       await tester.pumpWidget(
         const Directionality(
@@ -505,52 +416,32 @@ void main() {
       expect(find.byType(Image), findsNothing);
     });
 
-    testWidgets(
-      'Luna : rig complet → calques, même boîte que le dessin actuel',
-      (tester) async {
-        Widget app() => const Directionality(
-          textDirection: TextDirection.ltr,
-          child: Center(child: LunaWidget(size: 150, reduceMotion: true)),
-        );
-        await tester.pumpWidget(app());
-        final before = tester.getSize(find.byType(LunaWidget));
-        expect(find.byType(CharacterView), findsNothing);
+    testWidgets('Luna : rig complet → calques, même boîte que le dessin actuel', (tester) async {
+      Widget app() => const Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(child: LunaWidget(size: 150, reduceMotion: true)),
+      );
+      await tester.pumpWidget(app());
+      final before = tester.getSize(find.byType(LunaWidget));
+      expect(find.byType(CharacterView), findsNothing);
 
-        final reg = registryWith(
-          lunaImages,
-          rigs: {'characters/luna/luna_tq': lunaRig()},
-        );
-        // Le décodage réel des images se fait hors de l'horloge simulée.
-        final dec = await tester.runAsync(
-          () => Future.wait(lunaImages.map(reg.decode)),
-        );
-        expect(dec!.every((i) => i != null), isTrue, reason: 'images décodées');
-        AssetRegistry.current.value = reg;
-        await tester.pumpWidget(const SizedBox());
-        await tester.pumpWidget(app());
-        expect(find.byType(CharacterView), findsOneWidget);
-        // Les futures déjà résolues hors horloge simulée se propagent dans la
-        // vraie boucle : on la laisse tourner, puis on redessine.
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 50)),
-        );
-        await tester.pump();
-        expect(
-          find.byWidgetPredicate(
-            (w) => w is CustomPaint && w.painter is RigPainter,
-          ),
-          findsOneWidget,
-        );
-        expect(
-          find.byWidgetPredicate(
-            (w) => w is CustomPaint && w.painter is LunaPainter,
-          ),
-          findsNothing,
-        );
-        expect(tester.getSize(find.byType(LunaWidget)), before);
-        expect(tester.takeException(), isNull);
-      },
-    );
+      final reg = registryWith(lunaImages, rigs: {'characters/luna/luna_tq': lunaRig()});
+      // Le décodage réel des images se fait hors de l'horloge simulée.
+      final dec = await tester.runAsync(() => Future.wait(lunaImages.map(reg.decode)));
+      expect(dec!.every((i) => i != null), isTrue, reason: 'images décodées');
+      AssetRegistry.current.value = reg;
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(app());
+      expect(find.byType(CharacterView), findsOneWidget);
+      // Les futures déjà résolues hors horloge simulée se propagent dans la
+      // vraie boucle : on la laisse tourner, puis on redessine.
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+      expect(find.byWidgetPredicate((w) => w is CustomPaint && w.painter is RigPainter), findsOneWidget);
+      expect(find.byWidgetPredicate((w) => w is CustomPaint && w.painter is LunaPainter), findsNothing);
+      expect(tester.getSize(find.byType(LunaWidget)), before);
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('rig : états vides, limites, cadre', () {

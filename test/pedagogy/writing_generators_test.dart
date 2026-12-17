@@ -82,7 +82,15 @@ void main() {
         expect(e.pieces, isNotEmpty, reason: why);
         expect(e.pieces.map((p) => p.text).join(), word, reason: why);
         expect(e.pieces.every((p) => p.text!.length == 1), isTrue, reason: why);
-        expect(word.length, lessThanOrEqualTo(switch (d) { 1 => 4, 2 => 6, _ => 8 }), reason: why);
+        expect(
+          word.length,
+          lessThanOrEqualTo(switch (d) {
+            1 => 4,
+            2 => 6,
+            _ => 8,
+          }),
+          reason: why,
+        );
         expect(e.distractors.length, d, reason: why);
         for (final x in e.distractors) {
           expect(word.contains(x.text!), isFalse, reason: why);

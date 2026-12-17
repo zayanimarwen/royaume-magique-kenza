@@ -8,8 +8,8 @@ import 'package:royaume_kenza/games/bridge.dart';
 /// Hôte de jeu factice : enregistre les appels des mécaniques.
 class FakeBridge2 implements GameBridge {
   FakeBridge2(this.exercise, {String activityId = 'panier_pommes', this.reduceMotion = false, List<Verdict>? verdicts})
-      : activity = activities.firstWhere((a) => a.id == activityId),
-        _verdicts = verdicts ?? [];
+    : activity = activities.firstWhere((a) => a.id == activityId),
+      _verdicts = verdicts ?? [];
 
   @override
   final Exercise exercise;
@@ -62,13 +62,18 @@ class FakeBridge2 implements GameBridge {
 /// Monte une mécanique dans une surface de taille donnée.
 Future<void> pumpHost(dynamic tester, Widget child, {Size size = const Size(360, 640)}) async {
   await tester.binding.setSurfaceSize(size);
-  await tester.pumpWidget(Directionality(
-    textDirection: TextDirection.ltr,
-    child: MediaQuery(
-      data: MediaQueryData(size: size),
-      child: Overlay(key: UniqueKey(), initialEntries: [OverlayEntry(builder: (_) => child)]),
+  await tester.pumpWidget(
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: MediaQuery(
+        data: MediaQueryData(size: size),
+        child: Overlay(
+          key: UniqueKey(),
+          initialEntries: [OverlayEntry(builder: (_) => child)],
+        ),
+      ),
     ),
-  ));
+  );
   await tester.pump();
 }
 

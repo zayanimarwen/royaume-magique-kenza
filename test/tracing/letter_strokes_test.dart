@@ -33,8 +33,7 @@ void main() {
               expect(p.y, inInclusiveRange(0.0, 1.0));
             }
             for (var i = 1; i < s.points.length; i++) {
-              expect(s.points[i - 1].distanceTo(s.points[i]),
-                  lessThanOrEqualTo(0.05));
+              expect(s.points[i - 1].distanceTo(s.points[i]), lessThanOrEqualTo(0.05));
             }
           }
         });
@@ -43,8 +42,7 @@ void main() {
   }
 
   test('upper case lookups work too', () {
-    expect(strokesFor('A', LetterStyle.capitale),
-        same(strokesFor('a', LetterStyle.capitale)));
+    expect(strokesFor('A', LetterStyle.capitale), same(strokesFor('a', LetterStyle.capitale)));
     expect(() => strokesFor('é', LetterStyle.script), throwsArgumentError);
   });
 
@@ -61,8 +59,7 @@ void main() {
     const descenders = 'gjpqy';
     for (final l in letters) {
       test('script $l sits on the ruled lines', () {
-        final body =
-            strokesFor(l, LetterStyle.script).where((s) => !s.isDot).toList();
+        final body = strokesFor(l, LetterStyle.script).where((s) => !s.isDot).toList();
         final e = extent(body);
         if (ascenders.contains(l)) {
           expect(e.minY, lessThanOrEqualTo(0.25));

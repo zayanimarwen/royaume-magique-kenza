@@ -17,33 +17,65 @@ void main() {
   const areas = [Size(344, 520), Size(1264, 690), Size(800, 1180)];
   final builders = <String, Widget Function(bool reduce)>{
     'basket': (r) => QuantityMechanic(
-        bridge: FakeBridge2(
-            const QuantityExercise(prompt: 'p', skills: ['s'], target: 10, prop: 'star', initial: 7, stimulus: Face(text: '10')),
-            reduceMotion: r)),
+      bridge: FakeBridge2(
+        const QuantityExercise(
+          prompt: 'p',
+          skills: ['s'],
+          target: 10,
+          prop: 'star',
+          initial: 7,
+          stimulus: Face(text: '10'),
+        ),
+        reduceMotion: r,
+      ),
+    ),
     'merchant': (r) => QuantityMechanic(
-        bridge: FakeBridge2(
-            const QuantityExercise(prompt: 'p', skills: ['s'], target: 18, prop: 'coin1', tokens: [1, 2, 5], stimulus: Face(text: '18')),
-            activityId: 'marchand',
-            reduceMotion: r)),
-    'maze': (r) => MazeMechanic(bridge: FakeBridge2(maze.mazeEx(), activityId: 'labyrinthe', reduceMotion: r)),
+      bridge: FakeBridge2(
+        const QuantityExercise(
+          prompt: 'p',
+          skills: ['s'],
+          target: 18,
+          prop: 'coin1',
+          tokens: [1, 2, 5],
+          stimulus: Face(text: '18'),
+        ),
+        activityId: 'marchand',
+        reduceMotion: r,
+      ),
+    ),
+    'maze': (r) => MazeMechanic(
+      bridge: FakeBridge2(maze.mazeEx(), activityId: 'labyrinthe', reduceMotion: r),
+    ),
     'shapes': (r) => ShapesMechanic(
-        bridge: FakeBridge2(
-            const ShapePuzzleExercise(
-                prompt: 'p', skills: ['s'], shapes: ['oval', 'circle', 'triangle', 'rectangle', 'rectangle', 'star', 'heart'], picture: 'unicorn'),
-            activityId: 'puzzle_geo',
-            reduceMotion: r)),
+      bridge: FakeBridge2(
+        const ShapePuzzleExercise(
+          prompt: 'p',
+          skills: ['s'],
+          shapes: ['oval', 'circle', 'triangle', 'rectangle', 'rectangle', 'star', 'heart'],
+          picture: 'unicorn',
+        ),
+        activityId: 'puzzle_geo',
+        reduceMotion: r,
+      ),
+    ),
     'instructions': (r) => InstructionMechanic(
-        bridge: FakeBridge2(
-            const InstructionExercise(
-                prompt: 'p',
-                skills: ['s'],
-                steps: ['etoile', 'lune', 'cle', 'coffre'],
-                objects: ['etoile', 'coeur', 'pomme', 'lune', 'cle', 'fleur', 'nuage', 'coffre']),
-            activityId: 'ordres_reine',
-            reduceMotion: r)),
+      bridge: FakeBridge2(
+        const InstructionExercise(
+          prompt: 'p',
+          skills: ['s'],
+          steps: ['etoile', 'lune', 'cle', 'coffre'],
+          objects: ['etoile', 'coeur', 'pomme', 'lune', 'cle', 'fleur', 'nuage', 'coffre'],
+        ),
+        activityId: 'ordres_reine',
+        reduceMotion: r,
+      ),
+    ),
     'story': (r) => ProviderScope(
-        child: StoryMechanic(
-            bridge: FakeBridge2(st.storyEx(false), activityId: 'histoires', reduceMotion: r), storyLookup: (_) => st.story)),
+      child: StoryMechanic(
+        bridge: FakeBridge2(st.storyEx(false), activityId: 'histoires', reduceMotion: r),
+        storyLookup: (_) => st.story,
+      ),
+    ),
   };
   for (final e in builders.entries) {
     testWidgets('${e.key} lays out without overflow', (tester) async {

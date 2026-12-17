@@ -6,13 +6,14 @@ import 'package:royaume_kenza/games/mechanics/pairs_mechanic.dart';
 import 'fake_bridge.dart';
 
 PairsExercise words(int n) => PairsExercise(
-      prompt: 'Retourne les cartes et retrouve chaque mot avec son image.',
-      skills: const ['read.l'],
-      pairs: [
-        for (final w in ['lune', 'vélo', 'moto', 'rat', 'lama', 'pile'].take(n)) (Face(text: w), Face(text: w.toUpperCase())),
-      ],
-      mode: ReadingMode.autonomous,
-    );
+  prompt: 'Retourne les cartes et retrouve chaque mot avec son image.',
+  skills: const ['read.l'],
+  pairs: [
+    for (final w in ['lune', 'vélo', 'moto', 'rat', 'lama', 'pile'].take(n))
+      (Face(text: w), Face(text: w.toUpperCase())),
+  ],
+  mode: ReadingMode.autonomous,
+);
 
 const sound = PairsExercise(
   prompt: 'Écoute les cartes et retrouve les deux mots qui ont le même son.',
@@ -40,7 +41,9 @@ Future<List<String>> layout(WidgetTester tester, PairsExercise ex, Size size) as
   await tester.pump(const Duration(milliseconds: 50));
   await tester.pump(const Duration(milliseconds: 450));
   final faces = <String>[];
-  final all = [for (final p in ex.pairs) ...[p.$1.text!, p.$2.text!]];
+  final all = [
+    for (final p in ex.pairs) ...[p.$1.text!, p.$2.text!],
+  ];
   for (var i = 0; i < all.length; i++) {
     faces.add(all.firstWhere((t) => find.descendant(of: card(i), matching: find.text(t)).evaluate().isNotEmpty));
   }
@@ -121,7 +124,9 @@ void main() {
     expect(b.spoken, hasLength(2));
     await settle(tester, 1600);
     // Résolution en essayant toutes les combinaisons.
-    final keys = [for (final p in sound.pairs) ...[p.$1.speak!, p.$2.speak!]];
+    final keys = [
+      for (final p in sound.pairs) ...[p.$1.speak!, p.$2.speak!],
+    ];
     expect(keys, hasLength(4));
     for (var i = 0; i < 4 && b.finishes.isEmpty; i++) {
       for (var j = i + 1; j < 4 && b.finishes.isEmpty; j++) {

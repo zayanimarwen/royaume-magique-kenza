@@ -7,13 +7,13 @@ import 'package:royaume_kenza/games/mechanics/quantity_mechanic.dart';
 import 'fake_bridge2.dart';
 
 QuantityExercise basketEx({int target = 3, int initial = 0}) => QuantityExercise(
-      prompt: 'Mets des pommes dans le panier.',
-      skills: const ['math.quantite_10'],
-      target: target,
-      prop: 'apple',
-      initial: initial,
-      stimulus: Face(text: '$target'),
-    );
+  prompt: 'Mets des pommes dans le panier.',
+  skills: const ['math.quantite_10'],
+  target: target,
+  prop: 'apple',
+  initial: initial,
+  stimulus: Face(text: '$target'),
+);
 
 Future<void> tapKey(WidgetTester tester, String key) async {
   await tester.tap(find.byKey(ValueKey(key)));
@@ -38,7 +38,13 @@ void main() {
     testWidgets('merchant: pay 7 with 5 + 2 ($size)', (tester) async {
       final b = FakeBridge2(
         const QuantityExercise(
-            prompt: 'Paie 7 étoiles.', skills: ['math.monnaie'], target: 7, prop: 'coin1', tokens: [1, 2, 5], stimulus: Face(text: '7')),
+          prompt: 'Paie 7 étoiles.',
+          skills: ['math.monnaie'],
+          target: 7,
+          prop: 'coin1',
+          tokens: [1, 2, 5],
+          stimulus: Face(text: '7'),
+        ),
         activityId: 'marchand',
       );
       await pumpHost(tester, QuantityMechanic(bridge: b), size: size);

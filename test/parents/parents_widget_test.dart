@@ -35,24 +35,37 @@ Future<AppController> _makeApp([Map<String, Object> prefs = const {}]) async {
   return app;
 }
 
-Future<AppController> _pump(WidgetTester tester, Size size,
-    {String initial = '/parents', ParentSection? section, Map<String, Object> prefs = const {}}) async {
+Future<AppController> _pump(
+  WidgetTester tester,
+  Size size, {
+  String initial = '/parents',
+  ParentSection? section,
+  Map<String, Object> prefs = const {},
+}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final app = await _makeApp(prefs);
-  final router = GoRouter(initialLocation: initial, routes: [
-    GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('ACCUEIL ENFANT'))),
-    GoRoute(path: '/parents', builder: (_, _) => const ParentGateScreen()),
-    GoRoute(
-      path: '/parents/home',
-      builder: (_, _) => ParentsHome(initial: section ?? ParentSection.dashboard),
+  final router = GoRouter(
+    initialLocation: initial,
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (_, _) => const Scaffold(body: Text('ACCUEIL ENFANT')),
+      ),
+      GoRoute(path: '/parents', builder: (_, _) => const ParentGateScreen()),
+      GoRoute(
+        path: '/parents/home',
+        builder: (_, _) => ParentsHome(initial: section ?? ParentSection.dashboard),
+      ),
+    ],
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [appProvider.overrideWith((ref) => app)],
+      child: MaterialApp.router(routerConfig: router),
     ),
-  ]);
-  await tester.pumpWidget(ProviderScope(
-    overrides: [appProvider.overrideWith((ref) => app)],
-    child: MaterialApp.router(routerConfig: router),
-  ));
+  );
   await tester.pump();
   return app;
 }
@@ -77,8 +90,13 @@ Future<void> _type(WidgetTester tester, String digits) async {
 }
 
 Future<void> _scrollTo(WidgetTester tester, Finder f) async {
-  await tester.scrollUntilVisible(f, 200,
-      scrollable: find.descendant(of: find.byKey(const ValueKey('section_body')), matching: find.byType(Scrollable)).first);
+  await tester.scrollUntilVisible(
+    f,
+    200,
+    scrollable: find
+        .descendant(of: find.byKey(const ValueKey('section_body')), matching: find.byType(Scrollable))
+        .first,
+  );
   await tester.pump();
 }
 
@@ -254,12 +272,16 @@ void main() {
   });
 
   testWidgets('porte : code + calcul, blocage 30 s après 3 échecs', (tester) async {
-    await _pump(tester, phone, prefs: {
-      'rk.settings': jsonEncode({
-        'audio': <String, dynamic>{},
-        'parent': {'pin': hashPin('2468')},
-      }),
-    });
+    await _pump(
+      tester,
+      phone,
+      prefs: {
+        'rk.settings': jsonEncode({
+          'audio': <String, dynamic>{},
+          'parent': {'pin': hashPin('2468')},
+        }),
+      },
+    );
     expect(find.text('Espace parents'), findsOneWidget);
     int answer() {
       final label = tester
@@ -322,12 +344,15 @@ void main() {
           await tester.tap(find.byTooltip('Open navigation menu'));
           await _settle(tester);
         }
-        await tester.tap(find.descendant(of: find.byKey(const ValueKey('parents_menu')), matching: find.textContaining(s.label)).first);
+        await tester.tap(
+          find.descendant(of: find.byKey(const ValueKey('parents_menu')), matching: find.textContaining(s.label)).first,
+        );
         await _settle(tester);
         expect(find.text(s.label), findsWidgets);
         // Défilement complet de la section (détecte les débordements).
-        final scrollable =
-            find.descendant(of: find.byKey(const ValueKey('section_body')), matching: find.byType(Scrollable)).first;
+        final scrollable = find
+            .descendant(of: find.byKey(const ValueKey('section_body')), matching: find.byType(Scrollable))
+            .first;
         await tester.drag(scrollable, const Offset(0, -3000));
         await _settle(tester);
       }
@@ -337,7 +362,11 @@ void main() {
         await tester.tap(find.byTooltip('Open navigation menu'));
         await _settle(tester);
       }
-      await tester.tap(find.descendant(of: find.byKey(const ValueKey('parents_menu')), matching: find.textContaining('Signalements')).first);
+      await tester.tap(
+        find
+            .descendant(of: find.byKey(const ValueKey('parents_menu')), matching: find.textContaining('Signalements'))
+            .first,
+      );
       await _settle(tester);
       expect(find.textContaining('Consigne de test'), findsOneWidget);
       await tester.tap(find.text('Marquer comme traité'));

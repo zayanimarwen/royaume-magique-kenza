@@ -8,11 +8,7 @@ void main() {
     final sig = <String, String>{};
     for (final a in activities) {
       final s = activityIconSignature(a.id);
-      expect(
-        sig.containsKey(s),
-        isFalse,
-        reason: '${a.id} et ${sig[s]} ont la même icône',
-      );
+      expect(sig.containsKey(s), isFalse, reason: '${a.id} et ${sig[s]} ont la même icône');
       sig[s] = a.id;
     }
   });

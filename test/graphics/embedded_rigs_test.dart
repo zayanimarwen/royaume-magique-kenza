@@ -50,9 +50,33 @@ void main() {
     expect(props, containsAll(['mains_jointes.show', 'bras_g.opacity', 'bras_d.opacity', 'manche_g.opacity']));
   });
 
+  test('Zakaria : mains écartées et jointes alternent, jamais ensemble ni absentes', () {
+    final rig = reg.rig('zakaria_tq')!;
+    expect(rig.pieces.firstWhere((p) => p.id == 'mains_ecartees').hidden, isTrue);
+    final clip = builtinClips[rig.clipOverrides['celebration']!]!;
+    final ec = clip.tracks.firstWhere((t) => t.piece == 'mains_ecartees' && t.prop == RigProp.show);
+    final jo = clip.tracks.firstWhere((t) => t.piece == 'mains_jointes' && t.prop == RigProp.show);
+    var switches = 0;
+    var last = ec.valueAt(0) > 0.5;
+    for (var i = 0; i <= 600; i++) {
+      final u = i / 600;
+      final a = ec.valueAt(u), b = jo.valueAt(u);
+      expect((a + b - 1).abs(), lessThan(1e-6), reason: 'u=$u');
+      final now = a > 0.5;
+      if (now != last) switches++;
+      last = now;
+    }
+    expect(switches, 4, reason: 'deux claps par cycle');
+  });
+
   test('Zakaria endormi : expressions du réveil et respiration propre', () {
     final rig = reg.rig('zakaria_dort')!;
     expect(rig.expressions.keys, containsAll(['sommeil', 'sourire', 'murmure', 'baille', 'oeil_ouvert']));
     expect(builtinClips.containsKey(rig.clipOverrides['respiration_sommeil']), isTrue);
+    // Lot 03D : trois vraies bouches de dormeur pour parler en rêvant.
+    expect(rig.visemes['A'], 'bouche_a');
+    expect(rig.visemes['O'], 'bouche_o');
+    expect(rig.visemes['E'], 'bouche_e');
+    expect(rig.visemes['M'], 'fermee');
   });
 }

@@ -17,7 +17,7 @@
   0.91
  ],
  "retournable": false,
- "note": "Lot 03B (17/12). Pose zakaria_dort_pose inchangée (corps). Expressions = zones de bouche (et d'yeux pour bâillement et œil ouvert) des patchs ChatGPT, recalées (< 0,2 px), raccord en domaine gradient ; monture des lunettes de la pose conservée au-dessus (masque = calque lunettes). Tête et corps séparés de ChatGPT non utilisés (tête à une autre échelle). Respiration = gonflement vertical de 0,8 %.",
+ "note": "Lot 03B (17/12). Pose zakaria_dort_pose inchangée (corps). Expressions = zones de bouche (et d'yeux pour bâillement et œil ouvert) des patchs ChatGPT, recalées (< 0,2 px), raccord en domaine gradient ; monture des lunettes de la pose conservée au-dessus (masque = calque lunettes). Tête et corps séparés de ChatGPT non utilisés (tête à une autre échelle). Respiration = gonflement vertical de 0,8 %. Lot 03D : bouches a/o/e du dormeur (patchs ChatGPT, zone 342,409–480,512, monture des lunettes conservée).",
  "pieces": [
   {
    "id": "corps",
@@ -47,7 +47,10 @@
     "murmure": "characters/zakaria/zakaria_dort_murmure",
     "sourire": "characters/zakaria/zakaria_dort_sourire",
     "baille": "characters/zakaria/zakaria_dort_baille",
-    "oeil_ouvert": "characters/zakaria/zakaria_dort_oeil_ouvert"
+    "oeil_ouvert": "characters/zakaria/zakaria_dort_oeil_ouvert",
+    "bouche_a": "characters/zakaria/zakaria_dort_bouche_a",
+    "bouche_o": "characters/zakaria/zakaria_dort_bouche_o",
+    "bouche_e": "characters/zakaria/zakaria_dort_bouche_e"
    }
   }
  },
@@ -55,13 +58,13 @@
   "X": "fermee",
   "M": "fermee",
   "F": "murmure",
-  "A": "murmure",
-  "E": "murmure",
-  "I": "murmure",
-  "O": "murmure",
-  "U": "murmure",
-  "C": "murmure",
-  "S": "murmure"
+  "A": "bouche_a",
+  "E": "bouche_e",
+  "I": "bouche_e",
+  "O": "bouche_o",
+  "U": "bouche_o",
+  "C": "bouche_e",
+  "S": "bouche_e"
  },
  "expressions": {
   "neutre": {

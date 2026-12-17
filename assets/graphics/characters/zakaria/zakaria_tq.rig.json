@@ -17,7 +17,7 @@
   0.978
  ],
  "retournable": true,
- "note": "Lot 03 P1 (17/12). Pose officielle zakaria_tq_pose inchangée ; bouches et yeux = zones modifiées des retouches ChatGPT recalées (< 1,3 px), teinte corrigée sur l'anneau voisin, monture des lunettes de la pose conservée au-dessus des paupières. Bras découpés dans la pose en deux segments (épaule, coude) ; sous les bras, la cape et la tunique de la retouche « sans bras ». Recouvrements fixes (manche_g = bande dorée de la cape + manche courte, manche_d = manche courte) avec une bande de 10-12 px du haut du bras pour masquer l'articulation de l'épaule. Bras levé = retouche « bras levé » (côté droit de l'image), affiché à la place du bras droit pendant le salut. Lot 03C : bouches A (douce) et F remplacées ; « mains jointes » = bras, manches et mains de la retouche (recalée < 0,8 px) posés sur le corps sans bras, affichés à la place des bras articulés pendant la célébration (applaudissements).",
+ "note": "Lot 03 P1 (17/12). Pose officielle zakaria_tq_pose inchangée ; bouches et yeux = zones modifiées des retouches ChatGPT recalées (< 1,3 px), teinte corrigée sur l'anneau voisin, monture des lunettes de la pose conservée au-dessus des paupières. Bras découpés dans la pose en deux segments (épaule, coude) ; sous les bras, la cape et la tunique de la retouche « sans bras ». Recouvrements fixes (manche_g = bande dorée de la cape + manche courte, manche_d = manche courte) avec une bande de 10-12 px du haut du bras pour masquer l'articulation de l'épaule. Bras levé = retouche « bras levé » (côté droit de l'image), affiché à la place du bras droit pendant le salut. Lot 03C : bouches A (douce) et F remplacées ; « mains jointes » = bras, manches et mains de la retouche (recalée < 0,8 px) posés sur le corps sans bras, affichés à la place des bras articulés pendant la célébration (applaudissements). Lot 03D : coudes jusqu'à 145° pour lever les avant-bras devant la poitrine avant le relais par « mains écartées ».",
  "pieces": [
   {
    "id": "corps",
@@ -77,6 +77,17 @@
     0.3568
    ],
    "z": 2.2,
+   "cache": true
+  },
+  {
+   "id": "mains_ecartees",
+   "img": "characters/zakaria/zakaria_tq_mains_ecartees",
+   "parent": "corps",
+   "pivot": [
+    0.53,
+    0.44
+   ],
+   "z": 2.29,
    "cache": true
   },
   {
@@ -215,8 +226,8 @@
   "tete": 2.5,
   "bras_g": 30,
   "bras_d": 75,
-  "avant_bras_g": 40,
-  "avant_bras_d": 100
+  "avant_bras_g": 145,
+  "avant_bras_d": 145
  },
  "obligatoires": [
   "corps",

@@ -7,7 +7,10 @@ import 'fake_bridge.dart';
 const dragon = SortExercise(
   prompt: 'Le dragon ne mange que les mots où l’on entend [ch]. Donne-lui les bons mots, et mets les autres dans le panier.',
   skills: ['phono.ch', 'phono.son_dans_mot'],
-  bins: [Face(text: 'ch', prop: 'dragon'), Face(text: 'autre son', prop: 'basket')],
+  bins: [
+    Face(text: 'ch', prop: 'dragon'),
+    Face(text: 'autre son', prop: 'basket'),
+  ],
   items: [
     (Face(text: 'chat', speak: '§emph:ch:chat'), 0),
     (Face(text: 'lune', speak: '§emph:j:lune'), 1),

@@ -197,7 +197,14 @@ void main() {
 
     testWidgets('séance longue en mode strict : pause imposée', (tester) async {
       final app = await makeApp();
-      app.updateParent(app.parent.copyWith(sessionLength: SessionLength.libre, breakReminderMinutes: 0, strictCap: true, dailyCapMinutes: 0));
+      app.updateParent(
+        app.parent.copyWith(
+          sessionLength: SessionLength.libre,
+          breakReminderMinutes: 0,
+          strictCap: true,
+          dailyCapMinutes: 0,
+        ),
+      );
       app.ensureSession();
       await pumpScreen(tester, app, '/', const HomeScreen(), size: tablet);
       expect(find.byKey(const ValueKey('rest_view')), findsOneWidget);

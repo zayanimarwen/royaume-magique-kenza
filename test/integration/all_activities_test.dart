@@ -50,14 +50,25 @@ void main() {
         tester.view.physicalSize = size;
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        final router = GoRouter(initialLocation: '/play/${def.id}', routes: [
-          GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('HOME'))),
-          GoRoute(path: '/play/:id', builder: (_, s) => GameScreen(activityId: s.pathParameters['id']!)),
-        ]);
-        await tester.pumpWidget(ProviderScope(
-          overrides: [appProvider.overrideWith((ref) => app)],
-          child: MaterialApp.router(routerConfig: router),
-        ));
+        final router = GoRouter(
+          initialLocation: '/play/${def.id}',
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (_, _) => const Scaffold(body: Text('HOME')),
+            ),
+            GoRoute(
+              path: '/play/:id',
+              builder: (_, s) => GameScreen(activityId: s.pathParameters['id']!),
+            ),
+          ],
+        );
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [appProvider.overrideWith((ref) => app)],
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
         for (var i = 0; i < 8; i++) {
           await tester.pump(const Duration(milliseconds: 250));
         }

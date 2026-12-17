@@ -8,10 +8,14 @@ import 'package:royaume_kenza/ui/art/scenery.dart';
 import 'package:royaume_kenza/ui/art/shapes.dart';
 
 Future<void> _pump(WidgetTester tester, Widget child, {Size box = const Size(400, 300)}) async {
-  await tester.pumpWidget(Directionality(
-    textDirection: TextDirection.ltr,
-    child: Center(child: SizedBox(width: box.width, height: box.height, child: child)),
-  ));
+  await tester.pumpWidget(
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: Center(
+        child: SizedBox(width: box.width, height: box.height, child: child),
+      ),
+    ),
+  );
   // Advance the ambient animations a little (they repeat, so never settle).
   await tester.pump(const Duration(milliseconds: 500));
   await tester.pump(const Duration(milliseconds: 1700));

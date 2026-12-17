@@ -12,7 +12,18 @@ import 'rig_def.dart';
 
 /// Humeurs communes à tous les personnages (mêmes valeurs que `LunaMood`,
 /// plus la danse et le salut).
-enum CharacterMood { idle, talking, listening, thinking, happy, celebrating, encouraging, sleeping, dancing, waving }
+enum CharacterMood {
+  idle,
+  talking,
+  listening,
+  thinking,
+  happy,
+  celebrating,
+  encouraging,
+  sleeping,
+  dancing,
+  waving,
+}
 
 /// Transformation d'une pièce. Rotations et translations s'additionnent,
 /// échelles et opacités se multiplient.
@@ -62,6 +73,9 @@ class PieceXf {
       show: l(show, b.show),
     );
   }
+
+  PieceXf withVisibility({required double opacity, required double show}) =>
+      _copy(opacity: opacity, show: show);
 
   PieceXf _copy({
     double? rotation,
@@ -134,7 +148,8 @@ class RigAnimator {
   final RigDef rig;
   final Map<String, RigClip> clips;
 
-  RigClip? clip(String name) => clips[rig.clipOverrides[name] ?? name] ?? clips[name];
+  RigClip? clip(String name) =>
+      clips[rig.clipOverrides[name] ?? name] ?? clips[name];
 
   /// Pose à l'instant [t] (secondes).
   ///
@@ -159,21 +174,49 @@ class RigAnimator {
   }) {
     // Transition d'humeur : les transformations passent en douceur de
     // l'ancienne pose à la nouvelle (pas de bras qui saute d'un coup).
-    if (fromMood != null && fromMood != mood && moodBlend < 1 && !reduceMotion) {
-      final a = poseAt(t, mood: fromMood, talking: talking, reduceMotion: reduceMotion, choices: choices);
-      final b = poseAt(t,
-          mood: mood,
-          talking: talking,
-          mouthLevel: mouthLevel,
-          viseme: viseme,
-          prevViseme: prevViseme,
-          mouthBlend: mouthBlend,
-          reduceMotion: reduceMotion,
-          choices: choices);
+    if (fromMood != null &&
+        fromMood != mood &&
+        moodBlend < 1 &&
+        !reduceMotion) {
+      final a = poseAt(
+        t,
+        mood: fromMood,
+        talking: talking,
+        reduceMotion: reduceMotion,
+        choices: choices,
+      );
+      final b = poseAt(
+        t,
+        mood: mood,
+        talking: talking,
+        mouthLevel: mouthLevel,
+        viseme: viseme,
+        prevViseme: prevViseme,
+        mouthBlend: mouthBlend,
+        reduceMotion: reduceMotion,
+        choices: choices,
+      );
       final k = moodBlend.clamp(0.0, 1.0);
       final e = k * k * (3 - 2 * k);
       final keys = {...a.xf.keys, ...b.xf.keys};
-      return RigPose({for (final id in keys) id: a.of(id).lerp(b.of(id), e)}, b.slots, b.fades);
+      // Pas de fondu entre un membre articulé et sa pose illustrée (on
+      // verrait deux bras) : pendant la transition, le membre articulé reste
+      // visible et rejoint la pose ; l'illustration n'apparaît qu'à la fin
+      // (et disparaît dès le début en sortie), quand les deux coïncident.
+      return RigPose(
+        {
+          for (final id in keys)
+            id: a
+                .of(id)
+                .lerp(b.of(id), e)
+                .withVisibility(
+                  opacity: math.max(a.of(id).opacity, b.of(id).opacity),
+                  show: math.min(a.of(id).show, b.of(id).show),
+                ),
+        },
+        b.slots,
+        b.fades,
+      );
     }
     final xf = <String, PieceXf>{};
     void play(RigClip? c) {
@@ -182,7 +225,10 @@ class RigAnimator {
       u = c.loop ? u - u.floorToDouble() : u.clamp(0.0, 1.0);
       for (final tr in c.tracks) {
         if (tr.piece != 'racine' && rig.piece(tr.piece) == null) continue;
-        xf[tr.piece] = (xf[tr.piece] ?? PieceXf.identity).apply(tr.prop, tr.valueAt(u));
+        xf[tr.piece] = (xf[tr.piece] ?? PieceXf.identity).apply(
+          tr.prop,
+          tr.valueAt(u),
+        );
       }
     }
 
@@ -203,7 +249,8 @@ class RigAnimator {
       final st = linked ?? s.defaultState;
       if (st != null) slots[id] = st;
     });
-    final expr = rig.expressions[_moodExpression[mood]] ?? rig.expressions['neutre'];
+    final expr =
+        rig.expressions[_moodExpression[mood]] ?? rig.expressions['neutre'];
     if (expr != null) slots.addAll(expr);
     final active = _moodClip[mood] == null ? null : clip(_moodClip[mood]!);
     if (active != null && !reduceMotion) slots.addAll(active.slots);
@@ -220,8 +267,13 @@ class RigAnimator {
       final st = mouthState(viseme);
       if (st != null) {
         slots['bouche'] = st;
-        final prev = prevViseme == null || prevViseme.isEmpty ? null : mouthState(prevViseme);
-        if (!reduceMotion && prev != null && prev != slots['bouche'] && mouthBlend < 1) {
+        final prev = prevViseme == null || prevViseme.isEmpty
+            ? null
+            : mouthState(prevViseme);
+        if (!reduceMotion &&
+            prev != null &&
+            prev != slots['bouche'] &&
+            mouthBlend < 1) {
           fades['bouche'] = (prev, 1 - mouthBlend);
         }
       }
@@ -232,7 +284,10 @@ class RigAnimator {
     rig.rotationLimits.forEach((piece, max) {
       final x = xf[piece];
       if (x != null && x.rotation.abs() > max) {
-        xf[piece] = x.apply(RigProp.rotation, x.rotation.sign * max - x.rotation);
+        xf[piece] = x.apply(
+          RigProp.rotation,
+          x.rotation.sign * max - x.rotation,
+        );
       }
     });
     return RigPose(xf, slots, fades);

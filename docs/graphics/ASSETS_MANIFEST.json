@@ -137,6 +137,7 @@
     "characters/luna/luna_tq_bouche_ouverte",
     "characters/luna/luna_tq_bouche_o",
     "characters/kenza/kenza_tq_robe_haut",
+    "characters/kenza/kenza_tq_bras_g_haut_manche",
     "characters/kenza/kenza_tq_robe_haut_garniture",
     "characters/kenza/kenza_tq_robe_bas",
     "characters/kenza/kenza_tq_robe_bas_garniture",
@@ -3053,6 +3054,65 @@
     "S18"
    ],
    "path": "assets/graphics/characters/kenza/kenza_tq_robe_haut.webp",
+   "max_kb": 120,
+   "priority": "P0",
+   "lot": "lot_01",
+   "depends_on": [
+    "references/kenza_turnaround",
+    "references/poses/kenza_tq_pose"
+   ],
+   "shared_with": [],
+   "sharing_note": "livré en couleur par défaut sans motif — Claude dérive une version en niveaux de gris clairs teintée par Flutter (ColorFilter modulate)",
+   "status": "creer"
+  },
+  {
+   "id": "characters/kenza/kenza_tq_bras_g_haut_manche",
+   "file": "kenza_tq_bras_g_haut_manche.png",
+   "category": "personnage",
+   "description": "Manche ballon du bras levé de Kenza (salut), séparée du bras pour suivre la couleur de la robe",
+   "size": {
+    "w": 1024,
+    "h": 1536
+   },
+   "ratio": "2:3",
+   "orientation": "portrait",
+   "format": {
+    "delivery": "PNG RGBA 8 bits sRGB (fond transparent réel)",
+    "integration": "WebP q90 avec alpha, rogné (canvasPos)"
+   },
+   "transparent": true,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.898
+   },
+   "anchor_note": "0.500/0.898 pieds au sol de la toile (y = 1380)",
+   "safe_area": "marge vide 64 px sur chaque bord",
+   "layers": [
+    "calque du rig kenza (toile tq 1024×1536, position conservée, canvasPos)"
+   ],
+   "animation": "suit le torse (respiration), teinte des 8 robes de la boutique",
+   "screens": [
+    "accueil",
+    "jeu",
+    "resultats",
+    "chateau",
+    "onboarding",
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18"
+   ],
+   "path": "assets/graphics/characters/kenza/kenza_tq_bras_g_haut_manche.webp",
    "max_kb": 120,
    "priority": "P0",
    "lot": "lot_01",

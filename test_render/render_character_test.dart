@@ -26,7 +26,7 @@ const clip = String.fromEnvironment('CLIP', defaultValue: '65b4f165d891e318');
 const tint = int.fromEnvironment('TINT', defaultValue: 0);
 const trackSrc = String.fromEnvironment('TRACK');
 // Suite d'humeurs « humeur:secondes,… » (remplace le scénario par défaut) ;
-// « parole » = la réplique entière.
+// « parole » = la réplique entière (« parole@happy » : en parlant, humeur donnée).
 const scriptSrc = String.fromEnvironment('SCRIPT');
 
 void main() {
@@ -92,8 +92,8 @@ void main() {
     // (durée, humeur, parole) : la parole dure le temps de la réplique.
     final custom = <(double, CharacterMood, bool)>[
       for (final part in scriptSrc.split(','))
-        if (part == 'parole')
-          (talkSecs, CharacterMood.idle, true)
+        if (part.startsWith('parole'))
+          (talkSecs, part.contains('@') ? CharacterMood.values.byName(part.split('@')[1]) : CharacterMood.idle, true)
         else if (part.contains(':'))
           (double.parse(part.split(':')[1]), CharacterMood.values.byName(part.split(':')[0]), false),
     ];

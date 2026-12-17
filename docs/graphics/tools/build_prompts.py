@@ -442,6 +442,7 @@ PIV_LUNA = {
     'queue_t2': ('base de la queue (0,310 ; 0,600), soit (476, 614) px', 'complète la base de la queue dans la croupe'),
 }
 PIV_KENZA = {
+    'bras_g_haut_manche': ('épaule gauche (0,617 ; 0,503), soit (632, 772) px', 'manche ballon seule du bras levé, teintée avec la robe'),
     'mains_jointes': ('sol (0,500 ; 0,898), soit (512, 1380) px', 'les deux bras pliés, paumes jointes devant la poitrine ; manches ballon attachées aux épaules ; remplace les quatre segments de bras'),
     'cheveux_long_arriere': ('pivot des cheveux arrière (0,500 ; 0,240), soit (512, 369) px', 'complète la masse des cheveux cachée par la tête et le corps'),
     'corps': ('sol (0,500 ; 0,898), soit (512, 1380) px', 'dessine le cou et l\'encolure, et les jambes du bas de la jupe jusqu\'aux chevilles ; sous la robe, complète une silhouette simple de torse et de jambes en justaucorps rose pâle uni (on ne la verra que si la robe bouge) ; aucun pied'),
@@ -550,7 +551,7 @@ sur chaque bord. Aucun texte. Bord net sans halo.
 ''' + COHERENCE + '\n' + EVITER)
 _k_order = ['cheveux_long_arriere', 'corps', 'pied_g', 'pied_d', 'robe_bas', 'robe_bas_garniture', 'robe_haut', 'robe_haut_garniture',
             'bras_d_bas', 'bras_g_bas', 'avant_bras_d', 'avant_bras_g', 'tete', 'cheveux_long_avant', 'yeux_ouverts', 'bouche_fermee', 'yeux_mi_clos', 'yeux_fermes',
-            'bouche_a', 'bouche_o', 'bouche_e', 'bouche_m', 'bouche_i', 'bouche_u', 'bouche_f', 'bouche_ch', 'bouche_s', 'mains_jointes']
+            'bouche_a', 'bouche_o', 'bouche_e', 'bouche_m', 'bouche_i', 'bouche_u', 'bouche_f', 'bouche_ch', 'bouche_s', 'mains_jointes', 'bras_g_haut_manche']
 layer_prompts('01.15', 'kenza', 'references/poses/kenza_tq_pose', ['characters/kenza/kenza_tq_' + x for x in _k_order], '[DESCRIPTION_KENZA]')
 
 # =============================================================================== LOT 02

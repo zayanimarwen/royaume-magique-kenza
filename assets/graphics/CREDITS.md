@@ -11,3 +11,11 @@ docs/graphics/, validées par le parent, intégrées par tools/graphics/check_as
 - lot01d_lot : 3 fichiers, intégré le 17/12/2026.
 - lot01d_lot : 1 fichiers, intégré le 17/12/2026.
 - lot01d_lot : 2 fichiers, intégré le 17/12/2026.
+- arms : 2 fichiers, intégré le 17/12/2026.
+- sleeve : 2 fichiers, intégré le 17/12/2026.
+- sleeve : 2 fichiers, intégré le 17/12/2026.
+- arms : 2 fichiers, intégré le 17/12/2026.
+- corps : 1 fichiers, intégré le 17/12/2026.
+- corps : 1 fichiers, intégré le 17/12/2026.
+- mouths : 10 fichiers, intégré le 17/12/2026.
+- mouths : 10 fichiers, intégré le 17/12/2026.

@@ -15,7 +15,7 @@
     {"id": "bras_d", "img": "characters/kenza/kenza_tq_bras_g_bas", "parent": "corps", "pivot": [0.6172, 0.5026], "z": 2.1},
     {"id": "avant_bras_d", "img": "characters/kenza/kenza_tq_avant_bras_g", "parent": "bras_d", "pivot": [0.6484, 0.5482], "z": 2.15},
     {"id": "bras_leve", "img": "characters/kenza/kenza_tq_bras_g_haut", "parent": "corps", "pivot": [0.6172, 0.5026], "z": 2.2, "cache": true},
-    {"id": "mains_jointes", "img": "characters/kenza/kenza_tq_mains_jointes", "parent": "corps", "pivot": [0.5, 0.52], "z": 2.25, "cache": true},
+    {"id": "bras_leve_manche", "img": "characters/kenza/kenza_tq_bras_g_haut_manche", "parent": "bras_leve", "pivot": [0.6172, 0.5026], "z": 2.21, "teinte": "look.dress", "cache": true},
     {"id": "manches", "img": "characters/kenza/kenza_tq_robe_haut", "parent": "corps", "pivot": [0.5, 0.45], "z": 3, "teinte": "look.dress"},
     {"id": "liseres", "img": "characters/kenza/kenza_tq_robe_haut_garniture", "parent": "corps", "pivot": [0.5, 0.45], "z": 3.1},
     {"id": "tete", "img": "characters/kenza/kenza_tq_tete", "parent": "corps", "pivot": [0.5469, 0.4167], "z": 4},
@@ -50,6 +50,6 @@
     "reflexion": {"yeux": "mi_clos", "bouche": "m"},
     "sommeil": {"yeux": "fermes", "bouche": "fermee"}
   },
-  "limites_rotation": {"tete": 2.5, "bras_g": 50, "bras_d": 50, "avant_bras_g": 110, "avant_bras_d": 110},
+  "limites_rotation": {"tete": 2.5, "bras_g": 75, "bras_d": 100, "avant_bras_g": 150, "avant_bras_d": 150},
   "obligatoires": ["corps", "robe", "tete", "yeux", "bouche", "bras_g", "bras_d", "avant_bras_g", "avant_bras_d", "manches", "liseres"]
 }

@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-17T15:00:37Z",
- "attendues": 617,
+ "generated": "2026-12-17T16:03:13Z",
+ "attendues": 618,
  "images": {
   "characters/kenza/kenza_tq_avant_bras_d": {
    "path": "assets/graphics/characters/kenza/kenza_tq_avant_bras_d.webp",
@@ -49,189 +49,189 @@
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_a.webp",
    "size": [
     164,
-    178
+    119
    ],
    "alpha": true,
-   "bytes": 13238,
+   "bytes": 7408,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01c_lot",
-   "sha1": "c4202b5f07d80d4b7e007e5fec8fc6d5d803b288",
+   "lot": "mouths",
+   "sha1": "89d2a7b9b67713040243acbcf42e84ef8ad3fadb",
    "canvasRect": [
     494,
     529,
     164,
-    178
+    119
    ]
   },
   "characters/kenza/kenza_tq_bouche_ch": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_ch.webp",
    "size": [
-    152,
-    162
+    113,
+    86
    ],
    "alpha": true,
-   "bytes": 7504,
+   "bytes": 3018,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01c_lot",
-   "sha1": "99afa9798a0f35718512ad0893668e8c21d77c45",
+   "lot": "mouths",
+   "sha1": "04521bdf7f36ae03eb46aa759812f78661d4dd28",
    "canvasRect": [
-    497,
+    524,
     545,
-    152,
-    162
+    113,
+    86
    ]
   },
   "characters/kenza/kenza_tq_bouche_e": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_e.webp",
    "size": [
-    169,
-    164
+    138,
+    105
    ],
    "alpha": true,
-   "bytes": 10468,
+   "bytes": 5638,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01c_lot",
-   "sha1": "ac7b718434960d0b53b9b0da97314a9409a778af",
+   "lot": "mouths",
+   "sha1": "e4578d3949e33a8f4133d04c102063aa7d0f4923",
    "canvasRect": [
-    494,
+    525,
     543,
-    169,
-    164
+    138,
+    105
    ]
   },
   "characters/kenza/kenza_tq_bouche_f": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_f.webp",
    "size": [
-    84,
-    144
+    77,
+    50
    ],
    "alpha": true,
-   "bytes": 3438,
+   "bytes": 1698,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01c_lot",
-   "sha1": "818db7960efc9954592ee1c77d0b89a92914d40c",
+   "lot": "mouths",
+   "sha1": "7d9e8025f9d9c4bd1c1ebf28390709bae95ec1ea",
    "canvasRect": [
-    539,
+    546,
     563,
-    84,
-    144
+    77,
+    50
    ]
   },
   "characters/kenza/kenza_tq_bouche_i": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_i.webp",
    "size": [
-    168,
-    178
+    155,
+    117
    ],
    "alpha": true,
-   "bytes": 11000,
+   "bytes": 5520,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01d_lot",
-   "sha1": "6e4829b8a82be65f951b381a26fa3683ec539287",
+   "lot": "mouths",
+   "sha1": "e2346d7b08c9cadccf7732ac62c2d03c3a996b81",
    "canvasRect": [
-    494,
+    507,
     529,
-    168,
-    178
+    155,
+    117
    ]
   },
   "characters/kenza/kenza_tq_bouche_m": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_m.webp",
    "size": [
     134,
-    178
+    119
    ],
    "alpha": true,
-   "bytes": 8144,
+   "bytes": 4188,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01c_lot",
-   "sha1": "2b379380e9068dff272bd29bad95c727f0fa5a21",
+   "lot": "mouths",
+   "sha1": "ac2ce24e85ca458de9b7c45d005308d0328d63ba",
    "canvasRect": [
     528,
     529,
     134,
-    178
+    119
    ]
   },
   "characters/kenza/kenza_tq_bouche_o": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_o.webp",
    "size": [
     161,
-    176
+    117
    ],
    "alpha": true,
-   "bytes": 10410,
+   "bytes": 5646,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01c_lot",
-   "sha1": "fa4e517d5e59a4fc04bc27d10d89360781605457",
+   "lot": "mouths",
+   "sha1": "2f3b4cffa28663f128c50cc92d449e550e38ad57",
    "canvasRect": [
     494,
     531,
     161,
-    176
+    117
    ]
   },
   "characters/kenza/kenza_tq_bouche_s": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_s.webp",
    "size": [
-    156,
-    149
+    100,
+    90
    ],
    "alpha": true,
-   "bytes": 7896,
+   "bytes": 2868,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01c_lot",
-   "sha1": "965a1dd253635cbedffbff086f2448111e849c9f",
+   "lot": "mouths",
+   "sha1": "9b758b18f58cfbeb5c97fd1948022983974178b1",
    "canvasRect": [
-    494,
+    529,
     558,
-    156,
-    149
+    100,
+    90
    ]
   },
   "characters/kenza/kenza_tq_bouche_u": {
    "path": "assets/graphics/characters/kenza/kenza_tq_bouche_u.webp",
    "size": [
     133,
-    177
+    118
    ],
    "alpha": true,
-   "bytes": 9190,
+   "bytes": 4900,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01c_lot",
-   "sha1": "09c8d775315a0db947de696540a8656b8b0ace81",
+   "lot": "mouths",
+   "sha1": "7b44e1d0312c93d10eae2bb02850c970d3eb4029",
    "canvasRect": [
     523,
     530,
     133,
-    177
+    118
    ]
   },
   "characters/kenza/kenza_tq_bras_d_bas": {
@@ -241,13 +241,13 @@
     145
    ],
    "alpha": true,
-   "bytes": 4106,
+   "bytes": 4098,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01c_lot",
-   "sha1": "688a2df71b3e6561ad8f83ef0427fe7d7ef8466e",
+   "lot": "arms",
+   "sha1": "1ff0a429102fbdb0e6fc1577e8caf5f5c12ffdb5",
    "canvasRect": [
     345,
     731,
@@ -262,13 +262,13 @@
     115
    ],
    "alpha": true,
-   "bytes": 2546,
+   "bytes": 2526,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01c_lot",
-   "sha1": "867771ff4eac1ca95dd115554787c4563a06251d",
+   "lot": "arms",
+   "sha1": "e35010acd007cb39d47f5e19276059bd76fa36a1",
    "canvasRect": [
     600,
     758,
@@ -283,18 +283,60 @@
     289
    ],
    "alpha": true,
-   "bytes": 16376,
+   "bytes": 15032,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot01d_lot",
-   "sha1": "b7bb5d4ae669f26d3e8cd317047de2263b40cf01",
+   "lot": "sleeve",
+   "sha1": "9a379490e3035b00a46089f235926de16dadb96c",
    "canvasRect": [
     564,
     513,
     195,
     289
+   ]
+  },
+  "characters/kenza/kenza_tq_bras_g_haut_manche": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bras_g_haut_manche.webp",
+   "size": [
+    97,
+    162
+   ],
+   "alpha": true,
+   "bytes": 7588,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "sleeve",
+   "sha1": "a5dd5889a756ae6714e06e425723b86d1e32abb9",
+   "canvasRect": [
+    567,
+    640,
+    97,
+    162
+   ]
+  },
+  "characters/kenza/kenza_tq_bras_g_haut_manche_gris": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_bras_g_haut_manche_gris.webp",
+   "size": [
+    97,
+    162
+   ],
+   "alpha": true,
+   "bytes": 5370,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "sleeve",
+   "sha1": "fad1938184b32b13f5bd243cbd0292fa40b2b025",
+   "canvasRect": [
+    567,
+    640,
+    97,
+    162
    ]
   },
   "characters/kenza/kenza_tq_corps": {
@@ -304,13 +346,13 @@
     1027
    ],
    "alpha": true,
-   "bytes": 121116,
+   "bytes": 135276,
    "anchor": [
     0.5,
     0.898
    ],
-   "lot": "lot_01",
-   "sha1": "20bc387ce4da3ef05aa73461c9e87ba7d747e667",
+   "lot": "mouths",
+   "sha1": "c56ad4df1967907f92c19763a3ad02ddc53029ff",
    "canvasRect": [
     276,
     310,

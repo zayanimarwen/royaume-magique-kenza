@@ -101,7 +101,7 @@ def wants_gray(entry: dict) -> bool:
     note = entry.get("sharing_note") or ""
     if "teint" not in note:
         return False
-    return not i.startswith("characters/kenza/") or "robe" in i
+    return not i.startswith("characters/kenza/") or "robe" in i or "manche" in i
 
 
 def dhash(img: Image.Image) -> int:

@@ -84,13 +84,13 @@ Après toute modification du CSV ou des blocs : `python3 docs/graphics/tools/bui
 <!-- >>> généré par tools/build_manifest.py -->
 ## Totaux (calculés par `tools/build_manifest.py`, ne pas modifier à la main)
 
-Lignes de l'inventaire : **677**, dont **676 ressources uniques à produire** (614 embarquées dans l'application, 62 non embarquées : feuilles de référence, poses maîtresses, compositions de décor, sources de l'icône Android) et 1 ressource existante conservée (310 pictogrammes OpenMoji, une ligne).
+Lignes de l'inventaire : **678**, dont **677 ressources uniques à produire** (615 embarquées dans l'application, 62 non embarquées : feuilles de référence, poses maîtresses, compositions de décor, sources de l'icône Android) et 1 ressource existante conservée (310 pictogrammes OpenMoji, une ligne).
 
 ### Par catégorie et par priorité (ressources à produire)
 
 | Catégorie | P0 | P1 | P2 | Total |
 |---|---|---|---|---|
-| `personnage` | 94 | 146 | 22 | 262 |
+| `personnage` | 95 | 146 | 22 | 263 |
 | `theme` | 0 | 15 | 68 | 83 |
 | `decor` | 7 | 39 | 0 | 46 |
 | `objet` | 1 | 34 | 0 | 35 |
@@ -109,11 +109,11 @@ Lignes de l'inventaire : **677**, dont **676 ressources uniques à produire** (6
 | `illustration_pedagogique` | 0 | 0 | 8 | 8 |
 | `app` | 3 | 0 | 2 | 5 |
 | `fx` | 1 | 1 | 0 | 2 |
-| **Total** | **188** | **362** | **126** | **676** |
+| **Total** | **189** | **362** | **126** | **677** |
 
-Statut par rapport à l'existant : créer 435, remplacer 241, conserver 1.
+Statut par rapport à l'existant : créer 436, remplacer 241, conserver 1.
 
-Poids embarqué maximal (somme des plafonds `poids_max_ko`, WebP) : P0 15.1 Mo, P1 41.4 Mo, P2 30.0 Mo, total 86.6 Mo. Poids réel estimé (calques de personnage à 35 % de leur plafond, autres ressources à 80 %, d'après la mesure du plan § 7.2) : P0 8.6 Mo, P1 27.1 Mo, P2 22.8 Mo, total 58.5 Mo. Budget du plan (§ 7.2) : 60 Mo de poids réel mesuré, refus au-delà de 70 Mo. Les plafonds P0 + P1 (56.6 Mo, estimés à 35.7 Mo réels) tiennent dans le budget ; les déclinaisons P2 (surtout les thèmes) ne sont engagées que si le poids mesuré des lots 01 à 11 le permet.
+Poids embarqué maximal (somme des plafonds `poids_max_ko`, WebP) : P0 15.3 Mo, P1 41.4 Mo, P2 30.0 Mo, total 86.7 Mo. Poids réel estimé (calques de personnage à 35 % de leur plafond, autres ressources à 80 %, d'après la mesure du plan § 7.2) : P0 8.7 Mo, P1 27.1 Mo, P2 22.8 Mo, total 58.6 Mo. Budget du plan (§ 7.2) : 60 Mo de poids réel mesuré, refus au-delà de 70 Mo. Les plafonds P0 + P1 (56.7 Mo, estimés à 35.8 Mo réels) tiennent dans le budget ; les déclinaisons P2 (surtout les thèmes) ne sont engagées que si le poids mesuré des lots 01 à 11 le permet.
 
 ### Ordre de production par lots
 
@@ -122,7 +122,7 @@ Chaque lot est intégrable seul : un rig (personnage, château) n'est activé qu
 | Lot | Nom | À produire | Embarquées | Priorités | Poids max | Objectif |
 |---|---|---|---|---|---|---|
 | lot_00 | Existant conservé | 0 | 0 | — | 0.0 Mo | Ressources déjà présentes et gardées telles quelles (rien à produire). |
-| lot_01 | Validation des personnages | 67 | 54 | P0 66 / P1 1 | 4.6 Mo | Uniquement ce qu'il faut pour valider Kenza, Zakaria et Luna avant toute autre image : propositions de visage stylisé (Kenza, Zakaria), fiches de référence officielles (turnaround, planche d'expressions, planche bouches + yeux) des trois personnages, et première découpe test en calques (Luna 3/4 et Kenza 3/4) pour valider la méthode d'animation sur appareil. |
+| lot_01 | Validation des personnages | 68 | 55 | P0 67 / P1 1 | 4.7 Mo | Uniquement ce qu'il faut pour valider Kenza, Zakaria et Luna avant toute autre image : propositions de visage stylisé (Kenza, Zakaria), fiches de référence officielles (turnaround, planche d'expressions, planche bouches + yeux) des trois personnages, et première découpe test en calques (Luna 3/4 et Kenza 3/4) pour valider la méthode d'animation sur appareil. |
 | lot_02 | Accueil et compagnons | 119 | 111 | P0 106 / P1 13 | 9.3 Mo | Planches de style, Luna complète (hors garde-robe), Kenza de 3/4 complète, carte du royaume avec les lieux et la tour, 28 icônes d'activités, navigation, interface de base, logo et icône de l'application. |
 | lot_03 | Zakaria et la tour | 66 | 60 | P0 16 / P1 50 | 6.5 Mo | Zakaria, bulle de cristal, scènes de la tour, fragments, objets magiques, Pompon : débloque S00 et S10–S16. |
 | lot_04 | Objets, trophées et onglets | 57 | 57 | P1 57 | 3.2 Mo | Remplacer les 41 PropKind (35 images), les 18 trophées, le badge de diplôme et les onglets de la garde-robe. |
@@ -144,12 +144,12 @@ Nombre de ressources de l'inventaire qui servent à chaque élément (colonne `e
 
 **Mécaniques (`lib/games/mechanics/`)** : `choice` 39, `order` 49, `pairs` 16, `sort` 24, `trace` 4, `quantity` 9, `maze` 39, `shapes` 3, `story` 40, `instructions` 26.
 
-**Écrans** : `lancement` 5, `onboarding` 130, `accueil` 220, `jeu` 155, `resultats` 112, `pause` 37, `chateau` 129, `jardin` 21, `garde_robe` 122, `trophees` 44, `parents_porte` 2, `parents` 2, `tour` 63, `monde` 245, `histoire` 33.
+**Écrans** : `lancement` 5, `onboarding` 131, `accueil` 221, `jeu` 156, `resultats` 113, `pause` 37, `chateau` 130, `jardin` 21, `garde_robe` 122, `trophees` 44, `parents_porte` 2, `parents` 2, `tour` 63, `monde` 245, `histoire` 33.
 
 **Mondes** : `chateau_kenza` 30, `jardin_lettres` 20, `foret_sons` 21, `gare_syllabes` 19, `academie_ecriture` 12, `bibliotheque` 11, `village_maths` 20, `grotte_enigmes` 12, `ile_tresors` 25, `palais_recompenses` 9, `tour_zakaria` 14.
 
 **Thèmes** : `princesses` 7, `licornes` 16, `neiges` 16, `sirenes` 16, `fees` 16, `bonbons` 16.
 
-**Scènes du storyboard** : `S00` 141, `S01` 100, `S02` 66, `S03` 63, `S04` 63, `S05` 61, `S06` 63, `S07` 62, `S08` 62, `S09` 52, `S10` 76, `S11` 116, `S12` 100, `S13` 101, `S14` 103, `S15` 105, `S16` 145, `S17` 27, `S18` 103, `S19` 33.
+**Scènes du storyboard** : `S00` 142, `S01` 101, `S02` 67, `S03` 64, `S04` 64, `S05` 62, `S06` 64, `S07` 63, `S08` 63, `S09` 52, `S10` 76, `S11` 116, `S12` 101, `S13` 102, `S14` 104, `S15` 105, `S16` 146, `S17` 27, `S18` 104, `S19` 33.
 
 <!-- <<< généré -->

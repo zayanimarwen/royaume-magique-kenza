@@ -332,6 +332,11 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
       // Nuit : le même pré, teinté de bleu.
       return ColorFiltered(colorFilter: const ColorFilter.mode(Color(0xFF6E6FB8), BlendMode.modulate), child: img);
     }
+    // Décor propre au monde (lot 06), s'il est livré.
+    final own = 'worlds/$decor/${decor}_scene_bg';
+    if (AssetRegistry.instance.has(own)) {
+      return GraphicImage(own, key: ValueKey('scene_decor_$decor'), fit: BoxFit.cover, fallback: (_) => drawn);
+    }
     final sw = storyWorlds.where((w) => w.id == decor).firstOrNull;
     if (sw == null) return drawn;
     for (final a in sw.activities) {
@@ -376,6 +381,18 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
             children: [
               Positioned.fill(child: background),
               if (plan != null) Positioned.fill(child: _stage(plan, decor == 'tour')),
+              // Premier plan du monde (lot 06) : feuillages et objets devant les
+              // personnages, collés aux bords, centre vide.
+              if (AssetRegistry.instance.has('worlds/$decor/${decor}_scene_near'))
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: GraphicImage(
+                      'worlds/$decor/${decor}_scene_near',
+                      fit: BoxFit.cover,
+                      fallback: (_) => const SizedBox(),
+                    ),
+                  ),
+                ),
               SafeArea(child: _hud(decor == 'tour')),
             ],
           ),

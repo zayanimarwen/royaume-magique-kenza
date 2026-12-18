@@ -15,6 +15,7 @@ import '../../ui/widgets/common.dart';
 import '../../ui/widgets/face_view.dart';
 import '../activities.dart';
 import '../bridge.dart';
+import 'game_sprites.dart';
 import 'stimulus.dart';
 
 class QuantityMechanic extends StatefulWidget {
@@ -44,6 +45,17 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
   int get _total => _merchant ? _placed.fold(0, (a, b) => a + b) : _placed.length;
   int get _capacity => math.max(ex.maxObjects, _merchant ? 1 : ex.initial);
   PropKind get _kind => propByName(ex.prop) ?? PropKind.apple;
+  // Panier illustré pour tous les objets ; pommes illustrées seulement quand
+  // la consigne parle de pommes (sinon coquillages, poissons… restent dessinés).
+  bool get _orchard => !_merchant && OrchardArt.available;
+  bool get _apples => _orchard && _kind == PropKind.apple;
+  bool get _shopArt => _merchant && MerchantArt.available;
+
+  /// Objet à compter : pomme illustrée (rangée rouge, puis verte) ou objet dessiné.
+  Widget _thing(int i, double side) =>
+      _apples ? OrchardArt.apple(side, green: (i ~/ 5).isOdd) : Prop(kind: _kind, size: side);
+  Widget _coin(int v, double side) =>
+      _shopArt ? CoinSprite(value: v, size: side) : Prop(kind: _coinKind(v), size: side);
 
   List<int> get _tokens {
     final t = ex.tokens.where((v) => v == 1 || v == 2 || v == 5).toSet().toList()..sort();
@@ -209,17 +221,19 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
           final side = _itemSide(b.biggest, _capacity);
           return Container(
             decoration: BoxDecoration(
-              color: const Color(0xFFE6F6DF).withValues(alpha: cand.isEmpty ? 0.85 : 1),
+              color: const Color(0xFFE6F6DF)
+                  .withValues(alpha: _orchard ? (cand.isEmpty ? 0.45 : 0.7) : (cand.isEmpty ? 0.85 : 1)),
               borderRadius: BorderRadius.circular(30),
               border: Border.all(color: const Color(0xFF7FCF84), width: 4),
             ),
             child: Stack(
               alignment: Alignment.center,
               children: [
-                Opacity(
-                  opacity: 0.35,
-                  child: Prop(kind: PropKind.tree, size: math.min(b.maxWidth, b.maxHeight) * 0.9),
-                ),
+                if (!_orchard)
+                  Opacity(
+                    opacity: 0.35,
+                    child: Prop(kind: PropKind.tree, size: math.min(b.maxWidth, b.maxHeight) * 0.9),
+                  ),
                 Padding(
                   padding: const EdgeInsets.all(10),
                   child: Center(
@@ -234,7 +248,7 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
                             side: side,
                             data: const _Move.add(1),
                             onTap: () => _add(1),
-                            child: Prop(kind: _kind, size: side),
+                            child: _thing(0, side),
                           ),
                       ],
                     ),
@@ -249,6 +263,7 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
   }
 
   Widget _basket() {
+    if (_orchard) return _wovenBasket();
     return DragTarget<_Move>(
       onWillAcceptWithDetails: (d) => !d.data.fromBasket && !_locked,
       onAcceptWithDetails: (d) => _add(d.data.value),
@@ -291,7 +306,7 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
                                       side: side,
                                       data: _Move.remove(i, 1),
                                       onTap: () => _remove(i),
-                                      child: Prop(kind: _kind, size: side),
+                                      child: _thing(i, side),
                                     ),
                                   ),
                               ],
@@ -303,6 +318,74 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
                 ),
                 Prop(kind: PropKind.basket, size: basketH),
               ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  /// Panier illustré : fond du panier, pommes posées dedans, puis le bord
+  /// avant par-dessus (il cache le bas de la dernière rangée, comme un vrai panier).
+  Widget _wovenBasket() {
+    return DragTarget<_Move>(
+      onWillAcceptWithDetails: (d) => !d.data.fromBasket && !_locked,
+      onAcceptWithDetails: (d) => _add(d.data.value),
+      builder: (context, cand, _) => LayoutBuilder(
+        builder: (context, b) {
+          final w = math.min(b.maxWidth, b.maxHeight * OrchardArt.ratio);
+          final h = w / OrchardArt.ratio;
+          const r = OrchardArt.inside;
+          final rows = math.max(1, (_capacity / 5).ceil());
+          final side = math.min(w * r.width / 5 - 6, h * r.height / rows - 6).clamp(24.0, 84.0);
+          return Center(
+            // Pas de halo carré autour du panier : il grossit un peu quand on y
+            // glisse une pomme, et sautille quand c'est réussi.
+            child: AnimatedScale(
+              scale: _done ? 1.06 : (cand.isNotEmpty ? 1.04 : 1),
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOutBack,
+              child: SizedBox(
+                width: w,
+                height: h,
+                child: Stack(
+                  children: [
+                    Positioned.fill(child: OrchardArt.back()),
+                    Positioned(
+                      left: w * r.left,
+                      top: h * r.top,
+                      width: w * r.width,
+                      height: h * r.height,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          for (var row = (_placed.length - 1) ~/ 5; row >= 0; row--)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 2),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  for (var k = row * 5; k < math.min(row * 5 + 5, _placed.length); k++)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                                      child: _item(
+                                        key: ValueKey('basket_$k'),
+                                        side: side,
+                                        data: _Move.remove(k, 1),
+                                        onTap: () => _remove(k),
+                                        child: _thing(k, side),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    Positioned.fill(child: IgnorePointer(child: OrchardArt.front())),
+                  ],
+                ),
+              ),
             ),
           );
         },
@@ -339,6 +422,36 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
       builder: (context, cand, _) => LayoutBuilder(
         builder: (context, b) {
           final n = _tokens.length;
+          if (_shopArt) {
+            // Bourse illustrée posée à gauche ; les pièces en sortent.
+            final side = math.min((b.maxWidth - 40) / (n + 1.1) - 16, b.maxHeight - 40).clamp(56.0, 120.0);
+            return Container(
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF5E3).withValues(alpha: cand.isEmpty ? 0.55 : 0.8),
+                borderRadius: BorderRadius.circular(36),
+                border: Border.all(color: cand.isEmpty ? const Color(0xFFB49AEB) : const Color(0xFFFFC94D), width: 4),
+              ),
+              child: Center(
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 16,
+                  runSpacing: 8,
+                  children: [
+                    IgnorePointer(child: MerchantArt.purse(side * 1.1)),
+                    for (final v in _tokens)
+                      _item(
+                        key: ValueKey('purse_$v'),
+                        side: side,
+                        data: _Move.add(v),
+                        onTap: () => _add(v),
+                        child: _coin(v, side),
+                      ),
+                  ],
+                ),
+              ),
+            );
+          }
           final side = math.min((b.maxWidth - 40) / n - 16, b.maxHeight - 40).clamp(56.0, 120.0);
           return Container(
             decoration: BoxDecoration(
@@ -374,6 +487,7 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
   }
 
   Widget _counter() {
+    if (_shopArt) return _stall();
     final t = widget.bridge.theme;
     return DragTarget<_Move>(
       onWillAcceptWithDetails: (d) => !d.data.fromBasket && !_locked,
@@ -430,6 +544,111 @@ class _QuantityMechanicState extends State<QuantityMechanic> {
                   ),
                 ),
               ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  /// Étal illustré : le trésor à acheter et son étiquette de prix sous
+  /// l'auvent, les pièces données posées sur le comptoir.
+  Widget _stall() {
+    return DragTarget<_Move>(
+      onWillAcceptWithDetails: (d) => !d.data.fromBasket && !_locked,
+      onAcceptWithDetails: (d) => _add(d.data.value),
+      builder: (context, cand, _) => LayoutBuilder(
+        builder: (context, b) {
+          final w = math.min(b.maxWidth, b.maxHeight * MerchantArt.ratio);
+          final h = w / MerchantArt.ratio;
+          const shop = MerchantArt.shop, counter = MerchantArt.counter;
+          final itemSide = h * shop.height * 0.95;
+          final cw = w * counter.width, ch = h * counter.height;
+          final perRow = math.max(5, (_placed.length / 2).ceil());
+          final rows = _placed.length > perRow ? 2 : 1;
+          final coinSide = math.min(cw / perRow - 4, ch / rows - 4).clamp(22.0, 72.0);
+          final ink = widget.bridge.theme.ink;
+          return Center(
+            child: AnimatedScale(
+              scale: _done ? 1.04 : (cand.isNotEmpty ? 1.02 : 1),
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOutBack,
+              child: SizedBox(
+                width: w,
+                height: h,
+                child: Stack(
+                  children: [
+                    Positioned.fill(child: IgnorePointer(child: MerchantArt.stall())),
+                    // Le trésor à acheter sous l'auvent, avec son étiquette de prix.
+                    Positioned(
+                      left: w * shop.left,
+                      top: h * shop.top,
+                      width: w * shop.width,
+                      height: h * shop.height,
+                      child: IgnorePointer(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Prop(kind: PropKind.gift, size: itemSide),
+                            if (MerchantArt.hasTag) ...[
+                              SizedBox(width: itemSide * 0.08),
+                              SizedBox(
+                                width: itemSide * 1.33,
+                                height: itemSide,
+                                child: Stack(
+                                  children: [
+                                    Positioned.fill(child: MerchantArt.tag()),
+                                    Positioned(
+                                      left: itemSide * 0.36,
+                                      right: itemSide * 0.12,
+                                      top: itemSide * 0.16,
+                                      bottom: itemSide * 0.2,
+                                      child: FittedBox(
+                                        child: Text(
+                                          '${ex.target}',
+                                          style: TextStyle(
+                                            fontFamily: 'Andika',
+                                            fontWeight: FontWeight.w700,
+                                            color: ink,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                    // Les pièces données, posées sur le comptoir.
+                    Positioned(
+                      left: w * counter.left,
+                      top: h * counter.top,
+                      width: cw,
+                      height: ch,
+                      child: Center(
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 2,
+                          runSpacing: 2,
+                          children: [
+                            for (var i = 0; i < _placed.length; i++)
+                              _item(
+                                key: ValueKey('counter_$i'),
+                                side: coinSide,
+                                data: _Move.remove(i, _placed[i]),
+                                onTap: () => _remove(i),
+                                child: _coin(_placed[i], coinSide),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           );
         },

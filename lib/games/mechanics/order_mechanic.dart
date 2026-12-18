@@ -18,6 +18,7 @@ import '../../app/themes.dart';
 import '../../core/pedagogy/exercise.dart';
 import '../../ui/art/luna.dart';
 import '../../ui/art/props.dart';
+import '../../ui/graphics/graphic_image.dart';
 import '../../ui/widgets/face_view.dart';
 import '../activities.dart';
 import '../bridge.dart';
@@ -78,6 +79,7 @@ class _OrderMechanicState extends State<OrderMechanic> {
   String get _aid => b.activity.id;
   bool get _letterArt => skin == Skin.letters && LetterTileSprite.availableFor(_aid);
   bool get _fairy => _aid == 'dictee_fee' && FairySprite.available;
+  bool get _stairArt => skin == Skin.stairs && StairStepSprite.available;
   bool get _puzzleArt => _aid == 'puzzle_phrases' && skin == Skin.sentence && PuzzlePieceSprite.available;
   KingdomTheme get t => b.theme;
   int get n => ex.pieces.length;
@@ -492,19 +494,41 @@ class _OrderMechanicState extends State<OrderMechanic> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _slot(i, g),
-                  Container(
-                    width: g.tileW,
-                    height: (i + 1) * rise,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [t.secondary.withValues(alpha: 0.75), t.primary.withValues(alpha: 0.55)],
+                  if (_stairArt)
+                    _stoneRiser(g.tileW, (i + 1) * rise, g.tileH)
+                  else
+                    Container(
+                      width: g.tileW,
+                      height: (i + 1) * rise,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [t.secondary.withValues(alpha: 0.75), t.primary.withValues(alpha: 0.55)],
+                        ),
+                        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(8)),
                       ),
-                      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(8)),
                     ),
-                  ),
                 ],
+              ),
+            ),
+          // L'étoile du sommet attend Luna en haut des marches ; elle la cueille.
+          if (_stairArt && gameArt(StairStepSprite.star))
+            Positioned(
+              left: topLeft + (luna - g.tileH) / 2,
+              bottom: n * rise + g.tileH + luna * 0.55,
+              child: IgnorePointer(
+                child: AnimatedScale(
+                  scale: _done ? 1.35 : 1,
+                  duration: b.reduceMotion ? Duration.zero : const Duration(milliseconds: 900),
+                  curve: Curves.easeOutBack,
+                  child: GraphicImage(
+                    StairStepSprite.star,
+                    width: g.tileH,
+                    height: g.tileH,
+                    fallback: (_) => const SizedBox(),
+                  ),
+                ),
               ),
             ),
           AnimatedPositioned(
@@ -524,6 +548,29 @@ class _OrderMechanicState extends State<OrderMechanic> {
       ),
     );
   }
+
+  /// Pied de marche en pierres roses : la même marche répétée, sans nombre.
+  Widget _stoneRiser(double w, double h, double stepH) => ClipRect(
+    child: SizedBox(
+      width: w,
+      height: h,
+      child: OverflowBox(
+        alignment: Alignment.topCenter,
+        maxHeight: double.infinity,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var k = 0; k < (h / (stepH * 0.8)).ceil() + 1; k++)
+              Align(
+                heightFactor: 0.8,
+                alignment: Alignment.topCenter,
+                child: Opacity(opacity: 0.82, child: StairStepSprite(size: Size(w, stepH))),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
 
   // ---- réserve
 
@@ -641,6 +688,8 @@ class _OrderMechanicState extends State<OrderMechanic> {
             label: (_, _) => const SizedBox(),
           ),
         );
+      case Skin.stairs when _stairArt:
+        return StairStepSprite(size: size, glow: hover ? t.accent : null, opacity: hover ? 0.75 : 0.45);
       case _ when _puzzleArt:
         return PuzzlePieceSprite(
           kind: _kindOf(i),
@@ -790,6 +839,13 @@ class _OrderMechanicState extends State<OrderMechanic> {
             boxShadow: shadow,
           ),
           child: Center(child: _label(f, size.width * 0.84, size.height * 0.8, color)),
+        );
+      case Skin.stairs when _stairArt:
+        final face = StairStepSprite.faceOf(size);
+        body = StairStepSprite(
+          size: size,
+          glow: outline ?? (lifted ? t.accent : null),
+          child: _label(f, face.width * 0.92, face.height * 0.96, t.ink),
         );
       case Skin.stairs:
         body = Container(
@@ -1003,6 +1059,12 @@ class _Geo {
         final side = math.min(usableW / nAll - 10, boardH * 0.7).clamp(64.0, 110.0);
         final sz = Size(side, side * 1.1);
         return _Geo(side, side * 1.1, usableW, usableW, sz, (_) => sz);
+      case Skin.stairs when s._stairArt:
+        // Marche illustrée : un peu plus large que haute, le nombre reste grand.
+        final tw = ((usableW - 90) / ex.pieces.length - 8).clamp(72.0, 150.0);
+        final th = math.min(tw * 0.68, boardH / (ex.pieces.length * 0.45 + 2.5)).clamp(52.0, 96.0);
+        final sz = Size(tw, th);
+        return _Geo(tw, th, usableW, usableW, sz, (_) => sz);
       case Skin.stairs:
         final tw = ((usableW - 90) / ex.pieces.length - 8).clamp(64.0, 120.0);
         final th = math.min(tw * 0.75, boardH / (ex.pieces.length * 0.45 + 2.5)).clamp(64.0, 96.0);

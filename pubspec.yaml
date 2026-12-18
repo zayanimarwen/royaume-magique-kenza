@@ -113,6 +113,11 @@ flutter:
     - assets/graphics/games/coffres_secrets/
     - assets/graphics/games/livre_phrases/
     - assets/graphics/games/mots_magiques/
+    - assets/graphics/games/pont_calculs/
+    - assets/graphics/games/panier_pommes/
+    - assets/graphics/games/nombres_chateau/
+    - assets/graphics/games/marchand/
+    - assets/graphics/games/escaliers/
     - assets/graphics/games/puzzle_phrases/
     - assets/graphics/games/histoires/
     - assets/graphics/games/dictee_fee/

@@ -17,7 +17,10 @@ import 'package:royaume_kenza/app/app_controller.dart';
 import 'package:royaume_kenza/app/providers.dart';
 import 'package:royaume_kenza/app/router.dart';
 import 'package:royaume_kenza/core/pedagogy/exercise.dart';
+import 'package:royaume_kenza/games/activities.dart';
 import 'package:royaume_kenza/games/mechanics/choice_mechanic.dart';
+import 'package:royaume_kenza/games/mechanics/order_mechanic.dart';
+import 'package:royaume_kenza/games/mechanics/quantity_mechanic.dart';
 import 'package:royaume_kenza/ui/graphics/asset_registry.dart';
 
 import '../test/screens_child/test_app.dart';
@@ -55,7 +58,14 @@ void main() {
     // Profil un peu avancé : tous les jeux de lecture sont ouverts.
     app.engine.model.introducedReadingCount = 16;
     // Pour filmer les jeux d'écriture et de compréhension plus avancés.
-    for (final p in ['comp.orale', 'write.encode_syllabe', 'write.encode_mot']) {
+    for (final p in [
+      'comp.orale',
+      'write.encode_syllabe',
+      'write.encode_mot',
+      // Marchand et pont des calculs : l'addition jusqu'à 10 est ouverte.
+      'math.decomposer_10',
+      'math.addition_10',
+    ]) {
       app.engine.model.state(p).parentMarkedKnown = true;
     }
     final logical = Size(vw.toDouble(), vh.toDouble());
@@ -113,7 +123,53 @@ void main() {
         final m = tester.widget<ChoiceMechanic>(f.first);
         final ex = m.bridge.exercise as ChoiceExercise;
         final good = ex.choices.indexWhere((c) => c.correct);
-        (m.bridge.voiceSelection as ValueNotifier<int?>).value = good;
+        final voice = m.bridge.voiceSelection as ValueNotifier<int?>;
+        // Pont : une mauvaise planche d'abord, pour filmer le « plouf ».
+        if (id == 'pont_calculs') {
+          voice.value = ex.choices.indexWhere((c) => !c.correct);
+          await hold(2);
+        }
+        voice.value = good;
+      }
+      // Escaliers et autres jeux à ranger : on pose les pièces dans l'ordre.
+      final om = find.byType(OrderMechanic);
+      if (om.evaluate().isNotEmpty && id == 'escaliers') {
+        final ex = tester.widget<OrderMechanic>(om.first).bridge.exercise as OrderExercise;
+        for (final p in ex.pieces) {
+          final t = find.text(p.text ?? '');
+          if (t.evaluate().isEmpty) continue;
+          await tester.tap(t.last, warnIfMissed: false);
+          await hold(0.8);
+        }
+      }
+      // Panier et marchand : on met juste le bon nombre, puis « Valider ».
+      final qm = find.byType(QuantityMechanic);
+      if (qm.evaluate().isNotEmpty) {
+        final mb = tester.widget<QuantityMechanic>(qm.first).bridge;
+        final ex = mb.exercise as QuantityExercise;
+        Future<void> tapKey(String k) async {
+          final f = find.byKey(ValueKey(k));
+          if (f.evaluate().isEmpty) return;
+          await tester.tap(f.first, warnIfMissed: false);
+          await hold(0.5);
+        }
+
+        if (mb.activity.skin == Skin.merchant) {
+          var left = ex.target;
+          for (final v in [5, 2, 1].where(ex.tokens.contains)) {
+            while (left >= v) {
+              await tapKey('purse_$v');
+              left -= v;
+            }
+          }
+        } else {
+          final diff = ex.target - ex.initial;
+          for (var k = 0; k < diff.abs(); k++) {
+            await tapKey(diff > 0 ? 'reserve_0' : 'basket_0');
+          }
+        }
+        await hold(0.6);
+        await tapKey('quantity_validate');
       }
       // Histoires : on tourne deux pages (couverture → page 1 → page 2).
       final next = find.byIcon(Icons.arrow_forward_rounded);

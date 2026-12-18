@@ -853,3 +853,296 @@ class ChronoBadge extends StatelessWidget {
     ),
   );
 }
+
+// ------------------------------------------------------------------ panier de pommes
+
+/// Pommes et panier du verger (lot 04D). Les pommes vont par rangées de cinq,
+/// une rangée rouge puis une verte : on voit les quantités d'un coup d'œil.
+class OrchardArt {
+  static const _dir = 'games/panier_pommes/panier_pommes';
+  static bool get available =>
+      gameArt('${_dir}_pomme') && gameArt('${_dir}_panier_arriere') && gameArt('${_dir}_panier_avant');
+  static Widget apple(double size, {bool green = false}) => _img(
+    green && gameArt('${_dir}_pomme_verte') ? '${_dir}_pomme_verte' : '${_dir}_pomme',
+    width: size,
+    height: size,
+  );
+  static Widget back() => _img('${_dir}_panier_arriere');
+  static Widget front() => _img('${_dir}_panier_avant');
+
+  /// Proportions des toiles du panier (512 × 448) et zone où reposent les pommes :
+  /// le bord avant (y 0,59–0,92) ne cache que le bas de la rangée du fond.
+  static const ratio = 512 / 448;
+  static const inside = Rect.fromLTRB(0.11, 0.05, 0.89, 0.68);
+}
+
+// ------------------------------------------------------------------ marchand
+
+/// Pièces illustrées du marchand. Le motif (couronne, étoile, cœur) ne dit
+/// pas la valeur : un médaillon blanc porte le chiffre, toujours lisible.
+class CoinSprite extends StatelessWidget {
+  final int value;
+  final double size;
+  const CoinSprite({super.key, required this.value, required this.size});
+  static const _dir = 'games/marchand/marchand';
+  static bool get available => gameArt('${_dir}_piece_1') && gameArt('${_dir}_piece_2') && gameArt('${_dir}_piece_5');
+  @override
+  Widget build(BuildContext context) {
+    final d = size * 0.44;
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(child: _img('${_dir}_piece_$value')),
+          Positioned(
+            right: -size * 0.04,
+            bottom: -size * 0.04,
+            child: Container(
+              width: d,
+              height: d,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFFE0A42E), width: math.max(2, size * 0.035)),
+                boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 4, offset: Offset(0, 2))],
+              ),
+              child: Text(
+                '$value',
+                style: TextStyle(
+                  fontFamily: 'Andika',
+                  fontSize: d * 0.66,
+                  height: 1.1,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF5A3A8C),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Étal, bourse et étiquette de prix du marchand.
+class MerchantArt {
+  static const _dir = 'games/marchand/marchand';
+  static bool get available => CoinSprite.available && gameArt('${_dir}_etal_marchand');
+  static Widget stall() => _img('${_dir}_etal_marchand');
+  static Widget purse(double size) =>
+      gameArt('${_dir}_bourse') ? _img('${_dir}_bourse', width: size, height: size) : SizedBox.square(dimension: size);
+  static bool get hasTag => gameArt('${_dir}_etiquette_prix');
+  static Widget tag() => _img('${_dir}_etiquette_prix');
+
+  /// Toile de l'étal 1024 × 768 : intérieur de la boutique sous l'auvent et
+  /// comptoir où l'on pose les pièces (fractions de la toile).
+  static const ratio = 1024 / 768;
+  static const shop = Rect.fromLTRB(0.24, 0.42, 0.76, 0.64);
+  static const counter = Rect.fromLTRB(0.12, 0.62, 0.88, 0.92);
+}
+
+// ------------------------------------------------------------------ escaliers
+
+/// Marche de pierre rose avec sa face crème où s'écrit le nombre (toile
+/// 512 × 256). Découpée en 9-slice : sur téléphone la marche est moins
+/// allongée (le nombre reste grand), sans déformer les pierres du bord.
+class StairStepSprite extends StatelessWidget {
+  final Size size;
+  final Widget? child;
+  final Color? glow;
+  final double opacity;
+  const StairStepSprite({super.key, required this.size, this.child, this.glow, this.opacity = 1});
+  static const id = 'games/escaliers/escaliers_marche';
+  static const star = 'games/escaliers/escaliers_etoile_sommet';
+  static bool get available => gameArt(id);
+  static const _h = 256.0;
+
+  /// Face crème vierge : marges en pixels de la toile (haut, droite, bas, gauche).
+  static const _face = [100.0, 64.0, 42.0, 64.0];
+
+  /// Zone de la face pour une marche de taille [s].
+  static Rect faceOf(Size s) {
+    final k = s.height / _h;
+    return Rect.fromLTRB(_face[3] * k, _face[0] * k, s.width - _face[1] * k, s.height - _face[2] * k);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final k = size.height / _h;
+    final f = faceOf(size);
+    return SizedBox(
+      width: size.width,
+      height: size.height,
+      child: Stack(
+        children: [
+          if (glow != null)
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(size.height * 0.2),
+                  boxShadow: [BoxShadow(color: glow!.withValues(alpha: 0.85), blurRadius: 14, spreadRadius: 2)],
+                ),
+              ),
+            ),
+          Positioned.fill(
+            child: Opacity(
+              opacity: opacity,
+              child: FittedBox(
+                fit: BoxFit.fill,
+                child: SizedBox(width: size.width / k, height: _h, child: _img(id)),
+              ),
+            ),
+          ),
+          if (child != null)
+            Positioned.fromRect(
+              rect: f,
+              child: Center(child: child),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------------ pont des calculs
+
+/// Planche du pont où s'écrit le résultat (384 × 128).
+class PlankSprite extends StatelessWidget {
+  final double width;
+  final Widget? child;
+  final double opacity;
+  const PlankSprite({super.key, required this.width, this.child, this.opacity = 1});
+  static const id = 'games/pont_calculs/pont_calculs_planche';
+  static const ratio = 3.0;
+  @override
+  Widget build(BuildContext context) {
+    final h = width / ratio;
+    return SizedBox(
+      width: width,
+      height: h,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Opacity(opacity: opacity, child: _img(id)),
+          ),
+          if (child != null)
+            Positioned(
+              left: width * 0.09,
+              right: width * 0.09,
+              top: h * 0.16,
+              bottom: h * 0.18,
+              child: Center(child: child),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Les deux moitiés du pont et le trou de la planche manquante. Quand
+/// [plank] est donné, la planche est posée dans le trou. On ne garde que le
+/// bout intérieur de chaque moitié (le pont sort de l'écran) : le trou et
+/// sa planche restent assez grands pour qu'on lise le nombre. Sur tablette,
+/// où la place ne manque pas, [cropped] faux montre le pont en entier.
+class BridgeScene extends StatelessWidget {
+  final double width;
+  final Widget? plank;
+  final Widget? hole;
+  final bool cropped;
+  const BridgeScene({super.key, required this.width, this.plank, this.hole, this.cropped = true});
+  static const _dir = 'games/pont_calculs/pont_calculs';
+  static bool get available =>
+      gameArt('${_dir}_pont_gauche') && gameArt('${_dir}_pont_droite') && gameArt(PlankSprite.id);
+  static const splash = '${_dir}_eclaboussure';
+
+  // Toiles 768 × 512 ; le tablier de la moitié droite commence à x = 53.
+  static const _rightStart = 53.0, _gap = 300.0;
+  static const designH = 512.0;
+  static double designW({bool cropped = true}) => _keepOf(cropped) * 2 + _gap - (cropped ? 0 : _rightStart);
+  static double _keepOf(bool cropped) => cropped ? 400.0 : 768.0;
+
+  /// Le trou, dans la boîte de dessin : au niveau du tablier (y 185–315).
+  static Rect holeRect({bool cropped = true}) => Rect.fromLTWH(_keepOf(cropped) - 40, 185, _gap + 80, 130);
+
+  @override
+  Widget build(BuildContext context) {
+    final keep = _keepOf(cropped);
+    final holeRect = BridgeScene.holeRect(cropped: cropped);
+    final s = width / designW(cropped: cropped);
+    return ClipRect(
+      child: SizedBox(
+        width: width,
+        height: designH * s,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: (keep - 768) * s,
+              top: 0,
+              width: 768 * s,
+              height: 512 * s,
+              child: _img('${_dir}_pont_gauche'),
+            ),
+            Positioned(
+              left: (keep + _gap - _rightStart) * s,
+              top: 0,
+              width: 768 * s,
+              height: 512 * s,
+              child: _img('${_dir}_pont_droite'),
+            ),
+            Positioned(
+              left: holeRect.left * s,
+              top: holeRect.top * s,
+              width: holeRect.width * s,
+              height: holeRect.height * s,
+              child: Center(child: plank ?? hole ?? const SizedBox()),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------------ nombres du château
+
+/// Tour aux dix fenêtres (512 × 1024). [lit] fenêtres s'allument dans l'ordre
+/// de comptage : rangée par rangée, de haut en bas, gauche puis droite.
+class WindowTower extends StatelessWidget {
+  final double height;
+  final int lit;
+  const WindowTower({super.key, required this.height, this.lit = 0});
+  static const _dir = 'games/nombres_chateau/nombres_chateau';
+  static bool get available => gameArt('${_dir}_tour_fenetres') && gameArt('${_dir}_fenetre_allumee');
+  static const _xs = [188.0, 319.0];
+  static const _ys = [420.0, 541.0, 662.0, 783.0, 904.0];
+  @override
+  Widget build(BuildContext context) {
+    final s = height / 1024;
+    return SizedBox(
+      width: 512 * s,
+      height: height,
+      child: Stack(
+        children: [
+          Positioned.fill(child: _img('${_dir}_tour_fenetres')),
+          for (var i = 0; i < lit.clamp(0, 10); i++)
+            Positioned(
+              left: (_xs[i % 2] - 42) * s,
+              top: (_ys[i ~/ 2] - 42) * s,
+              width: 84 * s,
+              height: 84 * s,
+              child: ClipOval(
+                child: OverflowBox(
+                  maxWidth: 96 * s,
+                  maxHeight: 96 * s,
+                  child: _img('${_dir}_fenetre_allumee', width: 96 * s, height: 96 * s),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

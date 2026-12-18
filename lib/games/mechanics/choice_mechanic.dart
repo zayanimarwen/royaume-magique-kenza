@@ -33,6 +33,7 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
   final Set<int> _found = {};
   int? _selected;
   bool _revealed = false;
+  int _lit = 0; // fenêtres allumées de la tour (nombres du château)
   bool _done = false;
 
   ChoiceExercise get ex => widget.bridge.exercise as ChoiceExercise;
@@ -102,6 +103,7 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
         case Verdict.correct:
           _found.add(i);
           _done = true;
+          if (_towerArt) _lightUp();
           if (skin == Skin.chests) widget.bridge.sfx('chest_open');
           if (skin == Skin.fishing) widget.bridge.sfx('splash');
         case Verdict.retry:
@@ -110,8 +112,25 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
           _wrong.add(i);
           _revealed = true;
           _done = true;
+          if (_towerArt) _lightUp();
       }
     });
+  }
+
+  /// La tour compte avec Kenza : une fenêtre s'allume par unité de la bonne
+  /// réponse (de 1 à 10) ; une autre réponse allume toute la tour.
+  Future<void> _lightUp() async {
+    final good = ex.choices.where((c) => c.correct).map((c) => int.tryParse(c.face.text ?? '')).firstOrNull;
+    final n = good != null && good >= 1 && good <= 10 ? good : 10;
+    if (widget.bridge.reduceMotion) {
+      setState(() => _lit = n);
+      return;
+    }
+    for (var k = 1; k <= n; k++) {
+      await Future<void>.delayed(const Duration(milliseconds: 140));
+      if (!mounted) return;
+      setState(() => _lit = k);
+    }
   }
 
   @override
@@ -127,7 +146,11 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
         final side = !gapWord && box.maxWidth > box.maxHeight * 1.5 && box.maxHeight < 460
             ? (box.maxWidth * (skin == Skin.book ? 0.4 : 0.28)).clamp(150.0, skin == Skin.book ? 340.0 : 250.0)
             : 0.0;
-        final areaW = box.maxWidth - side;
+        // Nombres du château : la tour aux fenêtres se tient à droite des choix
+        // (le coin gauche est celui de Luna).
+        final towerH = _towerArt ? math.min(box.maxHeight * 0.66, (box.maxWidth - side) * 0.6) : 0.0;
+        final towerW = towerH / 2;
+        final areaW = box.maxWidth - side - towerW;
         // Tablette : la place ne manque pas, cartes et consigne grandissent
         // (sinon tout reste groupé au milieu d'un grand décor vide).
         final roomy = box.maxWidth >= 700 && box.maxHeight >= 700;
@@ -142,9 +165,19 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
         final body = Column(
           children: [
             if (side == 0) stim,
+            // Le pont va d'un bord à l'autre de l'écran (ses bouts en sortent).
+            if (_bridgeArt) Padding(padding: const EdgeInsets.only(top: 4), child: _bridgeScene(areaW, areaH * 0.4)),
             Expanded(
               child: Stack(
                 children: [
+                  if (_towerArt)
+                    Positioned(
+                      right: 4,
+                      bottom: 0,
+                      child: IgnorePointer(
+                        child: WindowTower(height: towerH, lit: _lit),
+                      ),
+                    ),
                   if (_rod) _rodWidget(math.min(areaH * 0.5, box.maxWidth * 0.42)),
                   // Chasse au trésor : les indices sont posés sur la carte au trésor.
                   if (skin == Skin.treasure && gameArt(_carte))
@@ -156,14 +189,17 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
                         ),
                       ),
                     ),
-                  Center(
-                    child: AnimatedBuilder(
-                      animation: _anim,
-                      builder: (_, _) => Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 16,
-                        runSpacing: 16,
-                        children: [for (var i = 0; i < n; i++) _choice(i, cardSide, t)],
+                  Padding(
+                    padding: EdgeInsets.only(right: towerW),
+                    child: Center(
+                      child: AnimatedBuilder(
+                        animation: _anim,
+                        builder: (_, _) => Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 16,
+                          runSpacing: 16,
+                          children: [for (var i = 0; i < n; i++) _choice(i, cardSide, t)],
+                        ),
                       ),
                     ),
                   ),
@@ -201,6 +237,8 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
   static const _croix = 'games/chasse_tresor/chasse_tresor_croix_tresor';
   static const _cadre = 'games/livre_phrases/livre_phrases_cadre_image';
   static const _carte = 'games/chasse_tresor/chasse_tresor_carte_tresor';
+  bool get _bridgeArt => skin == Skin.bridge && BridgeScene.available;
+  bool get _towerArt => widget.bridge.activity.id == 'nombres_chateau' && WindowTower.available;
   bool get _rod => skin == Skin.fishing && FishSprite.available && gameArt(_canne);
 
   /// Canne à pêche magique tenue au bord de l'étang : elle se balance
@@ -363,6 +401,8 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
           isFound,
           selected,
         );
+      case Skin.bridge when _bridgeArt:
+        card = _plank(i, side, t, isWrong, isFound, selected);
       case Skin.bridge:
         card = _decorated(i, side, content, PropKind.bridgePlank, t, isWrong, isFound, selected, propBehind: true);
       case Skin.forest when MushroomSprite.available:
@@ -483,6 +523,120 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
 
   /// États communs aux objets illustrés : réponse écartée estompée, choix
   /// sélectionné un peu plus gros avec un halo.
+  /// Le pont et son trou : la bonne planche vient s'y poser.
+  Widget _bridgeScene(double maxW, double maxH) {
+    final hit = ex.choices.indexWhere((c) => c.correct);
+    final placed = _found.isNotEmpty || _revealed;
+    // Pont entier si son trou reste assez grand, sinon seulement ses bouts.
+    final full = math.min(maxW, maxH * BridgeScene.designW(cropped: false) / BridgeScene.designH);
+    final cropped = full / BridgeScene.designW(cropped: false) * 300 < 110;
+    final width = cropped ? math.min(maxW, maxH * BridgeScene.designW() / BridgeScene.designH) : full;
+    final s = width / BridgeScene.designW(cropped: cropped);
+    final pw = BridgeScene.holeRect(cropped: cropped).height * s * PlankSprite.ratio * 0.97;
+    final ink = widget.bridge.theme.ink;
+    return BridgeScene(
+      width: width,
+      cropped: cropped,
+      hole: Opacity(
+        opacity: 0.35,
+        child: PlankSprite(
+          width: pw,
+          child: Text(
+            '?',
+            style: TextStyle(fontFamily: 'Andika', fontSize: pw * 0.2, fontWeight: FontWeight.w700, color: ink),
+          ),
+        ),
+      ),
+      plank: placed && hit >= 0
+          ? TweenAnimationBuilder<double>(
+              tween: Tween(begin: widget.bridge.reduceMotion ? 1 : 0, end: 1),
+              duration: const Duration(milliseconds: 500),
+              curve: Curves.easeOutBack,
+              builder: (_, v, c) => Transform.translate(offset: Offset(0, (1 - v) * pw * 0.8), child: c),
+              child: PlankSprite(width: pw, child: _plankText(ex.choices[hit].face, pw / PlankSprite.ratio, ink)),
+            )
+          : null,
+    );
+  }
+
+  /// Calcul ou résultat écrit en grand sur la planche (la petite planche
+  /// dessinée de la carte n'est pas répétée sur la planche illustrée).
+  Widget _plankText(Face f, double h, Color ink) => f.text == null
+      ? FaceView(f, size: h * 0.7, textColor: ink)
+      : FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            f.text!,
+            maxLines: 1,
+            style: TextStyle(
+              fontFamily: 'Andika',
+              fontSize: h * 0.5,
+              fontWeight: FontWeight.w700,
+              color: ink,
+              height: 1.1,
+            ),
+          ),
+        );
+
+  /// Planche à choisir ; la mauvaise fait « plouf » (éclaboussure douce).
+  Widget _plank(int i, double side, dynamic t, bool wrong, bool found, bool selected) {
+    final w = side * 1.45;
+    final h = w / PlankSprite.ratio;
+    final ink = t.ink as Color;
+    return AnimatedScale(
+      duration: const Duration(milliseconds: 250),
+      scale: selected ? 1.08 : 1,
+      child: SizedBox(
+        width: w,
+        height: h * 1.5,
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.topCenter,
+          children: [
+            if (wrong && gameArt(BridgeScene.splash))
+              Positioned(
+                top: h * 0.45,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: widget.bridge.reduceMotion ? 1 : 0.3, end: 1),
+                  duration: const Duration(milliseconds: 450),
+                  curve: Curves.easeOut,
+                  builder: (_, v, c) => Transform.scale(scale: v, child: c),
+                  child: GraphicImage(
+                    BridgeScene.splash,
+                    width: h * 1.3,
+                    height: h * 1.3,
+                    fallback: (_) => const SizedBox(),
+                  ),
+                ),
+              ),
+            if (selected || found)
+              Positioned(
+                top: 0,
+                child: Container(
+                  width: w * 0.94,
+                  height: h * 0.9,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(h * 0.3),
+                    boxShadow: [
+                      BoxShadow(color: (t.accent as Color).withValues(alpha: 0.85), blurRadius: 16, spreadRadius: 3),
+                    ],
+                  ),
+                ),
+              ),
+            Positioned(
+              top: 0,
+              child: Opacity(
+                // La bonne planche part dans le pont : il n'en reste que la trace.
+                opacity: found || wrong ? 0.3 : 1,
+                child: PlankSprite(width: w, child: _plankText(ex.choices[i].face, h, ink)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _stateWrap(Widget child, bool wrong, bool selected) => AnimatedOpacity(
     duration: const Duration(milliseconds: 300),
     opacity: wrong ? 0.3 : 1,

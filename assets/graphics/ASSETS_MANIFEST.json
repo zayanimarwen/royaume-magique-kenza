@@ -6424,6 +6424,471 @@
     34,
     69
    ]
+  },
+  "games/escaliers/escaliers_decor_droite": {
+   "path": "assets/graphics/games/escaliers/escaliers_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 59846,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "e4ba01d4040c061c896dd77c364edf8927ed4ad8"
+  },
+  "games/escaliers/escaliers_decor_gauche": {
+   "path": "assets/graphics/games/escaliers/escaliers_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 33848,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "f3b447476d3cf18cba537711811807433c555476"
+  },
+  "games/escaliers/escaliers_etoile_sommet": {
+   "path": "assets/graphics/games/escaliers/escaliers_etoile_sommet.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 6870,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "dc735bd44702d6020fa1db3663fe99abe09941b6"
+  },
+  "games/escaliers/escaliers_fond": {
+   "path": "assets/graphics/games/escaliers/escaliers_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 229754,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "4e6f07e8fc9efcf86b8f5ada1b838ac9370b053c"
+  },
+  "games/escaliers/escaliers_marche": {
+   "path": "assets/graphics/games/escaliers/escaliers_marche.webp",
+   "size": [
+    512,
+    256
+   ],
+   "alpha": true,
+   "bytes": 10718,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "d53e8e5448413947ebc23f1a5c3e135d08ac7fff"
+  },
+  "games/marchand/marchand_bourse": {
+   "path": "assets/graphics/games/marchand/marchand_bourse.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 15112,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "979fd2c3ad95762cd5711fcab8b9d98a30c6f384"
+  },
+  "games/marchand/marchand_decor_droite": {
+   "path": "assets/graphics/games/marchand/marchand_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 49022,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "b19a0f6d1378d109bb764c7c7b52b673ed9d95f0"
+  },
+  "games/marchand/marchand_decor_gauche": {
+   "path": "assets/graphics/games/marchand/marchand_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 60868,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "02b012682d8a8055aba1b1fa389ae3cdc0996d61"
+  },
+  "games/marchand/marchand_etal_marchand": {
+   "path": "assets/graphics/games/marchand/marchand_etal_marchand.webp",
+   "size": [
+    1024,
+    768
+   ],
+   "alpha": true,
+   "bytes": 108008,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "ffaa2aef528dd7ea6e41cc3dcd6634805ae03a95"
+  },
+  "games/marchand/marchand_etiquette_prix": {
+   "path": "assets/graphics/games/marchand/marchand_etiquette_prix.webp",
+   "size": [
+    256,
+    192
+   ],
+   "alpha": true,
+   "bytes": 10636,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "e9591938b079ca903ea42058d4e87ccdfd0305be"
+  },
+  "games/marchand/marchand_fond": {
+   "path": "assets/graphics/games/marchand/marchand_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 314234,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "c77e03df98d96b16b324b6c63ec8a4570ef97d13"
+  },
+  "games/marchand/marchand_piece_1": {
+   "path": "assets/graphics/games/marchand/marchand_piece_1.webp",
+   "size": [
+    160,
+    160
+   ],
+   "alpha": true,
+   "bytes": 7456,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "03ebdccea766535895db0a67b64d80200b058a92"
+  },
+  "games/marchand/marchand_piece_2": {
+   "path": "assets/graphics/games/marchand/marchand_piece_2.webp",
+   "size": [
+    192,
+    192
+   ],
+   "alpha": true,
+   "bytes": 7588,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "f4e7f23cd2af449261d65c78386cbda920a17f63"
+  },
+  "games/marchand/marchand_piece_5": {
+   "path": "assets/graphics/games/marchand/marchand_piece_5.webp",
+   "size": [
+    224,
+    224
+   ],
+   "alpha": true,
+   "bytes": 13052,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "a7ad6d73b4099fd887fd960315526bcb3ceed3b6"
+  },
+  "games/nombres_chateau/nombres_chateau_decor_droite": {
+   "path": "assets/graphics/games/nombres_chateau/nombres_chateau_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 50188,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "2ffb3bf26148ddd3c84e47bb44baee938d1d61a2"
+  },
+  "games/nombres_chateau/nombres_chateau_decor_gauche": {
+   "path": "assets/graphics/games/nombres_chateau/nombres_chateau_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 65082,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "e3fbd3824bbb9c350dac0b6fa864fa8ff8f4622c"
+  },
+  "games/nombres_chateau/nombres_chateau_fenetre_allumee": {
+   "path": "assets/graphics/games/nombres_chateau/nombres_chateau_fenetre_allumee.webp",
+   "size": [
+    96,
+    96
+   ],
+   "alpha": true,
+   "bytes": 3058,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "dd05c564acb9e34ba8208cd5e37fb7e5eece088d"
+  },
+  "games/nombres_chateau/nombres_chateau_fond": {
+   "path": "assets/graphics/games/nombres_chateau/nombres_chateau_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 206618,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "050e84895330aeb7174036c080ea3c0c74345697"
+  },
+  "games/nombres_chateau/nombres_chateau_tour_fenetres": {
+   "path": "assets/graphics/games/nombres_chateau/nombres_chateau_tour_fenetres.webp",
+   "size": [
+    512,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 48008,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "a6de1480c09e3b7f0bbc25394f89d7bba694058d"
+  },
+  "games/panier_pommes/panier_pommes_decor_droite": {
+   "path": "assets/graphics/games/panier_pommes/panier_pommes_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 43120,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "fb531702d965344fc56e31b2385f8c5b16630f91"
+  },
+  "games/panier_pommes/panier_pommes_decor_gauche": {
+   "path": "assets/graphics/games/panier_pommes/panier_pommes_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 56720,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "43b3478d5eb63cc3556287db67c03213f479a593"
+  },
+  "games/panier_pommes/panier_pommes_fond": {
+   "path": "assets/graphics/games/panier_pommes/panier_pommes_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 257466,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "6f84b1e827fa976f0f313dc99e1c676e31dc4fa8"
+  },
+  "games/panier_pommes/panier_pommes_panier_arriere": {
+   "path": "assets/graphics/games/panier_pommes/panier_pommes_panier_arriere.webp",
+   "size": [
+    512,
+    448
+   ],
+   "alpha": true,
+   "bytes": 30232,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "85782df1200050dbdd991e9a2ff06622e33cbb5f"
+  },
+  "games/panier_pommes/panier_pommes_panier_avant": {
+   "path": "assets/graphics/games/panier_pommes/panier_pommes_panier_avant.webp",
+   "size": [
+    512,
+    448
+   ],
+   "alpha": true,
+   "bytes": 17324,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "b67cb9b8548200bede2845fb3ff3ef3dfba45456"
+  },
+  "games/panier_pommes/panier_pommes_pomme": {
+   "path": "assets/graphics/games/panier_pommes/panier_pommes_pomme.webp",
+   "size": [
+    160,
+    160
+   ],
+   "alpha": true,
+   "bytes": 4932,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "1d77661655262f3c13f7b5d9ea1649a161cd6bdf"
+  },
+  "games/panier_pommes/panier_pommes_pomme_verte": {
+   "path": "assets/graphics/games/panier_pommes/panier_pommes_pomme_verte.webp",
+   "size": [
+    160,
+    160
+   ],
+   "alpha": true,
+   "bytes": 4490,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "5b8a4faaada7e8670ba158e1f44b2256bbcfc853"
+  },
+  "games/pont_calculs/pont_calculs_eclaboussure": {
+   "path": "assets/graphics/games/pont_calculs/pont_calculs_eclaboussure.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 11968,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "003722751109150348ae11fe2e66eed77de88b84"
+  },
+  "games/pont_calculs/pont_calculs_fond": {
+   "path": "assets/graphics/games/pont_calculs/pont_calculs_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 301830,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "24f8a45dd3dcbdeff7954aecb962cf2d50f28a07"
+  },
+  "games/pont_calculs/pont_calculs_planche": {
+   "path": "assets/graphics/games/pont_calculs/pont_calculs_planche.webp",
+   "size": [
+    384,
+    128
+   ],
+   "alpha": true,
+   "bytes": 4706,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "a715220ba644f2d4bb23e6ac2d819a89e9a43541"
+  },
+  "games/pont_calculs/pont_calculs_pont_droite": {
+   "path": "assets/graphics/games/pont_calculs/pont_calculs_pont_droite.webp",
+   "size": [
+    768,
+    512
+   ],
+   "alpha": true,
+   "bytes": 60850,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "1aee2552c54262c3b46897c499fbc47fc9876788"
+  },
+  "games/pont_calculs/pont_calculs_pont_gauche": {
+   "path": "assets/graphics/games/pont_calculs/pont_calculs_pont_gauche.webp",
+   "size": [
+    768,
+    512
+   ],
+   "alpha": true,
+   "bytes": 73942,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04d",
+   "sha1": "873e4ca0b2fde4f3a602c99fc4a487ceba2fad7c"
   }
  },
  "scenes": [

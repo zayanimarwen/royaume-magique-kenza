@@ -129,6 +129,9 @@ class StimulusArea extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 12),
                   child: WordPicture(st.picture!, size: maxHeight * 0.7),
                 ),
+              // Un objet seul (le trésor du marché…) : dessiné en grand.
+              if (st.count == null && st.text == null && st.picture == null && propByName(st.prop) != null)
+                Prop(kind: propByName(st.prop)!, size: maxHeight * 0.62),
               if (st.count != null)
                 FaceView(
                   Face(count: st.count, prop: st.prop),

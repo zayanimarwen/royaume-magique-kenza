@@ -249,10 +249,26 @@ Exercise syllableHeard(GenContext ctx, String skill, int difficulty) {
 
 /// Train des syllabes : remettre les syllabes d'un mot dans l'ordre.
 Exercise syllableTrain(GenContext ctx, String skill, int difficulty) {
-  var pool = ctx.decodableWords(containing: skill).where((w) => w.decomposition.syllables.length >= 2).toList();
+  // Au moins deux syllabes différentes : « li – li » n'a pas d'ordre à
+  // trouver.
+  bool orderable(ReadingItem w) {
+    final syl = w.decomposition.writtenSyllables;
+    return syl.length >= 2 && syl.toSet().length >= 2;
+  }
+
+  var pool = ctx.decodableWords(containing: skill).where(orderable).toList();
+  if (pool.length < 3) pool = ctx.decodableWords().where(orderable).toList();
+  // Peu de vrais mots au début : on complète avec des mots inventés
+  // déchiffrables (fusion syllabique pure), pour ne pas rejouer le même mot.
+  if (pool.length < 3) {
+    pool = [...pool, ...ctx.decodablePseudo().where((p) => p.ipa != null && orderable(p))];
+  }
+  // Tout premier jour (seul « lili » est déchiffrable) : on le garde plutôt
+  // que de fermer le jeu.
   if (pool.isEmpty) pool = ctx.decodableWords().where((w) => w.decomposition.syllables.length >= 2).toList();
   if (pool.isEmpty) throw GenerationException('Pas de mot de 2 syllabes déchiffrable');
   final w = ctx.pickFresh(pool, 1, (x) => x.id).first;
+  final pseudo = w.kind == ContentKind.pseudo;
   final syl = w.decomposition.writtenSyllables;
   final distract = difficulty >= 3
       ? [ctx.pickOne(ctx.decodableSyllables().where((s) => !syl.contains(s.text)).toList()).text]
@@ -264,10 +280,10 @@ Exercise syllableTrain(GenContext ctx, String skill, int difficulty) {
     pieces: [for (final s in syl) Face(text: s, speak: null)],
     distractors: [for (final s in distract) Face(text: s)],
     mode: ReadingMode.listening,
-    stimulusSpeak: w.text,
+    stimulusSpeak: pseudo ? pseudoSpeak(w) : w.text,
     stimulus: w.picture != null ? Face(picture: w.picture) : null,
     hint: 'Le premier wagon est « ${syl.first} ».',
-    correction: 'Le mot « ${w.text} » se lit ${syl.join(' – ')}.',
+    correction: '${pseudo ? 'Le mot inventé' : 'Le mot'} « ${w.text} » se lit ${syl.join(' – ')}.',
   );
 }
 

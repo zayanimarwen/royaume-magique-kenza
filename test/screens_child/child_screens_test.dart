@@ -234,8 +234,9 @@ void main() {
       final app = await makeApp();
       app.updateParent(app.parent.copyWith(strictCap: true, dailyCapMinutes: 10));
       final now = DateTime.now();
-      final s = app.model.startSession(now.subtract(const Duration(minutes: 15)));
-      s.end = now;
+      // Séance datée d'aujourd'hui même juste après minuit.
+      final s = app.model.startSession(now);
+      s.end = now.add(const Duration(minutes: 15));
       expect(app.dailyCapReached, isTrue);
       await pumpScreen(tester, app, '/', const HomeScreen());
       expect(find.byKey(const ValueKey('rest_view')), findsOneWidget);

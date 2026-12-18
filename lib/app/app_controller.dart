@@ -415,6 +415,7 @@ class AppController extends ChangeNotifier {
     final cands = candidatesFor(def);
     if (cands.isEmpty) return null;
     final tried = <String>{};
+    ActivityRun? fallback; // partie courte, faute de mieux
     for (var attempt = 0; attempt < 6; attempt++) {
       final pool = cands.where((c) => !tried.contains(c)).toList();
       if (pool.isEmpty) break;
@@ -427,6 +428,7 @@ class AppController extends ChangeNotifier {
         recentItems: recentItems,
       );
       final exs = <Exercise>[];
+      final spare = <Exercise>[]; // répétitions mises de côté
       // Difficulté choisie par le moteur d'abord, puis les voisines si les
       // contenus ne suffisent pas à ce niveau.
       final diffs = [
@@ -437,19 +439,40 @@ class AppController extends ChangeNotifier {
       for (final d in diffs) {
         for (var i = 0; i < def.rounds * 2 && exs.length < def.rounds; i++) {
           try {
-            exs.add(def.generate(ctx, pick.skillId, d, parentReadAloud: parent.parentReadAloud));
+            final ex = def.generate(ctx, pick.skillId, d, parentReadAloud: parent.parentReadAloud);
+            // Un même contenu au plus deux fois par partie (profil neuf :
+            // évite cinq fois le même mot quand le choix est encore réduit).
+            final id = ex.itemId;
+            if (id != null && exs.where((e) => e.itemId == id).length >= 2) {
+              spare.add(ex);
+              continue;
+            }
+            exs.add(ex);
           } catch (e) {
             debugPrint('Génération ${def.id}/${pick.skillId}/d$d: $e');
           }
         }
         if (exs.length >= def.rounds) break;
       }
+      // Contenus trop peu nombreux : la partie garde sa longueur, avec des
+      // répétitions plutôt qu'une partie écourtée. Un seul contenu possible
+      // (tout premier jour) : partie courte plutôt que cinq fois le même.
+      final distinct = exs.map((e) => e.itemId).toSet().length;
+      if (distinct < 2 && exs.length < def.rounds) {
+        // Une autre compétence aura peut-être plus de contenus.
+        if (exs.isNotEmpty) fallback ??= ActivityRun(def, pick, exs);
+        continue;
+      }
+      for (final ex in spare) {
+        if (exs.length >= def.rounds) break;
+        exs.add(ex);
+      }
       if (exs.isNotEmpty) {
         if (recentItems.length > 300) recentItems.clear();
         return ActivityRun(def, pick, exs);
       }
     }
-    return null;
+    return fallback;
   }
 
   /// Exercices de suivi générés pendant une activité (questions d'histoire…).

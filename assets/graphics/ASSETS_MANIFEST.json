@@ -4609,6 +4609,258 @@
     1322,
     481
    ]
+  },
+  "characters/gardiens/lumi_tq_corps": {
+   "path": "assets/graphics/characters/gardiens/lumi_tq_corps.webp",
+   "size": [
+    283,
+    415
+   ],
+   "alpha": true,
+   "bytes": 29098,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "ed40bf551fd8fda308ee0d3d0636584fbda38f8f",
+   "canvasRect": [
+    370,
+    530,
+    283,
+    415
+   ]
+  },
+  "characters/gardiens/plume_tq_bouche_ouverte": {
+   "path": "assets/graphics/characters/gardiens/plume_tq_bouche_ouverte.webp",
+   "size": [
+    58,
+    50
+   ],
+   "alpha": true,
+   "bytes": 1378,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "9a5a71f06ca55349000352aea2c1702fb056ca72",
+   "canvasRect": [
+    562,
+    468,
+    58,
+    50
+   ]
+  },
+  "characters/gardiens/plume_tq_corps": {
+   "path": "assets/graphics/characters/gardiens/plume_tq_corps.webp",
+   "size": [
+    417,
+    670
+   ],
+   "alpha": true,
+   "bytes": 53124,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "b09c0bae787282058b999a878660d87d5583a14f",
+   "canvasRect": [
+    303,
+    275,
+    417,
+    670
+   ]
+  },
+  "characters/gardiens/plume_tq_corps_salut": {
+   "path": "assets/graphics/characters/gardiens/plume_tq_corps_salut.webp",
+   "size": [
+    504,
+    670
+   ],
+   "alpha": true,
+   "bytes": 58738,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "5f1d8047d6173182e144970ce18f9738c035ffaf",
+   "canvasRect": [
+    216,
+    275,
+    504,
+    670
+   ]
+  },
+  "characters/gardiens/radis_tq_bouche_ouverte": {
+   "path": "assets/graphics/characters/gardiens/radis_tq_bouche_ouverte.webp",
+   "size": [
+    79,
+    52
+   ],
+   "alpha": true,
+   "bytes": 1504,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "be0fe45160c16267049d172a6d0f116045a48a27",
+   "canvasRect": [
+    501,
+    613,
+    79,
+    52
+   ]
+  },
+  "characters/gardiens/radis_tq_corps": {
+   "path": "assets/graphics/characters/gardiens/radis_tq_corps.webp",
+   "size": [
+    438,
+    568
+   ],
+   "alpha": true,
+   "bytes": 48148,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "12271ba6282131c2789f41fa20544b190c21c33a",
+   "canvasRect": [
+    293,
+    377,
+    438,
+    568
+   ]
+  },
+  "characters/gardiens/radis_tq_corps_salut": {
+   "path": "assets/graphics/characters/gardiens/radis_tq_corps_salut.webp",
+   "size": [
+    438,
+    568
+   ],
+   "alpha": true,
+   "bytes": 48330,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "58dd91e64810b6e4eb1bfc0905eec990dc811dd2",
+   "canvasRect": [
+    293,
+    377,
+    438,
+    568
+   ]
+  },
+  "characters/gardiens/tchoutchou_tq_bouche_ouverte": {
+   "path": "assets/graphics/characters/gardiens/tchoutchou_tq_bouche_ouverte.webp",
+   "size": [
+    113,
+    65
+   ],
+   "alpha": true,
+   "bytes": 2026,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "31688e23702adbc44b052735e2a438f38cb4b5f6",
+   "canvasRect": [
+    532,
+    742,
+    113,
+    65
+   ]
+  },
+  "characters/gardiens/tchoutchou_tq_corps": {
+   "path": "assets/graphics/characters/gardiens/tchoutchou_tq_corps.webp",
+   "size": [
+    489,
+    927
+   ],
+   "alpha": true,
+   "bytes": 83486,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "801fca9b0dbc7d84fea32d34fa587f15d1827ef6",
+   "canvasRect": [
+    267,
+    489,
+    489,
+    927
+   ]
+  },
+  "characters/gardiens/tchoutchou_tq_corps_salut": {
+   "path": "assets/graphics/characters/gardiens/tchoutchou_tq_corps_salut.webp",
+   "size": [
+    518,
+    927
+   ],
+   "alpha": true,
+   "bytes": 87786,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "b365d6a73ffbc376202270e3513ee4f9c905eadf",
+   "canvasRect": [
+    238,
+    489,
+    518,
+    927
+   ]
+  },
+  "characters/gardiens/virgule_tq_bouche_ouverte": {
+   "path": "assets/graphics/characters/gardiens/virgule_tq_bouche_ouverte.webp",
+   "size": [
+    57,
+    41
+   ],
+   "alpha": true,
+   "bytes": 1266,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "b19d2a6dda55621ac6a1f55516ab7c6f5b290014",
+   "canvasRect": [
+    502,
+    681,
+    57,
+    41
+   ]
+  },
+  "characters/gardiens/virgule_tq_corps": {
+   "path": "assets/graphics/characters/gardiens/virgule_tq_corps.webp",
+   "size": [
+    537,
+    925
+   ],
+   "alpha": true,
+   "bytes": 97430,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "8c4c93116152a363bbbe36d1a72096483e3376a0",
+   "canvasRect": [
+    243,
+    491,
+    537,
+    925
+   ]
   }
  },
  "scenes": [
@@ -4618,6 +4870,11 @@
   "characters/kenza/kenza_tq",
   "characters/luna/luna_tq",
   "characters/zakaria/zakaria_tq",
-  "characters/zakaria/zakaria_dort"
+  "characters/zakaria/zakaria_dort",
+  "characters/gardiens/virgule_tq",
+  "characters/gardiens/tchoutchou_tq",
+  "characters/gardiens/plume_tq",
+  "characters/gardiens/radis_tq",
+  "characters/gardiens/lumi_tq"
  ]
 }

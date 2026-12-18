@@ -555,6 +555,13 @@ final Map<String, RigClip> builtinClips = {
     _tr('avant_bras_g', RigProp.rotation, [(0, -4), (0.5, -16), (1, -4)]),
     _tr('avant_bras_d', RigProp.rotation, [(0, 16), (0.5, 4), (1, 16)]),
   ]),
+  // Gardiens des mondes (lot 07) : la retouche « salut » entière remplace
+  // la pose sans fondu (jamais deux bras visibles) ; petit rebond du corps.
+  'salut_gardien': _clip('salut_gardien', 1.0, [
+    _tr('corps', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('corps_salut', RigProp.show, [(0, 1), (1, 1)]),
+    _tr('racine', RigProp.dy, [(0, 0), (0.5, -0.012), (1, 0)]),
+  ]),
   // Joué en continu, sous toutes les humeurs : queue, crinière et bras
   // bougent doucement pour que le personnage ne soit jamais figé.
   'secondaire': _clip('secondaire', 3.6, [

@@ -1,0 +1,35 @@
+{
+ "format": "royaume-rig/1",
+ "id": "lumi_tq",
+ "personnage": "lumi",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "sol": [
+  0.499,
+  0.9199
+ ],
+ "cadre": [
+  0.3574,
+  0.5137,
+  0.6406,
+  0.9258
+ ],
+ "retournable": true,
+ "note": "Lot 07 (18/12) : gardien de monde. Corps = pose ChatGPT ; bouche ouverte = zone modifiée de la retouche « parle », bord adouci ; « salut » = retouche entière affichée à la place du corps, sans fondu.",
+ "pieces": [
+  {
+   "id": "corps",
+   "img": "characters/gardiens/lumi_tq_corps",
+   "pivot": [
+    0.499,
+    0.9199
+   ],
+   "z": 1
+  }
+ ],
+ "obligatoires": [
+  "corps"
+ ]
+}

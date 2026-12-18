@@ -2,6 +2,16 @@
  "format": "royaume-scene-lines/1",
  "notes": "Généré par test/story/scene_lines_test.dart (UPDATE=true). Ne pas modifier à la main.",
  "repliques": {
+  "gardien": [
+   "Bienvenue dans ma gare, Kenza ! En voiture !",
+   "Bonjour Kenza ! Bienvenue dans mon jardin.",
+   "Bonjour Kenza ! Je t’attendais à l’académie.",
+   "Bonjour Kenza ! Tu entends la forêt chanter ?",
+   "Bonjour Kenza ! Viens compter avec moi au village.",
+   "Chut… Bienvenue dans ma bibliothèque, Kenza !",
+   "Coucou Kenza ! J’éclaire la grotte pour toi.",
+   "Ohé, Kenza ! Bienvenue sur mon île !"
+  ],
   "kenza": [
    "Bonjour Luna !",
    "Courage, Zakaria !",

@@ -25,6 +25,7 @@ import '../../../ui/art/scenery.dart';
 import '../../../ui/design/fairy.dart';
 import '../../../ui/design/world_backdrop.dart';
 import '../../../ui/graphics/asset_registry.dart';
+import '../../../ui/graphics/gardiens/guardian_figure.dart';
 import '../../../ui/graphics/graphic_image.dart';
 import '../../../ui/graphics/layered_scene.dart';
 import '../../../ui/graphics/rig/character_view.dart';
@@ -78,6 +79,7 @@ const Map<String, Color> _speakerColor = {
   'luna': Color(0xFFB49AEB),
   'zakaria': Color(0xFF6C8BE0),
   'narrateur': Color(0xFFE0A93B),
+  'gardien': Color(0xFF5BB08A),
 };
 
 const Map<String, String> _speakerName = {
@@ -123,6 +125,11 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
   int _run = 0;
 
   bool get _reduce => app.parent.reduceMotion;
+
+  String get _guardianName {
+    final g = storyWorlds.where((s) => s.id == _world).firstOrNull?.guardian ?? '';
+    return g.isEmpty ? '' : g[0].toUpperCase() + g.substring(1);
+  }
 
   MapPlace? get _guardianPlace {
     final w = _world;
@@ -199,6 +206,8 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
       for (var l = 0; l < plan.lines.length; l++) {
         if (!mounted || run != _run) return;
         final line = plan.lines[l];
+        // Un gardien ne parle que s'il est dessiné (sinon le lieu flotte).
+        if (line.who == 'gardien' && guardianSize(_world, 1) == null) continue;
         setState(() {
           _line = l;
           _expr.addAll(line.expressions);
@@ -410,7 +419,9 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
       final charH = (portrait ? math.min(h * 0.27, w * 0.62) : math.min(h * 0.52, w * 0.3)) * (crowded ? 0.8 : 1);
       final children = <Widget>[];
       final speaker = _current?.who;
-      for (final cast in plan.cast) {
+      // Le gardien est dessiné derrière Kenza et Luna (ailes, bras levé).
+      final order = [...plan.cast.where((c) => c.who == 'gardien'), ...plan.cast.where((c) => c.who != 'gardien')];
+      for (final cast in order) {
         final cx = portrait ? (crowded ? 0.06 + 0.86 * cast.x : 0.14 + 0.72 * cast.x) * w : cast.x * w;
         Widget? body;
         double bw = 0, bh = 0, bottomY = ground;
@@ -495,20 +506,37 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
               );
             }
           case 'gardien':
-            // En attendant les gardiens illustrés (REQ-07) : le lieu du monde
-            // flotte doucement entre Kenza et Luna.
             final place = _guardianPlace;
             if (place == null) break;
-            bw = bh = charH * 0.8;
-            bottomY = ground - charH * 0.12;
-            body = _Floating(
+            Widget floatingPlace(double size) => _Floating(
               reduce: _reduce,
               child: GraphicImage(
                 place.assetId,
-                size: bw,
-                fallback: (_) => Prop(kind: place.icon, size: bw),
+                size: size,
+                fallback: (_) => Prop(kind: place.icon, size: size),
               ),
             );
+            // Gardien illustré (lot 07), à l'échelle de Kenza ; il salue à
+            // chaque plan où il apparaît. Sinon, en attendant son
+            // illustration, le lieu du monde flotte entre Kenza et Luna.
+            final gs = guardianSize(_world, charH);
+            if (gs != null) {
+              bw = gs.width;
+              bh = gs.height;
+              body = GuardianFigure(
+                key: ValueKey('gardien_$_plan'),
+                world: _world!,
+                size: gs,
+                talking: speaker == 'gardien',
+                viseme: speaker == 'gardien' ? AudioManager.viseme : null,
+                reduceMotion: _reduce,
+                fallback: (_) => floatingPlace(bh),
+              );
+            } else {
+              bw = bh = charH * 0.8;
+              bottomY = ground - charH * 0.12;
+              body = floatingPlace(bw);
+            }
           default:
             break;
         }
@@ -612,7 +640,7 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          _speakerName[line!.who] ?? line.who,
+                          _speakerName[line!.who] ?? (line.who == 'gardien' ? _guardianName : line.who),
                           key: ValueKey('scene_speaker_${line.who}'),
                           style: kidText(MediaQuery.sizeOf(context).shortestSide >= 600 ? 19 : 16, color),
                         ),

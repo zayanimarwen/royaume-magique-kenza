@@ -164,7 +164,7 @@ class SceneLibrary {
     };
     if (arrivalWorld != null) {
       final wj = (_worlds[arrivalWorld] as Map).cast<String, dynamic>();
-      for (final k in ['accueil', 'kenza', 'presentation']) {
+      for (final k in ['accueil', 'kenza', 'presentation', 'gardien_dit']) {
         vars[k] = _fill('${wj[k] ?? ''}', vars);
       }
     }

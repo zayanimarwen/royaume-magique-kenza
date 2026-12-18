@@ -167,6 +167,11 @@
      ],
      "repliques": [
       {
+       "qui": "gardien",
+       "texte": "{gardien_dit}",
+       "humeur": "happy"
+      },
+      {
        "qui": "luna",
        "texte": "{presentation}",
        "humeur": "talking"
@@ -680,49 +685,57 @@
    "scene": "S01",
    "accueil": "Voici le jardin des lettres !",
    "kenza": "Que de jolies fleurs !",
-   "presentation": "{gardien} fait pousser des lettres. Aidons-le !"
+   "presentation": "{gardien} fait pousser des lettres. Aidons-le !",
+   "gardien_dit": "Bonjour Kenza ! Bienvenue dans mon jardin."
   },
   "foret": {
    "scene": "S02",
    "accueil": "Écoute… la forêt chante !",
    "kenza": "J'entends de la musique !",
-   "presentation": "C'est Pistache, le bébé dragon. Il adore les sons."
+   "presentation": "C'est Pistache, le bébé dragon. Il adore les sons.",
+   "gardien_dit": "Bonjour Kenza ! Tu entends la forêt chanter ?"
   },
   "gare": {
    "scene": "S03",
    "accueil": "Tchou tchou ! Voici la gare des syllabes !",
    "kenza": "Un train magique !",
-   "presentation": "Le chef de gare a besoin de wagons bien rangés."
+   "presentation": "Le chef de gare a besoin de wagons bien rangés.",
+   "gardien_dit": "Bienvenue dans ma gare, Kenza ! En voiture !"
   },
   "academie": {
    "scene": "S04",
    "accueil": "Bienvenue à l'académie de magie !",
    "kenza": "Je vais écrire en magie !",
-   "presentation": "La fée Virgule t'apprend à écrire avec ta baguette."
+   "presentation": "La fée Virgule t'apprend à écrire avec ta baguette.",
+   "gardien_dit": "Bonjour Kenza ! Je t’attendais à l’académie."
   },
   "bibliotheque": {
    "scene": "S05",
    "accueil": "Chut… c'est la bibliothèque enchantée.",
    "kenza": "Que de livres !",
-   "presentation": "Plume connaît toutes les histoires du royaume."
+   "presentation": "Plume connaît toutes les histoires du royaume.",
+   "gardien_dit": "Chut… Bienvenue dans ma bibliothèque, Kenza !"
   },
   "village": {
    "scene": "S06",
    "accueil": "Voici le village des mathématiques !",
    "kenza": "Il y a des pommes !",
-   "presentation": "Madame Pomme compte ses pommes. Tu l'aides ?"
+   "presentation": "Madame Pomme compte ses pommes. Tu l'aides ?",
+   "gardien_dit": "Bonjour Kenza ! Viens compter avec moi au village."
   },
   "grotte": {
    "scene": "S07",
    "accueil": "Oh, la grotte des énigmes !",
    "kenza": "Ça brille partout !",
-   "presentation": "Lumi éclaire le chemin. Elle aime les mystères."
+   "presentation": "Lumi éclaire le chemin. Elle aime les mystères.",
+   "gardien_dit": "Coucou Kenza ! J’éclaire la grotte pour toi."
   },
   "ile": {
    "scene": "S08",
    "accueil": "Ohé, voici l'île aux trésors !",
    "kenza": "Un coffre au trésor !",
-   "presentation": "Pinçon garde le coffre aux souvenirs."
+   "presentation": "Pinçon garde le coffre aux souvenirs.",
+   "gardien_dit": "Ohé, Kenza ! Bienvenue sur mon île !"
   }
  }
 }

@@ -39,6 +39,16 @@
    "emplacement": "corps"
   },
   {
+   "id": "cheveux_arriere",
+   "emplacement": "cheveux_arriere",
+   "parent": "corps",
+   "pivot": [
+    0.5,
+    0.8685
+   ],
+   "z": 1.4
+  },
+  {
    "id": "robe",
    "parent": "corps",
    "pivot": [
@@ -134,14 +144,24 @@
    "z": 3.1
   },
   {
+   "id": "cheveux_avant",
+   "emplacement": "cheveux_avant",
+   "parent": "corps",
+   "pivot": [
+    0.5,
+    0.8685
+   ],
+   "z": 3.2
+  },
+  {
    "id": "tete",
-   "img": "characters/kenza/kenza_tq_tete",
    "parent": "corps",
    "pivot": [
     0.5469,
     0.4167
    ],
-   "z": 4
+   "z": 4,
+   "emplacement": "tete"
   },
   {
    "id": "yeux",
@@ -275,6 +295,39 @@
     "heart": "characters/kenza/kenza_baguette_coeur",
     "moon": "characters/kenza/kenza_baguette_lune",
     "flower": "characters/kenza/kenza_baguette_fleur"
+   }
+  },
+  "tete": {
+   "defaut": "long",
+   "lien": "look.hairStyle",
+   "images": {
+    "long": "characters/kenza/kenza_tq_tete",
+    "bun": "characters/kenza/kenza_tq_tete_bun",
+    "braids": "characters/kenza/kenza_tq_tete_braids",
+    "curly": "characters/kenza/kenza_tq_tete_curly",
+    "short": "characters/kenza/kenza_tq_tete_short"
+   }
+  },
+  "cheveux_arriere": {
+   "defaut": "long",
+   "lien": "look.hairStyle",
+   "images": {
+    "long": "characters/kenza/kenza_tq_cheveux_arriere_long",
+    "bun": "characters/kenza/kenza_tq_cheveux_arriere_bun",
+    "braids": "",
+    "curly": "characters/kenza/kenza_tq_cheveux_arriere_curly",
+    "short": "characters/kenza/kenza_tq_cheveux_arriere_short"
+   }
+  },
+  "cheveux_avant": {
+   "defaut": "long",
+   "lien": "look.hairStyle",
+   "images": {
+    "long": "",
+    "bun": "",
+    "braids": "characters/kenza/kenza_tq_cheveux_avant_braids",
+    "curly": "",
+    "short": ""
    }
   }
  },

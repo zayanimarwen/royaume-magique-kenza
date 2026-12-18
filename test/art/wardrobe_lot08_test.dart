@@ -63,6 +63,24 @@ void main() {
     expect(rig.slots['baguette']!.grip, isNotNull);
   });
 
+  test('lot 08B : chaque coiffure change la tête et les cheveux, le visage reste celui des bouches', () {
+    hasStates('tete', 'look.hairStyle', HairStyle.values.map((e) => e.name), empty: '');
+    hasStates('cheveux_arriere', 'look.hairStyle', HairStyle.values.map((e) => e.name), empty: 'braids');
+    hasStates('cheveux_avant', 'look.hairStyle', HairStyle.values.map((e) => e.name), empty: 'long');
+    final heads = {for (final h in HairStyle.values) rig.slots['tete']!.images[h.name]};
+    expect(heads.length, HairStyle.values.length, reason: 'une tête par coiffure');
+    final byId = {for (final p in rig.pieces) p.id: p};
+    // Cheveux arrière : sous la robe et les bras ; tresses : devant les manches, sous la tête.
+    expect(byId['cheveux_arriere']!.z, lessThan(byId['bras_g']!.z));
+    expect(byId['cheveux_arriere']!.z, greaterThan(byId['corps']!.z));
+    expect(byId['cheveux_avant']!.z, greaterThan(byId['liseres']!.z));
+    expect(byId['cheveux_avant']!.z, lessThan(byId['tete']!.z));
+    // Les yeux, bouches et couronnes suivent la tête, quelle que soit la coiffure.
+    for (final id in ['yeux', 'bouche', 'couronne']) {
+      expect(byId[id]!.parent, 'tete', reason: id);
+    }
+  });
+
   test('pendant les applaudissements, la baguette est posée (jamais tête en bas)', () {
     final name = rig.clipOverrides['celebration'];
     expect(name, 'celebration_kenza');

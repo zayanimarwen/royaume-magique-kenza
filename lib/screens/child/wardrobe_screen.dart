@@ -68,6 +68,8 @@ String? wardrobeItemImage(ShopItem i) {
     (ItemCategory.chaussures, 'ballerines') => '${k}kenza_tq_chaussures_ballerines_or',
     (ItemCategory.chaussures, 'bottines') => '${k}kenza_tq_chaussures_bottines',
     (ItemCategory.chaussures, 'cristal') => '${k}kenza_tq_chaussures_cristal',
+    (ItemCategory.coiffure, 'long') => '${k}kenza_tq_tete',
+    (ItemCategory.coiffure, 'bun' || 'braids' || 'curly' || 'short') => '${k}kenza_tq_tete_${i.value}',
     (ItemCategory.baguette, 'star') => '${k}kenza_baguette_etoile',
     (ItemCategory.baguette, 'heart') => '${k}kenza_baguette_coeur',
     (ItemCategory.baguette, 'moon') => '${k}kenza_baguette_lune',

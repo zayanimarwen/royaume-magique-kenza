@@ -23,6 +23,8 @@ const out = String.fromEnvironment('OUT', defaultValue: '/tmp/garde_robe');
 const fifo = String.fromEnvironment('FIFO', defaultValue: '/tmp/w.fifo');
 const vw = int.fromEnvironment('W', defaultValue: 960);
 const vh = int.fromEnvironment('H', defaultValue: 640);
+// SET=coiffures : vidéo des 5 coiffures (penchée, parole, salut, bravo, danse).
+const set = String.fromEnvironment('SET', defaultValue: 'tenues');
 
 const _robes = [Color(0xFFFF9FCB), Color(0xFF4DD0E1), Color(0xFFFFD54F), Color(0xFF5C6BC0)];
 
@@ -93,6 +95,12 @@ void main() {
         'ailes': [for (final w in WingStyle.values) base.copyWith(wings: w, wand: WandStyle.heart)],
         'chaussures': [for (final s in ShoeStyle.values) base.copyWith(shoes: s)],
         'baguettes': [for (final w in WandStyle.values) base.copyWith(wand: w)],
+        'coiffures': [for (final h in HairStyle.values) base.copyWith(hairStyle: h)],
+        for (final h in HairStyle.values)
+          'coiffure_${h.name}_couronnes': [
+            for (var i = 0; i < CrownStyle.values.length; i++)
+              base.copyWith(hairStyle: h, crown: CrownStyle.values[i], dress: _robes[i % _robes.length]),
+          ],
         'robes_et_tenues': [
           for (var i = 0; i < _robes.length; i++)
             base.copyWith(
@@ -158,6 +166,27 @@ void main() {
         }
       }
 
+      if (set == 'coiffures') {
+        for (var i = 0; i < HairStyle.values.length; i++) {
+          final l = base.copyWith(
+            hairStyle: HairStyle.values[i],
+            crown: CrownStyle.values[(i + 1) % CrownStyle.values.length],
+            dress: _robes[i % _robes.length],
+          );
+          await hold(l, CharacterMood.idle, 1.2);
+          await hold(l, CharacterMood.thinking, 1.8);
+          await hold(l, CharacterMood.encouraging, 1.4);
+          await hold(l, CharacterMood.waving, 2.0);
+          await hold(l, CharacterMood.celebrating, 2.0);
+          await hold(l, CharacterMood.dancing, 2.0);
+          await hold(l, CharacterMood.idle, 3.0, talk: true);
+        }
+        sink.closeSync();
+        debugPrint('images : $frames');
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 2));
+        return;
+      }
       final looks = [
         base,
         base.copyWith(crown: CrownStyle.crown, wings: WingStyle.butterfly, shoes: ShoeStyle.ballerines),

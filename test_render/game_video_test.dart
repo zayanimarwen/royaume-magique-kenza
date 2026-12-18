@@ -54,6 +54,10 @@ void main() {
     final AppController app = await makeApp();
     // Profil un peu avancé : tous les jeux de lecture sont ouverts.
     app.engine.model.introducedReadingCount = 16;
+    // Pour filmer les jeux d'écriture et de compréhension plus avancés.
+    for (final p in ['comp.orale', 'write.encode_syllabe', 'write.encode_mot']) {
+      app.engine.model.state(p).parentMarkedKnown = true;
+    }
     final logical = Size(vw.toDouble(), vh.toDouble());
     final ratio = dpr.toDouble();
     tester.view.physicalSize = logical * ratio;
@@ -110,6 +114,14 @@ void main() {
         final ex = m.bridge.exercise as ChoiceExercise;
         final good = ex.choices.indexWhere((c) => c.correct);
         (m.bridge.voiceSelection as ValueNotifier<int?>).value = good;
+      }
+      // Histoires : on tourne deux pages (couverture → page 1 → page 2).
+      final next = find.byIcon(Icons.arrow_forward_rounded);
+      if (id == 'histoires' && next.evaluate().isNotEmpty) {
+        for (var k = 0; k < 2; k++) {
+          await tester.tap(next.first, warnIfMissed: false);
+          await hold(2);
+        }
       }
       await hold(3);
       router.go('/');

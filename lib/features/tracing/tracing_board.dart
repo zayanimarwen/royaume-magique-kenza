@@ -61,8 +61,23 @@ class TracingBoard extends StatefulWidget {
     this.inkColor = const Color(0xFF7B1FA2),
     this.guideColor = const Color(0xFF8FA3B8),
     this.reduceMotion = false,
+    this.wand,
+    this.wandTip = const Offset(0.74, 0.25),
+    this.wandSize = 0.3,
+    this.startMarker,
     super.key,
   });
+
+  /// Illustrated wand that follows the demonstration (null: sparkle only).
+  /// [wandTip] is the tip of the wand in the image (fraction of its box),
+  /// [wandSize] its side as a fraction of the board.
+  final Widget? wand;
+  final Offset wandTip;
+  final double wandSize;
+
+  /// Illustrated start point of the current stroke (replaces the green dot;
+  /// the stroke number is written on it).
+  final Widget? startMarker;
 
   final String letter;
   final LetterStyle style;
@@ -207,6 +222,20 @@ class TracingBoardState extends State<TracingBoard> with TickerProviderStateMixi
     }
   }
 
+  /// Tip of the demonstration (fraction of the board), null when idle.
+  P? _demoTip() {
+    if (!_demo.isAnimating || widget.reduceMotion) return null;
+    final progress = _demo.value * (_demoTo - _demoFrom);
+    for (var i = _demoFrom; i < _demoTo; i++) {
+      final local = (progress - (i - _demoFrom)).clamp(0.0, 1.0);
+      if (local < 1) {
+        final pts = _strokes[i].points;
+        return pts[math.max(0, (local * pts.length).ceil() - 1)];
+      }
+    }
+    return null;
+  }
+
   P _toBox(Offset local) => P((local.dx / _side).clamp(0.0, 1.0), (local.dy / _side).clamp(0.0, 1.0));
 
   void _onPanDown(DragDownDetails d) {
@@ -289,6 +318,35 @@ class TracingBoardState extends State<TracingBoard> with TickerProviderStateMixi
     if (help) _playDemo(_current, _current + 1);
   }
 
+  Widget _startMarker() {
+    final st = _strokes[_current].start;
+    final d = _side * 0.065 * 1.9;
+    return Positioned(
+      left: st.x * _side - d / 2,
+      top: st.y * _side - d / 2,
+      child: IgnorePointer(
+        child: SizedBox.square(
+          dimension: d,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned.fill(child: widget.startMarker!),
+              Text(
+                '${_current + 1}',
+                style: TextStyle(
+                  color: const Color(0xFFFFFFFF),
+                  fontSize: d * 0.36,
+                  fontWeight: FontWeight.bold,
+                  shadows: const [Shadow(color: Color(0x99000000), blurRadius: 3)],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -310,11 +368,36 @@ class TracingBoardState extends State<TracingBoard> with TickerProviderStateMixi
                 onPanUpdate: _onPanUpdate,
                 onPanEnd: _onPanEnd,
                 onPanCancel: _onPanEnd,
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    size: Size.square(_side),
-                    painter: _BoardPainter(state: this, repaint: Listenable.merge([_demo, _fade, _pulse, _success])),
-                  ),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    RepaintBoundary(
+                      child: CustomPaint(
+                        size: Size.square(_side),
+                        painter: _BoardPainter(
+                          state: this,
+                          repaint: Listenable.merge([_demo, _fade, _pulse, _success]),
+                        ),
+                      ),
+                    ),
+                    if (widget.startMarker != null && !_finished && _current < _strokes.length) _startMarker(),
+                    if (widget.wand != null)
+                      AnimatedBuilder(
+                        animation: _demo,
+                        builder: (context, _) {
+                          final tip = _demoTip();
+                          if (tip == null) return const SizedBox.shrink();
+                          final ws = _side * widget.wandSize;
+                          return Positioned(
+                            left: tip.x * _side - widget.wandTip.dx * ws,
+                            top: tip.y * _side - widget.wandTip.dy * ws,
+                            child: IgnorePointer(
+                              child: SizedBox.square(dimension: ws, child: widget.wand),
+                            ),
+                          );
+                        },
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -426,8 +509,10 @@ class _BoardPainter extends CustomPainter {
           );
         }
         if (!st.isDot) _arrow(canvas, st, s, w);
-        canvas.drawCircle(p, w * 0.62, Paint()..color = TracingBoardState._green);
-        _number(canvas, p, '${i + 1}', w * 0.75, const Color(0xFFFFFFFF));
+        if (widget.startMarker == null) {
+          canvas.drawCircle(p, w * 0.62, Paint()..color = TracingBoardState._green);
+          _number(canvas, p, '${i + 1}', w * 0.75, const Color(0xFFFFFFFF));
+        }
       } else {
         canvas.drawCircle(p, w * 0.45, Paint()..color = widget.guideColor.withValues(alpha: 0.8));
         _number(canvas, p, '${i + 1}', w * 0.55, const Color(0xFFFFFFFF));
@@ -455,7 +540,7 @@ class _BoardPainter extends CustomPainter {
           } else {
             canvas.drawPath(pathOf(pts, n), strokePaint(_magicColor.withValues(alpha: 0.65), w * 0.4));
           }
-          if (local < 1) {
+          if (local < 1 && widget.wand == null) {
             _sparkle(canvas, o(pts[n - 1]), w * 0.9, 1, _magicColor);
           }
         }

@@ -75,6 +75,10 @@ class _OrderMechanicState extends State<OrderMechanic> {
   GameBridge get b => widget.bridge;
   OrderExercise get ex => b.exercise as OrderExercise;
   Skin get skin => b.activity.skin;
+  String get _aid => b.activity.id;
+  bool get _letterArt => skin == Skin.letters && LetterTileSprite.availableFor(_aid);
+  bool get _fairy => _aid == 'dictee_fee' && FairySprite.available;
+  bool get _puzzleArt => _aid == 'puzzle_phrases' && skin == Skin.sentence && PuzzlePieceSprite.available;
   KingdomTheme get t => b.theme;
   int get n => ex.pieces.length;
 
@@ -258,7 +262,13 @@ class _OrderMechanicState extends State<OrderMechanic> {
               SizedBox(
                 width: side,
                 child: Center(
-                  child: StimulusArea(bridge: b, maxHeight: math.min(h * 0.55, 170.0)),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (_fairy) FairySprite(height: math.min(h * 0.32, 130.0), reduceMotion: b.reduceMotion),
+                      StimulusArea(bridge: b, maxHeight: math.min(h * (_fairy ? 0.4 : 0.55), 170.0)),
+                    ],
+                  ),
                 ),
               ),
               Expanded(
@@ -281,7 +291,22 @@ class _OrderMechanicState extends State<OrderMechanic> {
         final tray = _tray(geo);
         return Column(
           children: [
-            if (hasStim) StimulusArea(bridge: b, maxHeight: stimH) else const SizedBox(height: 8),
+            if (hasStim && _fairy)
+              SizedBox(
+                height: stimH,
+                child: Row(
+                  children: [
+                    FairySprite(height: stimH, reduceMotion: b.reduceMotion),
+                    Expanded(
+                      child: StimulusArea(bridge: b, maxHeight: stimH),
+                    ),
+                  ],
+                ),
+              )
+            else if (hasStim)
+              StimulusArea(bridge: b, maxHeight: stimH)
+            else
+              const SizedBox(height: 8),
             if (_showModel)
               SizedBox(
                 height: modelH,
@@ -392,27 +417,33 @@ class _OrderMechanicState extends State<OrderMechanic> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        width: 48,
-                        height: 48,
-                        margin: const EdgeInsets.only(right: 8),
-                        decoration: BoxDecoration(
-                          color: t.primary,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white, width: 3),
-                        ),
-                        child: Center(
-                          child: Text(
-                            '${i + 1}',
-                            style: const TextStyle(
-                              fontFamily: 'Andika',
-                              fontSize: 24,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                      if (ChronoBadge.available)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: ChronoBadge(number: i + 1, size: 62, ink: t.ink),
+                        )
+                      else
+                        Container(
+                          width: 48,
+                          height: 48,
+                          margin: const EdgeInsets.only(right: 8),
+                          decoration: BoxDecoration(
+                            color: t.primary,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 3),
+                          ),
+                          child: Center(
+                            child: Text(
+                              '${i + 1}',
+                              style: const TextStyle(
+                                fontFamily: 'Andika',
+                                fontSize: 24,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
-                      ),
                       _slot(i, g),
                     ],
                   ),
@@ -571,6 +602,7 @@ class _OrderMechanicState extends State<OrderMechanic> {
           locked: _locked.contains(i),
           hover: hover,
           placed: true,
+          slot: i,
         );
         final tappable = GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => _tapSlot(i), child: tile);
         if (_busy || _done || _locked.contains(i)) return tappable;
@@ -598,6 +630,23 @@ class _OrderMechanicState extends State<OrderMechanic> {
           body: Colors.white.withValues(alpha: hover ? 0.9 : 0.55),
           border: border,
           child: const SizedBox(),
+        );
+      case Skin.letters when _letterArt:
+        return Opacity(
+          opacity: hover ? 0.8 : 0.6,
+          child: LetterTileSprite(
+            activity: _aid,
+            size: size,
+            glow: hover ? t.accent : null,
+            label: (_, _) => const SizedBox(),
+          ),
+        );
+      case _ when _puzzleArt:
+        return PuzzlePieceSprite(
+          kind: _kindOf(i),
+          size: size,
+          glow: hover ? t.accent : null,
+          opacity: hover ? 0.8 : 0.6,
         );
       case Skin.letters:
         return Container(
@@ -637,6 +686,7 @@ class _OrderMechanicState extends State<OrderMechanic> {
     bool lifted = false,
     bool placed = false,
     bool fixed = false,
+    int? slot,
   }) {
     final outline = misplaced
         ? misplacedColor
@@ -706,6 +756,23 @@ class _OrderMechanicState extends State<OrderMechanic> {
           border: outline ?? Colors.white,
           shadow: shadow,
           child: _label(f, size.width * 0.86, size.height * 0.56, t.ink),
+        );
+      case Skin.letters when _letterArt:
+        final color = fixed ? t.ink.withValues(alpha: 0.6) : _magnetColors[stableSeed(f.key) % _magnetColors.length];
+        body = LetterTileSprite(
+          activity: _aid,
+          size: size,
+          dim: fixed,
+          glow: outline ?? (lifted ? t.accent : null),
+          label: (w, h) => _label(f, w, h, color),
+        );
+      case _ when _puzzleArt:
+        body = PuzzlePieceSprite(
+          kind: slot == null ? 1 : _kindOf(slot),
+          size: size,
+          glow: outline ?? (lifted ? t.accent : null),
+          opacity: fixed ? 0.8 : 1,
+          child: _label(f, size.width, size.height * 0.62, t.ink),
         );
       case Skin.letters:
         final color = fixed ? t.ink.withValues(alpha: 0.6) : _magnetColors[stableSeed(f.key) % _magnetColors.length];
@@ -846,6 +913,13 @@ class _OrderMechanicState extends State<OrderMechanic> {
 
   bool get _trainArt => skin == Skin.train && LocomotiveSprite.available;
 
+  /// Forme de la pièce de puzzle selon sa place dans la phrase.
+  int _kindOf(int slot) {
+    final first = (ex.fixedPrefix?.isEmpty ?? true) && slot == 0;
+    final last = (ex.fixedSuffix?.isEmpty ?? true) && slot == _slots.length - 1;
+    return first ? 0 : (last ? 2 : 1);
+  }
+
   /// Wagon illustré posé en bas de sa case (la case garde sa taille).
   Widget _wagonBox(Size size, Widget wagon) => SizedBox(
     width: size.width,
@@ -944,7 +1018,8 @@ class _Geo {
       default:
         final fs = w > 700 ? 34.0 : 26.0;
         final cardH = math.max(64.0, fs * 2.2);
-        double widthOf(Face f) => ((f.text?.length ?? 3) * fs * 0.62 + 36).clamp(72.0, usableW);
+        final knob = s._puzzleArt ? PuzzlePieceSprite.extraWidth(cardH) : 0.0;
+        double widthOf(Face f) => ((f.text?.length ?? 3) * fs * 0.62 + 36 + knob).clamp(72.0, usableW);
         final all = [...ex.pieces, ...ex.distractors];
         final slotW = all.map(widthOf).fold<double>(72, math.max);
         return _Geo(slotW, cardH, usableW, usableW, Size(slotW, cardH), (f) => Size(widthOf(f), cardH));

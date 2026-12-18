@@ -113,6 +113,12 @@ flutter:
     - assets/graphics/games/coffres_secrets/
     - assets/graphics/games/livre_phrases/
     - assets/graphics/games/mots_magiques/
+    - assets/graphics/games/puzzle_phrases/
+    - assets/graphics/games/histoires/
+    - assets/graphics/games/dictee_fee/
+    - assets/graphics/games/chronologie/
+    - assets/graphics/games/baguette_tracer/
+    - assets/graphics/games/atelier_lettres/
     # graphics:end
   fonts:
     - family: Andika

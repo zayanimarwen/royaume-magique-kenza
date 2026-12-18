@@ -610,3 +610,246 @@ class _BellMouth extends CustomClipper<Path> {
   @override
   bool shouldReclip(_BellMouth oldClipper) => false;
 }
+
+// ------------------------------------------------------------------ lettres mobiles
+
+/// Tuile de lettre illustrée (cube de l'atelier, tuile de la fée) : la lettre
+/// s'écrit dans la zone crème ; l'image garde ses proportions, posée en bas.
+class LetterTileSprite extends StatelessWidget {
+  final String activity;
+  final Size size;
+  final Widget Function(double w, double h) label;
+  final Color? glow;
+  final bool dim;
+  const LetterTileSprite({
+    super.key,
+    required this.activity,
+    required this.size,
+    required this.label,
+    this.glow,
+    this.dim = false,
+  });
+
+  static String? idFor(String activity) => switch (activity) {
+    'atelier_lettres' => 'games/atelier_lettres/atelier_lettres_cube_lettre',
+    'dictee_fee' => 'games/dictee_fee/dictee_fee_tuile_lettre',
+    _ => null,
+  };
+  static bool availableFor(String activity) {
+    final id = idFor(activity);
+    return id != null && gameArt(id);
+  }
+
+  /// Zone crème (fraction de l'image carrée), mesurée sur les fichiers du lot 04C.
+  static Rect _zone(String activity) => activity == 'atelier_lettres'
+      ? const Rect.fromLTRB(0.19, 0.27, 0.81, 0.83)
+      : const Rect.fromLTRB(0.18, 0.22, 0.81, 0.81);
+
+  @override
+  Widget build(BuildContext context) {
+    final side = math.min(size.width, size.height);
+    final z = _zone(activity);
+    return SizedBox(
+      width: size.width,
+      height: size.height,
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: SizedBox.square(
+          dimension: side,
+          child: Stack(
+            children: [
+              if (glow != null)
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(side * 0.18),
+                      boxShadow: [BoxShadow(color: glow!.withValues(alpha: 0.85), blurRadius: 16, spreadRadius: 2)],
+                    ),
+                  ),
+                ),
+              Positioned.fill(
+                child: Opacity(
+                  opacity: dim ? 0.7 : 1,
+                  child: _img(idFor(activity)!, fit: BoxFit.contain),
+                ),
+              ),
+              Positioned(
+                left: z.left * side,
+                top: z.top * side,
+                width: z.width * side,
+                height: z.height * side,
+                child: Center(child: label(z.width * side * 0.92, z.height * side * 0.9)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// La fée de la dictée : ailes qui battent derrière elle (toile commune 512 × 640).
+class FairySprite extends StatefulWidget {
+  final double height;
+  final bool reduceMotion;
+  const FairySprite({super.key, required this.height, this.reduceMotion = false});
+  static const _dir = 'games/dictee_fee/dictee_fee_fee';
+  static bool get available => gameArt(_dir) && gameArt('${_dir}_ailes');
+  @override
+  State<FairySprite> createState() => _FairySpriteState();
+}
+
+class _FairySpriteState extends State<FairySprite> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.reduceMotion) _c.repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final h = widget.height, w = h * 512 / 640;
+    return SizedBox(
+      width: w,
+      height: h,
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) {
+          final v = Curves.easeInOut.transform(_c.value);
+          return Stack(
+            children: [
+              // Les ailes battent autour de leur attache (milieu du dos).
+              Positioned.fill(
+                child: Transform(
+                  alignment: const Alignment(0.03, -0.24),
+                  transform: Matrix4.diagonal3Values(1 - 0.22 * v, 1, 1),
+                  child: _img('${FairySprite._dir}_ailes'),
+                ),
+              ),
+              Positioned.fill(
+                child: Transform.translate(offset: Offset(0, -h * 0.012 * v), child: _img(FairySprite._dir)),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------------ puzzle des phrases
+
+/// Pièce de puzzle illustrée (début : tenon à droite ; milieu ; fin : encoche
+/// à gauche). Étirée en 9-slice : tenon et encoche gardent leur forme.
+class PuzzlePieceSprite extends StatelessWidget {
+  final int kind; // 0 début, 1 milieu, 2 fin
+  final Size size;
+  final Widget? child;
+  final Color? glow;
+  final double opacity;
+  const PuzzlePieceSprite({super.key, required this.kind, required this.size, this.child, this.glow, this.opacity = 1});
+
+  static const _dir = 'games/puzzle_phrases/puzzle_phrases_piece';
+  static bool get available => gameArt('${_dir}_debut') && gameArt('${_dir}_milieu') && gameArt('${_dir}_fin');
+  static String _id(int k) => '${_dir}_${const ['debut', 'milieu', 'fin'][k]}';
+
+  /// Largeur supplémentaire à prévoir pour le tenon et l'encoche.
+  static double extraWidth(double h) => h * 0.95;
+
+  @override
+  Widget build(BuildContext context) {
+    final a = AssetRegistry.instance.find(_id(kind));
+    final ih = a?.size.height ?? 160.0;
+    final sl = a?.centerSlice;
+    final iw = a?.size.width ?? 476.0;
+    final k = size.height / ih;
+    final left = (sl?.left ?? 70) * k, right = (iw - (sl?.right ?? iw - 90)) * k;
+    return SizedBox(
+      width: size.width,
+      height: size.height,
+      child: Stack(
+        children: [
+          if (glow != null)
+            Positioned(
+              left: left * 0.4,
+              right: right * 0.6,
+              top: 4,
+              bottom: 4,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(size.height * 0.2),
+                  boxShadow: [BoxShadow(color: glow!.withValues(alpha: 0.85), blurRadius: 14, spreadRadius: 2)],
+                ),
+              ),
+            ),
+          Positioned.fill(
+            child: Opacity(
+              opacity: opacity,
+              child: FittedBox(
+                fit: BoxFit.fill,
+                child: SizedBox(width: size.width / k, height: ih, child: _img(_id(kind))),
+              ),
+            ),
+          ),
+          if (child != null)
+            Positioned(
+              left: left * 0.75,
+              right: right * 0.85,
+              top: size.height * 0.16,
+              bottom: size.height * 0.18,
+              child: Center(child: child),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------------ livre en désordre
+
+/// Médaillon illustré où s'écrit le numéro de l'étape (chronologie).
+class ChronoBadge extends StatelessWidget {
+  final int number;
+  final double size;
+  final Color ink;
+  const ChronoBadge({super.key, required this.number, required this.size, required this.ink});
+  static const id = 'games/chronologie/chronologie_vignette';
+  static bool get available => gameArt(id);
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: Stack(
+      children: [
+        Positioned(
+          left: size * 0.2,
+          top: size * 0.3,
+          width: size * 0.6,
+          height: size * 0.48,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: const Color(0xFFFFF5E3), borderRadius: BorderRadius.circular(size * 0.16)),
+          ),
+        ),
+        Positioned.fill(child: _img(id)),
+        Positioned(
+          left: 0,
+          right: 0,
+          top: size * 0.28,
+          height: size * 0.52,
+          child: Center(
+            child: Text(
+              '$number',
+              style: TextStyle(fontFamily: 'Andika', fontSize: size * 0.36, fontWeight: FontWeight.w700, color: ink),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}

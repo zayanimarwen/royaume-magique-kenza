@@ -114,7 +114,9 @@ void main() {
         lineStart = frames * 40;
       }
       final t = track;
-      AudioManager.viseme.value = t == null ? '' : (frames * 40 - lineStart > t.end ? 'X' : t.at(frames * 40 - lineStart));
+      AudioManager.viseme.value = t == null
+          ? ''
+          : (frames * 40 - lineStart > t.end ? 'X' : t.at(frames * 40 - lineStart));
       final bytes = await grab(ui.ImageByteFormat.rawRgba);
       sink.writeFromSync(bytes);
       if (shotAt.contains(frames)) {

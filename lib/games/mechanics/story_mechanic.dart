@@ -9,6 +9,7 @@
 /// les questions et la remise en ordre.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,7 +24,9 @@ import '../../ui/art/props.dart';
 import '../../ui/art/scenery.dart';
 import '../../ui/widgets/common.dart';
 import '../../ui/widgets/face_view.dart';
+import '../../ui/graphics/graphic_image.dart';
 import '../bridge.dart';
+import 'game_sprites.dart';
 
 /// Décor de chaque scène d'histoire.
 SceneKind storySceneKind(String scene) => switch (scene) {
@@ -69,6 +72,16 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
   bool _assisted = false;
   bool _finished = false;
   int _run = 0;
+  bool _turning = false;
+  Timer? _turnTimer;
+
+  // Livre illustré (lot 04C) : la page qui tourne remplace le livre ouvert
+  // pendant un instant, sans fondu (les deux images ne se superposent pas).
+  static const _livre = 'games/histoires/histoires_livre_ouvert';
+  static const _tourne = 'games/histoires/histoires_page_tourne';
+  static const _couverture = 'games/histoires/histoires_livre_couverture';
+  static const _veilleuse = 'games/histoires/histoires_veilleuse';
+  bool get _bookArt => gameArt(_livre) && gameArt(_tourne);
 
   StoryExercise get ex => widget.bridge.exercise as StoryExercise;
   bool get _narrated => ex.narrated;
@@ -93,6 +106,7 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
   @override
   void dispose() {
     _run++;
+    _turnTimer?.cancel();
     super.dispose();
   }
 
@@ -115,7 +129,16 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
     if (_finished) return;
     final next = (_page + delta).clamp(-1, _count);
     if (next == _page) return;
-    setState(() => _page = next);
+    setState(() {
+      _page = next;
+      _turning = _bookArt && !widget.bridge.reduceMotion;
+    });
+    _turnTimer?.cancel();
+    if (_turning) {
+      _turnTimer = Timer(const Duration(milliseconds: 380), () {
+        if (mounted) setState(() => _turning = false);
+      });
+    }
     widget.bridge.sfx('page_turn');
     if (next == _count) _end();
   }
@@ -160,6 +183,14 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
     return LayoutBuilder(
       builder: (context, box) {
         final landscape = box.maxWidth > box.maxHeight * 1.1;
+        if (landscape && _bookArt && _page >= 0 && _page < _count) {
+          return Column(
+            children: [
+              Expanded(child: _bookSpread(story.pages[_page])),
+              if (!_finished) _controls(),
+            ],
+          );
+        }
         final Widget content;
         if (_page < 0) {
           content = _cover(story, landscape);
@@ -344,6 +375,51 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
     );
   }
 
+  /// Double page du livre illustré : image à gauche, texte à droite
+  /// (zones des pages mesurées sur histoires_livre_ouvert, 1536 × 1024).
+  Widget _bookSpread(StoryPage page) {
+    final t = widget.bridge.theme;
+    return Center(
+      child: AspectRatio(
+        aspectRatio: 1536 / 1024,
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final w = c.maxWidth, h = c.maxHeight;
+            Rect area(double l, double tp, double r, double b) => Rect.fromLTRB(l * w, tp * h, r * w, b * h);
+            final left = area(0.14, 0.15, 0.475, 0.74);
+            final right = area(0.535, 0.15, 0.865, 0.74);
+            final text = page.text;
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: GraphicImage(_turning ? _tourne : _livre, fit: BoxFit.fill, fallback: (_) => const SizedBox()),
+                ),
+                Positioned.fromRect(
+                  rect: left,
+                  child: KeyedSubtree(key: ValueKey('img$_page'), child: _illustration(page.scene)),
+                ),
+                if (!_turning)
+                  Positioned.fromRect(
+                    rect: right,
+                    child: Center(
+                      child: SingleChildScrollView(
+                        child: ReadingText(
+                          text,
+                          size: math.min(_fontFor(text, true), right.height * 0.16),
+                          color: t.ink,
+                          weight: _narrated ? FontWeight.w500 : FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
   Widget _cover(Story story, bool landscape) {
     final t = widget.bridge.theme;
     final title = Container(
@@ -358,13 +434,22 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
         builder: (context, box) {
           final h = box.maxHeight.isFinite ? box.maxHeight : 300.0;
           final font = math.min(landscape ? 46.0 : 32.0, math.max(20.0, h * 0.2));
-          final book = math.min(landscape ? 80.0 : 48.0, h * 0.28);
+          final book = math.min(landscape ? 80.0 : 48.0, h * (gameArt(_couverture) ? 0.22 : 0.28));
           return Center(
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Prop(kind: PropKind.book, size: book),
+                  if (gameArt(_couverture))
+                    GraphicImage(
+                      _couverture,
+                      width: book * 2.2,
+                      height: book * 1.65,
+                      fit: BoxFit.contain,
+                      fallback: (_) => Prop(kind: PropKind.book, size: book),
+                    )
+                  else
+                    Prop(kind: PropKind.book, size: book),
                   SizedBox(height: h * 0.03),
                   ReadingText(story.title, size: font, color: t.ink),
                 ],
@@ -411,7 +496,23 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
               ],
             ),
             const SizedBox(height: 10),
-            ReadingText('Fin', size: 96, color: t.primary),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                ReadingText('Fin', size: 96, color: t.primary),
+                if (gameArt(_veilleuse)) ...[
+                  const SizedBox(width: 16),
+                  GraphicImage(
+                    _veilleuse,
+                    width: 80,
+                    height: 120,
+                    fit: BoxFit.contain,
+                    fallback: (_) => const SizedBox(),
+                  ),
+                ],
+              ],
+            ),
           ],
         ),
       ),

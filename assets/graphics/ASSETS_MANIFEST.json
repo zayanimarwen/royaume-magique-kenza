@@ -5911,6 +5911,519 @@
     293,
     352
    ]
+  },
+  "games/atelier_lettres/atelier_lettres_cube_lettre": {
+   "path": "assets/graphics/games/atelier_lettres/atelier_lettres_cube_lettre.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 9860,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "3f2d8b7e1f4cc3bfc2f31fabbb81fadf7fc2a8c8"
+  },
+  "games/atelier_lettres/atelier_lettres_decor_droite": {
+   "path": "assets/graphics/games/atelier_lettres/atelier_lettres_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 84768,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "9667839a287c0aa4178986d7e7ae15f55882e2a5"
+  },
+  "games/atelier_lettres/atelier_lettres_decor_gauche": {
+   "path": "assets/graphics/games/atelier_lettres/atelier_lettres_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 97706,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "7a32930c2f4fb0a1fef46ff3c490535e3e05316c"
+  },
+  "games/atelier_lettres/atelier_lettres_fond": {
+   "path": "assets/graphics/games/atelier_lettres/atelier_lettres_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 219470,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "b56bb15f1c06ececdd1880270d61d93a7f8a6fcf"
+  },
+  "games/atelier_lettres/atelier_lettres_plateau_mot": {
+   "path": "assets/graphics/games/atelier_lettres/atelier_lettres_plateau_mot.webp",
+   "size": [
+    1024,
+    256
+   ],
+   "alpha": true,
+   "bytes": 23312,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "7bde62404695fae7086b2c6bc4a4349901b622e3"
+  },
+  "games/baguette_tracer/baguette_tracer_baguette": {
+   "path": "assets/graphics/games/baguette_tracer/baguette_tracer_baguette.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 13978,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "768c0e15d38e83df626e09bbbc9c7b590e613577"
+  },
+  "games/baguette_tracer/baguette_tracer_decor_droite": {
+   "path": "assets/graphics/games/baguette_tracer/baguette_tracer_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 65418,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "5d6af249e48b0110e9f30662c808734bea81aa6b"
+  },
+  "games/baguette_tracer/baguette_tracer_decor_gauche": {
+   "path": "assets/graphics/games/baguette_tracer/baguette_tracer_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 72478,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "b938db83f108ab25132273449f319e1081b367ec"
+  },
+  "games/baguette_tracer/baguette_tracer_fond": {
+   "path": "assets/graphics/games/baguette_tracer/baguette_tracer_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 228936,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "a7f67099d299b9ef09ffff4fe1415e734473c84b"
+  },
+  "games/baguette_tracer/baguette_tracer_point_depart": {
+   "path": "assets/graphics/games/baguette_tracer/baguette_tracer_point_depart.webp",
+   "size": [
+    128,
+    128
+   ],
+   "alpha": true,
+   "bytes": 4592,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "e2184c9a086285b85a3228101262f284587cdd2c"
+  },
+  "games/baguette_tracer/baguette_tracer_poussiere_etoiles": {
+   "path": "assets/graphics/games/baguette_tracer/baguette_tracer_poussiere_etoiles.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 21744,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "3a5afbc0394317cd5df921906437c428c2d238e9"
+  },
+  "games/chronologie/chronologie_decor_droite": {
+   "path": "assets/graphics/games/chronologie/chronologie_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 68168,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "0b0415485d5e8620caff36bf4e48bf1f10ea06dc"
+  },
+  "games/chronologie/chronologie_decor_gauche": {
+   "path": "assets/graphics/games/chronologie/chronologie_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 49680,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "14ecbd7806450724e27dd470926e33db53828126"
+  },
+  "games/chronologie/chronologie_emplacement": {
+   "path": "assets/graphics/games/chronologie/chronologie_emplacement.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 8430,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "fab51094842973fec9ffe1e92f46c55ed5655162"
+  },
+  "games/chronologie/chronologie_fond": {
+   "path": "assets/graphics/games/chronologie/chronologie_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 290782,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "f829e9d02a5e7a5ed4612f34c14f4ae9d64dd508"
+  },
+  "games/chronologie/chronologie_vignette": {
+   "path": "assets/graphics/games/chronologie/chronologie_vignette.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 28096,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "67b30b99f9ee810359d228efa9cc0d99dfa80b3e"
+  },
+  "games/dictee_fee/dictee_fee_decor_droite": {
+   "path": "assets/graphics/games/dictee_fee/dictee_fee_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 74924,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "14bf809879c0cd7feea756b880cc47abfa4f3f1b"
+  },
+  "games/dictee_fee/dictee_fee_decor_gauche": {
+   "path": "assets/graphics/games/dictee_fee/dictee_fee_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 78946,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "5eb84249a6cf6972e307f1725d5cbb20536e0b95"
+  },
+  "games/dictee_fee/dictee_fee_fee": {
+   "path": "assets/graphics/games/dictee_fee/dictee_fee_fee.webp",
+   "size": [
+    512,
+    640
+   ],
+   "alpha": true,
+   "bytes": 40204,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "1fe6951a5b77b58e2b656c5fce1d3faee627522e"
+  },
+  "games/dictee_fee/dictee_fee_fee_ailes": {
+   "path": "assets/graphics/games/dictee_fee/dictee_fee_fee_ailes.webp",
+   "size": [
+    512,
+    640
+   ],
+   "alpha": true,
+   "bytes": 26232,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "149dfb7ddcbb209f8d1c8555a2bcfb977ceecfd2"
+  },
+  "games/dictee_fee/dictee_fee_fond": {
+   "path": "assets/graphics/games/dictee_fee/dictee_fee_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 333542,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "8f6caa323969f9dca348617149cb4a6c0a01efe8"
+  },
+  "games/dictee_fee/dictee_fee_tuile_lettre": {
+   "path": "assets/graphics/games/dictee_fee/dictee_fee_tuile_lettre.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 10376,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "fa91ee980a488335256620fa03c08db9977c08d0"
+  },
+  "games/histoires/histoires_fond": {
+   "path": "assets/graphics/games/histoires/histoires_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 196252,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "c830d8a46999af173abff4909cb391fc54aafb26"
+  },
+  "games/histoires/histoires_livre_couverture": {
+   "path": "assets/graphics/games/histoires/histoires_livre_couverture.webp",
+   "size": [
+    1024,
+    768
+   ],
+   "alpha": true,
+   "bytes": 105118,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "d85ec0c6c8f811e4b6a9905475048ed65440864a"
+  },
+  "games/histoires/histoires_livre_ouvert": {
+   "path": "assets/graphics/games/histoires/histoires_livre_ouvert.webp",
+   "size": [
+    1536,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 112738,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "445d4f1ecdd149a645db3ef0ff19972275f47ac8"
+  },
+  "games/histoires/histoires_page_tourne": {
+   "path": "assets/graphics/games/histoires/histoires_page_tourne.webp",
+   "size": [
+    1536,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 129426,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "820b237376c713dbd86a7e770afde8e9c2b9c783"
+  },
+  "games/histoires/histoires_veilleuse": {
+   "path": "assets/graphics/games/histoires/histoires_veilleuse.webp",
+   "size": [
+    256,
+    384
+   ],
+   "alpha": true,
+   "bytes": 13954,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "982cb3387531f05762385ca0e8cb0e1c55805b82"
+  },
+  "games/puzzle_phrases/puzzle_phrases_decor_droite": {
+   "path": "assets/graphics/games/puzzle_phrases/puzzle_phrases_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 59400,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "08f7ed55163971e274b698aa5fc47a911491192e"
+  },
+  "games/puzzle_phrases/puzzle_phrases_decor_gauche": {
+   "path": "assets/graphics/games/puzzle_phrases/puzzle_phrases_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 71770,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "aec8c0ce615634354fe11aba34ff1c6244e7e2f8"
+  },
+  "games/puzzle_phrases/puzzle_phrases_fond": {
+   "path": "assets/graphics/games/puzzle_phrases/puzzle_phrases_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 368758,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "96fc4147311cab3562890fb46cf70a9863cb78ec"
+  },
+  "games/puzzle_phrases/puzzle_phrases_piece_debut": {
+   "path": "assets/graphics/games/puzzle_phrases/puzzle_phrases_piece_debut.webp",
+   "size": [
+    477,
+    163
+   ],
+   "alpha": true,
+   "bytes": 5270,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "2d6522fa684cec62794cd04274cc76c0304e03ff",
+   "slice": [
+    34,
+    96,
+    34,
+    40
+   ]
+  },
+  "games/puzzle_phrases/puzzle_phrases_piece_fin": {
+   "path": "assets/graphics/games/puzzle_phrases/puzzle_phrases_piece_fin.webp",
+   "size": [
+    456,
+    160
+   ],
+   "alpha": true,
+   "bytes": 4608,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "ee66cae85b5b076cc1712bc20f364241854b1363",
+   "slice": [
+    34,
+    41,
+    34,
+    71
+   ]
+  },
+  "games/puzzle_phrases/puzzle_phrases_piece_milieu": {
+   "path": "assets/graphics/games/puzzle_phrases/puzzle_phrases_piece_milieu.webp",
+   "size": [
+    476,
+    165
+   ],
+   "alpha": true,
+   "bytes": 7320,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04c",
+   "sha1": "37155793a61a28d070caacf9a7a5cc49f9e3ad80",
+   "slice": [
+    34,
+    88,
+    34,
+    69
+   ]
   }
  },
  "scenes": [

@@ -353,17 +353,25 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
         borderRadius: BorderRadius.circular(26),
         border: Border.all(color: t.accent, width: 5),
       ),
-      child: Center(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Prop(kind: PropKind.book, size: landscape ? 80 : 48),
-              const SizedBox(height: 8),
-              ReadingText(story.title, size: landscape ? 46 : 32, color: t.ink),
-            ],
-          ),
-        ),
+      // Le titre doit se voir en entier sans défiler (téléphone en paysage).
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final h = box.maxHeight.isFinite ? box.maxHeight : 300.0;
+          final font = math.min(landscape ? 46.0 : 32.0, math.max(20.0, h * 0.2));
+          final book = math.min(landscape ? 80.0 : 48.0, h * 0.28);
+          return Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Prop(kind: PropKind.book, size: book),
+                  SizedBox(height: h * 0.03),
+                  ReadingText(story.title, size: font, color: t.ink),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
     if (landscape) {

@@ -250,7 +250,7 @@ class _OrderMechanicState extends State<OrderMechanic> {
         final hasStim = ex.stimulus != null || (ex.mode != ReadingMode.autonomous && ex.stimulusSpeak != null);
         // Téléphone en paysage : la consigne passe à gauche, le train garde
         // toute la hauteur (sinon wagons et pancartes deviennent minuscules).
-        if (skin == Skin.train && hasStim && !_showModel && w > h * 1.5 && h < 460) {
+        if ((skin == Skin.train || skin == Skin.letters) && hasStim && !_showModel && w > h * 1.5 && h < 460) {
           final side = (w * 0.26).clamp(150.0, 240.0);
           final geo = _Geo.compute(this, w - side, h, false);
           return Row(

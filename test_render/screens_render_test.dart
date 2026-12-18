@@ -168,7 +168,8 @@ void main() {
             ),
           ),
         );
-        for (var i = 0; i < 10; i++) {
+        // PUMPS=n : durée simulée avant la capture (n × 200 ms, 10 par défaut).
+        for (var i = 0; i < const int.fromEnvironment('PUMPS', defaultValue: 10); i++) {
           await tester.pump(const Duration(milliseconds: 200));
         }
         // Images décodées hors de l'horloge de test.

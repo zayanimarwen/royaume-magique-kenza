@@ -120,14 +120,23 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
     return LayoutBuilder(
       builder: (context, box) {
         final n = ex.choices.length;
-        final stimH = math.min(200.0, box.maxHeight * 0.32);
-        final areaH = box.maxHeight - stimH - (_needsConfirm ? 90 : 20);
-        final perRow = n <= 3 ? n : (box.maxWidth > box.maxHeight * 1.2 ? n : 2);
+        // Téléphone en paysage : consigne à gauche, choix sur toute la hauteur
+        // (sinon cartes et cloches deviennent trop petites pour un doigt d'enfant).
+        // Le mot à trou (parchemin) reste au-dessus : il doit rester grand.
+        final gapWord = ex.stimulus?.text?.contains('__') ?? false;
+        final side = !gapWord && box.maxWidth > box.maxHeight * 1.5 && box.maxHeight < 460
+            ? (box.maxWidth * 0.28).clamp(150.0, 250.0)
+            : 0.0;
+        final areaW = box.maxWidth - side;
+        final stimH = side > 0 ? math.min(170.0, box.maxHeight * 0.55) : math.min(200.0, box.maxHeight * 0.32);
+        final areaH = box.maxHeight - (side > 0 ? 0 : stimH) - (_needsConfirm ? 90 : 20);
+        final perRow = n <= 3 ? n : (areaW > areaH * 1.2 ? n : 2);
         final rows = (n / perRow).ceil();
-        final cardSide = math.min((box.maxWidth - 40) / perRow - 16, areaH / rows - 20).clamp(70.0, 220.0);
-        return Column(
+        final cardSide = math.min((areaW - 40) / perRow - 16, areaH / rows - 20).clamp(70.0, 220.0);
+        final stim = StimulusArea(bridge: widget.bridge, maxHeight: stimH);
+        final body = Column(
           children: [
-            StimulusArea(bridge: widget.bridge, maxHeight: stimH),
+            if (side == 0) stim,
             Expanded(
               child: Stack(
                 children: [
@@ -156,6 +165,16 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
                   onTap: _selected == null || _done ? null : () => _answer(_selected!),
                 ),
               ),
+          ],
+        );
+        if (side == 0) return body;
+        return Row(
+          children: [
+            SizedBox(
+              width: side,
+              child: Center(child: stim),
+            ),
+            Expanded(child: body),
           ],
         );
       },
@@ -238,20 +257,23 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
         card = _decorated(
           i,
           side,
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Prop(kind: PropKind.bell, size: side * 0.5),
-              Text(
-                '${i + 1}',
-                style: TextStyle(
-                  fontFamily: 'Andika',
-                  fontSize: side * 0.2,
-                  fontWeight: FontWeight.w700,
-                  color: t.ink as Color,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Prop(kind: PropKind.bell, size: side * 0.5),
+                Text(
+                  '${i + 1}',
+                  style: TextStyle(
+                    fontFamily: 'Andika',
+                    fontSize: side * 0.2,
+                    fontWeight: FontWeight.w700,
+                    color: t.ink as Color,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           null,
           t,

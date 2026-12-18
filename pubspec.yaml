@@ -91,6 +91,14 @@ flutter:
     - assets/graphics/worlds/commun/
     - assets/graphics/worlds/tour_zakaria/
     - assets/graphics/worlds/tour_zakaria_sommet/
+    - assets/graphics/worlds/jardin/
+    - assets/graphics/worlds/foret/
+    - assets/graphics/worlds/gare/
+    - assets/graphics/worlds/academie/
+    - assets/graphics/worlds/bibliotheque/
+    - assets/graphics/worlds/village/
+    - assets/graphics/worlds/grotte/
+    - assets/graphics/worlds/ile/
     - assets/graphics/games/bulles/
     - assets/graphics/games/dragon_sons/
     - assets/graphics/games/foret_rimes/

@@ -3865,6 +3865,246 @@
    ],
    "lot": "lot_04b",
    "sha1": "ddc357fdda42f0bd1975654b393ed55924584a41"
+  },
+  "worlds/academie/academie_scene_bg": {
+   "path": "assets/graphics/worlds/academie/academie_scene_bg.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 158978,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "b052fa481c5671a5c7880da7a19a8f7382e8d1aa"
+  },
+  "worlds/academie/academie_scene_near": {
+   "path": "assets/graphics/worlds/academie/academie_scene_near.webp",
+   "size": [
+    1536,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 91898,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "bebb06d74f1ef8ee11865a05202511a4aaeb4abf"
+  },
+  "worlds/bibliotheque/bibliotheque_scene_bg": {
+   "path": "assets/graphics/worlds/bibliotheque/bibliotheque_scene_bg.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 206154,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "54f4a1625db4d59c130a05adeaf54baf098347bd"
+  },
+  "worlds/bibliotheque/bibliotheque_scene_near": {
+   "path": "assets/graphics/worlds/bibliotheque/bibliotheque_scene_near.webp",
+   "size": [
+    1536,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 78634,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "958a129da81a5f3bc1a0880bda3666ccade33b61"
+  },
+  "worlds/foret/foret_scene_bg": {
+   "path": "assets/graphics/worlds/foret/foret_scene_bg.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 200496,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "a1fdebb862fa6d157e5c1c5a8a5ef8e5ee65cfb5"
+  },
+  "worlds/foret/foret_scene_near": {
+   "path": "assets/graphics/worlds/foret/foret_scene_near.webp",
+   "size": [
+    1536,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 130994,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "a72dcdc220265cddd0252fd7834c8335764d45b0"
+  },
+  "worlds/gare/gare_scene_bg": {
+   "path": "assets/graphics/worlds/gare/gare_scene_bg.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 192548,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "cb7289bc8eb741ab412e58f8d14a49fecafd2812"
+  },
+  "worlds/gare/gare_scene_near": {
+   "path": "assets/graphics/worlds/gare/gare_scene_near.webp",
+   "size": [
+    1536,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 76818,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "230971d155b1cce76cd2b6042822c995be671dbd"
+  },
+  "worlds/grotte/grotte_scene_bg": {
+   "path": "assets/graphics/worlds/grotte/grotte_scene_bg.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 186048,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "8e03ff7956c2a66954a61a9ad44b1a2b22721e0b"
+  },
+  "worlds/grotte/grotte_scene_near": {
+   "path": "assets/graphics/worlds/grotte/grotte_scene_near.webp",
+   "size": [
+    1536,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 117642,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "dedddfdaa0d5c1d631725f89a64e99ce1b524b4b"
+  },
+  "worlds/ile/ile_scene_bg": {
+   "path": "assets/graphics/worlds/ile/ile_scene_bg.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 163290,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "7c9701fb4b517d40d8f3675bafb1e474df2bc55e"
+  },
+  "worlds/ile/ile_scene_near": {
+   "path": "assets/graphics/worlds/ile/ile_scene_near.webp",
+   "size": [
+    1536,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 76578,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "bd0224f2e4d51876c527e6017fc20f14c83e352f"
+  },
+  "worlds/jardin/jardin_scene_bg": {
+   "path": "assets/graphics/worlds/jardin/jardin_scene_bg.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 218138,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "0ec5bff87f65feb8c8444583ec76d3ad198a46ae"
+  },
+  "worlds/jardin/jardin_scene_near": {
+   "path": "assets/graphics/worlds/jardin/jardin_scene_near.webp",
+   "size": [
+    1536,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 93910,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "5050ec22d7621f27fd0a051b25a7c74c0918477b"
+  },
+  "worlds/village/village_scene_bg": {
+   "path": "assets/graphics/worlds/village/village_scene_bg.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 190052,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "fe6d648ec3bff5d3e3f5f4bf0d23a3fac1912c72"
+  },
+  "worlds/village/village_scene_near": {
+   "path": "assets/graphics/worlds/village/village_scene_near.webp",
+   "size": [
+    1536,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 118476,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_06",
+   "sha1": "d9ac37b7c8cdfd188fecdc2c28f9e17c3767d96f"
   }
  },
  "scenes": [

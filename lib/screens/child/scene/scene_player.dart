@@ -381,18 +381,6 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
             children: [
               Positioned.fill(child: background),
               if (plan != null) Positioned.fill(child: _stage(plan, decor == 'tour')),
-              // Premier plan du monde (lot 06) : feuillages et objets devant les
-              // personnages, collés aux bords, centre vide.
-              if (AssetRegistry.instance.has('worlds/$decor/${decor}_scene_near'))
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: GraphicImage(
-                      'worlds/$decor/${decor}_scene_near',
-                      fit: BoxFit.cover,
-                      fallback: (_) => const SizedBox(),
-                    ),
-                  ),
-                ),
               SafeArea(child: _hud(decor == 'tour')),
             ],
           ),
@@ -574,6 +562,19 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
       }
       if (plan.effect == 'bulles' && !_reduce) {
         children.add(Positioned.fill(child: const IgnorePointer(child: _SoapBubbles())));
+      }
+      // Premier plan du monde (lot 06) : feuillages et objets devant les
+      // personnages, collés aux bords, centre vide ; le sous-titre reste
+      // au-dessus pour rester lisible.
+      final near = 'worlds/${plan.decor}/${plan.decor}_scene_near';
+      if (AssetRegistry.instance.has(near)) {
+        children.add(
+          Positioned.fill(
+            child: IgnorePointer(
+              child: GraphicImage(near, fit: BoxFit.cover, fallback: (_) => const SizedBox()),
+            ),
+          ),
+        );
       }
       children.add(Positioned(left: 12, right: 12, bottom: 10, height: panelH - 14, child: _subtitle(portrait)));
       return Stack(clipBehavior: Clip.none, children: children);

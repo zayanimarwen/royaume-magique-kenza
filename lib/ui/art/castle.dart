@@ -3,7 +3,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../graphics/asset_registry.dart';
 import 'art_common.dart';
+
+part 'castle_illustrated.dart';
 
 /// Colors of the castle (recolorable by theme).
 @immutable
@@ -147,6 +150,16 @@ class _CastleViewState extends State<CastleView> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
+    if (IllustratedCastle.available()) {
+      return RepaintBoundary(
+        child: IllustratedCastle(
+          restoredParts: widget.restoredParts.clamp(0, castlePartCount),
+          decorations: widget.decorations,
+          palette: widget.palette,
+          clock: widget.animate ? _clock : null,
+        ),
+      );
+    }
     return RepaintBoundary(
       child: AspectRatio(
         aspectRatio: 4 / 3,
@@ -167,8 +180,17 @@ class _CastleViewState extends State<CastleView> with SingleTickerProviderStateM
 }
 
 class CastlePainter extends CustomPainter {
-  CastlePainter({required this.restored, required this.decorations, required this.palette, this.t});
+  CastlePainter({
+    required this.restored,
+    required this.decorations,
+    required this.palette,
+    this.t,
+    this.illustrated = false,
+  });
 
+  /// Ne dessine que les décorations, placées sur le château illustré
+  /// (toile 1536×1024, voir [IllustratedCastle]).
+  final bool illustrated;
   final int restored;
   final Set<String> decorations;
   final CastlePalette palette;
@@ -194,6 +216,13 @@ class CastlePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (illustrated) {
+      canvas.save();
+      canvas.scale(size.width / IllustratedCastle.canvas.width);
+      _illustratedDecor(canvas);
+      canvas.restore();
+      return;
+    }
     final s = math.min(size.width / 400, size.height / 300);
     canvas.save();
     canvas.translate((size.width - 400 * s) / 2, (size.height - 300 * s) / 2);
@@ -827,9 +856,10 @@ class CastlePainter extends CustomPainter {
     }
   }
 
-  void _garland(Canvas canvas) {
+  void _garland(Canvas canvas, {int? only}) {
     final cols = [palette.accent, const Color(0xFFFFE07A), const Color(0xFF8FDCE6), palette.roof];
-    for (final seg in const [(Offset(100, 112), Offset(150, 126)), (Offset(250, 126), Offset(300, 112))]) {
+    const segs = [(Offset(100, 112), Offset(150, 126)), (Offset(250, 126), Offset(300, 112))];
+    for (final seg in only == null ? segs : [segs[only]]) {
       final a = seg.$1, b = seg.$2;
       final mid = Offset((a.dx + b.dx) / 2, math.max(a.dy, b.dy) + 18);
       canvas.drawPath(
@@ -881,8 +911,8 @@ class CastlePainter extends CustomPainter {
     }
   }
 
-  void _topiary(Canvas canvas) {
-    for (final x in const [136.0, 264.0]) {
+  void _topiary(Canvas canvas, {List<double> xs = const [136.0, 264.0]}) {
+    for (final x in xs) {
       final pot = Path()
         ..moveTo(x - 7, 258)
         ..lineTo(x + 7, 258)
@@ -939,10 +969,12 @@ class CastlePainter extends CustomPainter {
     canvas.drawLine(Offset(c.dx - 9, c.dy - 16), Offset(c.dx - 13, c.dy - 10), artStrokePaint(palette.accent, 2.4));
   }
 
-  void _pond(Canvas canvas) {
+  void _pond(Canvas canvas, {bool water = true}) {
     const c = Offset(336, 280);
     final pond = Rect.fromCenter(center: c, width: 92, height: 26);
-    artFillStroke(canvas, Path()..addOval(pond), _water, stroke: 2, shader: artVGrad(pond, _water));
+    if (water) {
+      artFillStroke(canvas, Path()..addOval(pond), _water, stroke: 2, shader: artVGrad(pond, _water));
+    }
     for (var i = 0; i < 2; i++) {
       final x = c.dx - 18 + i * 30 + _wave(6, i * 2.0) * 6;
       final y = c.dy - 2;
@@ -986,9 +1018,75 @@ class CastlePainter extends CustomPainter {
     }
   }
 
+  // --------------------------------------------------------------------------
+  // Décorations posées sur le château illustré : chaque dessin vectoriel est
+  // transporté (translation + échelle) à son emplacement dans la toile 1536×1024.
+
+  void _at(Canvas canvas, Offset to, double k, Offset from, void Function() draw) {
+    canvas.save();
+    canvas.translate(to.dx, to.dy);
+    canvas.scale(k);
+    canvas.translate(-from.dx, -from.dy);
+    draw();
+    canvas.restore();
+  }
+
+  /// Rebords des fenêtres du château illustré (centre, bas de l'appui).
+  static const _sills = [
+    Offset(337, 542), Offset(337, 653), Offset(458, 674), Offset(528, 674), Offset(648, 519), //
+    Offset(892, 519), Offset(1003, 674), Offset(1063, 674), Offset(1171, 543), Offset(1171, 653),
+  ];
+
+  /// Emblème de chaque drapeau illustré (sur le tissu, près du mât).
+  static const _flagCloths = [Offset(392, 186), Offset(818, 167), Offset(1204, 186)];
+
+  void _illustratedDecor(Canvas canvas) {
+    if (_has('fireworks')) _at(canvas, const Offset(96, 10), 3.29, Offset.zero, () => _fireworks(canvas));
+    final emblem = _has('flags_hearts') || _has('flags_stars');
+    if (emblem) {
+      if (IllustratedCastle.flagsVisible(restored, decorations)) {
+        for (final c in _flagCloths) {
+          if (_has('flags_hearts')) {
+            canvas.drawPath(artHeartPath(c, 24), artFillPaint(const Color(0xFFFFFFFF)));
+          } else {
+            canvas.drawPath(artStarPath(c, 13), artFillPaint(const Color(0xFFFFE27A)));
+          }
+        }
+      } else {
+        // Pas encore de toits : petits mâts sur le haut des tours et du donjon.
+        for (final (i, top) in const [Offset(346, 396), Offset(769, 300), Offset(1157, 396)].indexed) {
+          _at(canvas, top, 3.0, Offset.zero, () => _flagPole(canvas, Offset.zero, i));
+        }
+      }
+    }
+    if (_has('garland')) {
+      _at(canvas, const Offset(497, 500), 3.0, const Offset(125, 119), () => _garland(canvas, only: 0));
+      _at(canvas, const Offset(1027, 500), 3.0, const Offset(275, 119), () => _garland(canvas, only: 1));
+    }
+    if (_has('flower_boxes')) {
+      for (final s in _sills) {
+        _at(canvas, s + const Offset(0, 6), 2.6, Offset.zero, () => _flowerBox(canvas, Offset.zero, 21));
+      }
+    }
+    if (_has('lanterns')) _at(canvas, const Offset(769, 575), 4.2, const Offset(200, 214), () => _lanterns(canvas));
+    if (_has('topiary')) {
+      _at(canvas, const Offset(520, 772), 2.6, const Offset(136, 268), () => _topiary(canvas, xs: const [136]));
+      _at(canvas, const Offset(1025, 772), 2.6, const Offset(264, 268), () => _topiary(canvas, xs: const [264]));
+    }
+    if (_has('statue_unicorn')) _at(canvas, const Offset(212, 806), 3.4, const Offset(112, 282), () => _statue(canvas));
+    if (_has('pond_swans')) {
+      _at(canvas, const Offset(390, 842), 3.2, const Offset(336, 280), () => _pond(canvas, water: false));
+    }
+    if (_has('balloons')) _at(canvas, const Offset(1335, 745), 2.8, const Offset(372, 250), () => _balloons(canvas));
+  }
+
   @override
   bool shouldRepaint(covariant CastlePainter old) =>
-      old.t != t || old.restored != restored || old.palette != palette || !_setEq(old.decorations, decorations);
+      old.illustrated != illustrated ||
+      old.t != t ||
+      old.restored != restored ||
+      old.palette != palette ||
+      !_setEq(old.decorations, decorations);
 }
 
 bool _setEq<T>(Set<T> a, Set<T> b) => a.length == b.length && a.containsAll(b);

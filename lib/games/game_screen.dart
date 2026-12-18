@@ -19,6 +19,7 @@ import '../core/speech/closed_set.dart';
 import '../core/story/story.dart';
 import '../screens/child/map/map_data.dart';
 import '../screens/child/scene/scene_player.dart';
+import '../ui/art/castle.dart';
 import '../ui/art/luna.dart';
 import '../ui/art/props.dart';
 import '../ui/design/activity_icon.dart';
@@ -688,7 +689,18 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
     // à droite, pour tout voir sans défiler.
     final flat = MediaQuery.sizeOf(context).height < 500;
     final gains = [
-      if (castle) _rewardRow(const Prop(kind: PropKind.castleSmall, size: 46), 'Le château se répare !', t, 900),
+      if (castle)
+        _rewardRow(
+          CastleRestoreBadge(
+            before: res.castlePartsBefore,
+            after: res.castlePartsAfter,
+            reduceMotion: reduceMotion,
+            fallback: const Prop(kind: PropKind.castleSmall, size: 46),
+          ),
+          'Le château se répare !',
+          t,
+          900,
+        ),
       for (final tr in res.trophies) _rewardRow(const Prop(kind: PropKind.crown, size: 42), tr.label, t, 1100),
       for (final e in res.story)
         if (_storyIcon(e) case final w?) _rewardRow(w, storyEventShort(e), t, 1300),

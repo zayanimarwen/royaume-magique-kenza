@@ -4105,6 +4105,510 @@
    ],
    "lot": "lot_06",
    "sha1": "d9ac37b7c8cdfd188fecdc2c28f9e17c3767d96f"
+  },
+  "worlds/chateau/chateau_far": {
+   "path": "assets/graphics/worlds/chateau/chateau_far.webp",
+   "size": [
+    1536,
+    272
+   ],
+   "alpha": true,
+   "bytes": 39012,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "af18ff49c40fd2eeb8bd8a163fcc965a8be0bb81",
+   "canvasRect": [
+    0,
+    752,
+    1536,
+    272
+   ]
+  },
+  "worlds/chateau/chateau_fontaine_endormie": {
+   "path": "assets/graphics/worlds/chateau/chateau_fontaine_endormie.webp",
+   "size": [
+    223,
+    247
+   ],
+   "alpha": true,
+   "bytes": 8624,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "8d4960d91664937df36c1b20ed8aa223ed5c9307",
+   "canvasRect": [
+    1050,
+    657,
+    223,
+    247
+   ]
+  },
+  "worlds/chateau/chateau_near": {
+   "path": "assets/graphics/worlds/chateau/chateau_near.webp",
+   "size": [
+    1530,
+    252
+   ],
+   "alpha": true,
+   "bytes": 49046,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "97cf972c6d86b03a78f6f2507be6371001435fb1",
+   "canvasRect": [
+    6,
+    772,
+    1530,
+    252
+   ]
+  },
+  "worlds/chateau/chateau_partie_01_porte": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_01_porte.webp",
+   "size": [
+    283,
+    258
+   ],
+   "alpha": true,
+   "bytes": 11840,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "bbfe0e691f995dfa01efc2244ad133aec9d738ca",
+   "canvasRect": [
+    628,
+    499,
+    283,
+    258
+   ]
+  },
+  "worlds/chateau/chateau_partie_02_mur_gauche": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_02_mur_gauche.webp",
+   "size": [
+    175,
+    216
+   ],
+   "alpha": true,
+   "bytes": 5740,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "796a843de984600091971130a5b1daa8d97ef169",
+   "canvasRect": [
+    410,
+    517,
+    175,
+    216
+   ]
+  },
+  "worlds/chateau/chateau_partie_03_mur_droite": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_03_mur_droite.webp",
+   "size": [
+    150,
+    216
+   ],
+   "alpha": true,
+   "bytes": 4756,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "48c333ac53ec33393906b98e2db7318b74c1de1e",
+   "canvasRect": [
+    950,
+    517,
+    150,
+    216
+   ]
+  },
+  "worlds/chateau/chateau_partie_04_tour_gauche": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_04_tour_gauche.webp",
+   "size": [
+    224,
+    356
+   ],
+   "alpha": true,
+   "bytes": 10818,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "3408e38b9294d0b523c15442c25cb260b2b52bf3",
+   "canvasRect": [
+    240,
+    391,
+    224,
+    356
+   ]
+  },
+  "worlds/chateau/chateau_partie_05_tour_droite": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_05_tour_droite.webp",
+   "size": [
+    221,
+    349
+   ],
+   "alpha": true,
+   "bytes": 9692,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "46a03ec3a6ed7ae08236a84eb5afb4fb76da7b06",
+   "canvasRect": [
+    1048,
+    391,
+    221,
+    349
+   ]
+  },
+  "worlds/chateau/chateau_partie_06_donjon": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_06_donjon.webp",
+   "size": [
+    438,
+    524
+   ],
+   "alpha": true,
+   "bytes": 17406,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "e6a1bf7550bdd8e68fd890cc9ca25b83b3b7bc09",
+   "canvasRect": [
+    550,
+    279,
+    438,
+    524
+   ]
+  },
+  "worlds/chateau/chateau_partie_07_toits": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_07_toits.webp",
+   "size": [
+    1052,
+    176
+   ],
+   "alpha": true,
+   "bytes": 31648,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "a311405ef8d004942b2ca625941032dbdbbd21c6",
+   "canvasRect": [
+    228,
+    220,
+    1052,
+    176
+   ]
+  },
+  "worlds/chateau/chateau_partie_08_fenetres": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_08_fenetres.webp",
+   "size": [
+    898,
+    292
+   ],
+   "alpha": true,
+   "bytes": 14068,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "8a889afb2dde0e922eb06af859dc8cd2f9c1ee55",
+   "canvasRect": [
+    306,
+    384,
+    898,
+    292
+   ]
+  },
+  "worlds/chateau/chateau_partie_09_pont_levis": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_09_pont_levis.webp",
+   "size": [
+    448,
+    338
+   ],
+   "alpha": true,
+   "bytes": 20584,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "2c8017fb854f09450f2b934f1790628405286d1c",
+   "canvasRect": [
+    544,
+    611,
+    448,
+    338
+   ]
+  },
+  "worlds/chateau/chateau_partie_10_drapeaux": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_10_drapeaux.webp",
+   "size": [
+    968,
+    145
+   ],
+   "alpha": true,
+   "bytes": 13294,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "102c5cfc3b669ad061bc133eb7a56f37c34d8ede",
+   "canvasRect": [
+    313,
+    112,
+    968,
+    145
+   ]
+  },
+  "worlds/chateau/chateau_partie_11_fontaine": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_11_fontaine.webp",
+   "size": [
+    223,
+    247
+   ],
+   "alpha": true,
+   "bytes": 11310,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "2cb496cac3fadcd1fa0b9862ae53dcd174189f30",
+   "canvasRect": [
+    1050,
+    657,
+    223,
+    247
+   ]
+  },
+  "worlds/chateau/chateau_partie_12_arc_en_ciel": {
+   "path": "assets/graphics/worlds/chateau/chateau_partie_12_arc_en_ciel.webp",
+   "size": [
+    629,
+    214
+   ],
+   "alpha": true,
+   "bytes": 25206,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "e00752be5e8025c8365800f60c6956d378c42ea2",
+   "canvasRect": [
+    479,
+    9,
+    629,
+    214
+   ]
+  },
+  "worlds/chateau/chateau_ruine_01": {
+   "path": "assets/graphics/worlds/chateau/chateau_ruine_01.webp",
+   "size": [
+    283,
+    258
+   ],
+   "alpha": true,
+   "bytes": 8710,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "59938b0482488c221ef8236ce58e9470e60d4dbd",
+   "canvasRect": [
+    628,
+    499,
+    283,
+    258
+   ]
+  },
+  "worlds/chateau/chateau_ruine_02": {
+   "path": "assets/graphics/worlds/chateau/chateau_ruine_02.webp",
+   "size": [
+    175,
+    251
+   ],
+   "alpha": true,
+   "bytes": 6682,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "2bee71fb5c81208f9547d94f849322befa633484",
+   "canvasRect": [
+    410,
+    505,
+    175,
+    251
+   ]
+  },
+  "worlds/chateau/chateau_ruine_03": {
+   "path": "assets/graphics/worlds/chateau/chateau_ruine_03.webp",
+   "size": [
+    201,
+    252
+   ],
+   "alpha": true,
+   "bytes": 5754,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "2dc7278c069c3b1a8a4c69f76b97c3c9a370ef9c",
+   "canvasRect": [
+    950,
+    513,
+    201,
+    252
+   ]
+  },
+  "worlds/chateau/chateau_ruine_04": {
+   "path": "assets/graphics/worlds/chateau/chateau_ruine_04.webp",
+   "size": [
+    229,
+    411
+   ],
+   "alpha": true,
+   "bytes": 14562,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "0803f54c3c56e7a9ae697973829c27e48af9b176",
+   "canvasRect": [
+    235,
+    360,
+    229,
+    411
+   ]
+  },
+  "worlds/chateau/chateau_ruine_05": {
+   "path": "assets/graphics/worlds/chateau/chateau_ruine_05.webp",
+   "size": [
+    235,
+    412
+   ],
+   "alpha": true,
+   "bytes": 14354,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "79b29bed06a8b3d01528df2d3ada455bb268779a",
+   "canvasRect": [
+    1059,
+    360,
+    235,
+    412
+   ]
+  },
+  "worlds/chateau/chateau_ruine_06": {
+   "path": "assets/graphics/worlds/chateau/chateau_ruine_06.webp",
+   "size": [
+    479,
+    488
+   ],
+   "alpha": true,
+   "bytes": 19770,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "6d61e19d9f2687a324047693a7f629f9fb056d45",
+   "canvasRect": [
+    529,
+    280,
+    479,
+    488
+   ]
+  },
+  "worlds/chateau/chateau_ruine_08": {
+   "path": "assets/graphics/worlds/chateau/chateau_ruine_08.webp",
+   "size": [
+    132,
+    131
+   ],
+   "alpha": true,
+   "bytes": 2004,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "bc9216de65f3bfb5611ff6c5fdda423aff74f645",
+   "canvasRect": [
+    704,
+    385,
+    132,
+    131
+   ]
+  },
+  "worlds/chateau/chateau_ruine_09": {
+   "path": "assets/graphics/worlds/chateau/chateau_ruine_09.webp",
+   "size": [
+    436,
+    172
+   ],
+   "alpha": true,
+   "bytes": 6234,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "b183353beeedf21f7b8bae8b589f7d8d360ef677",
+   "canvasRect": [
+    552,
+    611,
+    436,
+    172
+   ]
+  },
+  "worlds/chateau/chateau_socle": {
+   "path": "assets/graphics/worlds/chateau/chateau_socle.webp",
+   "size": [
+    1322,
+    481
+   ],
+   "alpha": true,
+   "bytes": 99806,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05",
+   "sha1": "d132a5cbefd33d5dfda7eba9a11513284c0576fe",
+   "canvasRect": [
+    107,
+    524,
+    1322,
+    481
+   ]
   }
  },
  "scenes": [

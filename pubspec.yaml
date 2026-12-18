@@ -99,6 +99,7 @@ flutter:
     - assets/graphics/worlds/village/
     - assets/graphics/worlds/grotte/
     - assets/graphics/worlds/ile/
+    - assets/graphics/worlds/chateau/
     - assets/graphics/games/bulles/
     - assets/graphics/games/dragon_sons/
     - assets/graphics/games/foret_rimes/

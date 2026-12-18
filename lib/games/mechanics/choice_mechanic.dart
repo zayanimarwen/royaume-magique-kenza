@@ -128,11 +128,16 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
             ? (box.maxWidth * (skin == Skin.book ? 0.4 : 0.28)).clamp(150.0, skin == Skin.book ? 340.0 : 250.0)
             : 0.0;
         final areaW = box.maxWidth - side;
-        final stimH = side > 0 ? math.min(170.0, box.maxHeight * 0.55) : math.min(200.0, box.maxHeight * 0.32);
+        // Tablette : la place ne manque pas, cartes et consigne grandissent
+        // (sinon tout reste groupé au milieu d'un grand décor vide).
+        final roomy = box.maxWidth >= 700 && box.maxHeight >= 700;
+        final stimH = side > 0
+            ? math.min(170.0, box.maxHeight * 0.55)
+            : math.min(roomy ? 250.0 : 200.0, box.maxHeight * 0.32);
         final areaH = box.maxHeight - (side > 0 ? 0 : stimH) - (_needsConfirm ? 90 : 20);
         final perRow = n <= 3 ? n : (areaW > areaH * 1.2 ? n : 2);
         final rows = (n / perRow).ceil();
-        final cardSide = math.min((areaW - 40) / perRow - 16, areaH / rows - 20).clamp(70.0, 220.0);
+        final cardSide = math.min((areaW - 40) / perRow - 16, areaH / rows - 20).clamp(70.0, roomy ? 290.0 : 220.0);
         final stim = StimulusArea(bridge: widget.bridge, maxHeight: stimH);
         final body = Column(
           children: [

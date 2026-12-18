@@ -53,4 +53,53 @@ void main() {
     expect(IllustratedCastle.rainbowVisible(3, {'rainbow'}), isTrue);
     expect(IllustratedCastle.rainbowVisible(11, {}), isFalse);
   });
+
+  testWidgets('lot 05B : décorations illustrées, drapeaux à emblème à la place des drapeaux standard', (tester) async {
+    final reg = await tester.runAsync(() => AssetRegistry.load(rootBundle));
+    AssetRegistry.current.value = reg!;
+    const all = {
+      'flags_hearts', 'flags_stars', 'lanterns', 'flower_boxes', 'garland', 'balloons', //
+      'topiary', 'pond_swans', 'statue_unicorn', 'fireworks',
+    };
+    for (final k in all) {
+      expect(IllustratedCastle.hasDecoImage(k, reg), isTrue, reason: k);
+    }
+    // Toutes illustrées : plus rien de dessiné, sauf les mâts provisoires tant que les toits manquent.
+    expect(IllustratedCastle.paintedDecorations(12, all, reg), isEmpty);
+    expect(IllustratedCastle.paintedDecorations(5, all, reg), {'flags_hearts', 'flags_stars'});
+    tester.view.physicalSize = const Size(768, 512);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    Future<Set<String>> show(int n, Set<String> deco) async {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: CastleView(restoredParts: n, decorations: deco, animate: false),
+        ),
+      );
+      return _layers(tester);
+    }
+
+    var l = await show(12, {'flags_hearts', 'flags_stars'});
+    expect(l.contains('deco_drapeaux_coeurs'), isTrue);
+    expect(l.contains('deco_drapeaux_etoiles'), isFalse);
+    expect(l.contains('partie_10_drapeaux'), isFalse);
+    l = await show(12, {'flags_stars'});
+    expect(l.contains('deco_drapeaux_etoiles'), isTrue);
+    expect(l.contains('partie_10_drapeaux'), isFalse);
+    l = await show(4, all);
+    expect(l.where((x) => x.startsWith('deco_drapeaux')), isEmpty);
+    for (final x in [
+      'lanternes',
+      'jardinieres',
+      'guirlande',
+      'ballons',
+      'buissons_tailles',
+      'cygnes',
+      'statue_licorne',
+    ]) {
+      expect(l.contains('deco_$x'), isTrue, reason: x);
+    }
+    expect(l.where((x) => x.startsWith('deco_feux_artifice_')).length, IllustratedCastle.fireworkBursts);
+  });
 }

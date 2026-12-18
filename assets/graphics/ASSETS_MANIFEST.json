@@ -5113,6 +5113,279 @@
     537,
     925
    ]
+  },
+  "worlds/chateau/chateau_deco_ballons": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_ballons.webp",
+   "size": [
+    114,
+    277
+   ],
+   "alpha": true,
+   "bytes": 7620,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "94eccaa14f727b1f957661d288189854a8f41a2f",
+   "canvasRect": [
+    1278,
+    469,
+    114,
+    277
+   ]
+  },
+  "worlds/chateau/chateau_deco_buissons_tailles": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_buissons_tailles.webp",
+   "size": [
+    577,
+    134
+   ],
+   "alpha": true,
+   "bytes": 8712,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "c16a27492e5d18230e24968104aefb0f11ae957f",
+   "canvasRect": [
+    484,
+    640,
+    577,
+    134
+   ]
+  },
+  "worlds/chateau/chateau_deco_cygnes": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_cygnes.webp",
+   "size": [
+    164,
+    87
+   ],
+   "alpha": true,
+   "bytes": 3824,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "2919d7aa0ba73bba43cadffff2b4ca3235406e30",
+   "canvasRect": [
+    313,
+    792,
+    164,
+    87
+   ]
+  },
+  "worlds/chateau/chateau_deco_drapeaux_coeurs": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_drapeaux_coeurs.webp",
+   "size": [
+    965,
+    145
+   ],
+   "alpha": true,
+   "bytes": 14470,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "8d5fb8a70a0f31a16da8a1c17533b7e7eab9c1a6",
+   "canvasRect": [
+    315,
+    112,
+    965,
+    145
+   ]
+  },
+  "worlds/chateau/chateau_deco_drapeaux_etoiles": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_drapeaux_etoiles.webp",
+   "size": [
+    965,
+    145
+   ],
+   "alpha": true,
+   "bytes": 14610,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "7ef4f8bffd23249e576873014f9556eddccda6b5",
+   "canvasRect": [
+    315,
+    112,
+    965,
+    145
+   ]
+  },
+  "worlds/chateau/chateau_deco_feux_artifice_1": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_feux_artifice_1.webp",
+   "size": [
+    182,
+    182
+   ],
+   "alpha": true,
+   "bytes": 16670,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "de0ba81ba248cc86172599c08c8fe96c074ea65e",
+   "canvasRect": [
+    196,
+    49,
+    182,
+    182
+   ]
+  },
+  "worlds/chateau/chateau_deco_feux_artifice_2": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_feux_artifice_2.webp",
+   "size": [
+    163,
+    164
+   ],
+   "alpha": true,
+   "bytes": 14282,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "d86bc5eb01d6183bba4ab115354d4c9b382db38a",
+   "canvasRect": [
+    443,
+    0,
+    163,
+    164
+   ]
+  },
+  "worlds/chateau/chateau_deco_feux_artifice_3": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_feux_artifice_3.webp",
+   "size": [
+    138,
+    138
+   ],
+   "alpha": true,
+   "bytes": 11296,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "73d11d3e056b222999c365aa29b2992b89a36fa0",
+   "canvasRect": [
+    889,
+    0,
+    138,
+    138
+   ]
+  },
+  "worlds/chateau/chateau_deco_feux_artifice_4": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_feux_artifice_4.webp",
+   "size": [
+    182,
+    182
+   ],
+   "alpha": true,
+   "bytes": 16670,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "de0ba81ba248cc86172599c08c8fe96c074ea65e",
+   "canvasRect": [
+    1124,
+    37,
+    182,
+    182
+   ]
+  },
+  "worlds/chateau/chateau_deco_guirlande": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_guirlande.webp",
+   "size": [
+    670,
+    76
+   ],
+   "alpha": true,
+   "bytes": 6374,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "0a07bc12df9fde7fc6e8cc7c0a1600b6bdd392ff",
+   "canvasRect": [
+    427,
+    471,
+    670,
+    76
+   ]
+  },
+  "worlds/chateau/chateau_deco_jardinieres": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_jardinieres.webp",
+   "size": [
+    896,
+    203
+   ],
+   "alpha": true,
+   "bytes": 16010,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "6e9d261d39cfa865f1ed70e337adf81567004a39",
+   "canvasRect": [
+    306,
+    473,
+    896,
+    203
+   ]
+  },
+  "worlds/chateau/chateau_deco_lanternes": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_lanternes.webp",
+   "size": [
+    365,
+    74
+   ],
+   "alpha": true,
+   "bytes": 3506,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "02b6a20161684199be801e94633e825947562068",
+   "canvasRect": [
+    586,
+    538,
+    365,
+    74
+   ]
+  },
+  "worlds/chateau/chateau_deco_statue_licorne": {
+   "path": "assets/graphics/worlds/chateau/chateau_deco_statue_licorne.webp",
+   "size": [
+    104,
+    164
+   ],
+   "alpha": true,
+   "bytes": 6402,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_05b",
+   "sha1": "23af1ee2ce424603bebeede97f226c1c7dd1fa29",
+   "canvasRect": [
+    160,
+    644,
+    104,
+    164
+   ]
   }
  },
  "scenes": [

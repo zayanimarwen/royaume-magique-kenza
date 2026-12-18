@@ -62,6 +62,47 @@ class IllustratedCastle extends StatefulWidget {
   static bool flagsVisible(int restored, Set<String> deco) =>
       restored >= 10 || (restored >= 7 && (deco.contains('flags_hearts') || deco.contains('flags_stars')));
 
+  /// Décorations illustrées (lot 05B) : surimpressions sur la toile du château.
+  /// Les feux d'artifice sont découpés en 4 gerbes qui scintillent chacune.
+  static const decoImages = <String, String>{
+    'flags_hearts': 'drapeaux_coeurs',
+    'flags_stars': 'drapeaux_etoiles',
+    'lanterns': 'lanternes',
+    'flower_boxes': 'jardinieres',
+    'garland': 'guirlande',
+    'balloons': 'ballons',
+    'topiary': 'buissons_tailles',
+    'pond_swans': 'cygnes',
+    'statue_unicorn': 'statue_licorne',
+  };
+  static const fireworkBursts = 4;
+
+  static String deco(String key) => '${_dir}deco_${decoImages[key]}';
+  static String firework(int i) => '${_dir}deco_feux_artifice_$i';
+
+  /// Vrai si la décoration [key] a son illustration au registre.
+  static bool hasDecoImage(String key, [AssetRegistry? registry]) {
+    final r = registry ?? AssetRegistry.instance;
+    if (key == 'fireworks') return r.has(firework(1));
+    final img = decoImages[key];
+    return img != null && r.has(deco(key));
+  }
+
+  /// Drapeau à emblème choisi (les cœurs l'emportent si les deux sont achetés).
+  static String? flagEmblem(Set<String> deco) => deco.contains('flags_hearts')
+      ? 'flags_hearts'
+      : deco.contains('flags_stars')
+      ? 'flags_stars'
+      : null;
+
+  /// Décorations qui restent dessinées par [CastlePainter] : celles sans
+  /// illustration, et les petits mâts provisoires tant que les toits manquent.
+  static Set<String> paintedDecorations(int restored, Set<String> deco, [AssetRegistry? registry]) => {
+    for (final k in deco)
+      if (!hasDecoImage(k, registry) || ((k == 'flags_hearts' || k == 'flags_stars') && !flagsVisible(restored, deco)))
+        k,
+  };
+
   static bool fountainVisible(int restored, Set<String> deco) => restored >= 11 || deco.contains('fountain');
   static bool rainbowVisible(int restored, Set<String> deco) => restored >= 12 || deco.contains('rainbow');
 
@@ -150,7 +191,42 @@ class _IllustratedCastleState extends State<IllustratedCastle> with SingleTicker
       return Positioned.fromRect(key: ValueKey(id), rect: rect, child: img);
     }
 
+    final clock = widget.clock;
+
+    /// Calque de décoration animé par l'horloge (immobile en mouvement réduit).
+    Widget moving(String id, ({double dx, double dy, double scale, double opacity}) Function(double t) motion) {
+      if (clock == null) return layer(id);
+      return AnimatedBuilder(
+        key: ValueKey('anim_$id'),
+        animation: clock.controller,
+        builder: (context, _) {
+          final m = motion(clock.seconds);
+          final base = layer(id, opacity: m.opacity);
+          if (base is! Positioned) return const SizedBox.shrink();
+          return Positioned(
+            left: base.left! + m.dx * s,
+            top: base.top! + m.dy * s,
+            width: base.width,
+            height: base.height,
+            child: Transform.scale(scale: m.scale, child: base.child),
+          );
+        },
+      );
+    }
+
     final children = <Widget>[];
+    // Feux d'artifice : derrière tout le château (ciel).
+    if (deco.contains('fireworks') && IllustratedCastle.hasDecoImage('fireworks', reg)) {
+      for (var i = 1; i <= IllustratedCastle.fireworkBursts; i++) {
+        children.add(
+          moving(IllustratedCastle.firework(i), (t) {
+            final ph = ((t / 2.6) + i * 0.27) % 1.0;
+            final pulse = math.sin(ph * math.pi);
+            return (dx: 0, dy: 0, scale: 0.86 + 0.14 * pulse, opacity: 0.35 + 0.65 * pulse);
+          }),
+        );
+      }
+    }
     if (widget.scenery) children.add(layer('${IllustratedCastle._dir}far'));
     children.add(layer('${IllustratedCastle._dir}socle'));
     for (final n in IllustratedCastle.ruinPieces) {
@@ -173,12 +249,36 @@ class _IllustratedCastleState extends State<IllustratedCastle> with SingleTicker
         children.add(layer('${IllustratedCastle._dir}fontaine_endormie', opacity: ruinFade));
       }
       final o = partOpacity(n);
-      children.add(layer(IllustratedCastle.part(n), opacity: o, grow: o < 1 ? 0.06 * (1 - o) : 0));
+      // Drapeaux à emblème : l'illustration remplace les drapeaux standard (mêmes mâts, jamais les deux).
+      final emblem = n == 10 ? IllustratedCastle.flagEmblem(deco) : null;
+      final id = emblem != null && IllustratedCastle.hasDecoImage(emblem, reg)
+          ? IllustratedCastle.deco(emblem)
+          : IllustratedCastle.part(n);
+      children.add(layer(id, opacity: o, grow: o < 1 ? 0.06 * (1 - o) : 0));
     }
     if (!IllustratedCastle.fountainVisible(restored, deco)) {
       children.add(layer('${IllustratedCastle._dir}fontaine_endormie'));
     }
-    final clock = widget.clock;
+    // Décorations illustrées, devant leur support.
+    for (final k in const ['statue_unicorn', 'topiary', 'flower_boxes', 'garland', 'lanterns']) {
+      if (deco.contains(k) && IllustratedCastle.hasDecoImage(k, reg)) children.add(layer(IllustratedCastle.deco(k)));
+    }
+    if (deco.contains('pond_swans') && IllustratedCastle.hasDecoImage('pond_swans', reg)) {
+      children.add(
+        moving(
+          IllustratedCastle.deco('pond_swans'),
+          (t) => (dx: 5 * math.sin(2 * math.pi * t / 6), dy: 0.0, scale: 1.0, opacity: 1.0),
+        ),
+      );
+    }
+    if (deco.contains('balloons') && IllustratedCastle.hasDecoImage('balloons', reg)) {
+      children.add(
+        moving(
+          IllustratedCastle.deco('balloons'),
+          (t) => (dx: 0.0, dy: 4 * math.sin(2 * math.pi * t / 3.2), scale: 1.0, opacity: 1.0),
+        ),
+      );
+    }
     children.add(
       Positioned.fill(
         child: IgnorePointer(
@@ -206,7 +306,7 @@ class _IllustratedCastleState extends State<IllustratedCastle> with SingleTicker
 
   CastlePainter _decor(double? seconds) => CastlePainter(
     restored: widget.restoredParts,
-    decorations: widget.decorations,
+    decorations: IllustratedCastle.paintedDecorations(widget.restoredParts, widget.decorations),
     palette: widget.palette,
     t: seconds,
     illustrated: true,

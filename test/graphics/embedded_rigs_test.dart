@@ -31,7 +31,7 @@ void main() {
 
   test('Zakaria : clips propres, pièces du salut, dix visèmes', () {
     final rig = reg.rig('zakaria_tq')!;
-    for (final c in ['salut', 'celebration', 'danse']) {
+    for (final c in ['salut', 'celebration', 'danse', 'encouragement']) {
       final name = rig.clipOverrides[c]!;
       expect(builtinClips.containsKey(name), isTrue, reason: name);
     }
@@ -67,6 +67,22 @@ void main() {
       last = now;
     }
     expect(switches, 4, reason: 'deux claps par cycle');
+  });
+
+  test('Zakaria : salut et pouce (lot 09) remplacent le bras gauche sans fondu', () {
+    final rig = reg.rig('zakaria_tq')!;
+    for (final (mood, piece) in [('salut', 'salut'), ('encouragement', 'pouce')]) {
+      expect(rig.pieces.firstWhere((p) => p.id == piece).hidden, isTrue);
+      final clip = builtinClips[rig.clipOverrides[mood]!]!;
+      final props = {for (final t in clip.tracks) '${t.piece}.${t.prop.name}'};
+      expect(props, containsAll(['$piece.show', 'bras_g.opacity', 'avant_bras_g.opacity', 'manche_g.opacity']));
+      // Jamais de bras articulé visible en même temps que la retouche.
+      for (final t in clip.tracks.where((t) => t.prop == RigProp.opacity)) {
+        for (var i = 0; i <= 20; i++) {
+          expect(t.valueAt(i / 20), 0, reason: '${t.piece} $mood');
+        }
+      }
+    }
   });
 
   test('Zakaria endormi : expressions du réveil et respiration propre', () {

@@ -101,6 +101,8 @@ flutter:
     - assets/graphics/worlds/grotte/
     - assets/graphics/worlds/ile/
     - assets/graphics/worlds/chateau/
+    - assets/graphics/story/
+    - assets/graphics/worlds/fete/
     - assets/graphics/games/bulles/
     - assets/graphics/games/dragon_sons/
     - assets/graphics/games/foret_rimes/

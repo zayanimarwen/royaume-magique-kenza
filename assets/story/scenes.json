@@ -1,6 +1,6 @@
 {
  "format": "royaume-scenes/1",
- "notes": "Scènes narratives (STORYBOARD.md § 4). qui = luna | kenza | zakaria | narrateur. decor = monde de l'aventure, chateau, tour, carte. {monde}, {gardien}, {objet} sont remplacés. Une réplique : 12 mots maximum, 6 pour Kenza. « expressions » ({\"zakaria\": \"baille\"}) : expression du prince endormi à partir de cette réplique (sommeil, sourire, murmure, baille, oeil_ouvert).",
+ "notes": "Scènes narratives (STORYBOARD.md § 4). qui = luna | kenza | zakaria | narrateur. decor = monde de l'aventure, chateau, tour, carte, fete (pré de la fête, lot 09), retrouvailles (illustration fixe, sans personnages animés). {monde}, {gardien}, {objet} sont remplacés. Une réplique : 12 mots maximum, 6 pour Kenza. « expressions » ({\"zakaria\": \"baille\"}) : expression du prince endormi à partir de cette réplique (sommeil, sourire, murmure, baille, oeil_ouvert).",
  "scenes": {
   "S00": {
    "titre": "Le début de l'aventure",
@@ -567,13 +567,20 @@
       {
        "qui": "zakaria",
        "texte": "Merci, petite sœur ! Tu as appris plein de choses !",
-       "humeur": "happy"
+       "humeur": "encouraging"
       },
       {
        "qui": "kenza",
        "texte": "Zakaria ! Tu es réveillé !",
        "humeur": "celebrating"
-      },
+      }
+     ]
+    },
+    {
+     "decor": "retrouvailles",
+     "cast": [],
+     "effet": "confettis",
+     "repliques": [
       {
        "qui": "luna",
        "texte": "Bravo à vous deux !",
@@ -587,7 +594,7 @@
    "titre": "Zakaria rejoint l'aventure",
    "plans": [
     {
-     "decor": "chateau",
+     "decor": "fete",
      "cast": [
       {
        "qui": "kenza",
@@ -607,7 +614,7 @@
        "humeur": "happy"
       }
      ],
-     "effet": "bulles",
+     "effet": "fete",
      "repliques": [
       {
        "qui": "narrateur",
@@ -616,7 +623,7 @@
       {
        "qui": "zakaria",
        "texte": "Kenza, maintenant je veux jouer avec toi !",
-       "humeur": "happy"
+       "humeur": "waving"
       },
       {
        "qui": "kenza",
@@ -631,7 +638,7 @@
       {
        "qui": "zakaria",
        "texte": "Trois jeux par jour. Tu es prête ?",
-       "humeur": "waving"
+       "humeur": "encouraging"
       },
       {
        "qui": "kenza",

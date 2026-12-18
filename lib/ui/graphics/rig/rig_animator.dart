@@ -186,6 +186,19 @@ class RigAnimator {
       final k = moodBlend.clamp(0.0, 1.0);
       final e = k * k * (3 - 2 * k);
       final keys = {...a.xf.keys, ...b.xf.keys};
+      // D'une pose illustrée à une autre (salut → pouce…), les deux clips
+      // masquent le membre articulé : sans correction, il n'y aurait plus
+      // de bras pendant la transition. On le remet alors visible, il voyage
+      // d'une pose à l'autre, et la nouvelle illustration le relaie à la fin.
+      bool on(RigPose p, String id) => p.of(id).show > 0.5;
+      final swap = keys.any((id) => on(a, id) && !on(b, id)) && keys.any((id) => on(b, id) && !on(a, id));
+      double opacityOf(String id) {
+        final o = math.max(a.of(id).opacity, b.of(id).opacity);
+        if (!swap || o > 0) return o;
+        final piece = rig.piece(id);
+        return piece != null && !piece.hidden ? 1 : o;
+      }
+
       // Pas de fondu entre un membre articulé et sa pose illustrée (on
       // verrait deux bras) : pendant la transition, le membre articulé reste
       // visible et rejoint la pose ; l'illustration n'apparaît qu'à la fin
@@ -196,10 +209,7 @@ class RigAnimator {
             id: a
                 .of(id)
                 .lerp(b.of(id), e)
-                .withVisibility(
-                  opacity: math.max(a.of(id).opacity, b.of(id).opacity),
-                  show: math.min(a.of(id).show, b.of(id).show),
-                ),
+                .withVisibility(opacity: opacityOf(id), show: math.min(a.of(id).show, b.of(id).show)),
         },
         b.slots,
         b.fades,

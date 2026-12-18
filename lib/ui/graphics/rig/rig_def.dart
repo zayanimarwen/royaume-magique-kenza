@@ -499,18 +499,31 @@ final Map<String, RigClip> builtinClips = {
     _tr('tete', RigProp.rotation, [(0, 1.5), (0.5, 2.2), (1, 1.5)]),
   ]),
   // Zakaria (rig `zakaria_tq`, bras écartés en A) : ses clips remplacent
-  // salut, célébration et danse (champ `clips.remplace` du rig). Le bras
-  // articulé monte vers la pose illustrée « bras levé » pendant la
-  // transition, puis celle-ci le remplace sans fondu, manche courte comprise.
+  // salut, célébration, danse et encouragement (champ `clips.remplace` du
+  // rig). Salut (lot 09) : pendant la transition, le bras gauche de l'image
+  // monte (épaule +70°, coude +93°) vers la retouche « salut », qui le
+  // remplace ensuite sans fondu avec sa manche et son pan de cape.
   'salut_zakaria': _clip('salut_zakaria', 1.2, [
-    _tr('bras_d', RigProp.rotation, [(0, -70), (1, -70)]),
-    _tr('avant_bras_d', RigProp.rotation, [(0, -93), (1, -93)]),
-    _tr('bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
-    _tr('avant_bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
-    _tr('manche_d', RigProp.opacity, [(0, 0), (1, 0)]),
-    _tr('bras_leve', RigProp.show, [(0, 1), (1, 1)]),
-    _tr('bras_leve', RigProp.rotation, [(0, 0), (0.25, 5), (0.5, 0), (0.75, 5), (1, 0)]),
+    _tr('bras_g', RigProp.rotation, [(0, 70), (1, 70)]),
+    _tr('avant_bras_g', RigProp.rotation, [(0, 93), (1, 93)]),
+    _tr('bras_g', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('avant_bras_g', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('manche_g', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('salut', RigProp.show, [(0, 1), (1, 1)]),
+    _tr('racine', RigProp.dy, [(0, 0), (0.25, -0.006), (0.5, 0), (0.75, -0.006), (1, 0)]),
     _tr('tete', RigProp.rotation, [(0, 1.5), (0.5, 2.2), (1, 1.5)]),
+  ]),
+  // Encouragement (lot 09) : pouce levé devant la poitrine. L'avant-bras
+  // articulé se replie vers la poitrine pendant la transition, puis la
+  // retouche « pouce » le remplace sans fondu ; petit hochement de tête.
+  'encouragement_zakaria': _clip('encouragement_zakaria', 1.1, [
+    _tr('bras_g', RigProp.rotation, [(0, 5), (1, 5)]),
+    _tr('avant_bras_g', RigProp.rotation, [(0, -140), (1, -140)]),
+    _tr('bras_g', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('avant_bras_g', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('manche_g', RigProp.opacity, [(0, 0), (1, 0)]),
+    _tr('pouce', RigProp.show, [(0, 1), (1, 1)]),
+    _tr('tete', RigProp.rotation, [(0, 0), (0.5, 2.5), (1, 0)]),
   ]),
   // Célébration : petit saut et applaudissements. Pendant la transition, les
   // bras articulés se plient vers la poitrine ; l'illustration « mains

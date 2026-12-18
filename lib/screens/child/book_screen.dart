@@ -14,6 +14,7 @@ import '../../core/story/story.dart';
 import '../../ui/art/props.dart';
 import '../../ui/art/scenery.dart';
 import '../../ui/design/fairy.dart';
+import '../../ui/graphics/asset_registry.dart';
 import '../../ui/graphics/graphic_image.dart';
 import '../../ui/graphics/zakaria/zakaria_tower.dart';
 import 'map/map_data.dart';
@@ -28,6 +29,7 @@ class BookChapter {
     required this.badge,
     this.subtitle,
     this.towerStage,
+    this.illustration,
   });
 
   /// Identifiant stable (clé des tests) : `S00`, `S11_jardin`…
@@ -42,6 +44,9 @@ class BookChapter {
 
   /// Étape de la tour montrée en vignette (chapitres de la tour).
   final TowerStage? towerStage;
+
+  /// Illustration de la scène elle-même (lot 09), prioritaire sur le lieu.
+  final String? illustration;
 }
 
 String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
@@ -119,6 +124,7 @@ List<BookChapter> bookChapters(StoryState story) {
           place: 'tour_zakaria',
           badge: id == 'S16' ? PropKind.crown : PropKind.bubble,
           towerStage: stage,
+          illustration: id == 'S16' ? 'story/retrouvailles_illustration' : null,
         ),
       );
     }
@@ -132,6 +138,7 @@ List<BookChapter> bookChapters(StoryState story) {
         route: '/scene/S17',
         place: 'chateau_kenza',
         badge: PropKind.heart,
+        illustration: 'worlds/fete/fete_scene_bg',
       ),
     );
   }
@@ -168,6 +175,8 @@ class BookScreen extends ConsumerWidget {
                               spacing: 12,
                               runSpacing: 12,
                               children: [
+                                // La couverture ouvre le livre (même largeur qu'une carte).
+                                if (AssetRegistry.instance.has(BookCover.image)) BookCover(width: w),
                                 for (final c in chapters)
                                   _ChapterCard(app: app, chapter: c, width: w, onTap: () => context.push(c.route)),
                               ],
@@ -175,6 +184,63 @@ class BookScreen extends ConsumerWidget {
                           );
                         },
                       ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Couverture illustrée du livre (lot 09) ; le titre est écrit par
+/// l'application, dans le bandeau violet au-dessus du médaillon.
+class BookCover extends StatelessWidget {
+  const BookCover({super.key, required this.width});
+  final double width;
+
+  static const image = 'story/livre_aventure_couverture';
+
+  @override
+  Widget build(BuildContext context) {
+    final h = width * 4 / 3;
+    return SizedBox(
+      key: const ValueKey('book_cover'),
+      width: width,
+      height: h,
+      child: DecoratedBox(
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(14), boxShadow: Fairy.softShadow(depth: 6)),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(14),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              GraphicImage(
+                image,
+                fit: BoxFit.fill,
+                fallback: (_) => const ColoredBox(color: Color(0xFFB49AEB)),
+              ),
+              // Bandeau libre de l'illustration : entre l'ornement du haut (10 %)
+              // et le haut du médaillon (27 %), à droite de la reliure (12 %).
+              Positioned(
+                left: width * 0.14,
+                right: width * 0.06,
+                top: h * 0.105,
+                height: h * 0.16,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'Le livre\nde l’aventure',
+                    textAlign: TextAlign.center,
+                    style: kidText(30, const Color(0xFFFFF5E3)).copyWith(
+                      height: 1.05,
+                      shadows: const [
+                        Shadow(color: Color(0xFF39245D), blurRadius: 0, offset: Offset(0, 2)),
+                        Shadow(color: Color(0xAA39245D), blurRadius: 6),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -264,21 +330,34 @@ class _ChapterCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Center(
-                      child: chapter.towerStage != null && towerLayersAvailable()
-                          ? SizedBox(
-                              width: pic * 0.92,
-                              height: pic * 0.92,
-                              child: ZakariaTowerArt(stage: chapter.towerStage!, reduceMotion: true),
-                            )
-                          : place == null
-                          ? Prop(kind: chapter.badge, size: pic * 0.7)
-                          : GraphicImage(
-                              place.assetId,
-                              size: pic * 0.92,
-                              fallback: (_) => Prop(kind: place.icon, size: pic * 0.7),
-                            ),
-                    ),
+                    if (chapter.illustration != null && AssetRegistry.instance.has(chapter.illustration!))
+                      Positioned.fill(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(18),
+                          child: GraphicImage(
+                            chapter.illustration!,
+                            key: ValueKey('chapter_pic_${chapter.id}'),
+                            fit: BoxFit.cover,
+                            fallback: (_) => const SizedBox.shrink(),
+                          ),
+                        ),
+                      )
+                    else
+                      Center(
+                        child: chapter.towerStage != null && towerLayersAvailable()
+                            ? SizedBox(
+                                width: pic * 0.92,
+                                height: pic * 0.92,
+                                child: ZakariaTowerArt(stage: chapter.towerStage!, reduceMotion: true),
+                              )
+                            : place == null
+                            ? Prop(kind: chapter.badge, size: pic * 0.7)
+                            : GraphicImage(
+                                place.assetId,
+                                size: pic * 0.92,
+                                fallback: (_) => Prop(kind: place.icon, size: pic * 0.7),
+                              ),
+                      ),
                     Positioned(
                       right: 4,
                       bottom: 4,

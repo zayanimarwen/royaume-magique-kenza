@@ -8,6 +8,7 @@ library;
 
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,6 +24,7 @@ import '../../../ui/art/princess.dart';
 import '../../../ui/art/props.dart';
 import '../../../ui/art/scenery.dart';
 import '../../../ui/design/fairy.dart';
+import '../../../ui/design/fete_effects.dart';
 import '../../../ui/design/world_backdrop.dart';
 import '../../../ui/graphics/asset_registry.dart';
 import '../../../ui/graphics/gardiens/guardian_figure.dart';
@@ -325,6 +327,67 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
         _ => LunaMood.idle,
       };
 
+  /// Illustration fixe d'un moment clé (retrouvailles) : en paysage, elle
+  /// remplit l'écran ; en portrait, elle reste entière (personnages au
+  /// centre) au-dessus du sous-titre, sur la même image floutée.
+  Widget _fixedIllustration(String id, Widget fallback) {
+    if (!AssetRegistry.instance.has(id)) return fallback;
+    return LayoutBuilder(
+      builder: (context, c) {
+        final full = GraphicImage(
+          id,
+          key: ValueKey('scene_illustration_$id'),
+          fit: BoxFit.cover,
+          fallback: (_) => fallback,
+        );
+        if (c.maxWidth >= c.maxHeight * 1.1) return full;
+        final panelH = math.max(110.0, c.maxHeight * 0.17);
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            ImageFiltered(
+              imageFilter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+              child: ColorFiltered(
+                colorFilter: const ColorFilter.mode(Color(0xFFB9A6E0), BlendMode.modulate),
+                child: GraphicImage(id, fit: BoxFit.cover, fallback: (_) => fallback),
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              bottom: panelH,
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: AspectRatio(
+                    aspectRatio: 4 / 3,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(26),
+                        border: Border.all(color: const Color(0xFFFFC94A), width: 4),
+                        boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 18, offset: Offset(0, 6))],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(22),
+                        child: GraphicImage(
+                          id,
+                          key: ValueKey('scene_illustration_$id'),
+                          fit: BoxFit.cover,
+                          fallback: (_) => fallback,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   /// Décor d'un monde de l'aventure : le fond illustré d'un de ses jeux
   /// (même lieu), sinon le paysage dessiné du thème.
   Widget _worldDecor(String decor, Widget drawn) {
@@ -367,7 +430,12 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
     final s = _script;
     final plan = s?.plans[_plan];
     final decor = plan?.decor ?? 'tour';
-    final background = decor == 'tour'
+    final background = decor == 'retrouvailles'
+        ? _fixedIllustration(
+            'story/retrouvailles_illustration',
+            SceneryBackground.themed(kind: t.scene, animate: !_reduce),
+          )
+        : decor == 'tour'
         ? LayeredScene(
             scene: 'worlds/tour_zakaria_sommet',
             reduceMotion: _reduce,
@@ -389,6 +457,9 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
             fit: StackFit.expand,
             children: [
               Positioned.fill(child: background),
+              // Feux d'artifice dans le ciel, derrière les personnages.
+              if (plan?.effect == 'fete' && !_reduce)
+                const Positioned.fill(child: FeteEffects(key: ValueKey('scene_feux'), confetti: false)),
               if (plan != null) Positioned.fill(child: _stage(plan, decor == 'tour')),
               SafeArea(child: _hud(decor == 'tour')),
             ],
@@ -422,7 +493,10 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
       // Le gardien est dessiné derrière Kenza et Luna (ailes, bras levé).
       final order = [...plan.cast.where((c) => c.who == 'gardien'), ...plan.cast.where((c) => c.who != 'gardien')];
       for (final cast in order) {
-        final cx = portrait ? (crowded ? 0.06 + 0.86 * cast.x : 0.14 + 0.72 * cast.x) * w : cast.x * w;
+        // Fête (lot 09) en paysage : les grappes de ballons du premier plan
+        // occupent les bords ; les personnages se resserrent vers le centre.
+        final lx = plan.decor == 'fete' ? 0.5 + (cast.x - 0.5) * 0.62 : cast.x;
+        final cx = portrait ? (crowded ? 0.06 + 0.86 * cast.x : 0.14 + 0.72 * cast.x) * w : lx * w;
         Widget? body;
         double bw = 0, bh = 0, bottomY = ground;
         switch (cast.who) {
@@ -587,6 +661,10 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
             ),
           ),
         );
+      }
+      // Confettis illustrés (lot 09) devant les personnages, sous le sous-titre.
+      if ((plan.effect == 'fete' || plan.effect == 'confettis') && !_reduce) {
+        children.add(const Positioned.fill(child: FeteEffects(key: ValueKey('scene_confettis'), fireworks: false)));
       }
       if (plan.effect == 'bulles' && !_reduce) {
         children.add(Positioned.fill(child: const IgnorePointer(child: _SoapBubbles())));

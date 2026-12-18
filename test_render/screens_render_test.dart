@@ -128,7 +128,7 @@ void main() {
         }
         if (r.key == 'livre') {
           final st = app.rewards.story;
-          st.scenes.addAll({'S00', 'S01', 'S02', 'S03', 'S12'});
+          st.scenes.addAll({'S00', 'S01', 'S02', 'S03', 'S12', 'S16', 'S17'});
           st.fragments.addAll({'jardin.1', 'jardin.2', 'jardin.3', 'gare.1', 'gare.2', 'gare.3'});
           st.magic.add('gare');
         }

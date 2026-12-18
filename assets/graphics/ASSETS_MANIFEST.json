@@ -7249,6 +7249,468 @@
    ],
    "lot": "lot_04e",
    "sha1": "6a1467614f77363aa7e658044359b46a9283d175"
+  },
+  "characters/zakaria/zakaria_tq_salut": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_salut.webp",
+   "size": [
+    280,
+    770
+   ],
+   "alpha": true,
+   "bytes": 42480,
+   "anchor": [
+    0.5,
+    0.968
+   ],
+   "lot": "lot_09",
+   "sha1": "711cf9906db3abfaeb77c2e3f23a6fab902900d5",
+   "canvasRect": [
+    183,
+    207,
+    280,
+    770
+   ]
+  },
+  "characters/zakaria/zakaria_tq_pouce": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_pouce.webp",
+   "size": [
+    364,
+    555
+   ],
+   "alpha": true,
+   "bytes": 37660,
+   "anchor": [
+    0.5,
+    0.968
+   ],
+   "lot": "lot_09",
+   "sha1": "7499a024ed03c7f5d2240b0a7463a4c9e8cea96d",
+   "canvasRect": [
+    215,
+    419,
+    364,
+    555
+   ]
+  },
+  "worlds/fete/fete_scene_bg": {
+   "path": "assets/graphics/worlds/fete/fete_scene_bg.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 420048,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "7b4723ba45da519b737fcb2c1a4d787955d364ee"
+  },
+  "worlds/fete/fete_scene_near": {
+   "path": "assets/graphics/worlds/fete/fete_scene_near.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": true,
+   "bytes": 381194,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "f575dc0b6fc713bd4a929aa8a5f4b4d86229641d"
+  },
+  "story/retrouvailles_illustration": {
+   "path": "assets/graphics/story/retrouvailles_illustration.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 514012,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "f9a8f06ffbfe4aebfef90f9f08df7dd537ea8685"
+  },
+  "story/livre_aventure_couverture": {
+   "path": "assets/graphics/story/livre_aventure_couverture.webp",
+   "size": [
+    1536,
+    2048
+   ],
+   "alpha": false,
+   "bytes": 633904,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "35440ff55d6360e5facc828f56cf76cc68a00f81"
+  },
+  "worlds/fete/confetti_01": {
+   "path": "assets/graphics/worlds/fete/confetti_01.webp",
+   "size": [
+    150,
+    148
+   ],
+   "alpha": true,
+   "bytes": 4312,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "f89488aa4e081248bdd5f7a648b8c7c6f0cb9902"
+  },
+  "worlds/fete/confetti_02": {
+   "path": "assets/graphics/worlds/fete/confetti_02.webp",
+   "size": [
+    114,
+    164
+   ],
+   "alpha": true,
+   "bytes": 3780,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "0ed565dee058f6199f94775f01570da6d5298f27"
+  },
+  "worlds/fete/confetti_03": {
+   "path": "assets/graphics/worlds/fete/confetti_03.webp",
+   "size": [
+    134,
+    137
+   ],
+   "alpha": true,
+   "bytes": 3530,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "645bb470cede6948fef16c91517f97f06ca3d348"
+  },
+  "worlds/fete/confetti_04": {
+   "path": "assets/graphics/worlds/fete/confetti_04.webp",
+   "size": [
+    116,
+    126
+   ],
+   "alpha": true,
+   "bytes": 2734,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "29952632d17c5570b83ae42c408525bc944064f5"
+  },
+  "worlds/fete/confetti_05": {
+   "path": "assets/graphics/worlds/fete/confetti_05.webp",
+   "size": [
+    150,
+    143
+   ],
+   "alpha": true,
+   "bytes": 3286,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "2015fd07c4798d60566855f8b0cdd9ba37ae8e93"
+  },
+  "worlds/fete/confetti_06": {
+   "path": "assets/graphics/worlds/fete/confetti_06.webp",
+   "size": [
+    94,
+    126
+   ],
+   "alpha": true,
+   "bytes": 2550,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "ab2b2f04ae1254564dde27a1e240b6d7ee25946b"
+  },
+  "worlds/fete/confetti_07": {
+   "path": "assets/graphics/worlds/fete/confetti_07.webp",
+   "size": [
+    132,
+    214
+   ],
+   "alpha": true,
+   "bytes": 3058,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "537bad56cd4bfa7e3a33382f38e880037e8cd051"
+  },
+  "worlds/fete/confetti_08": {
+   "path": "assets/graphics/worlds/fete/confetti_08.webp",
+   "size": [
+    101,
+    174
+   ],
+   "alpha": true,
+   "bytes": 4530,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "7c1a3dbac558dee9b5a65b4540b261ed22cc0bc6"
+  },
+  "worlds/fete/confetti_09": {
+   "path": "assets/graphics/worlds/fete/confetti_09.webp",
+   "size": [
+    151,
+    144
+   ],
+   "alpha": true,
+   "bytes": 3534,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "f6d87eab7d018123fda9839eb60a30af21dffd42"
+  },
+  "worlds/fete/confetti_10": {
+   "path": "assets/graphics/worlds/fete/confetti_10.webp",
+   "size": [
+    137,
+    117
+   ],
+   "alpha": true,
+   "bytes": 2798,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "17c5054036856637182737097c9ef9ab0e3c1bd9"
+  },
+  "worlds/fete/confetti_11": {
+   "path": "assets/graphics/worlds/fete/confetti_11.webp",
+   "size": [
+    120,
+    134
+   ],
+   "alpha": true,
+   "bytes": 3144,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "201f3b9a25d69192c57a8643218aef0b8780b1df"
+  },
+  "worlds/fete/confetti_12": {
+   "path": "assets/graphics/worlds/fete/confetti_12.webp",
+   "size": [
+    130,
+    151
+   ],
+   "alpha": true,
+   "bytes": 3954,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "20ca46d1969e853fec28ba1539b6768ba400beaa"
+  },
+  "worlds/fete/confetti_13": {
+   "path": "assets/graphics/worlds/fete/confetti_13.webp",
+   "size": [
+    152,
+    148
+   ],
+   "alpha": true,
+   "bytes": 3598,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "406ba07b86dae464c81603fd750792664548adbc"
+  },
+  "worlds/fete/confetti_14": {
+   "path": "assets/graphics/worlds/fete/confetti_14.webp",
+   "size": [
+    95,
+    127
+   ],
+   "alpha": true,
+   "bytes": 2430,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "1f384a98af76544044adb06bf0b6f4d1cd15a01c"
+  },
+  "worlds/fete/confetti_15": {
+   "path": "assets/graphics/worlds/fete/confetti_15.webp",
+   "size": [
+    137,
+    119
+   ],
+   "alpha": true,
+   "bytes": 3066,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "6c62995ffa753ea0bbb85665f88e93f43782238d"
+  },
+  "worlds/fete/confetti_16": {
+   "path": "assets/graphics/worlds/fete/confetti_16.webp",
+   "size": [
+    150,
+    142
+   ],
+   "alpha": true,
+   "bytes": 3570,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "a2503b4c9a67b9184eb68a2a4392a4d01afc412f"
+  },
+  "worlds/fete/confetti_17": {
+   "path": "assets/graphics/worlds/fete/confetti_17.webp",
+   "size": [
+    134,
+    118
+   ],
+   "alpha": true,
+   "bytes": 2884,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "09b651ab859cb24b3c2311eb815ed5e90e2accf5"
+  },
+  "worlds/fete/confetti_18": {
+   "path": "assets/graphics/worlds/fete/confetti_18.webp",
+   "size": [
+    178,
+    108
+   ],
+   "alpha": true,
+   "bytes": 3118,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "92bb4a7a986060c46cbf6422ebbd3ded0b63abe5"
+  },
+  "worlds/fete/confetti_19": {
+   "path": "assets/graphics/worlds/fete/confetti_19.webp",
+   "size": [
+    115,
+    124
+   ],
+   "alpha": true,
+   "bytes": 3320,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "f6c7d8ccda26d9d673e75024ccd14f8ad7bd595d"
+  },
+  "worlds/fete/confetti_20": {
+   "path": "assets/graphics/worlds/fete/confetti_20.webp",
+   "size": [
+    96,
+    132
+   ],
+   "alpha": true,
+   "bytes": 2346,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "621189c21e5c49010563a46ab8a9c275a6d3c55e"
+  },
+  "worlds/fete/feu_1": {
+   "path": "assets/graphics/worlds/fete/feu_1.webp",
+   "size": [
+    507,
+    457
+   ],
+   "alpha": true,
+   "bytes": 105064,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "08fd6de3424a4e7d2230801e870bf86c23fefa85"
+  },
+  "worlds/fete/feu_2": {
+   "path": "assets/graphics/worlds/fete/feu_2.webp",
+   "size": [
+    565,
+    484
+   ],
+   "alpha": true,
+   "bytes": 119790,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "2d544830cce71b7f5150617fcd9b39367416f724"
+  },
+  "worlds/fete/feu_3": {
+   "path": "assets/graphics/worlds/fete/feu_3.webp",
+   "size": [
+    486,
+    447
+   ],
+   "alpha": true,
+   "bytes": 101436,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "f6ba58cd96ecd38a5b29fa970f2b5106ebdba14b"
+  },
+  "worlds/fete/feu_4": {
+   "path": "assets/graphics/worlds/fete/feu_4.webp",
+   "size": [
+    517,
+    465
+   ],
+   "alpha": true,
+   "bytes": 103798,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_09",
+   "sha1": "186993aaf1a64f324b555c6fc7a6b7beef55395a"
   }
  },
  "scenes": [

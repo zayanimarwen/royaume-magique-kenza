@@ -248,6 +248,30 @@ class _OrderMechanicState extends State<OrderMechanic> {
         final w = box.maxWidth;
         final h = box.maxHeight;
         final hasStim = ex.stimulus != null || (ex.mode != ReadingMode.autonomous && ex.stimulusSpeak != null);
+        // Téléphone en paysage : la consigne passe à gauche, le train garde
+        // toute la hauteur (sinon wagons et pancartes deviennent minuscules).
+        if (skin == Skin.train && hasStim && !_showModel && w > h * 1.5 && h < 460) {
+          final side = (w * 0.26).clamp(150.0, 240.0);
+          final geo = _Geo.compute(this, w - side, h, false);
+          return Row(
+            children: [
+              SizedBox(
+                width: side,
+                child: Center(
+                  child: StimulusArea(bridge: b, maxHeight: math.min(h * 0.55, 170.0)),
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  children: [
+                    Expanded(flex: 5, child: _board(geo)),
+                    Expanded(flex: 4, child: _tray(geo)),
+                  ],
+                ),
+              ),
+            ],
+          );
+        }
         final stimH = hasStim ? (h * 0.22).clamp(92.0, 170.0) : 0.0;
         final modelH = _showModel ? (h * 0.1).clamp(40.0, 72.0) : 0.0;
         final rest = math.max(120.0, h - stimH - modelH - (hasStim ? 12 : 8));

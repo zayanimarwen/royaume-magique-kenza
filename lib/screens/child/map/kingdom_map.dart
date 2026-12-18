@@ -430,7 +430,13 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
     }
     // Kenza et Luna.
     final kh = 0.20 * mapH;
-    final bob = _walk.isAnimating ? (math.sin(_walk.value * math.pi * 10).abs() * 0.012 * mapH) : 0.0;
+    final walking = _walk.isAnimating;
+    final step = _walk.value * math.pi * 10; // une demi-période = un pas
+    final bob = walking ? (math.sin(step).abs() * 0.012 * mapH) : 0.0;
+    // En attendant un vrai cycle de marche illustré : Kenza se balance d'un
+    // pied sur l'autre, Luna trotte à contretemps.
+    final sway = walking ? math.sin(step) * 0.06 : 0.0;
+    final trot = walking ? math.cos(step).abs() * 0.010 * mapH : 0.0;
     items.add((
       avatar.dy,
       Positioned(
@@ -447,17 +453,24 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
                 Positioned(
                   left: kh * 0.50,
                   bottom: -kh * 0.02,
-                  child: LunaWidget(
-                    look: app.profile.lunaLook,
-                    size: kh * 0.72,
-                    mood: _walk.isAnimating ? LunaMood.happy : LunaMood.idle,
-                    reduceMotion: _reduce,
+                  child: Transform.translate(
+                    offset: Offset(0, -trot),
+                    child: LunaWidget(
+                      look: app.profile.lunaLook,
+                      size: kh * 0.72,
+                      mood: walking ? LunaMood.happy : LunaMood.idle,
+                      reduceMotion: _reduce,
+                    ),
                   ),
                 ),
                 Positioned(
                   left: 0,
                   bottom: 0,
-                  child: PrincessAvatar(look: app.profile.avatarLook, size: kh, animate: !_reduce),
+                  child: Transform.rotate(
+                    angle: sway,
+                    alignment: Alignment.bottomCenter,
+                    child: PrincessAvatar(look: app.profile.avatarLook, size: kh, animate: !_reduce),
+                  ),
                 ),
               ],
             ),

@@ -1,55 +1,353 @@
 {
-  "format": "royaume-rig/1",
-  "id": "kenza_tq",
-  "personnage": "kenza",
-  "canvas": [1024, 1536],
-  "sol": [0.500, 0.8685],
-  "cadre": [0.240, 0.140, 0.810, 0.875],
-  "retournable": true,
-  "note": "Lot 01 b (17/12), pose v2 avec diadème. Bras découpés par Claude dans la pose en deux segments, épaule et coude arrondis (bras_d_bas + avant_bras_d = côté gauche de l'image, bras_g_bas + avant_bras_g = côté droit) et glissés sous les manches (robe_haut = partie rose des manches, robe_haut_garniture = leurs liserés dorés ; robe_bas = tissu rose de la robe, teinté selon la garde-robe). Yeux et bouches = zones modifiées des retouches.",
-  "pieces": [
-    {"id": "corps", "img": "characters/kenza/kenza_tq_corps", "pivot": [0.500, 0.8685], "z": 1},
-    {"id": "robe", "img": "characters/kenza/kenza_tq_robe_bas", "parent": "corps", "pivot": [0.500, 0.8685], "z": 1.5, "teinte": "look.dress"},
-    {"id": "bras_g", "img": "characters/kenza/kenza_tq_bras_d_bas", "parent": "corps", "pivot": [0.4180, 0.4961], "z": 2},
-    {"id": "avant_bras_g", "img": "characters/kenza/kenza_tq_avant_bras_d", "parent": "bras_g", "pivot": [0.3672, 0.5501], "z": 2.05},
-    {"id": "bras_d", "img": "characters/kenza/kenza_tq_bras_g_bas", "parent": "corps", "pivot": [0.6172, 0.5026], "z": 2.1},
-    {"id": "avant_bras_d", "img": "characters/kenza/kenza_tq_avant_bras_g", "parent": "bras_d", "pivot": [0.6484, 0.5482], "z": 2.15},
-    {"id": "bras_leve", "img": "characters/kenza/kenza_tq_bras_g_haut", "parent": "corps", "pivot": [0.6172, 0.5026], "z": 2.2, "cache": true},
-    {"id": "bras_leve_manche", "img": "characters/kenza/kenza_tq_bras_g_haut_manche", "parent": "bras_leve", "pivot": [0.6172, 0.5026], "z": 2.21, "teinte": "look.dress", "cache": true},
-    {"id": "manches", "img": "characters/kenza/kenza_tq_robe_haut", "parent": "corps", "pivot": [0.5, 0.45], "z": 3, "teinte": "look.dress"},
-    {"id": "liseres", "img": "characters/kenza/kenza_tq_robe_haut_garniture", "parent": "corps", "pivot": [0.5, 0.45], "z": 3.1},
-    {"id": "tete", "img": "characters/kenza/kenza_tq_tete", "parent": "corps", "pivot": [0.5469, 0.4167], "z": 4},
-    {"id": "yeux", "emplacement": "yeux", "parent": "tete", "pivot": [0.5469, 0.4167], "z": 5},
-    {"id": "bouche", "emplacement": "bouche", "parent": "tete", "pivot": [0.5469, 0.4167], "z": 6}
-  ],
-  "emplacements": {
-    "yeux": {"defaut": "ouverts", "images": {
-      "ouverts": "",
-      "mi_clos": "characters/kenza/kenza_tq_yeux_mi_clos",
-      "fermes": "characters/kenza/kenza_tq_yeux_fermes"
-    }},
-    "bouche": {"defaut": "fermee", "images": {
-      "fermee": "",
-      "m": "characters/kenza/kenza_tq_bouche_m",
-      "e": "characters/kenza/kenza_tq_bouche_e",
-      "a": "characters/kenza/kenza_tq_bouche_a",
-      "o": "characters/kenza/kenza_tq_bouche_o",
-      "i": "characters/kenza/kenza_tq_bouche_i",
-      "u": "characters/kenza/kenza_tq_bouche_u",
-      "f": "characters/kenza/kenza_tq_bouche_f",
-      "ch": "characters/kenza/kenza_tq_bouche_ch",
-      "s": "characters/kenza/kenza_tq_bouche_s"
-    }}
+ "format": "royaume-rig/1",
+ "id": "kenza_tq",
+ "personnage": "kenza",
+ "canvas": [
+  1024,
+  1536
+ ],
+ "sol": [
+  0.5,
+  0.8685
+ ],
+ "cadre": [
+  0.24,
+  0.14,
+  0.81,
+  0.875
+ ],
+ "retournable": true,
+ "note": "Lot 01 b (17/12), pose v2 avec diadème. Bras découpés par Claude dans la pose en deux segments, épaule et coude arrondis (bras_d_bas + avant_bras_d = côté gauche de l'image, bras_g_bas + avant_bras_g = côté droit) et glissés sous les manches (robe_haut = partie rose des manches, robe_haut_garniture = leurs liserés dorés ; robe_bas = tissu rose de la robe, teinté selon la garde-robe). Yeux et bouches = zones modifiées des retouches. Lot 08 (18/12) : tête sans diadème + emplacement couronne (diadème d'origine = état tiara), ailes derrière le corps, chaussures par-dessus la robe (bottines : corps et robe sans les chaussures d'origine), baguette tenue dans la main gauche de l'image (attache main_g, sous l'avant-bras).",
+ "pieces": [
+  {
+   "id": "ailes",
+   "emplacement": "ailes",
+   "parent": "corps",
+   "pivot": [
+    0.4,
+    0.46
+   ],
+   "z": 0.5
   },
-  "visemes": {"X": "fermee", "M": "m", "F": "f", "A": "a", "E": "e", "I": "i", "O": "o", "U": "u", "C": "ch", "S": "s"},
-  "expressions": {
-    "neutre": {"yeux": "ouverts", "bouche": "fermee"},
-    "sourire": {"yeux": "ouverts", "bouche": "fermee"},
-    "joie": {"yeux": "ouverts", "bouche": "a"},
-    "tendresse": {"yeux": "mi_clos", "bouche": "fermee"},
-    "reflexion": {"yeux": "mi_clos", "bouche": "m"},
-    "sommeil": {"yeux": "fermes", "bouche": "fermee"}
+  {
+   "id": "corps",
+   "pivot": [
+    0.5,
+    0.8685
+   ],
+   "z": 1,
+   "emplacement": "corps"
   },
-  "limites_rotation": {"tete": 2.5, "bras_g": 75, "bras_d": 100, "avant_bras_g": 150, "avant_bras_d": 150},
-  "obligatoires": ["corps", "robe", "tete", "yeux", "bouche", "bras_g", "bras_d", "avant_bras_g", "avant_bras_d", "manches", "liseres"]
+  {
+   "id": "robe",
+   "parent": "corps",
+   "pivot": [
+    0.5,
+    0.8685
+   ],
+   "z": 1.5,
+   "teinte": "look.dress",
+   "emplacement": "robe"
+  },
+  {
+   "id": "bras_g",
+   "img": "characters/kenza/kenza_tq_bras_d_bas",
+   "parent": "corps",
+   "pivot": [
+    0.418,
+    0.4961
+   ],
+   "z": 2
+  },
+  {
+   "id": "avant_bras_g",
+   "img": "characters/kenza/kenza_tq_avant_bras_d",
+   "parent": "bras_g",
+   "pivot": [
+    0.3672,
+    0.5501
+   ],
+   "z": 2.05
+  },
+  {
+   "id": "bras_d",
+   "img": "characters/kenza/kenza_tq_bras_g_bas",
+   "parent": "corps",
+   "pivot": [
+    0.6172,
+    0.5026
+   ],
+   "z": 2.1
+  },
+  {
+   "id": "avant_bras_d",
+   "img": "characters/kenza/kenza_tq_avant_bras_g",
+   "parent": "bras_d",
+   "pivot": [
+    0.6484,
+    0.5482
+   ],
+   "z": 2.15
+  },
+  {
+   "id": "bras_leve",
+   "img": "characters/kenza/kenza_tq_bras_g_haut",
+   "parent": "corps",
+   "pivot": [
+    0.6172,
+    0.5026
+   ],
+   "z": 2.2,
+   "cache": true
+  },
+  {
+   "id": "bras_leve_manche",
+   "img": "characters/kenza/kenza_tq_bras_g_haut_manche",
+   "parent": "bras_leve",
+   "pivot": [
+    0.6172,
+    0.5026
+   ],
+   "z": 2.21,
+   "teinte": "look.dress",
+   "cache": true
+  },
+  {
+   "id": "manches",
+   "img": "characters/kenza/kenza_tq_robe_haut",
+   "parent": "corps",
+   "pivot": [
+    0.5,
+    0.45
+   ],
+   "z": 3,
+   "teinte": "look.dress"
+  },
+  {
+   "id": "liseres",
+   "img": "characters/kenza/kenza_tq_robe_haut_garniture",
+   "parent": "corps",
+   "pivot": [
+    0.5,
+    0.45
+   ],
+   "z": 3.1
+  },
+  {
+   "id": "tete",
+   "img": "characters/kenza/kenza_tq_tete",
+   "parent": "corps",
+   "pivot": [
+    0.5469,
+    0.4167
+   ],
+   "z": 4
+  },
+  {
+   "id": "yeux",
+   "emplacement": "yeux",
+   "parent": "tete",
+   "pivot": [
+    0.5469,
+    0.4167
+   ],
+   "z": 5
+  },
+  {
+   "id": "bouche",
+   "emplacement": "bouche",
+   "parent": "tete",
+   "pivot": [
+    0.5469,
+    0.4167
+   ],
+   "z": 6
+  },
+  {
+   "id": "chaussures",
+   "emplacement": "chaussures",
+   "parent": "corps",
+   "pivot": [
+    0.5,
+    0.8685
+   ],
+   "z": 1.6
+  },
+  {
+   "id": "baguette",
+   "emplacement": "baguette",
+   "parent": "avant_bras_g",
+   "attache": "main_g",
+   "z": 2.04
+  },
+  {
+   "id": "couronne",
+   "emplacement": "couronne",
+   "parent": "tete",
+   "pivot": [
+    0.5469,
+    0.4167
+   ],
+   "z": 4.5
+  }
+ ],
+ "emplacements": {
+  "yeux": {
+   "defaut": "ouverts",
+   "images": {
+    "ouverts": "",
+    "mi_clos": "characters/kenza/kenza_tq_yeux_mi_clos",
+    "fermes": "characters/kenza/kenza_tq_yeux_fermes"
+   }
+  },
+  "bouche": {
+   "defaut": "fermee",
+   "images": {
+    "fermee": "",
+    "m": "characters/kenza/kenza_tq_bouche_m",
+    "e": "characters/kenza/kenza_tq_bouche_e",
+    "a": "characters/kenza/kenza_tq_bouche_a",
+    "o": "characters/kenza/kenza_tq_bouche_o",
+    "i": "characters/kenza/kenza_tq_bouche_i",
+    "u": "characters/kenza/kenza_tq_bouche_u",
+    "f": "characters/kenza/kenza_tq_bouche_f",
+    "ch": "characters/kenza/kenza_tq_bouche_ch",
+    "s": "characters/kenza/kenza_tq_bouche_s"
+   }
+  },
+  "corps": {
+   "defaut": "classic",
+   "lien": "look.shoes",
+   "images": {
+    "classic": "characters/kenza/kenza_tq_corps",
+    "bottines": "characters/kenza/kenza_tq_corps_pieds_nus"
+   }
+  },
+  "robe": {
+   "defaut": "classic",
+   "lien": "look.shoes",
+   "images": {
+    "classic": "characters/kenza/kenza_tq_robe_bas",
+    "bottines": "characters/kenza/kenza_tq_robe_bas_pieds_nus"
+   }
+  },
+  "ailes": {
+   "defaut": "none",
+   "lien": "look.wings",
+   "images": {
+    "none": "",
+    "butterfly": "characters/kenza/kenza_tq_ailes_papillon",
+    "fairy": "characters/kenza/kenza_tq_ailes_fee",
+    "stars": "characters/kenza/kenza_tq_ailes_etoiles"
+   }
+  },
+  "chaussures": {
+   "defaut": "classic",
+   "lien": "look.shoes",
+   "images": {
+    "classic": "",
+    "ballerines": "characters/kenza/kenza_tq_chaussures_ballerines_or",
+    "bottines": "characters/kenza/kenza_tq_chaussures_bottines",
+    "cristal": "characters/kenza/kenza_tq_chaussures_cristal"
+   }
+  },
+  "couronne": {
+   "defaut": "tiara",
+   "lien": "look.crown",
+   "images": {
+    "none": "",
+    "tiara": "characters/kenza/kenza_tq_couronne_tiara",
+    "crown": "characters/kenza/kenza_tq_couronne_crown",
+    "flowers": "characters/kenza/kenza_tq_couronne_flowers",
+    "star": "characters/kenza/kenza_tq_couronne_star"
+   }
+  },
+  "baguette": {
+   "defaut": "none",
+   "lien": "look.wand",
+   "prise": [
+    0.697,
+    0.697
+   ],
+   "images": {
+    "none": "",
+    "star": "characters/kenza/kenza_baguette_etoile",
+    "heart": "characters/kenza/kenza_baguette_coeur",
+    "moon": "characters/kenza/kenza_baguette_lune",
+    "flower": "characters/kenza/kenza_baguette_fleur"
+   }
+  }
+ },
+ "visemes": {
+  "X": "fermee",
+  "M": "m",
+  "F": "f",
+  "A": "a",
+  "E": "e",
+  "I": "i",
+  "O": "o",
+  "U": "u",
+  "C": "ch",
+  "S": "s"
+ },
+ "expressions": {
+  "neutre": {
+   "yeux": "ouverts",
+   "bouche": "fermee"
+  },
+  "sourire": {
+   "yeux": "ouverts",
+   "bouche": "fermee"
+  },
+  "joie": {
+   "yeux": "ouverts",
+   "bouche": "a"
+  },
+  "tendresse": {
+   "yeux": "mi_clos",
+   "bouche": "fermee"
+  },
+  "reflexion": {
+   "yeux": "mi_clos",
+   "bouche": "m"
+  },
+  "sommeil": {
+   "yeux": "fermes",
+   "bouche": "fermee"
+  }
+ },
+ "limites_rotation": {
+  "tete": 2.5,
+  "bras_g": 75,
+  "bras_d": 100,
+  "avant_bras_g": 150,
+  "avant_bras_d": 150
+ },
+ "obligatoires": [
+  "corps",
+  "robe",
+  "tete",
+  "yeux",
+  "bouche",
+  "bras_g",
+  "bras_d",
+  "avant_bras_g",
+  "avant_bras_d",
+  "manches",
+  "liseres"
+ ],
+ "attaches": {
+  "main_g": {
+   "parent": "avant_bras_g",
+   "pos": [
+    0.3154,
+    0.6165
+   ]
+  }
+ },
+ "clips": {
+  "remplace": {
+   "celebration": "celebration_kenza"
+  }
+ }
 }

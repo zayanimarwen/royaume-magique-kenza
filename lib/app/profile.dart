@@ -14,7 +14,7 @@ class Profile {
   final String companionName;
   final int skinIndex;
   final int hairColorIndex;
-  final String robe, couronne, baguette, coiffure, lunaCouleur, lunaAccessoire;
+  final String robe, couronne, baguette, coiffure, lunaCouleur, lunaAccessoire, ailes, chaussures;
   final String themeId;
   final bool onboarded;
 
@@ -30,6 +30,8 @@ class Profile {
     this.coiffure = 'coif_longs',
     this.lunaCouleur = 'luna_0',
     this.lunaAccessoire = 'lacc_noeud',
+    this.ailes = 'ail_aucune',
+    this.chaussures = 'chau_classiques',
     this.themeId = 'princesses',
     this.onboarded = false,
   });
@@ -46,6 +48,8 @@ class Profile {
     String? coiffure,
     String? lunaCouleur,
     String? lunaAccessoire,
+    String? ailes,
+    String? chaussures,
     String? themeId,
     bool? onboarded,
   }) => Profile(
@@ -60,6 +64,8 @@ class Profile {
     coiffure: coiffure ?? this.coiffure,
     lunaCouleur: lunaCouleur ?? this.lunaCouleur,
     lunaAccessoire: lunaAccessoire ?? this.lunaAccessoire,
+    ailes: ailes ?? this.ailes,
+    chaussures: chaussures ?? this.chaussures,
     themeId: themeId ?? this.themeId,
     onboarded: onboarded ?? this.onboarded,
   );
@@ -76,6 +82,8 @@ class Profile {
     'coif': coiffure,
     'lc': lunaCouleur,
     'la': lunaAccessoire,
+    'ail': ailes,
+    'chau': chaussures,
     'theme': themeId,
     'ok': onboarded,
   };
@@ -94,6 +102,8 @@ class Profile {
       coiffure: (j['coif'] ?? d.coiffure) as String,
       lunaCouleur: (j['lc'] ?? d.lunaCouleur) as String,
       lunaAccessoire: (j['la'] ?? d.lunaAccessoire) as String,
+      ailes: (j['ail'] ?? d.ailes) as String,
+      chaussures: (j['chau'] ?? d.chaussures) as String,
       themeId: migrateThemeId((j['theme'] ?? d.themeId) as String),
       onboarded: (j['ok'] ?? false) as bool,
     );
@@ -112,6 +122,8 @@ class Profile {
       hairStyle: HairStyle.values.asNameMap()[shopItem(coiffure)?.value] ?? HairStyle.long,
       crown: CrownStyle.values.asNameMap()[shopItem(couronne)?.value] ?? CrownStyle.tiara,
       wand: WandStyle.values.asNameMap()[shopItem(baguette)?.value] ?? WandStyle.star,
+      wings: WingStyle.values.asNameMap()[shopItem(ailes)?.value] ?? WingStyle.none,
+      shoes: ShoeStyle.values.asNameMap()[shopItem(chaussures)?.value] ?? ShoeStyle.classic,
     );
   }
 

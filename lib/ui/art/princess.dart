@@ -18,6 +18,12 @@ enum CrownStyle { none, tiara, crown, flowers, star }
 
 enum WandStyle { star, heart, moon, flower }
 
+/// Ailes portées dans le dos (dessinées derrière le corps).
+enum WingStyle { none, butterfly, fairy, stars }
+
+/// Chaussures (classic = souliers d'origine, de la couleur de la robe).
+enum ShoeStyle { classic, ballerines, bottines, cristal }
+
 /// Appearance of the princess avatar.
 @immutable
 class AvatarLook {
@@ -29,6 +35,8 @@ class AvatarLook {
     this.hairStyle = HairStyle.long,
     this.crown = CrownStyle.tiara,
     this.wand = WandStyle.star,
+    this.wings = WingStyle.none,
+    this.shoes = ShoeStyle.classic,
     this.wandColor = const Color(0xFFFFD34D),
     this.eyes = const Color(0xFF5A3A2A),
   });
@@ -40,6 +48,8 @@ class AvatarLook {
   final HairStyle hairStyle;
   final CrownStyle crown;
   final WandStyle wand;
+  final WingStyle wings;
+  final ShoeStyle shoes;
   final Color wandColor;
   final Color eyes;
 
@@ -51,6 +61,8 @@ class AvatarLook {
     HairStyle? hairStyle,
     CrownStyle? crown,
     WandStyle? wand,
+    WingStyle? wings,
+    ShoeStyle? shoes,
     Color? wandColor,
     Color? eyes,
   }) => AvatarLook(
@@ -61,6 +73,8 @@ class AvatarLook {
     hairStyle: hairStyle ?? this.hairStyle,
     crown: crown ?? this.crown,
     wand: wand ?? this.wand,
+    wings: wings ?? this.wings,
+    shoes: shoes ?? this.shoes,
     wandColor: wandColor ?? this.wandColor,
     eyes: eyes ?? this.eyes,
   );
@@ -182,7 +196,13 @@ class _PrincessAvatarState extends State<PrincessAvatar> with SingleTickerProvid
       // La « Robe rose » de départ (F48FB1) garde la robe illustrée d'origine :
       // la teinter la rendrait mauve terne.
       tints: {if (l.dress != d.dress && l.dress != const Color(0xFFF48FB1)) 'look.dress': l.dress},
-      choices: {'look.hairStyle': l.hairStyle.name, 'look.crown': l.crown.name, 'look.wand': l.wand.name},
+      choices: {
+        'look.hairStyle': l.hairStyle.name,
+        'look.crown': l.crown.name,
+        'look.wand': l.wand.name,
+        'look.wings': l.wings.name,
+        'look.shoes': l.shoes.name,
+      },
       fallback: _painted,
     );
   }

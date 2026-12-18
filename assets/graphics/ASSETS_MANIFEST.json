@@ -339,27 +339,6 @@
     162
    ]
   },
-  "characters/kenza/kenza_tq_corps": {
-   "path": "assets/graphics/characters/kenza/kenza_tq_corps.webp",
-   "size": [
-    475,
-    1027
-   ],
-   "alpha": true,
-   "bytes": 135276,
-   "anchor": [
-    0.5,
-    0.898
-   ],
-   "lot": "mouths",
-   "sha1": "c56ad4df1967907f92c19763a3ad02ddc53029ff",
-   "canvasRect": [
-    276,
-    310,
-    475,
-    1027
-   ]
-  },
   "characters/kenza/kenza_tq_mains_jointes": {
    "path": "assets/graphics/characters/kenza/kenza_tq_mains_jointes.webp",
    "size": [
@@ -379,27 +358,6 @@
     621,
     271,
     226
-   ]
-  },
-  "characters/kenza/kenza_tq_robe_bas": {
-   "path": "assets/graphics/characters/kenza/kenza_tq_robe_bas.webp",
-   "size": [
-    460,
-    676
-   ],
-   "alpha": true,
-   "bytes": 89380,
-   "anchor": [
-    0.5,
-    0.898
-   ],
-   "lot": "lot_01",
-   "sha1": "eb9aa174508ff5e4ae327a1314134792bd144c20",
-   "canvasRect": [
-    285,
-    654,
-    460,
-    676
    ]
   },
   "characters/kenza/kenza_tq_robe_bas_gris": {
@@ -484,27 +442,6 @@
     648,
     283,
     137
-   ]
-  },
-  "characters/kenza/kenza_tq_tete": {
-   "path": "assets/graphics/characters/kenza/kenza_tq_tete.webp",
-   "size": [
-    314,
-    349
-   ],
-   "alpha": true,
-   "bytes": 31568,
-   "anchor": [
-    0.5,
-    0.898
-   ],
-   "lot": "lot_01",
-   "sha1": "30f8c7a47de604ffc3759701c462e672042597b8",
-   "canvasRect": [
-    345,
-    310,
-    314,
-    349
    ]
   },
   "characters/kenza/kenza_tq_yeux_fermes": {
@@ -5385,6 +5322,405 @@
     644,
     104,
     164
+   ]
+  },
+  "characters/kenza/kenza_tq_tete": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_tete.webp",
+   "size": [
+    314,
+    301
+   ],
+   "alpha": true,
+   "bytes": 26838,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "cbc71183f843c29655ca6ff9365419a815ada9c5",
+   "canvasRect": [
+    345,
+    358,
+    314,
+    301
+   ]
+  },
+  "characters/kenza/kenza_tq_corps": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_corps.webp",
+   "size": [
+    474,
+    979
+   ],
+   "alpha": true,
+   "bytes": 125290,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "504e179b6e0d9d7e943200040537db0109610d27",
+   "canvasRect": [
+    277,
+    358,
+    474,
+    979
+   ]
+  },
+  "characters/kenza/kenza_tq_robe_bas": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_bas.webp",
+   "size": [
+    460,
+    676
+   ],
+   "alpha": true,
+   "bytes": 83060,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "34de9569eadf9462deb583f1c7a446bc7f92b0b6",
+   "canvasRect": [
+    285,
+    654,
+    460,
+    676
+   ]
+  },
+  "characters/kenza/kenza_tq_corps_pieds_nus": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_corps_pieds_nus.webp",
+   "size": [
+    474,
+    908
+   ],
+   "alpha": true,
+   "bytes": 117440,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "ed98f63ec19bc367c2de1a480ce14753f0a6e821",
+   "canvasRect": [
+    277,
+    358,
+    474,
+    908
+   ]
+  },
+  "characters/kenza/kenza_tq_robe_bas_pieds_nus": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_bas_pieds_nus.webp",
+   "size": [
+    460,
+    563
+   ],
+   "alpha": true,
+   "bytes": 77306,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "6611798bf2eaf7b7a0fd54e266a805a6b8acf53e",
+   "canvasRect": [
+    285,
+    654,
+    460,
+    563
+   ]
+  },
+  "characters/kenza/kenza_tq_couronne_tiara": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_couronne_tiara.webp",
+   "size": [
+    230,
+    157
+   ],
+   "alpha": true,
+   "bytes": 12074,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "be9d844d41d837a39f6d49bbe1b87aae12f2c88f",
+   "canvasRect": [
+    375,
+    310,
+    230,
+    157
+   ]
+  },
+  "characters/kenza/kenza_tq_couronne_crown": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_couronne_crown.webp",
+   "size": [
+    230,
+    144
+   ],
+   "alpha": true,
+   "bytes": 10180,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "fe7f4c490ab31a086e10bf292891d2e3776a898a",
+   "canvasRect": [
+    375,
+    322,
+    230,
+    144
+   ]
+  },
+  "characters/kenza/kenza_tq_couronne_flowers": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_couronne_flowers.webp",
+   "size": [
+    224,
+    124
+   ],
+   "alpha": true,
+   "bytes": 9026,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "e5392a1463a3918ad8d3167c96184a909dee09c4",
+   "canvasRect": [
+    381,
+    342,
+    224,
+    124
+   ]
+  },
+  "characters/kenza/kenza_tq_couronne_star": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_couronne_star.webp",
+   "size": [
+    230,
+    165
+   ],
+   "alpha": true,
+   "bytes": 10100,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "62fae989d2d484212f01cb280dcb54c547a25bcb",
+   "canvasRect": [
+    375,
+    301,
+    230,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_ailes_papillon": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_ailes_papillon.webp",
+   "size": [
+    502,
+    443
+   ],
+   "alpha": true,
+   "bytes": 46906,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "732c6efefe2cec2f0a17aa7b24094f7103300f3f",
+   "canvasRect": [
+    159,
+    478,
+    502,
+    443
+   ]
+  },
+  "characters/kenza/kenza_tq_ailes_fee": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_ailes_fee.webp",
+   "size": [
+    503,
+    443
+   ],
+   "alpha": true,
+   "bytes": 48122,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "572f2667f74f8fdbc22e6f85a3812671b715f155",
+   "canvasRect": [
+    158,
+    478,
+    503,
+    443
+   ]
+  },
+  "characters/kenza/kenza_tq_ailes_etoiles": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_ailes_etoiles.webp",
+   "size": [
+    502,
+    442
+   ],
+   "alpha": true,
+   "bytes": 53152,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "02b2ff54c805a173a84335f084286653abfe1f5b",
+   "canvasRect": [
+    159,
+    479,
+    502,
+    442
+   ]
+  },
+  "characters/kenza/kenza_tq_chaussures_ballerines_or": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_chaussures_ballerines_or.webp",
+   "size": [
+    274,
+    90
+   ],
+   "alpha": true,
+   "bytes": 8292,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "536bb5c0a12d47bd8811e1e2c1e7ad8dc37a3441",
+   "canvasRect": [
+    386,
+    1248,
+    274,
+    90
+   ]
+  },
+  "characters/kenza/kenza_tq_chaussures_bottines": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_chaussures_bottines.webp",
+   "size": [
+    247,
+    93
+   ],
+   "alpha": true,
+   "bytes": 6436,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "4a5d4a82cbdcf93e4e46ad490cae24bdb45efc42",
+   "canvasRect": [
+    396,
+    1242,
+    247,
+    93
+   ]
+  },
+  "characters/kenza/kenza_tq_chaussures_cristal": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_chaussures_cristal.webp",
+   "size": [
+    274,
+    90
+   ],
+   "alpha": true,
+   "bytes": 9168,
+   "anchor": [
+    0.5,
+    0.898
+   ],
+   "lot": "lot_08",
+   "sha1": "6bf2c4600f5a3034920c15926a847b9d8e3a1173",
+   "canvasRect": [
+    386,
+    1248,
+    274,
+    90
+   ]
+  },
+  "characters/kenza/kenza_baguette_etoile": {
+   "path": "assets/graphics/characters/kenza/kenza_baguette_etoile.webp",
+   "size": [
+    300,
+    300
+   ],
+   "alpha": true,
+   "bytes": 15572,
+   "anchor": [
+    0.697,
+    0.697
+   ],
+   "lot": "lot_08",
+   "sha1": "cc6fbc0f0fead8ba9700432ff612d5dc50f9414b",
+   "canvasRect": [
+    0,
+    0,
+    300,
+    300
+   ]
+  },
+  "characters/kenza/kenza_baguette_coeur": {
+   "path": "assets/graphics/characters/kenza/kenza_baguette_coeur.webp",
+   "size": [
+    300,
+    300
+   ],
+   "alpha": true,
+   "bytes": 15086,
+   "anchor": [
+    0.697,
+    0.697
+   ],
+   "lot": "lot_08",
+   "sha1": "bab893f000e5b8e3d753b793df7aa5239f3bde08",
+   "canvasRect": [
+    0,
+    0,
+    300,
+    300
+   ]
+  },
+  "characters/kenza/kenza_baguette_lune": {
+   "path": "assets/graphics/characters/kenza/kenza_baguette_lune.webp",
+   "size": [
+    300,
+    300
+   ],
+   "alpha": true,
+   "bytes": 18840,
+   "anchor": [
+    0.697,
+    0.697
+   ],
+   "lot": "lot_08",
+   "sha1": "cfeaba920ef5a5942b84bcd3dc3b5c425a13de33",
+   "canvasRect": [
+    0,
+    0,
+    300,
+    300
+   ]
+  },
+  "characters/kenza/kenza_baguette_fleur": {
+   "path": "assets/graphics/characters/kenza/kenza_baguette_fleur.webp",
+   "size": [
+    300,
+    300
+   ],
+   "alpha": true,
+   "bytes": 18042,
+   "anchor": [
+    0.697,
+    0.697
+   ],
+   "lot": "lot_08",
+   "sha1": "87b62dcc6362adaf32e7c5a94fcf1f2ee065d22e",
+   "canvasRect": [
+    0,
+    0,
+    300,
+    300
    ]
   }
  },

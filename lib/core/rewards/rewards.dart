@@ -5,7 +5,18 @@ library;
 
 import '../story/story.dart';
 
-enum ItemCategory { robe, couronne, baguette, coiffure, lunaCouleur, lunaAccessoire, decoration, jardin }
+enum ItemCategory {
+  robe,
+  couronne,
+  baguette,
+  coiffure,
+  lunaCouleur,
+  lunaAccessoire,
+  decoration,
+  jardin,
+  ailes,
+  chaussures,
+}
 
 const itemCategoryLabels = {
   ItemCategory.robe: 'Robes',
@@ -16,6 +27,8 @@ const itemCategoryLabels = {
   ItemCategory.lunaAccessoire: 'Accessoires de Luna',
   ItemCategory.decoration: 'Décorations du château',
   ItemCategory.jardin: 'Jardin',
+  ItemCategory.ailes: 'Ailes',
+  ItemCategory.chaussures: 'Chaussures',
 };
 
 class ShopItem {
@@ -43,6 +56,7 @@ const shopItems = <ShopItem>[
   ShopItem('cour_royale', ItemCategory.couronne, 'Couronne royale', 12, 'crown'),
   ShopItem('cour_fleurs', ItemCategory.couronne, 'Couronne de fleurs', 10, 'flowers'),
   ShopItem('cour_etoile', ItemCategory.couronne, 'Couronne étoile', 18, 'star'),
+  ShopItem('cour_aucune', ItemCategory.couronne, 'Sans couronne', 0, 'none'),
   // Baguettes (WandStyle)
   ShopItem('bag_etoile', ItemCategory.baguette, 'Baguette étoile', 0, 'star'),
   ShopItem('bag_coeur', ItemCategory.baguette, 'Baguette cœur', 8, 'heart'),
@@ -54,6 +68,16 @@ const shopItems = <ShopItem>[
   ShopItem('coif_tresses', ItemCategory.coiffure, 'Tresses', 0, 'braids'),
   ShopItem('coif_boucles', ItemCategory.coiffure, 'Boucles', 0, 'curly'),
   ShopItem('coif_courts', ItemCategory.coiffure, 'Cheveux courts', 0, 'short'),
+
+  ShopItem('ail_aucune', ItemCategory.ailes, 'Sans ailes', 0, 'none'),
+  ShopItem('ail_papillon', ItemCategory.ailes, 'Ailes de papillon', 14, 'butterfly'),
+  ShopItem('ail_fee', ItemCategory.ailes, 'Ailes de fée', 16, 'fairy'),
+  ShopItem('ail_etoiles', ItemCategory.ailes, 'Ailes étoilées', 20, 'stars'),
+
+  ShopItem('chau_classiques', ItemCategory.chaussures, 'Souliers assortis', 0, 'classic'),
+  ShopItem('chau_ballerines', ItemCategory.chaussures, 'Ballerines dorées', 8, 'ballerines'),
+  ShopItem('chau_bottines', ItemCategory.chaussures, 'Bottines lilas', 10, 'bottines'),
+  ShopItem('chau_cristal', ItemCategory.chaussures, 'Souliers de cristal', 15, 'cristal'),
   // Luna : couleurs (index de preset)
   ShopItem('luna_0', ItemCategory.lunaCouleur, 'Luna nacrée', 0, '0'),
   ShopItem('luna_1', ItemCategory.lunaCouleur, 'Luna rose', 6, '1'),

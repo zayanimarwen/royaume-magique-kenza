@@ -15,14 +15,29 @@ import '../../ui/art/luna.dart';
 import '../../ui/art/princess.dart';
 import '../../ui/art/props.dart';
 import '../../ui/art/scenery.dart';
+import '../../ui/graphics/graphic_image.dart';
 import 'widgets/child_kit.dart';
 
-enum WardrobeTab { robes, couronnes, baguettes, coiffures, peau, cheveux, lunaCouleurs, lunaAccessoires, themes }
+enum WardrobeTab {
+  robes,
+  couronnes,
+  baguettes,
+  ailes,
+  chaussures,
+  coiffures,
+  peau,
+  cheveux,
+  lunaCouleurs,
+  lunaAccessoires,
+  themes,
+}
 
 const wardrobeTabLabels = {
   WardrobeTab.robes: 'Robes',
   WardrobeTab.couronnes: 'Couronnes',
   WardrobeTab.baguettes: 'Baguettes',
+  WardrobeTab.ailes: 'Ailes',
+  WardrobeTab.chaussures: 'Chaussures',
   WardrobeTab.coiffures: 'Coiffures',
   WardrobeTab.peau: 'Couleur de peau',
   WardrobeTab.cheveux: 'Couleur des cheveux',
@@ -35,17 +50,39 @@ ItemCategory? _categoryOf(WardrobeTab t) => switch (t) {
   WardrobeTab.robes => ItemCategory.robe,
   WardrobeTab.couronnes => ItemCategory.couronne,
   WardrobeTab.baguettes => ItemCategory.baguette,
+  WardrobeTab.ailes => ItemCategory.ailes,
+  WardrobeTab.chaussures => ItemCategory.chaussures,
   WardrobeTab.coiffures => ItemCategory.coiffure,
   WardrobeTab.lunaCouleurs => ItemCategory.lunaCouleur,
   WardrobeTab.lunaAccessoires => ItemCategory.lunaAccessoire,
   _ => null,
 };
 
+/// Image de l'objet seul pour la vignette (null : la princesse entière).
+String? wardrobeItemImage(ShopItem i) {
+  const k = 'characters/kenza/';
+  return switch ((i.category, i.value)) {
+    (ItemCategory.ailes, 'butterfly') => '${k}kenza_tq_ailes_papillon',
+    (ItemCategory.ailes, 'fairy') => '${k}kenza_tq_ailes_fee',
+    (ItemCategory.ailes, 'stars') => '${k}kenza_tq_ailes_etoiles',
+    (ItemCategory.chaussures, 'ballerines') => '${k}kenza_tq_chaussures_ballerines_or',
+    (ItemCategory.chaussures, 'bottines') => '${k}kenza_tq_chaussures_bottines',
+    (ItemCategory.chaussures, 'cristal') => '${k}kenza_tq_chaussures_cristal',
+    (ItemCategory.baguette, 'star') => '${k}kenza_baguette_etoile',
+    (ItemCategory.baguette, 'heart') => '${k}kenza_baguette_coeur',
+    (ItemCategory.baguette, 'moon') => '${k}kenza_baguette_lune',
+    (ItemCategory.baguette, 'flower') => '${k}kenza_baguette_fleur',
+    _ => null,
+  };
+}
+
 /// Profil avec l'objet [i] porté.
 Profile equipItem(Profile p, ShopItem i) => switch (i.category) {
   ItemCategory.robe => p.copyWith(robe: i.id),
   ItemCategory.couronne => p.copyWith(couronne: i.id),
   ItemCategory.baguette => p.copyWith(baguette: i.id),
+  ItemCategory.ailes => p.copyWith(ailes: i.id),
+  ItemCategory.chaussures => p.copyWith(chaussures: i.id),
   ItemCategory.coiffure => p.copyWith(coiffure: i.id),
   ItemCategory.lunaCouleur => p.copyWith(lunaCouleur: i.id),
   ItemCategory.lunaAccessoire => p.copyWith(lunaAccessoire: i.id),
@@ -56,6 +93,8 @@ String _equippedId(Profile p, ItemCategory c) => switch (c) {
   ItemCategory.robe => p.robe,
   ItemCategory.couronne => p.couronne,
   ItemCategory.baguette => p.baguette,
+  ItemCategory.ailes => p.ailes,
+  ItemCategory.chaussures => p.chaussures,
   ItemCategory.coiffure => p.coiffure,
   ItemCategory.lunaCouleur => p.lunaCouleur,
   ItemCategory.lunaAccessoire => p.lunaAccessoire,
@@ -269,6 +308,15 @@ class _WardrobeScreenState extends ConsumerState<WardrobeScreen> {
     }
     final preview = equipItem(p, i);
     if (luna) return LunaWidget(look: preview.lunaLook, size: 74, reduceMotion: true);
+    // Ailes, chaussures et baguettes sont trop petites sur la princesse entière : on montre l'objet seul.
+    final own = wardrobeItemImage(i);
+    if (own != null) {
+      return GraphicImage(
+        own,
+        size: 74,
+        fallback: (_) => PrincessAvatar(look: preview.avatarLook, size: 76, animate: false),
+      );
+    }
     return PrincessAvatar(look: preview.avatarLook, size: 76, animate: false);
   }
 }
@@ -382,6 +430,16 @@ class _TabBar extends StatelessWidget {
       ),
       WardrobeTab.couronnes => const Prop(kind: PropKind.crown, size: s),
       WardrobeTab.baguettes => const Prop(kind: PropKind.wand, size: s),
+      WardrobeTab.ailes => GraphicImage(
+        'characters/kenza/kenza_tq_ailes_fee',
+        size: s,
+        fallback: (_) => const Prop(kind: PropKind.butterfly, size: s),
+      ),
+      WardrobeTab.chaussures => GraphicImage(
+        'characters/kenza/kenza_tq_chaussures_ballerines_or',
+        size: s,
+        fallback: (_) => Icon(Icons.ice_skating_rounded, size: s, color: app.theme.accent),
+      ),
       WardrobeTab.coiffures => Icon(Icons.face_retouching_natural_rounded, size: s, color: p.avatarLook.hair),
       WardrobeTab.peau => Icon(Icons.back_hand_rounded, size: s, color: p.avatarLook.skin),
       WardrobeTab.cheveux => Icon(Icons.brush_rounded, size: s, color: p.avatarLook.hair),

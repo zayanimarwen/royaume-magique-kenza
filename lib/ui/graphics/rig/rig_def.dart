@@ -419,6 +419,19 @@ class RigClip {
   }
 }
 
+final List<RigTrack> _builtinCelebration = [
+  // Petit saut : assez bas pour rester dans le cadre des petites vignettes.
+  _tr('racine', RigProp.dy, [(0, 0), (0.45, -0.06), (0.9, 0), (1, 0)]),
+  _tr('racine', RigProp.scaleY, [(0, 0.95), (0.15, 1.04), (0.85, 1.0), (0.95, 0.95), (1, 0.95)]),
+  _tr('queue', RigProp.rotation, [(0, -12), (0.5, 12), (1, -12)]),
+  // Applaudissements : coudes pliés, mains ramenées devant la poitrine ;
+  // les avant-bras s'ouvrent et se referment (deux claps par saut).
+  _tr('bras_g', RigProp.rotation, [(0, -38), (0.25, 0), (0.5, -38), (0.75, 0), (1, -38)]),
+  _tr('bras_d', RigProp.rotation, [(0, 5), (0.25, -28), (0.5, 5), (0.75, -28), (1, 5)]),
+  _tr('avant_bras_g', RigProp.rotation, [(0, -142), (0.25, -132), (0.5, -142), (0.75, -132), (1, -142)]),
+  _tr('avant_bras_d', RigProp.rotation, [(0, 158), (0.25, 148), (0.5, 158), (0.75, 148), (1, 158)]),
+];
+
 RigClip _clip(String id, double d, List<RigTrack> t) => RigClip(id: id, duration: d, tracks: t);
 RigTrack _tr(String p, RigProp prop, List<(double, double)> k) => RigTrack(p, prop, k);
 
@@ -448,18 +461,17 @@ final Map<String, RigClip> builtinClips = {
   'joie': _clip('joie', 1.0, [
     _tr('racine', RigProp.dy, [(0, 0), (0.3, -0.03), (0.6, 0), (1, 0)]),
   ]),
-  'celebration': _clip('celebration', 0.9, [
-    // Petit saut : assez bas pour rester dans le cadre des petites vignettes.
-    _tr('racine', RigProp.dy, [(0, 0), (0.45, -0.06), (0.9, 0), (1, 0)]),
-    _tr('racine', RigProp.scaleY, [(0, 0.95), (0.15, 1.04), (0.85, 1.0), (0.95, 0.95), (1, 0.95)]),
-    _tr('queue', RigProp.rotation, [(0, -12), (0.5, 12), (1, -12)]),
-    // Applaudissements : coudes pliés, mains ramenées devant la poitrine ;
-    // les avant-bras s'ouvrent et se referment (deux claps par saut).
-    _tr('bras_g', RigProp.rotation, [(0, -38), (0.25, 0), (0.5, -38), (0.75, 0), (1, -38)]),
-    _tr('bras_d', RigProp.rotation, [(0, 5), (0.25, -28), (0.5, 5), (0.75, -28), (1, 5)]),
-    _tr('avant_bras_g', RigProp.rotation, [(0, -142), (0.25, -132), (0.5, -142), (0.75, -132), (1, -142)]),
-    _tr('avant_bras_d', RigProp.rotation, [(0, 158), (0.25, 148), (0.5, 158), (0.75, 148), (1, 158)]),
-  ]),
+  'celebration': _clip('celebration', 0.9, _builtinCelebration),
+  // Kenza (lot 08) : mêmes applaudissements, mais la baguette, tenue dans
+  // la main, se retrouverait tête en bas : elle est posée le temps du clap.
+  'celebration_kenza': RigClip(
+    id: 'celebration_kenza',
+    duration: 0.9,
+    tracks: [
+      ..._builtinCelebration,
+      _tr('baguette', RigProp.opacity, [(0, 0), (1, 0)]),
+    ],
+  ),
   'encouragement': _clip('encouragement', 1.1, [
     _tr('tete', RigProp.rotation, [(0, 0), (0.5, 3), (1, 0)]),
   ]),

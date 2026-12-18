@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:royaume_kenza/ui/graphics/graphic_image.dart';
 import 'package:royaume_kenza/app/app_controller.dart';
 import 'package:royaume_kenza/app/providers.dart';
 import 'package:royaume_kenza/app/router.dart';
@@ -173,9 +174,22 @@ void main() {
           await tester.pump(const Duration(milliseconds: 200));
         }
         // Images décodées hors de l'horloge de test.
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
-        for (var i = 0; i < 3; i++) {
-          await tester.pump(const Duration(milliseconds: 200));
+        // Deux passes : les images demandées après la première (objets posés
+        // sur un décor) ont aussi le temps d'être décodées.
+        for (var pass = 0; pass < 2; pass++) {
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+          for (var i = 0; i < 3; i++) {
+            await tester.pump(const Duration(milliseconds: 200));
+          }
+        }
+        if (const bool.fromEnvironment('VERBOSE')) {
+          final ids = find
+              .byType(GraphicImage)
+              .evaluate()
+              .map((e) => (e.widget as GraphicImage).id)
+              .where((i) => i.startsWith('games/'))
+              .toSet();
+          debugPrint('images de jeu : $ids');
         }
         for (final k in taps[r.key] ?? const <String>[]) {
           final f = find.byKey(ValueKey(k));

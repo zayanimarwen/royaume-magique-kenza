@@ -11,6 +11,7 @@ import '../../ui/art/props.dart';
 import '../../ui/art/shapes.dart';
 import '../../ui/graphics/graphic_image.dart';
 import '../../ui/widgets/face_view.dart';
+import '../activities.dart';
 import 'game_sprites.dart';
 import '../bridge.dart';
 
@@ -147,12 +148,20 @@ class StimulusArea extends StatelessWidget {
       );
     }
     // Mot à trou (le mot disparu) : le mot s'écrit sur le parchemin illustré.
-    final scroll = st?.text != null && _gapArt(st!.text!) && gameArt(_parchemin);
+    final gapScroll = st?.text != null && _gapArt(st!.text!) && gameArt(_parchemin);
+    // Livre des phrases : la phrase s'écrit sur les pages du livre ouvert.
+    final book =
+        !gapScroll && st?.text != null && bridge.activity.skin == Skin.book && gameArt(_livre) && st!.picture == null;
+    final scroll = gapScroll || book;
+    final paper = book ? _livre : _parchemin;
+    // Marges du papier : le livre a des pages plus hautes que le parchemin.
+    final padX = book ? 0.34 : 0.3;
+    final padY = book ? 0.14 : 0.12;
     return Container(
       constraints: BoxConstraints(maxHeight: maxHeight, minHeight: math.min(80, maxHeight)),
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       padding: scroll
-          ? EdgeInsets.symmetric(horizontal: maxHeight * 0.3, vertical: maxHeight * 0.12)
+          ? EdgeInsets.symmetric(horizontal: maxHeight * padX, vertical: maxHeight * padY)
           : const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
       decoration: scroll
           ? null
@@ -166,11 +175,11 @@ class StimulusArea extends StatelessWidget {
         children: [
           if (scroll)
             Positioned(
-              left: -maxHeight * 0.3,
-              right: -maxHeight * 0.3,
-              top: -maxHeight * 0.12,
-              bottom: -maxHeight * 0.12,
-              child: GraphicImage(_parchemin, fit: BoxFit.fill, fallback: (_) => const SizedBox()),
+              left: -maxHeight * padX,
+              right: -maxHeight * padX,
+              top: -maxHeight * padY,
+              bottom: -maxHeight * padY,
+              child: GraphicImage(paper, fit: BoxFit.fill, fallback: (_) => const SizedBox()),
             ),
           _row(content, canListen, t, st),
         ],
@@ -202,6 +211,7 @@ class StimulusArea extends StatelessWidget {
   }
 
   static const _parchemin = 'games/mot_disparu/mot_disparu_parchemin';
+  static const _livre = 'games/livre_phrases/livre_phrases_livre_ouvert';
   static bool _gapArt(String text) => text.contains('__') && gameArt(_GapWord.hole);
 
   double _fontFor(String text) {

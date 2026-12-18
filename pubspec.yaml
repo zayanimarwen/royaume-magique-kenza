@@ -99,6 +99,9 @@ flutter:
     - assets/graphics/games/train_syllabes/
     - assets/graphics/games/mot_disparu/
     - assets/graphics/games/labyrinthe/
+    - assets/graphics/games/chasse_tresor/
+    - assets/graphics/games/coffres_secrets/
+    - assets/graphics/games/livre_phrases/
     # graphics:end
   fonts:
     - family: Andika

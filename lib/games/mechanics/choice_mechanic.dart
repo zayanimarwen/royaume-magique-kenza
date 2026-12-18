@@ -141,6 +141,16 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
               child: Stack(
                 children: [
                   if (_rod) _rodWidget(math.min(areaH * 0.5, box.maxWidth * 0.42)),
+                  // Chasse au trésor : les indices sont posés sur la carte au trésor.
+                  if (skin == Skin.treasure && gameArt(_carte))
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: GraphicImage(_carte, fit: BoxFit.contain, fallback: (_) => const SizedBox()),
+                        ),
+                      ),
+                    ),
                   Center(
                     child: AnimatedBuilder(
                       animation: _anim,
@@ -182,6 +192,10 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
   }
 
   static const _canne = 'games/peche_lettres/peche_lettres_canne_magique';
+  static const _pelle = 'games/chasse_tresor/chasse_tresor_pelle';
+  static const _croix = 'games/chasse_tresor/chasse_tresor_croix_tresor';
+  static const _cadre = 'games/livre_phrases/livre_phrases_cadre_image';
+  static const _carte = 'games/chasse_tresor/chasse_tresor_carte_tresor';
   bool get _rod => skin == Skin.fishing && FishSprite.available && gameArt(_canne);
 
   /// Canne à pêche magique tenue au bord de l'étang : elle se balance
@@ -221,7 +235,9 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
     final isWrong = _wrong.contains(i);
     final isFound = _found.contains(i) || (_revealed && c.correct);
     final selected = _selected == i;
-    final content = FaceView(c.face, size: side * 0.78, textColor: t.ink as Color);
+    // Dans le cadre fleuri du livre, le contenu doit rester à l'intérieur du cadre.
+    final inFrame = skin == Skin.book && gameArt(_cadre);
+    final content = FaceView(c.face, size: side * (inFrame ? 0.6 : 0.78), textColor: t.ink as Color);
     Widget card;
     switch (skin) {
       case Skin.fishing when FishSprite.available:
@@ -297,8 +313,43 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
         );
       case Skin.forest:
         card = _decorated(i, side, content, PropKind.tree, t, isWrong, isFound, selected, propBehind: true);
+      case Skin.treasure when gameArt(_pelle) && gameArt(_croix):
+        // Une pelle attend sur chaque indice ; la croix du trésor marque le bon.
+        card = _decorated(
+          i,
+          side,
+          content,
+          null,
+          t,
+          isWrong,
+          isFound,
+          selected,
+          art: GraphicImage(
+            isFound ? _croix : _pelle,
+            width: side * 0.62,
+            height: side * 0.62,
+            fit: BoxFit.contain,
+            fallback: (_) => const SizedBox(),
+          ),
+        );
       case Skin.treasure:
         card = _decorated(i, side, content, PropKind.mapPin, t, isWrong, isFound, selected, propBehind: false);
+      case Skin.book when gameArt(_cadre):
+        card = Stack(
+          clipBehavior: Clip.none,
+          children: [
+            _decorated(i, side, content, null, t, isWrong, isFound, selected),
+            Positioned(
+              left: -side * 0.12,
+              top: -side * 0.12,
+              width: side * 1.24,
+              height: side * 1.24,
+              child: IgnorePointer(
+                child: GraphicImage(_cadre, fit: BoxFit.fill, fallback: (_) => const SizedBox()),
+              ),
+            ),
+          ],
+        );
       case Skin.detective:
         card = _decorated(i, side, content, PropKind.magnifier, t, isWrong, isFound, selected, propBehind: false);
       case Skin.garden:

@@ -3475,6 +3475,201 @@
    ],
    "lot": "lot_04b",
    "sha1": "d09c72513f1396b2a64a13b0b4e496475b710a00"
+  },
+  "games/chasse_tresor/chasse_tresor_carte_tresor": {
+   "path": "assets/graphics/games/chasse_tresor/chasse_tresor_carte_tresor.webp",
+   "size": [
+    1024,
+    768
+   ],
+   "alpha": true,
+   "bytes": 75696,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "a5c7301f887f6761815c5967a4c7b89272338b09"
+  },
+  "games/chasse_tresor/chasse_tresor_croix_tresor": {
+   "path": "assets/graphics/games/chasse_tresor/chasse_tresor_croix_tresor.webp",
+   "size": [
+    192,
+    192
+   ],
+   "alpha": true,
+   "bytes": 4188,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "7cd6bd76babef18fed9728f74eb63dc51adf1361"
+  },
+  "games/chasse_tresor/chasse_tresor_decor_droite": {
+   "path": "assets/graphics/games/chasse_tresor/chasse_tresor_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 80754,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "7914f8c0312c8deb00891dfcb83004b269376307"
+  },
+  "games/chasse_tresor/chasse_tresor_decor_gauche": {
+   "path": "assets/graphics/games/chasse_tresor/chasse_tresor_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 42830,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "03769df9d1c5132ee9342e136c5fa780259e0550"
+  },
+  "games/chasse_tresor/chasse_tresor_fond": {
+   "path": "assets/graphics/games/chasse_tresor/chasse_tresor_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 118394,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "d05ba92b8fea664c773933c1d4635b1fc1a8cd01"
+  },
+  "games/chasse_tresor/chasse_tresor_pelle": {
+   "path": "assets/graphics/games/chasse_tresor/chasse_tresor_pelle.webp",
+   "size": [
+    256,
+    384
+   ],
+   "alpha": true,
+   "bytes": 4140,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "812f350d2078d4bfb0d593fb44fc40ced1c9fcec"
+  },
+  "games/chasse_tresor/chasse_tresor_trou_sable": {
+   "path": "assets/graphics/games/chasse_tresor/chasse_tresor_trou_sable.webp",
+   "size": [
+    384,
+    192
+   ],
+   "alpha": true,
+   "bytes": 6090,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "40f0a8d5be48deaa45e98747ea95eaf9daa6e6ca"
+  },
+  "games/coffres_secrets/coffres_secrets_decor_gauche": {
+   "path": "assets/graphics/games/coffres_secrets/coffres_secrets_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 55950,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "f9fdb333d180df32a0664d93d5fe60f08b1874d9"
+  },
+  "games/coffres_secrets/coffres_secrets_fond": {
+   "path": "assets/graphics/games/coffres_secrets/coffres_secrets_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 122346,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "9b79cce0da20699455f10d2cad3f20c8d2f42dd5"
+  },
+  "games/labyrinthe/labyrinthe_haie_bloc": {
+   "path": "assets/graphics/games/labyrinthe/labyrinthe_haie_bloc.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 13774,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "b12768294516a438ebd6f10f760d1714c694f34d"
+  },
+  "games/livre_phrases/livre_phrases_cadre_image": {
+   "path": "assets/graphics/games/livre_phrases/livre_phrases_cadre_image.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 21778,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "84bba72c59888e471cb5aa3143370cd5912b4163"
+  },
+  "games/livre_phrases/livre_phrases_fond": {
+   "path": "assets/graphics/games/livre_phrases/livre_phrases_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 180442,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "78fae53e3818a8abe00b95731c6ca1ad05055114"
+  },
+  "games/livre_phrases/livre_phrases_livre_ouvert": {
+   "path": "assets/graphics/games/livre_phrases/livre_phrases_livre_ouvert.webp",
+   "size": [
+    1024,
+    768
+   ],
+   "alpha": true,
+   "bytes": 39858,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "195a0f4e12c6dff7b7e0f4cba8751452f87e3634"
   }
  },
  "scenes": [

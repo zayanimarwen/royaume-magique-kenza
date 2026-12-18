@@ -151,13 +151,14 @@ class _MazeMechanicState extends State<MazeMechanic> {
     final token = cell * 0.46;
     final cur = pos(_current);
     final goal = pos(ex.path.last);
+    final hedge = gameArt(_haie);
     return Container(
       width: w,
       height: h,
       decoration: BoxDecoration(
-        color: const Color(0xFF9FD8A8).withValues(alpha: 0.85),
+        color: hedge ? const Color(0xFF5E9E55) : const Color(0xFF9FD8A8).withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(26),
-        border: Border.all(color: Colors.white, width: 3),
+        border: Border.all(color: hedge ? const Color(0xFF3F7A3A) : Colors.white, width: 3),
       ),
       child: ValueListenableBuilder<int>(
         valueListenable: widget.bridge.hintLevel,
@@ -166,6 +167,9 @@ class _MazeMechanicState extends State<MazeMechanic> {
           return Stack(
             clipBehavior: Clip.none,
             children: [
+              // Haies du labyrinthe : blocs de feuillage qui se chevauchent sous
+              // les cases (les allées).
+              if (hedge) ..._hedges(w, h, cell),
               for (var i = 0; i < ex.cells.length && i < ex.rows * ex.cols; i++)
                 Positioned(
                   left: pos(i).dx,
@@ -217,6 +221,25 @@ class _MazeMechanicState extends State<MazeMechanic> {
   }
 
   static const _flag = 'games/labyrinthe/labyrinthe_drapeau_arrivee';
+  static const _haie = 'games/labyrinthe/labyrinthe_haie_bloc';
+
+  List<Widget> _hedges(double w, double h, double cell) {
+    final b = (cell * 0.42).clamp(22.0, 80.0);
+    final step = b * 0.72;
+    return [
+      for (var y = -b * 0.3; y < h - b * 0.4; y += step)
+        for (var x = -b * 0.3; x < w - b * 0.4; x += step)
+          Positioned(
+            left: x,
+            top: y,
+            width: b,
+            height: b,
+            child: IgnorePointer(
+              child: GraphicImage(_haie, fit: BoxFit.contain, fallback: (_) => const SizedBox()),
+            ),
+          ),
+    ];
+  }
 
   Widget _cell(int i, double side, bool glow) {
     final t = widget.bridge.theme;

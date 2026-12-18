@@ -6889,6 +6889,366 @@
    ],
    "lot": "lot_04d",
    "sha1": "873e4ca0b2fde4f3a602c99fc4a487ceba2fad7c"
+  },
+  "games/detective/detective_empreintes": {
+   "path": "assets/graphics/games/detective/detective_empreintes.webp",
+   "size": [
+    256,
+    128
+   ],
+   "alpha": true,
+   "bytes": 5756,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "c3255fb5d3e6e8d14bc332f953b00b58d0442d31"
+  },
+  "games/detective/detective_fond": {
+   "path": "assets/graphics/games/detective/detective_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 256868,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "5e2638a906c9454b69be485c1cc6c6ad251107d8"
+  },
+  "games/detective/detective_halo_trouve": {
+   "path": "assets/graphics/games/detective/detective_halo_trouve.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 17010,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "f55de8d8b744bc8e3290b83ef3feb32577ad3737"
+  },
+  "games/detective/detective_loupe": {
+   "path": "assets/graphics/games/detective/detective_loupe.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 17312,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "ab2b6af635b16ee88ae81eba2ef88c27c9ac6f57"
+  },
+  "games/jardin_suites/jardin_suites_decor_droite": {
+   "path": "assets/graphics/games/jardin_suites/jardin_suites_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 31426,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "801f13bcd15a416728e60b5ccb98be9025a8ec29"
+  },
+  "games/jardin_suites/jardin_suites_decor_gauche": {
+   "path": "assets/graphics/games/jardin_suites/jardin_suites_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 29712,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "373c924533dcd4c56b6f01d868bb8a42a653c55b"
+  },
+  "games/jardin_suites/jardin_suites_fleur_bleue": {
+   "path": "assets/graphics/games/jardin_suites/jardin_suites_fleur_bleue.webp",
+   "size": [
+    256,
+    320
+   ],
+   "alpha": true,
+   "bytes": 11864,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "c015a7db0752483758bee4548842ccdd9404335b"
+  },
+  "games/jardin_suites/jardin_suites_fleur_jaune": {
+   "path": "assets/graphics/games/jardin_suites/jardin_suites_fleur_jaune.webp",
+   "size": [
+    256,
+    320
+   ],
+   "alpha": true,
+   "bytes": 12482,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "ddf83eefa52ef829ee8b0fcbb35b8ead8cf974e2"
+  },
+  "games/jardin_suites/jardin_suites_fleur_rose": {
+   "path": "assets/graphics/games/jardin_suites/jardin_suites_fleur_rose.webp",
+   "size": [
+    256,
+    320
+   ],
+   "alpha": true,
+   "bytes": 10938,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "fb7a097335f86550878fe0a12de9bf5adbf34484"
+  },
+  "games/jardin_suites/jardin_suites_fond": {
+   "path": "assets/graphics/games/jardin_suites/jardin_suites_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 370834,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "561c9ad79a4fc74a5774591327360ee663d0e13b"
+  },
+  "games/jardin_suites/jardin_suites_pot_vide": {
+   "path": "assets/graphics/games/jardin_suites/jardin_suites_pot_vide.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 9852,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "ff393503b6bc8642bf23f03ca85d9ca67dff0c90"
+  },
+  "games/memory_sonore/memory_sonore_carte_dos_son": {
+   "path": "assets/graphics/games/memory_sonore/memory_sonore_carte_dos_son.webp",
+   "size": [
+    330,
+    453
+   ],
+   "alpha": true,
+   "bytes": 31804,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "334e5440ff3f4251727c23bf9f9a52acf15a03c0"
+  },
+  "games/memory_sonore/memory_sonore_carte_face_son": {
+   "path": "assets/graphics/games/memory_sonore/memory_sonore_carte_face_son.webp",
+   "size": [
+    356,
+    482
+   ],
+   "alpha": true,
+   "bytes": 17412,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "f01bf590d289795935256e687304b45bdb0c0851"
+  },
+  "games/memory_sonore/memory_sonore_fond": {
+   "path": "assets/graphics/games/memory_sonore/memory_sonore_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 271442,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "a5a334403432264fe7a51c398b9c37aaf6082d2a"
+  },
+  "games/memory_sonore/memory_sonore_ondes_son": {
+   "path": "assets/graphics/games/memory_sonore/memory_sonore_ondes_son.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 6660,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "123da8cd23eb452c74f5881801544392ea41af7f"
+  },
+  "games/ordres_reine/ordres_reine_coussin_objet": {
+   "path": "assets/graphics/games/ordres_reine/ordres_reine_coussin_objet.webp",
+   "size": [
+    384,
+    256
+   ],
+   "alpha": true,
+   "bytes": 21410,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "1f0ef6cda64de602b992f438c5a4c9aab29db694"
+  },
+  "games/ordres_reine/ordres_reine_fond": {
+   "path": "assets/graphics/games/ordres_reine/ordres_reine_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 214220,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "0797ee9b64456a17e5e1126f32df44fb5be490e6"
+  },
+  "games/ordres_reine/ordres_reine_parchemin_royal": {
+   "path": "assets/graphics/games/ordres_reine/ordres_reine_parchemin_royal.webp",
+   "size": [
+    512,
+    384
+   ],
+   "alpha": true,
+   "bytes": 25520,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "f03593e935a13a4147d5464626b1998c27dcb2f0"
+  },
+  "games/ordres_reine/ordres_reine_trone": {
+   "path": "assets/graphics/games/ordres_reine/ordres_reine_trone.webp",
+   "size": [
+    768,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 66452,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "acbb5bd0dbbe854e5694763f4c735b52214994fa"
+  },
+  "games/puzzle_geo/puzzle_geo_fond": {
+   "path": "assets/graphics/games/puzzle_geo/puzzle_geo_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 181078,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "30c993114015c4d8280b16936a6c15d0686abc79"
+  },
+  "games/puzzle_geo/puzzle_geo_forme_carre": {
+   "path": "assets/graphics/games/puzzle_geo/puzzle_geo_forme_carre.webp",
+   "size": [
+    159,
+    160
+   ],
+   "alpha": true,
+   "bytes": 3898,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "46edbf85b070aac87c1944b9785c68ccf0ef4693"
+  },
+  "games/puzzle_geo/puzzle_geo_forme_rectangle": {
+   "path": "assets/graphics/games/puzzle_geo/puzzle_geo_forme_rectangle.webp",
+   "size": [
+    380,
+    180
+   ],
+   "alpha": true,
+   "bytes": 8450,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "a03cab10f1e61d5579c5a3af7e70c0b00f11fb31"
+  },
+  "games/puzzle_geo/puzzle_geo_forme_rond": {
+   "path": "assets/graphics/games/puzzle_geo/puzzle_geo_forme_rond.webp",
+   "size": [
+    243,
+    246
+   ],
+   "alpha": true,
+   "bytes": 8950,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "c90152ccb7b41a1ed0e0a0bc1d105775312b483d"
+  },
+  "games/puzzle_geo/puzzle_geo_forme_triangle": {
+   "path": "assets/graphics/games/puzzle_geo/puzzle_geo_forme_triangle.webp",
+   "size": [
+    247,
+    219
+   ],
+   "alpha": true,
+   "bytes": 6830,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04e",
+   "sha1": "6a1467614f77363aa7e658044359b46a9283d175"
   }
  },
  "scenes": [

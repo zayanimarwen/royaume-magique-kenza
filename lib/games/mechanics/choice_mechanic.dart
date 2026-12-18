@@ -161,7 +161,10 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
         final perRow = n <= 3 ? n : (areaW > areaH * 1.2 ? n : 2);
         final rows = (n / perRow).ceil();
         final cardSide = math.min((areaW - 40) / perRow - 16, areaH / rows - 20).clamp(70.0, roomy ? 290.0 : 220.0);
-        final stim = StimulusArea(bridge: widget.bridge, maxHeight: stimH);
+        final flowers = _flowerMap;
+        final stim = flowers != null
+            ? _gardenRow(flowers, side > 0 ? side - 16 : box.maxWidth - 24, stimH * 0.8)
+            : StimulusArea(bridge: widget.bridge, maxHeight: stimH);
         final body = Column(
           children: [
             if (side == 0) stim,
@@ -179,6 +182,26 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
                       ),
                     ),
                   if (_rod) _rodWidget(math.min(areaH * 0.5, box.maxWidth * 0.42)),
+                  if (_detectiveArt && gameArt(_empreintes))
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 4,
+                      child: IgnorePointer(
+                        child: Center(
+                          child: Opacity(
+                            opacity: 0.85,
+                            child: GraphicImage(
+                              _empreintes,
+                              width: math.min(areaW * 0.5, 240),
+                              height: math.min(areaW * 0.25, 120),
+                              fit: BoxFit.contain,
+                              fallback: (_) => const SizedBox(),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   // Chasse au trésor : les indices sont posés sur la carte au trésor.
                   if (skin == Skin.treasure && gameArt(_carte))
                     Positioned.fill(
@@ -237,6 +260,129 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
   static const _croix = 'games/chasse_tresor/chasse_tresor_croix_tresor';
   static const _cadre = 'games/livre_phrases/livre_phrases_cadre_image';
   static const _carte = 'games/chasse_tresor/chasse_tresor_carte_tresor';
+  static const _loupe = 'games/detective/detective_loupe';
+  static const _halo = 'games/detective/detective_halo_trouve';
+  static const _empreintes = 'games/detective/detective_empreintes';
+  static const _fleurs = [
+    'games/jardin_suites/jardin_suites_fleur_rose',
+    'games/jardin_suites/jardin_suites_fleur_jaune',
+    'games/jardin_suites/jardin_suites_fleur_bleue',
+  ];
+  static const _pot = 'games/jardin_suites/jardin_suites_pot_vide';
+  bool get _detectiveArt => skin == Skin.detective && gameArt(_loupe);
+
+  /// Jardin des suites : chaque objet distinct de la suite devient une fleur
+  /// en pot (rose, jaune, bleue). La règle et les réponses ne changent pas ;
+  /// seulement les dessins. Null si la suite n'est pas faite d'objets simples
+  /// ou s'il faudrait plus de trois couleurs (formes colorées des niveaux 2-3).
+  Map<String, int>? get _flowerMap {
+    if (skin != Skin.garden || !_fleurs.every(gameArt) || !gameArt(_pot)) return null;
+    final stim = ex.stimulus?.text;
+    if (stim == null) return null;
+    final order = <String>[];
+    for (final tok in stim.split(' ')) {
+      if (tok == '?') continue;
+      if (!tok.startsWith('prop:')) return null;
+      final p = tok.substring(5);
+      if (!order.contains(p)) order.add(p);
+    }
+    for (final c in ex.choices) {
+      final f = c.face;
+      if (f.prop == null || f.text != null || f.shape != null || f.picture != null || f.count != null) return null;
+      if (!order.contains(f.prop)) order.add(f.prop!);
+    }
+    if (order.length > _fleurs.length) return null;
+    return {for (var i = 0; i < order.length; i++) order[i]: i};
+  }
+
+  /// Une fleur en pot (256 × 320).
+  Widget _flower(int k, double h) =>
+      GraphicImage(_fleurs[k], width: h * 0.8, height: h, fit: BoxFit.contain, fallback: (_) => const SizedBox());
+
+  /// La suite plantée dans le jardin : la case vide est un pot vide qui
+  /// attend sa fleur ; elle y pousse quand Kenza trouve la bonne.
+  Widget _gardenRow(Map<String, int> flowers, double maxW, double h) {
+    final toks = ex.stimulus!.text!.split(' ');
+    final hit = ex.choices.indexWhere((c) => c.correct);
+    final placed = (_found.isNotEmpty || _revealed) && hit >= 0;
+    final ph = math.min(h, (maxW - 24) / toks.length / 0.84);
+    final reduce = widget.bridge.reduceMotion;
+    return Container(
+      height: ph + 16,
+      padding: EdgeInsets.symmetric(horizontal: ph * 0.12, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(ph * 0.3),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.8), width: 2),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          for (final tok in toks)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: ph * 0.02),
+              child: tok != '?'
+                  ? _flower(flowers[tok.substring(5)]!, ph)
+                  : SizedBox(
+                      key: const ValueKey('garden_gap'),
+                      width: ph * 0.8,
+                      height: ph,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        alignment: Alignment.bottomCenter,
+                        children: [
+                          if (placed)
+                            TweenAnimationBuilder<double>(
+                              tween: Tween(begin: reduce ? 1 : 0.2, end: 1),
+                              duration: const Duration(milliseconds: 600),
+                              curve: Curves.easeOutBack,
+                              builder: (_, v, c) =>
+                                  Transform.scale(scale: v, alignment: Alignment.bottomCenter, child: c),
+                              child: _flower(flowers[ex.choices[hit].face.prop]!, ph),
+                            )
+                          else ...[
+                            GraphicImage(
+                              _pot,
+                              width: ph * 0.8,
+                              height: ph * 0.5,
+                              fit: BoxFit.contain,
+                              alignment: Alignment.bottomCenter,
+                              fallback: (_) => const SizedBox(),
+                            ),
+                            Positioned(
+                              top: ph * 0.1,
+                              child: Container(
+                                width: ph * 0.42,
+                                height: ph * 0.42,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.white.withValues(alpha: 0.92),
+                                  border: Border.all(color: const Color(0xFFFFC94A), width: 3),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    '?',
+                                    style: TextStyle(
+                                      fontFamily: 'Andika',
+                                      fontSize: ph * 0.28,
+                                      fontWeight: FontWeight.w700,
+                                      color: widget.bridge.theme.ink,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+            ),
+        ],
+      ),
+    );
+  }
+
   bool get _bridgeArt => skin == Skin.bridge && BridgeScene.available;
   bool get _towerArt => widget.bridge.activity.id == 'nombres_chateau' && WindowTower.available;
   bool get _rod => skin == Skin.fishing && FishSprite.available && gameArt(_canne);
@@ -456,8 +602,74 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
             ),
           ],
         );
+      case Skin.detective when _detectiveArt:
+        // La loupe illustrée se penche sur chaque indice ; l'anneau
+        // magique entoure celui qui était le bon.
+        card = Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.center,
+          children: [
+            _decorated(
+              i,
+              side,
+              content,
+              null,
+              t,
+              isWrong,
+              isFound,
+              selected,
+              art: GraphicImage(
+                _loupe,
+                width: side * 0.5,
+                height: side * 0.5,
+                fit: BoxFit.contain,
+                fallback: (_) => const SizedBox(),
+              ),
+            ),
+            if (isFound && gameArt(_halo))
+              Positioned(
+                left: -side * 0.32,
+                top: -side * 0.32,
+                width: side * 1.64,
+                height: side * 1.64,
+                child: IgnorePointer(
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: reduce ? 1 : 0.6, end: 1),
+                    duration: const Duration(milliseconds: 500),
+                    curve: Curves.easeOutBack,
+                    builder: (_, v, c) => Transform.scale(scale: v, child: c),
+                    child: GraphicImage(_halo, fit: BoxFit.contain, fallback: (_) => const SizedBox()),
+                  ),
+                ),
+              ),
+          ],
+        );
       case Skin.detective:
         card = _decorated(i, side, content, PropKind.magnifier, t, isWrong, isFound, selected, propBehind: false);
+      case Skin.garden when _flowerMap != null:
+        final k = _flowerMap![c.face.prop]!;
+        card = _stateWrap(
+          Container(
+            key: ValueKey('flower_$i'),
+            width: side * 0.86,
+            height: side,
+            decoration: isFound || selected
+                ? BoxDecoration(
+                    borderRadius: BorderRadius.circular(side * 0.3),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFFFC94A).withValues(alpha: isFound ? 0.75 : 0.5),
+                        blurRadius: 28,
+                        spreadRadius: 2,
+                      ),
+                    ],
+                  )
+                : null,
+            child: _flower(k, side),
+          ),
+          isWrong,
+          selected,
+        );
       case Skin.garden:
         card = _decorated(i, side, content, PropKind.flower, t, isWrong, isFound, selected, propBehind: false);
       default:

@@ -147,7 +147,7 @@ class _PairsMechanicState extends State<PairsMechanic> {
               var bestSide = 0.0;
               for (var cols = 1; cols <= c; cols++) {
                 final rows = (c / cols).ceil();
-                final side = math.min((box.maxWidth - 24) / cols - gap, ((box.maxHeight - 16) / rows - gap) / 1.15);
+                final side = math.min((box.maxWidth - 24) / cols - gap, ((box.maxHeight - 16) / rows - gap) / _ratio);
                 if (side > bestSide) {
                   bestSide = side;
                   bestCols = cols;
@@ -181,7 +181,7 @@ class _PairsMechanicState extends State<PairsMechanic> {
   }
 
   Widget _card(int i, double w) {
-    final h = w * 1.15;
+    final h = w * _ratio;
     final up = _matched.contains(i) || _flipped.contains(i) || _peek;
     final reduce = b.reduceMotion;
     return Semantics(
@@ -216,12 +216,31 @@ class _PairsMechanicState extends State<PairsMechanic> {
 
   static const _dos = 'games/memory_mots/memory_mots_carte_dos';
   static const _faceArt = 'games/memory_mots/memory_mots_carte_face';
-  bool get _art => b.activity.id == 'memory_mots' && gameArt(_dos) && gameArt(_faceArt);
+  static const _dosSon = 'games/memory_sonore/memory_sonore_carte_dos_son';
+  static const _faceSon = 'games/memory_sonore/memory_sonore_carte_face_son';
+  static const _ondes = 'games/memory_sonore/memory_sonore_ondes_son';
+  bool get _artMots => b.activity.id == 'memory_mots' && gameArt(_dos) && gameArt(_faceArt);
 
-  /// Carte illustrée (toile 384 × 512, carte de 307 × 381 à partir de 37, 58) :
-  /// l'image est agrandie pour que la carte elle-même remplisse [w] × [h].
+  /// Memory sonore : cartes recadrées au bord (dos 330 × 453, face 356 × 482),
+  /// dessinées toutes deux sur le même rectangle pour un retournement sans saut.
+  bool get _artSon => b.activity.id == 'memory_sonore' && gameArt(_dosSon) && gameArt(_faceSon);
+  bool get _art => _artMots || _artSon;
+
+  /// Hauteur / largeur d'une carte.
+  double get _ratio => _artSon ? 1.36 : 1.15;
+
+  /// Carte illustrée. Memory des mots : toile 384 × 512, carte de 307 × 381 à
+  /// partir de 37, 58 ; l'image est agrandie pour que la carte remplisse
+  /// [w] × [h]. Memory sonore : image déjà recadrée, posée telle quelle.
   Widget _artCard(String id, double w, double h, {Widget? child, bool glow = false}) {
     final sx = w / 307, sy = h / 381;
+    final img = GraphicImage(
+      id,
+      width: _artSon ? w : 384 * sx,
+      height: _artSon ? h : 512 * sy,
+      fit: BoxFit.fill,
+      fallback: (_) => const SizedBox(),
+    );
     return SizedBox(
       width: w,
       height: h,
@@ -238,17 +257,7 @@ class _PairsMechanicState extends State<PairsMechanic> {
                 boxShadow: [BoxShadow(color: t.accent.withValues(alpha: 0.7), blurRadius: 18, spreadRadius: 3)],
               ),
             ),
-          Positioned(
-            left: -37 * sx,
-            top: -58 * sy,
-            child: GraphicImage(
-              id,
-              width: 384 * sx,
-              height: 512 * sy,
-              fit: BoxFit.fill,
-              fallback: (_) => const SizedBox(),
-            ),
-          ),
+          if (_artSon) Positioned.fill(child: img) else Positioned(left: -37 * sx, top: -58 * sy, child: img),
           ?child,
         ],
       ),
@@ -256,7 +265,7 @@ class _PairsMechanicState extends State<PairsMechanic> {
   }
 
   Widget _back(double w, double h) => _art
-      ? _artCard(_dos, w, h)
+      ? _artCard(_artSon ? _dosSon : _dos, w, h)
       : Container(
           width: w,
           height: h,
@@ -303,7 +312,7 @@ class _PairsMechanicState extends State<PairsMechanic> {
         scale: matched && !b.reduceMotion ? 1.04 : 1,
         duration: const Duration(milliseconds: 300),
         child: _artCard(
-          _faceArt,
+          _artSon ? _faceSon : _faceArt,
           w,
           h,
           glow: matched,
@@ -314,11 +323,19 @@ class _PairsMechanicState extends State<PairsMechanic> {
                 Icon(Icons.volume_up_rounded, size: w * 0.5, color: t.primary)
               else
                 FaceView(f, size: w * 0.72, textColor: t.ink),
-              if (f.speak != null && !soundOnly && ex.mode != ReadingMode.autonomous)
+              if (f.speak != null && !soundOnly && ex.mode != ReadingMode.autonomous && !_artSon)
                 Positioned(
                   right: w * 0.1,
                   bottom: h * 0.08,
                   child: Icon(Icons.volume_up_rounded, size: w * 0.15, color: t.primary),
+                ),
+              if (_artSon && _flipped.isNotEmpty && _flipped.last == i)
+                Positioned(
+                  right: -w * 0.16,
+                  top: h * 0.04,
+                  child: IgnorePointer(
+                    child: _Waves(size: w * 0.34, animate: !b.reduceMotion),
+                  ),
                 ),
               if (_sparkle.contains(i))
                 Positioned(
@@ -380,6 +397,30 @@ class _PairsMechanicState extends State<PairsMechanic> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Ondes sonores illustrées qui battent doucement près de la carte qui parle.
+class _Waves extends StatelessWidget {
+  final double size;
+  final bool animate;
+  const _Waves({required this.size, required this.animate});
+  @override
+  Widget build(BuildContext context) {
+    final img = GraphicImage(
+      _PairsMechanicState._ondes,
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      fallback: (_) => const SizedBox(),
+    );
+    if (!animate) return img;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 3),
+      duration: const Duration(milliseconds: 1800),
+      builder: (_, v, c) => Opacity(opacity: 0.55 + 0.45 * math.sin((v % 1) * math.pi), child: c),
+      child: img,
     );
   }
 }

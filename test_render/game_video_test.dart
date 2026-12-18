@@ -19,6 +19,7 @@ import 'package:royaume_kenza/app/router.dart';
 import 'package:royaume_kenza/core/pedagogy/exercise.dart';
 import 'package:royaume_kenza/games/activities.dart';
 import 'package:royaume_kenza/games/mechanics/choice_mechanic.dart';
+import 'package:royaume_kenza/games/mechanics/instruction_mechanic.dart';
 import 'package:royaume_kenza/games/mechanics/order_mechanic.dart';
 import 'package:royaume_kenza/games/mechanics/quantity_mechanic.dart';
 import 'package:royaume_kenza/ui/graphics/asset_registry.dart';
@@ -171,6 +172,29 @@ void main() {
         await hold(0.6);
         await tapKey('quantity_validate');
       }
+      // Puzzle géométrique : chaque pièce dans son ombre (pièce i ↔ ombre i).
+      for (var k = 0; k < 12 && find.byKey(ValueKey('piece_$k')).evaluate().isNotEmpty; k++) {
+        await tester.tap(find.byKey(ValueKey('piece_$k')), warnIfMissed: false);
+        await hold(0.5);
+        await tester.tapAt(tester.getCenter(find.byKey(ValueKey('slot_$k'))));
+        await hold(0.7);
+      }
+      // Memory : deux cartes retournées.
+      if (find.byKey(const ValueKey('pairs-card-0')).evaluate().isNotEmpty) {
+        for (final k in [0, 1]) {
+          await tester.tap(find.byKey(ValueKey('pairs-card-$k')), warnIfMissed: false);
+          await hold(0.6);
+        }
+      }
+      // Ordres de la reine : les objets dans l'ordre demandé.
+      final im = find.byType(InstructionMechanic);
+      if (im.evaluate().isNotEmpty) {
+        final ex = tester.widget<InstructionMechanic>(im.first).bridge.exercise as InstructionExercise;
+        for (final step in ex.steps) {
+          await tester.tap(find.byKey(ValueKey('instr_${ex.objects.indexOf(step)}')), warnIfMissed: false);
+          await hold(0.8);
+        }
+      }
       // Histoires : on tourne deux pages (couverture → page 1 → page 2).
       final next = find.byIcon(Icons.arrow_forward_rounded);
       if (id == 'histoires' && next.evaluate().isNotEmpty) {
@@ -180,6 +204,7 @@ void main() {
         }
       }
       await hold(3);
+      if (shotAt.isNotEmpty) File('/tmp/jeu_end_$id.png').writeAsBytesSync(await grab(ui.ImageByteFormat.png));
       router.go('/');
       await hold(0.4);
     }

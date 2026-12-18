@@ -13,8 +13,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/pedagogy/exercise.dart';
 import '../../ui/art/props.dart';
 import '../../ui/art/shapes.dart';
+import '../../ui/graphics/graphic_image.dart';
 import '../../ui/widgets/face_view.dart';
 import '../bridge.dart';
+import 'game_sprites.dart';
 
 class ShapesMechanic extends StatefulWidget {
   final GameBridge bridge;
@@ -331,7 +333,7 @@ class _ShapesMechanicState extends State<ShapesMechanic> {
     final t = widget.bridge.theme;
     final child = piece == null
         ? GeoShapeWidget(s.shape, t.ink, dim, outlineOnly: true)
-        : GeoShapeWidget(_pieces[piece], _pieceColors[piece % _pieceColors.length], dim);
+        : _shape(_pieces[piece], _pieceColors[piece % _pieceColors.length], dim);
     return Positioned(
       key: ValueKey('slot_$j'),
       left: s.x * side - dim / 2,
@@ -340,6 +342,42 @@ class _ShapesMechanicState extends State<ShapesMechanic> {
       height: dim,
       child: IgnorePointer(
         child: RotatedBox(quarterTurns: s.turns.round(), child: child),
+      ),
+    );
+  }
+
+  /// Pièces en bois illustrées (puzzle géométrique) : carré, rectangle, rond
+  /// et triangle ; les autres formes restent dessinées.
+  static const _woodArt = {
+    GeoShape.square: 'games/puzzle_geo/puzzle_geo_forme_carre',
+    GeoShape.rectangle: 'games/puzzle_geo/puzzle_geo_forme_rectangle',
+    GeoShape.circle: 'games/puzzle_geo/puzzle_geo_forme_rond',
+    GeoShape.triangle: 'games/puzzle_geo/puzzle_geo_forme_triangle',
+  };
+
+  /// Une forme pleine de côté [m]. La pièce illustrée prend exactement le
+  /// cadre de la silhouette dessinée (mêmes proportions que GeoShapeWidget),
+  /// pour tomber pile dans son ombre.
+  Widget _shape(GeoShape shape, Color color, double m) {
+    final id = widget.bridge.activity.id == 'puzzle_geo' ? _woodArt[shape] : null;
+    if (id == null || !gameArt(id)) return GeoShapeWidget(shape, color, m);
+    final (w, h) = switch (shape) {
+      GeoShape.square => (m * 0.92, m * 0.92),
+      GeoShape.rectangle => (m, m / 1.6),
+      GeoShape.triangle => (m, m * math.sqrt(3) / 2),
+      _ => (m, m),
+    };
+    return SizedBox(
+      width: m,
+      height: m,
+      child: Center(
+        child: GraphicImage(
+          id,
+          width: w,
+          height: h,
+          fit: BoxFit.fill,
+          fallback: (_) => GeoShapeWidget(shape, color, m),
+        ),
       ),
     );
   }
@@ -379,7 +417,7 @@ class _ShapesMechanicState extends State<ShapesMechanic> {
 
   Widget _piece(int i, double side) {
     final color = _pieceColors[i % _pieceColors.length];
-    final shape = GeoShapeWidget(_pieces[i], color, side * 0.86);
+    final shape = _shape(_pieces[i], color, side * 0.86);
     final selected = _selected == i;
     final body = AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -400,7 +438,7 @@ class _ShapesMechanicState extends State<ShapesMechanic> {
       child: Draggable<int>(
         data: i,
         maxSimultaneousDrags: _done ? 0 : 1,
-        feedback: GeoShapeWidget(_pieces[i], color, side * 0.86),
+        feedback: _shape(_pieces[i], color, side * 0.86),
         childWhenDragging: Opacity(opacity: 0.3, child: body),
         onDragEnd: (d) {
           if (d.wasAccepted) return;

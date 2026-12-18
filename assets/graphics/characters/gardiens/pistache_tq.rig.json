@@ -1,0 +1,94 @@
+{
+ "format": "royaume-rig/1",
+ "id": "pistache_tq",
+ "personnage": "pistache",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "sol": [
+  0.499,
+  0.9189
+ ],
+ "cadre": [
+  0.3076,
+  0.2637,
+  0.6904,
+  0.9248
+ ],
+ "retournable": true,
+ "note": "Lot 07 (18/12) : gardien de monde. Corps = pose ChatGPT ; bouche ouverte = zone modifiée de la retouche « parle », bord adouci ; « salut » = retouche entière affichée à la place du corps, sans fondu.",
+ "emplacements": {
+  "bouche": {
+   "defaut": "fermee",
+   "images": {
+    "fermee": "",
+    "ouverte": "characters/gardiens/pistache_tq_bouche_ouverte"
+   }
+  }
+ },
+ "visemes": {
+  "X": "fermee",
+  "M": "fermee",
+  "F": "fermee",
+  "A": "ouverte",
+  "E": "ouverte",
+  "I": "ouverte",
+  "O": "ouverte",
+  "U": "ouverte",
+  "C": "ouverte",
+  "S": "ouverte"
+ },
+ "expressions": {
+  "neutre": {
+   "bouche": "fermee"
+  },
+  "sourire": {
+   "bouche": "fermee"
+  },
+  "joie": {
+   "bouche": "ouverte"
+  }
+ },
+ "clips": {
+  "remplace": {
+   "salut": "salut_gardien"
+  }
+ },
+ "pieces": [
+  {
+   "id": "corps",
+   "img": "characters/gardiens/pistache_tq_corps",
+   "pivot": [
+    0.499,
+    0.9189
+   ],
+   "z": 1
+  },
+  {
+   "id": "corps_salut",
+   "img": "characters/gardiens/pistache_tq_corps_salut",
+   "parent": "corps",
+   "pivot": [
+    0.499,
+    0.9189
+   ],
+   "z": 1.1,
+   "cache": true
+  },
+  {
+   "id": "bouche",
+   "emplacement": "bouche",
+   "parent": "corps",
+   "pivot": [
+    0.499,
+    0.9189
+   ],
+   "z": 6
+  }
+ ],
+ "obligatoires": [
+  "corps",
+  "bouche"
+ ]
+}

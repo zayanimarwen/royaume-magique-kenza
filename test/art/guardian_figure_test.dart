@@ -19,24 +19,18 @@ void main() {
     for (final w in storyWorlds) {
       expect(guardianArt.containsKey(w.id), isTrue, reason: w.id);
     }
-    // Lot 07 du 18/12 : 5 gardiens livrés, 3 attendus (Pistache, Madame Pomme, Pinçon).
-    const delivered = {'jardin', 'gare', 'academie', 'bibliotheque', 'grotte'};
+    // Lots 07 et 07B du 18/12 : les 8 gardiens sont livrés.
     for (final w in storyWorlds) {
       final s = guardianSize(w.id, 300, registry: reg);
-      if (!delivered.contains(w.id)) continue;
       expect(s, isNotNull, reason: w.id);
       expect(s!.height, closeTo(300 * guardianArt[w.id]!.scale, 0.01));
       expect(s.width, greaterThan(s.height * 0.3));
       expect(s.width, lessThan(s.height * 1.1));
     }
-    // Lumi n'a pas encore de bouche animée : elle ne parle pas.
-    expect(
-      [
-        for (final w in storyWorlds)
-          if (guardianCanTalk(w.id, registry: reg)) w.id,
-      ],
-      ['jardin', 'gare', 'academie', 'bibliotheque'],
-    );
+    // Chaque gardien a une bouche animée : tous parlent.
+    for (final w in storyWorlds) {
+      expect(guardianCanTalk(w.id, registry: reg), isTrue, reason: w.id);
+    }
     for (final id in reg.ids.where((i) => i.startsWith('characters/gardiens/'))) {
       final g = id.split('/').last.split('_').first;
       final canvas = reg.rig('${g}_tq')!.canvas;

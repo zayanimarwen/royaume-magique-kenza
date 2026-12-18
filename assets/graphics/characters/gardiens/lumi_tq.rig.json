@@ -18,6 +18,43 @@
  ],
  "retournable": true,
  "note": "Lot 07 (18/12) : gardien de monde. Corps = pose ChatGPT ; bouche ouverte = zone modifiée de la retouche « parle », bord adouci ; « salut » = retouche entière affichée à la place du corps, sans fondu.",
+ "emplacements": {
+  "bouche": {
+   "defaut": "fermee",
+   "images": {
+    "fermee": "",
+    "ouverte": "characters/gardiens/lumi_tq_bouche_ouverte"
+   }
+  }
+ },
+ "visemes": {
+  "X": "fermee",
+  "M": "fermee",
+  "F": "fermee",
+  "A": "ouverte",
+  "E": "ouverte",
+  "I": "ouverte",
+  "O": "ouverte",
+  "U": "ouverte",
+  "C": "ouverte",
+  "S": "ouverte"
+ },
+ "expressions": {
+  "neutre": {
+   "bouche": "fermee"
+  },
+  "sourire": {
+   "bouche": "fermee"
+  },
+  "joie": {
+   "bouche": "ouverte"
+  }
+ },
+ "clips": {
+  "remplace": {
+   "salut": "salut_gardien"
+  }
+ },
  "pieces": [
   {
    "id": "corps",
@@ -27,9 +64,31 @@
     0.9199
    ],
    "z": 1
+  },
+  {
+   "id": "corps_salut",
+   "img": "characters/gardiens/lumi_tq_corps_salut",
+   "parent": "corps",
+   "pivot": [
+    0.499,
+    0.9199
+   ],
+   "z": 1.1,
+   "cache": true
+  },
+  {
+   "id": "bouche",
+   "emplacement": "bouche",
+   "parent": "corps",
+   "pivot": [
+    0.499,
+    0.9199
+   ],
+   "z": 6
   }
  ],
  "obligatoires": [
-  "corps"
+  "corps",
+  "bouche"
  ]
 }

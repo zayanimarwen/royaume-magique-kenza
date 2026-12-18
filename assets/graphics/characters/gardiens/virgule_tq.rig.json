@@ -50,6 +50,11 @@
    "bouche": "ouverte"
   }
  },
+ "clips": {
+  "remplace": {
+   "salut": "salut_gardien"
+  }
+ },
  "pieces": [
   {
    "id": "corps",
@@ -59,6 +64,17 @@
     0.9199
    ],
    "z": 1
+  },
+  {
+   "id": "corps_salut",
+   "img": "characters/gardiens/virgule_tq_corps_salut",
+   "parent": "corps",
+   "pivot": [
+    0.4995,
+    0.9199
+   ],
+   "z": 1.1,
+   "cache": true
   },
   {
    "id": "bouche",

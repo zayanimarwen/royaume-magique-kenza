@@ -4610,6 +4610,27 @@
     481
    ]
   },
+  "characters/gardiens/lumi_tq_bouche_ouverte": {
+   "path": "assets/graphics/characters/gardiens/lumi_tq_bouche_ouverte.webp",
+   "size": [
+    48,
+    38
+   ],
+   "alpha": true,
+   "bytes": 988,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "65bb20d43a32ee54beef6c3cb3452fea95becd3e",
+   "canvasRect": [
+    535,
+    674,
+    48,
+    38
+   ]
+  },
   "characters/gardiens/lumi_tq_corps": {
    "path": "assets/graphics/characters/gardiens/lumi_tq_corps.webp",
    "size": [
@@ -4629,6 +4650,153 @@
     530,
     283,
     415
+   ]
+  },
+  "characters/gardiens/lumi_tq_corps_salut": {
+   "path": "assets/graphics/characters/gardiens/lumi_tq_corps_salut.webp",
+   "size": [
+    283,
+    415
+   ],
+   "alpha": true,
+   "bytes": 29252,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "e0f0a262efcfd1fc396004630519472500f651d6",
+   "canvasRect": [
+    370,
+    530,
+    283,
+    415
+   ]
+  },
+  "characters/gardiens/pincon_tq_bouche_ouverte": {
+   "path": "assets/graphics/characters/gardiens/pincon_tq_bouche_ouverte.webp",
+   "size": [
+    68,
+    48
+   ],
+   "alpha": true,
+   "bytes": 1584,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "fd31240a5ecb6061d7f889ada6cb20b1bef043ee",
+   "canvasRect": [
+    498,
+    700,
+    68,
+    48
+   ]
+  },
+  "characters/gardiens/pincon_tq_corps": {
+   "path": "assets/graphics/characters/gardiens/pincon_tq_corps.webp",
+   "size": [
+    380,
+    415
+   ],
+   "alpha": true,
+   "bytes": 32648,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "bd371f92a8c8a7aab9827b93dd2584114ced817b",
+   "canvasRect": [
+    322,
+    530,
+    380,
+    415
+   ]
+  },
+  "characters/gardiens/pincon_tq_corps_salut": {
+   "path": "assets/graphics/characters/gardiens/pincon_tq_corps_salut.webp",
+   "size": [
+    380,
+    415
+   ],
+   "alpha": true,
+   "bytes": 33532,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "8f82a2b80ca48fd093355c036d6823b9597f908b",
+   "canvasRect": [
+    322,
+    530,
+    380,
+    415
+   ]
+  },
+  "characters/gardiens/pistache_tq_bouche_ouverte": {
+   "path": "assets/graphics/characters/gardiens/pistache_tq_bouche_ouverte.webp",
+   "size": [
+    96,
+    59
+   ],
+   "alpha": true,
+   "bytes": 1916,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "4c59a32b5df66953e7aa2918109c459f7b8720e2",
+   "canvasRect": [
+    563,
+    457,
+    96,
+    59
+   ]
+  },
+  "characters/gardiens/pistache_tq_corps": {
+   "path": "assets/graphics/characters/gardiens/pistache_tq_corps.webp",
+   "size": [
+    385,
+    670
+   ],
+   "alpha": true,
+   "bytes": 40890,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "d792b78478156e3b8d93c66e34e9fccb6ddfac78",
+   "canvasRect": [
+    319,
+    274,
+    385,
+    670
+   ]
+  },
+  "characters/gardiens/pistache_tq_corps_salut": {
+   "path": "assets/graphics/characters/gardiens/pistache_tq_corps_salut.webp",
+   "size": [
+    385,
+    670
+   ],
+   "alpha": true,
+   "bytes": 41660,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "a1935e41f900b66100b5a05c8eee77c5ebdb77f8",
+   "canvasRect": [
+    319,
+    274,
+    385,
+    670
    ]
   },
   "characters/gardiens/plume_tq_bouche_ouverte": {
@@ -4692,6 +4860,69 @@
     275,
     504,
     670
+   ]
+  },
+  "characters/gardiens/pomme_tq_bouche_ouverte": {
+   "path": "assets/graphics/characters/gardiens/pomme_tq_bouche_ouverte.webp",
+   "size": [
+    88,
+    58
+   ],
+   "alpha": true,
+   "bytes": 1840,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "7aec9059192b6ed51413f6cbba033fc133de76a4",
+   "canvasRect": [
+    554,
+    704,
+    88,
+    58
+   ]
+  },
+  "characters/gardiens/pomme_tq_corps": {
+   "path": "assets/graphics/characters/gardiens/pomme_tq_corps.webp",
+   "size": [
+    558,
+    927
+   ],
+   "alpha": true,
+   "bytes": 108228,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "74c53985e75f26695a7d99ee96da1de27233ce0c",
+   "canvasRect": [
+    233,
+    490,
+    558,
+    927
+   ]
+  },
+  "characters/gardiens/pomme_tq_corps_salut": {
+   "path": "assets/graphics/characters/gardiens/pomme_tq_corps_salut.webp",
+   "size": [
+    558,
+    927
+   ],
+   "alpha": true,
+   "bytes": 107958,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "f719013011978bc9c434d701c5369bacc34dda7e",
+   "canvasRect": [
+    233,
+    490,
+    558,
+    927
    ]
   },
   "characters/gardiens/radis_tq_bouche_ouverte": {
@@ -4861,6 +5092,27 @@
     537,
     925
    ]
+  },
+  "characters/gardiens/virgule_tq_corps_salut": {
+   "path": "assets/graphics/characters/gardiens/virgule_tq_corps_salut.webp",
+   "size": [
+    537,
+    925
+   ],
+   "alpha": true,
+   "bytes": 98796,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07",
+   "sha1": "7ccb5486da74b178a2fec607d31246856ab4bfae",
+   "canvasRect": [
+    243,
+    491,
+    537,
+    925
+   ]
   }
  },
  "scenes": [
@@ -4875,6 +5127,9 @@
   "characters/gardiens/tchoutchou_tq",
   "characters/gardiens/plume_tq",
   "characters/gardiens/radis_tq",
-  "characters/gardiens/lumi_tq"
+  "characters/gardiens/lumi_tq",
+  "characters/gardiens/pistache_tq",
+  "characters/gardiens/pomme_tq",
+  "characters/gardiens/pincon_tq"
  ]
 }

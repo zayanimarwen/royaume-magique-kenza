@@ -206,8 +206,8 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
       for (var l = 0; l < plan.lines.length; l++) {
         if (!mounted || run != _run) return;
         final line = plan.lines[l];
-        // Un gardien ne parle que s'il est dessiné (sinon le lieu flotte).
-        if (line.who == 'gardien' && guardianSize(_world, 1) == null) continue;
+        // Un gardien ne parle que s'il est dessiné avec une bouche animée.
+        if (line.who == 'gardien' && !guardianCanTalk(_world)) continue;
         setState(() {
           _line = l;
           _expr.addAll(line.expressions);

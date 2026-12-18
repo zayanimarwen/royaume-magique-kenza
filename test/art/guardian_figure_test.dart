@@ -29,6 +29,14 @@ void main() {
       expect(s.width, greaterThan(s.height * 0.3));
       expect(s.width, lessThan(s.height * 1.1));
     }
+    // Lumi n'a pas encore de bouche animée : elle ne parle pas.
+    expect(
+      [
+        for (final w in storyWorlds)
+          if (guardianCanTalk(w.id, registry: reg)) w.id,
+      ],
+      ['jardin', 'gare', 'academie', 'bibliotheque'],
+    );
     for (final id in reg.ids.where((i) => i.startsWith('characters/gardiens/'))) {
       final g = id.split('/').last.split('_').first;
       final canvas = reg.rig('${g}_tq')!.canvas;

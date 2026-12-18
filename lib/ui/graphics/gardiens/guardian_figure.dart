@@ -47,6 +47,15 @@ Size? guardianSize(String? world, double kenzaHeight, {AssetRegistry? registry})
   return Size(h * aspect, h);
 }
 
+/// Le gardien de [world] est dessiné et a une bouche animée : sans elle, il
+/// ne prend pas la parole (jamais de réplique bouche fermée).
+bool guardianCanTalk(String? world, {AssetRegistry? registry}) {
+  final art = guardianArt[world];
+  if (art == null) return false;
+  final rig = (registry ?? AssetRegistry.instance).rig(art.rig);
+  return rig != null && rig.slots.containsKey('bouche');
+}
+
 /// Gardien posé au sol : il salue en arrivant, puis écoute ; bouche animée
 /// quand il parle.
 class GuardianFigure extends StatefulWidget {

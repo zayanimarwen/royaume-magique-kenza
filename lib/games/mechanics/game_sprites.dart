@@ -490,3 +490,123 @@ class WagonSprite extends StatelessWidget {
     );
   }
 }
+
+// -------------------------------------------------------------------- coffre
+
+/// Coffre des coffres secrets : fermé, puis ouvert sur la bonne réponse.
+/// Le contenu s'écrit dans le cartouche lavande (même place sur les deux
+/// toiles 512 × 448, relevée sur les images). La clé se pose sur la serrure
+/// du coffre choisi.
+class ChestSprite extends StatelessWidget {
+  const ChestSprite({super.key, required this.width, required this.child, this.open = false, this.keyed = false});
+
+  final double width;
+  final Widget child;
+  final bool open;
+  final bool keyed;
+
+  static const _dir = 'games/coffres_secrets/coffres_secrets';
+  static bool get available => gameArt('${_dir}_coffre_ferme') && gameArt('${_dir}_coffre_ouvert');
+  static double heightFor(double width) => width * 448 / 512;
+
+  /// Cartouche commun aux deux états (intersection des deux relevés).
+  static const slot = Rect.fromLTRB(118, 184, 400, 274);
+
+  @override
+  Widget build(BuildContext context) {
+    final s = width / 512;
+    return SizedBox(
+      width: width,
+      height: heightFor(width),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          // Les deux toiles partagent la base et la charnière : on change
+          // d'image d'un coup, sans fondu (un fondu montrerait deux couvercles).
+          _img(open ? '${_dir}_coffre_ouvert' : '${_dir}_coffre_ferme', width: width, height: heightFor(width)),
+          Positioned(
+            left: slot.left * s,
+            top: slot.top * s,
+            width: slot.width * s,
+            height: slot.height * s,
+            child: child,
+          ),
+          if (keyed && !open && gameArt('${_dir}_cle'))
+            Positioned(
+              left: 268 * s,
+              top: 250 * s,
+              child: Transform.rotate(
+                angle: -0.5,
+                child: _img('${_dir}_cle', width: 150 * s, height: 150 * s),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// -------------------------------------------------------------------- cloche
+
+/// Cloche des mots magiques. Le battant (toile séparée, même cadrage 512 × 640)
+/// est descendu de 24 px et découpé dans l'ouverture de la cloche : seule sa
+/// boule dépasse sous la robe, comme une vraie cloche vue de face.
+class BellSprite extends StatelessWidget {
+  const BellSprite({super.key, required this.height, this.swing = 0});
+
+  final double height;
+
+  /// Angle du balancement, en radians (0 au repos).
+  final double swing;
+
+  static const _dir = 'games/mots_magiques/mots_magiques';
+  static bool get available => gameArt('${_dir}_cloche');
+  static double widthFor(double height) => height * 512 / 640;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = height / 640;
+    final w = widthFor(height);
+    return SizedBox(
+      width: w,
+      height: height,
+      child: Transform.rotate(
+        // La cloche entière oscille autour de son anneau ; le battant, en
+        // retard, oscille un peu plus fort.
+        angle: swing * 0.35,
+        alignment: const Alignment(0, -0.62),
+        child: Stack(
+          children: [
+            _img('${_dir}_cloche', width: w, height: height),
+            if (gameArt('${_dir}_cloche_battant'))
+              Positioned.fill(
+                child: ClipPath(
+                  clipper: _BellMouth(),
+                  child: Transform.rotate(
+                    angle: swing,
+                    alignment: Alignment(0, (400 / 640) * 2 - 1),
+                    child: Transform.translate(
+                      offset: Offset(0, 24 * s),
+                      child: _img('${_dir}_cloche_battant', width: w, height: height),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Ouverture de la cloche (ellipse relevée sur la toile 512 × 640).
+class _BellMouth extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final sx = size.width / 512, sy = size.height / 640;
+    return Path()..addOval(Rect.fromLTRB(104 * sx, 428 * sy, 408 * sx, 520 * sy));
+  }
+
+  @override
+  bool shouldReclip(_BellMouth oldClipper) => false;
+}

@@ -125,7 +125,7 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
         // Le mot à trou (parchemin) reste au-dessus : il doit rester grand.
         final gapWord = ex.stimulus?.text?.contains('__') ?? false;
         final side = !gapWord && box.maxWidth > box.maxHeight * 1.5 && box.maxHeight < 460
-            ? (box.maxWidth * 0.28).clamp(150.0, 250.0)
+            ? (box.maxWidth * (skin == Skin.book ? 0.4 : 0.28)).clamp(150.0, skin == Skin.book ? 340.0 : 250.0)
             : 0.0;
         final areaW = box.maxWidth - side;
         final stimH = side > 0 ? math.min(170.0, box.maxHeight * 0.55) : math.min(200.0, box.maxHeight * 0.32);
@@ -257,6 +257,21 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
         );
       case Skin.bubbles:
         card = _bubble(side, content, isWrong, isFound, selected);
+      case Skin.chests when ChestSprite.available:
+        // L'image reste sur la carte (l'enfant doit la voir pour choisir) ;
+        // le coffre illustré, posé sur la carte, reçoit la clé quand on le
+        // choisit et s'ouvre sur la bonne réponse.
+        card = _decorated(
+          i,
+          side,
+          content,
+          null,
+          t,
+          isWrong,
+          isFound,
+          selected,
+          art: ChestSprite(width: side * 0.6, open: isFound, keyed: selected, child: const SizedBox()),
+        );
       case Skin.chests:
         card = _decorated(
           i,
@@ -268,6 +283,52 @@ class _ChoiceMechanicState extends State<ChoiceMechanic> with SingleTickerProvid
           isFound,
           selected,
           propBehind: false,
+        );
+      case Skin.bells when BellSprite.available:
+        // La cloche sonne (balancement amorti) quand on l'écoute ou qu'elle
+        // est la bonne ; le numéro reste sous la cloche pour les plus jeunes.
+        final ringing = (selected || isFound) && !reduce;
+        // La cloche occupe le haut de la toile (y 76–507 sur 640) : on la
+        // dessine plus grande que la case et on pose le numéro sur sa lèvre.
+        card = _stateWrap(
+          SizedBox(
+            width: side,
+            height: side,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.topCenter,
+              children: [
+                Positioned(
+                  top: -side * 0.12,
+                  child: BellSprite(
+                    height: side * 1.12,
+                    swing: ringing ? math.sin(phase * 2 * math.pi * 18) * 0.32 : 0,
+                  ),
+                ),
+                Positioned(
+                  top: side * 0.76,
+                  child: Container(
+                    width: side * 0.3,
+                    height: side * 0.2,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: isFound ? const Color(0xFFFFF3C4) : Colors.white.withValues(alpha: 0.95),
+                      borderRadius: BorderRadius.circular(side),
+                      border: Border.all(color: selected ? t.primary as Color : t.secondary as Color, width: 3),
+                    ),
+                    child: FittedBox(
+                      child: Text(
+                        '${i + 1}',
+                        style: TextStyle(fontFamily: 'Andika', fontWeight: FontWeight.w700, color: t.ink as Color),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          isWrong,
+          selected,
         );
       case Skin.bells:
         card = _decorated(

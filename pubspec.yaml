@@ -102,6 +102,7 @@ flutter:
     - assets/graphics/games/chasse_tresor/
     - assets/graphics/games/coffres_secrets/
     - assets/graphics/games/livre_phrases/
+    - assets/graphics/games/mots_magiques/
     # graphics:end
   fonts:
     - family: Andika

@@ -3670,6 +3670,201 @@
    ],
    "lot": "lot_04b",
    "sha1": "195a0f4e12c6dff7b7e0f4cba8751452f87e3634"
+  },
+  "games/coffres_secrets/coffres_secrets_cle": {
+   "path": "assets/graphics/games/coffres_secrets/coffres_secrets_cle.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 7416,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "a807bd989e1f1077968f530a70712f0df6d8a1de"
+  },
+  "games/coffres_secrets/coffres_secrets_coffre_ferme": {
+   "path": "assets/graphics/games/coffres_secrets/coffres_secrets_coffre_ferme.webp",
+   "size": [
+    512,
+    448
+   ],
+   "alpha": true,
+   "bytes": 20634,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "436202d5fd9fed8da8e77b73fde7cb26293e3192"
+  },
+  "games/coffres_secrets/coffres_secrets_coffre_ouvert": {
+   "path": "assets/graphics/games/coffres_secrets/coffres_secrets_coffre_ouvert.webp",
+   "size": [
+    512,
+    448
+   ],
+   "alpha": true,
+   "bytes": 29774,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "3a571d7e9d02efab7c814dab03ffa80eadceb1c7"
+  },
+  "games/coffres_secrets/coffres_secrets_decor_droite": {
+   "path": "assets/graphics/games/coffres_secrets/coffres_secrets_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 99464,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "4cea4c9c7a36096a0998e3c3a117e39107aea3e9"
+  },
+  "games/livre_phrases/livre_phrases_decor_droite": {
+   "path": "assets/graphics/games/livre_phrases/livre_phrases_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 96356,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "2cc737b4e12c7b2dfb44a857f1bef601d3b22b20"
+  },
+  "games/livre_phrases/livre_phrases_decor_gauche": {
+   "path": "assets/graphics/games/livre_phrases/livre_phrases_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 30722,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "0c291450041932d63b9f94b0f706e50be5de85b3"
+  },
+  "games/livre_phrases/livre_phrases_page_tourne": {
+   "path": "assets/graphics/games/livre_phrases/livre_phrases_page_tourne.webp",
+   "size": [
+    1024,
+    768
+   ],
+   "alpha": true,
+   "bytes": 48644,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "29e5f91486239cc05765d1d33608638c401f7587"
+  },
+  "games/mots_magiques/mots_magiques_ardoise_magique": {
+   "path": "assets/graphics/games/mots_magiques/mots_magiques_ardoise_magique.webp",
+   "size": [
+    768,
+    448
+   ],
+   "alpha": true,
+   "bytes": 26756,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "076d6b653b8df861719aa8dcc52bd3097b977f5c"
+  },
+  "games/mots_magiques/mots_magiques_cloche": {
+   "path": "assets/graphics/games/mots_magiques/mots_magiques_cloche.webp",
+   "size": [
+    512,
+    640
+   ],
+   "alpha": true,
+   "bytes": 24472,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "c5fd6a9f97fb94220172d8bc84abffb91f4c2cef"
+  },
+  "games/mots_magiques/mots_magiques_cloche_battant": {
+   "path": "assets/graphics/games/mots_magiques/mots_magiques_cloche_battant.webp",
+   "size": [
+    512,
+    640
+   ],
+   "alpha": true,
+   "bytes": 1526,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "96db92ee6c98883f71754af91432b3d4bddc2a61"
+  },
+  "games/mots_magiques/mots_magiques_decor_droite": {
+   "path": "assets/graphics/games/mots_magiques/mots_magiques_decor_droite.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 65808,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "a809615dd8a83999b662d01ca720026f897d51df"
+  },
+  "games/mots_magiques/mots_magiques_decor_gauche": {
+   "path": "assets/graphics/games/mots_magiques/mots_magiques_decor_gauche.webp",
+   "size": [
+    576,
+    1152
+   ],
+   "alpha": true,
+   "bytes": 49520,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "ba4e11f325f465550bb2e8057164eb6467f5bf0e"
+  },
+  "games/mots_magiques/mots_magiques_fond": {
+   "path": "assets/graphics/games/mots_magiques/mots_magiques_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 186012,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_04b",
+   "sha1": "ddc357fdda42f0bd1975654b393ed55924584a41"
   }
  },
  "scenes": [

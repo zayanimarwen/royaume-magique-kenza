@@ -152,8 +152,43 @@ class StimulusArea extends StatelessWidget {
     // Livre des phrases : la phrase s'écrit sur les pages du livre ouvert.
     final book =
         !gapScroll && st?.text != null && bridge.activity.skin == Skin.book && gameArt(_livre) && st!.picture == null;
+    // Mots magiques : le mot s'écrit sur l'ardoise magique, cadre de
+    // proportions fixes (toile 768 × 448, zone lavande relevée sur l'image).
+    final slate =
+        !gapScroll &&
+        st?.text != null &&
+        bridge.activity.skin == Skin.bells &&
+        gameArt(_ardoise) &&
+        st!.picture == null;
+    if (slate) {
+      return Container(
+        constraints: BoxConstraints(maxHeight: maxHeight),
+        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: AspectRatio(
+          aspectRatio: 768 / 448,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: GraphicImage(_ardoise, fit: BoxFit.fill, fallback: (_) => const SizedBox()),
+              ),
+              Align(
+                alignment: const Alignment(-0.01, 0.05),
+                child: FractionallySizedBox(
+                  widthFactor: 0.52,
+                  heightFactor: 0.48,
+                  child: Center(child: _row(content, canListen, t, st)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     final scroll = gapScroll || book;
     final paper = book ? _livre : _parchemin;
+    // Livre des phrases : à chaque nouvelle phrase, la page se tourne
+    // (image « page tournée », sans fondu), puis la phrase apparaît.
+    final turning = book && !bridge.reduceMotion && gameArt(_page);
     // Marges du papier : le livre a des pages plus hautes que le parchemin.
     final padX = book ? 0.34 : 0.3;
     final padY = book ? 0.14 : 0.12;
@@ -170,19 +205,27 @@ class StimulusArea extends StatelessWidget {
               borderRadius: BorderRadius.circular(28),
               border: Border.all(color: t.secondary, width: 4),
             ),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          if (scroll)
-            Positioned(
-              left: -maxHeight * padX,
-              right: -maxHeight * padX,
-              top: -maxHeight * padY,
-              bottom: -maxHeight * padY,
-              child: GraphicImage(paper, fit: BoxFit.fill, fallback: (_) => const SizedBox()),
-            ),
-          _row(content, canListen, t, st),
-        ],
+      child: TweenAnimationBuilder<double>(
+        key: ValueKey(st?.text),
+        tween: Tween(begin: turning ? 0 : 1, end: 1),
+        duration: const Duration(milliseconds: 520),
+        builder: (_, v, _) {
+          final midTurn = v < 0.6;
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              if (scroll)
+                Positioned(
+                  left: -maxHeight * padX,
+                  right: -maxHeight * padX,
+                  top: -maxHeight * padY,
+                  bottom: -maxHeight * padY,
+                  child: GraphicImage(midTurn ? _page : paper, fit: BoxFit.fill, fallback: (_) => const SizedBox()),
+                ),
+              Opacity(opacity: midTurn ? 0 : 1, child: _row(content, canListen, t, st)),
+            ],
+          );
+        },
       ),
     );
   }
@@ -212,6 +255,8 @@ class StimulusArea extends StatelessWidget {
 
   static const _parchemin = 'games/mot_disparu/mot_disparu_parchemin';
   static const _livre = 'games/livre_phrases/livre_phrases_livre_ouvert';
+  static const _page = 'games/livre_phrases/livre_phrases_page_tourne';
+  static const _ardoise = 'games/mots_magiques/mots_magiques_ardoise_magique';
   static bool _gapArt(String text) => text.contains('__') && gameArt(_GapWord.hole);
 
   double _fontFor(String text) {

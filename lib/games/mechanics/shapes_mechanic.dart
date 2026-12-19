@@ -346,38 +346,37 @@ class _ShapesMechanicState extends State<ShapesMechanic> {
     );
   }
 
-  /// Pièces en bois illustrées (puzzle géométrique) : carré, rectangle, rond
-  /// et triangle ; les autres formes restent dessinées.
+  /// Pièces en bois illustrées (puzzle géométrique), lots 04E et 11 ; le
+  /// losange reste dessiné.
   static const _woodArt = {
     GeoShape.square: 'games/puzzle_geo/puzzle_geo_forme_carre',
     GeoShape.rectangle: 'games/puzzle_geo/puzzle_geo_forme_rectangle',
     GeoShape.circle: 'games/puzzle_geo/puzzle_geo_forme_rond',
     GeoShape.triangle: 'games/puzzle_geo/puzzle_geo_forme_triangle',
+    GeoShape.star: 'games/puzzle_geo/puzzle_geo_forme_etoile',
+    GeoShape.heart: 'games/puzzle_geo/puzzle_geo_forme_coeur',
+    GeoShape.hexagon: 'games/puzzle_geo/puzzle_geo_forme_hexagone',
+    GeoShape.oval: 'games/puzzle_geo/puzzle_geo_forme_ovale',
+    GeoShape.semicircle: 'games/puzzle_geo/puzzle_geo_forme_demi_disque',
   };
 
   /// Une forme pleine de côté [m]. La pièce illustrée prend exactement le
-  /// cadre de la silhouette dessinée (mêmes proportions que GeoShapeWidget),
-  /// pour tomber pile dans son ombre.
+  /// cadre de la silhouette dessinée (même tracé que GeoShapeWidget, demi-disque
+  /// compris, dont le cadre n'est pas centré), pour tomber pile dans son ombre.
   Widget _shape(GeoShape shape, Color color, double m) {
     final id = widget.bridge.activity.id == 'puzzle_geo' ? _woodArt[shape] : null;
     if (id == null || !gameArt(id)) return GeoShapeWidget(shape, color, m);
-    final (w, h) = switch (shape) {
-      GeoShape.square => (m * 0.92, m * 0.92),
-      GeoShape.rectangle => (m, m / 1.6),
-      GeoShape.triangle => (m, m * math.sqrt(3) / 2),
-      _ => (m, m),
-    };
+    final box = geoShapePath(shape, Size(m, m)).getBounds();
     return SizedBox(
       width: m,
       height: m,
-      child: Center(
-        child: GraphicImage(
-          id,
-          width: w,
-          height: h,
-          fit: BoxFit.fill,
-          fallback: (_) => GeoShapeWidget(shape, color, m),
-        ),
+      child: Stack(
+        children: [
+          Positioned.fromRect(
+            rect: box,
+            child: GraphicImage(id, fit: BoxFit.fill, fallback: (_) => GeoShapeWidget(shape, color, m)),
+          ),
+        ],
       ),
     );
   }

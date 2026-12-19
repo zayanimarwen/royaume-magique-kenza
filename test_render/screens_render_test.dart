@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:royaume_kenza/core/rewards/rewards.dart';
 import 'package:royaume_kenza/ui/graphics/graphic_image.dart';
 import 'package:royaume_kenza/app/app_controller.dart';
 import 'package:royaume_kenza/app/providers.dart';
@@ -131,6 +132,13 @@ void main() {
           st.scenes.addAll({'S00', 'S01', 'S02', 'S03', 'S12', 'S16', 'S17'});
           st.fragments.addAll({'jardin.1', 'jardin.2', 'jardin.3', 'gare.1', 'gare.2', 'gare.3'});
           st.magic.add('gare');
+        }
+        if (r.key == 'trophees') {
+          // Une partie des trophées gagnés : médailles en couleur et en gris.
+          for (final t in trophies.take(9)) {
+            app.rewards.trophiesWon[t.id] = DateTime(2026, 12, 19);
+          }
+          await tester.runAsync(() => Future.wait(reg.ids.where((i) => i.startsWith('trophees/')).map(reg.decode)));
         }
         if (const bool.fromEnvironment('AWAKE')) {
           app.rewards.story.gifted.addAll(storyWorlds.map((w) => w.id));

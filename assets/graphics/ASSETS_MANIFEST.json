@@ -7711,6 +7711,336 @@
    ],
    "lot": "lot_09",
    "sha1": "186993aaf1a64f324b555c6fc7a6b7beef55395a"
+  },
+  "trophees/trophee_castle_full": {
+   "path": "assets/graphics/trophees/trophee_castle_full.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 15228,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "16e02b6e0567a5e714ec37801d77e326381be6e4"
+  },
+  "trophees/trophee_castle_half": {
+   "path": "assets/graphics/trophees/trophee_castle_half.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 16052,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "f1944e0cb728d4b53317a9e1f95d1d9955ebfb2e"
+  },
+  "trophees/trophee_counter": {
+   "path": "assets/graphics/trophees/trophee_counter.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 13376,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "270551f0dc9c3eb3dc5228a2dd2a737aab9f43b5"
+  },
+  "trophees/trophee_decorator": {
+   "path": "assets/graphics/trophees/trophee_decorator.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 14470,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "588453fd3e87ceeca8c5bc7622eff1f6527595e8"
+  },
+  "trophees/trophee_fifty_games": {
+   "path": "assets/graphics/trophees/trophee_fifty_games.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 14970,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "d9c92d59959c0339dc4e6d366098de8d28e939b7"
+  },
+  "trophees/trophee_first_game": {
+   "path": "assets/graphics/trophees/trophee_first_game.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 12126,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "46f6f7664ee43010d4a866b6cb5bfe4d44ba59ec"
+  },
+  "trophees/trophee_first_story": {
+   "path": "assets/graphics/trophees/trophee_first_story.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 14018,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "b3b6bf66fa367f734a4ad8235d08ccb90eba077e"
+  },
+  "trophees/trophee_five_stories": {
+   "path": "assets/graphics/trophees/trophee_five_stories.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 16686,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "0d710b128c3fa1ecd7e56499b92dc485abb2468f"
+  },
+  "trophees/trophee_gardener": {
+   "path": "assets/graphics/trophees/trophee_gardener.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 13090,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "84f83d3b0a6186798325c0f73b8db878b4097d0f"
+  },
+  "trophees/trophee_persevere": {
+   "path": "assets/graphics/trophees/trophee_persevere.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 11668,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "2f63a36e2d3d53222c8b54a546298c8950573279"
+  },
+  "trophees/trophee_quest": {
+   "path": "assets/graphics/trophees/trophee_quest.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 13258,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "7372582c834d23ec70e9471da175eac71df2a065"
+  },
+  "trophees/trophee_reader": {
+   "path": "assets/graphics/trophees/trophee_reader.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 13402,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "2c8ba5275d422234d77e0407eb49e9de29ada860"
+  },
+  "trophees/trophee_sounds15": {
+   "path": "assets/graphics/trophees/trophee_sounds15.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 15704,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "e98463baad7b8c553f270e786a1108d67ea8c585"
+  },
+  "trophees/trophee_sounds5": {
+   "path": "assets/graphics/trophees/trophee_sounds5.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 13802,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "b4b058b8b3a4633ec09681c8f44f7f003dd81e2d"
+  },
+  "trophees/trophee_ten_games": {
+   "path": "assets/graphics/trophees/trophee_ten_games.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 13244,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "18e657c82cc6473e2a96d113ee5e92c9dcdc8255"
+  },
+  "trophees/trophee_tracer": {
+   "path": "assets/graphics/trophees/trophee_tracer.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 13788,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "46b0c6d1b752b3ef907d15a885ade034ff3ad91a"
+  },
+  "trophees/trophee_writer": {
+   "path": "assets/graphics/trophees/trophee_writer.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 13428,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_10",
+   "sha1": "182ed73cca0b7daf3f84a55bdcf1ba9e402dbf9f"
+  },
+  "games/puzzle_geo/puzzle_geo_forme_coeur": {
+   "path": "assets/graphics/games/puzzle_geo/puzzle_geo_forme_coeur.webp",
+   "size": [
+    252,
+    252
+   ],
+   "alpha": true,
+   "bytes": 9776,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_11",
+   "sha1": "a5d32b8cda68d0da39fdeb4ac359010b227001c5"
+  },
+  "games/puzzle_geo/puzzle_geo_forme_demi_disque": {
+   "path": "assets/graphics/games/puzzle_geo/puzzle_geo_forme_demi_disque.webp",
+   "size": [
+    380,
+    188
+   ],
+   "alpha": true,
+   "bytes": 8018,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_11",
+   "sha1": "241831bad9cf58f0c387904084e1514379695d43"
+  },
+  "games/puzzle_geo/puzzle_geo_forme_etoile": {
+   "path": "assets/graphics/games/puzzle_geo/puzzle_geo_forme_etoile.webp",
+   "size": [
+    252,
+    252
+   ],
+   "alpha": true,
+   "bytes": 8372,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_11",
+   "sha1": "25fde4b381410bfd2eb75c86c346530368d163a1"
+  },
+  "games/puzzle_geo/puzzle_geo_forme_hexagone": {
+   "path": "assets/graphics/games/puzzle_geo/puzzle_geo_forme_hexagone.webp",
+   "size": [
+    252,
+    218
+   ],
+   "alpha": true,
+   "bytes": 7434,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_11",
+   "sha1": "7a0d4dcb1345441eee063af20a0b2bbf29bbba71"
+  },
+  "games/puzzle_geo/puzzle_geo_forme_ovale": {
+   "path": "assets/graphics/games/puzzle_geo/puzzle_geo_forme_ovale.webp",
+   "size": [
+    380,
+    252
+   ],
+   "alpha": true,
+   "bytes": 13042,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_11",
+   "sha1": "79d0790d744d5c811da678b4109b4c0622c939cc"
   }
  },
  "scenes": [

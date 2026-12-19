@@ -11,6 +11,7 @@ import '../../app/providers.dart';
 import '../../core/rewards/rewards.dart';
 import '../../ui/art/props.dart';
 import '../../ui/art/scenery.dart';
+import '../../ui/graphics/graphic_image.dart';
 import '../../ui/widgets/common.dart';
 import 'widgets/child_kit.dart';
 import 'widgets/diploma_pdf.dart';
@@ -225,6 +226,45 @@ class _Counters extends StatelessWidget {
   }
 }
 
+/// Médaille d'un trophée : illustration du lot 10 si elle est au registre,
+/// sinon l'objet vectoriel. Non gagné : en gris, estompé (silhouette douce).
+class TrophyMedal extends StatelessWidget {
+  final String id;
+  final double size;
+  final bool won;
+  const TrophyMedal({super.key, required this.id, required this.size, this.won = true});
+
+  static const List<double> _grey = [
+    0.2126, 0.7152, 0.0722, 0, 0, //
+    0.2126, 0.7152, 0.0722, 0, 0, //
+    0.2126, 0.7152, 0.0722, 0, 0, //
+    0, 0, 0, 1, 0,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final kind = trophyIcons[id] ?? PropKind.star;
+    Widget img = GraphicImage(
+      'trophees/trophee_$id',
+      size: size,
+      fallback: (_) => Opacity(
+        opacity: won ? 1 : 0.35,
+        child: Prop(kind: kind, size: size * 0.8, color: won ? null : const Color(0xFFB9B3C4)),
+      ),
+    );
+    if (!won) {
+      img = Opacity(
+        opacity: 0.45,
+        child: ColorFiltered(colorFilter: const ColorFilter.matrix(_grey), child: img),
+      );
+    }
+    return SizedBox.square(
+      dimension: size,
+      child: Center(child: img),
+    );
+  }
+}
+
 class _TrophyTile extends StatelessWidget {
   final AppController app;
   final Trophy trophy;
@@ -234,7 +274,6 @@ class _TrophyTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = app.theme;
-    final icon = trophyIcons[trophy.id] ?? PropKind.star;
     final isWon = won != null;
     return Semantics(
       button: true,
@@ -252,10 +291,7 @@ class _TrophyTile extends StatelessWidget {
           ),
           child: Column(
             children: [
-              Opacity(
-                opacity: isWon ? 1 : 0.35,
-                child: Prop(kind: icon, size: 60, color: isWon ? null : const Color(0xFFB9B3C4)),
-              ),
+              TrophyMedal(id: trophy.id, size: 84, won: isWon),
               const SizedBox(height: 4),
               Text(
                 trophy.label,

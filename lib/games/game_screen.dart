@@ -19,6 +19,7 @@ import '../core/speech/closed_set.dart';
 import '../core/story/story.dart';
 import '../screens/child/map/map_data.dart';
 import '../screens/child/scene/scene_player.dart';
+import '../screens/child/trophies_screen.dart';
 import '../ui/art/castle.dart';
 import '../ui/art/luna.dart';
 import '../ui/art/props.dart';
@@ -701,7 +702,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
           t,
           900,
         ),
-      for (final tr in res.trophies) _rewardRow(const Prop(kind: PropKind.crown, size: 42), tr.label, t, 1100),
+      for (final tr in res.trophies) _rewardRow(TrophyMedal(id: tr.id, size: 48), tr.label, t, 1100),
       for (final e in res.story)
         if (_storyIcon(e) case final w?) _rewardRow(w, storyEventShort(e), t, 1300),
       // Quête du jour : une étoile de plus (jusqu'à la troisième).

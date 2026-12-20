@@ -7,6 +7,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/pedagogy/exercise.dart';
 import '../art/props.dart';
 import '../art/shapes.dart';
+import '../graphics/asset_registry.dart';
+import '../graphics/graphic_image.dart';
 
 const Map<String, Color> namedColors = {
   'red': Color(0xFFE85A71),
@@ -21,18 +23,43 @@ const Map<String, Color> namedColors = {
 PropKind? propByName(String? name) => name == null ? null : PropKind.values.asNameMap()[name];
 GeoShape? shapeByName(String? name) => name == null ? null : GeoShape.values.asNameMap()[name];
 
-/// Image d'un mot (OpenMoji, CC BY-SA 4.0).
+/// Image d'un mot.
+///
+/// [code] est soit un identifiant de mot (`w_jus`), soit un code OpenMoji
+/// (`1F999`, CC BY-SA 4.0). Une illustration `words/<code>` livrée au registre
+/// graphique passe toujours avant l'OpenMoji : les mots illustrés remplacent
+/// les pictogrammes au fil des livraisons, sans toucher aux contenus.
 class WordPicture extends StatelessWidget {
   final String code;
   final double size;
-  const WordPicture(this.code, {super.key, this.size = 96});
+  final AssetRegistry? registry;
+  const WordPicture(this.code, {super.key, this.size = 96, this.registry});
+
+  static String illustrationId(String code) => 'words/$code';
+
+  /// Vrai si le code désigne une illustration (identifiant de mot) et non un OpenMoji.
+  static bool isIllustrationCode(String code) => code.startsWith('w_');
+
   @override
-  Widget build(BuildContext context) => SvgPicture.asset(
-    'assets/images/words/$code.svg',
-    width: size,
-    height: size,
-    placeholderBuilder: (_) => SizedBox(width: size, height: size),
-  );
+  Widget build(BuildContext context) {
+    final reg = registry ?? AssetRegistry.instance;
+    final id = illustrationId(code);
+    if (isIllustrationCode(code) || reg.has(id)) {
+      return GraphicImage(
+        id,
+        registry: reg,
+        width: size,
+        height: size,
+        fallback: (_) => SizedBox(width: size, height: size),
+      );
+    }
+    return SvgPicture.asset(
+      'assets/images/words/$code.svg',
+      width: size,
+      height: size,
+      placeholderBuilder: (_) => SizedBox(width: size, height: size),
+    );
+  }
 }
 
 /// Texte de lecture, police Andika (conçue pour l'apprentissage de la lecture).

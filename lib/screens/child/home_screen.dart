@@ -30,6 +30,7 @@ import 'map/map_data.dart';
 import 'widgets/bedtime_ritual.dart';
 import 'widgets/child_kit.dart';
 import 'widgets/quest_badge.dart';
+import '../../ui/design/nav_icon.dart';
 
 PropKind propOf(String name) => PropKind.values.asNameMap()[name] ?? PropKind.star;
 
@@ -733,7 +734,7 @@ class _SuggestionCardState extends State<_SuggestionCard> with SingleTickerProvi
                                 color: t.primary,
                                 semanticLabel: 'Jouer',
                                 onTap: () => widget.onPlay(d.id),
-                                icon: Icon(
+                                icon: NavIcon(
                                   Icons.play_arrow_rounded,
                                   color: Colors.white,
                                   size: widget.compact ? 34 : 40,
@@ -1158,7 +1159,7 @@ class _ActivityButtonState extends State<_ActivityButton> {
                               shape: BoxShape.circle,
                               border: Border.all(color: Colors.white, width: 3),
                             ),
-                            child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 26),
+                            child: const NavIcon(Icons.play_arrow_rounded, color: Colors.white, size: 26),
                           ),
                         ),
                     ],

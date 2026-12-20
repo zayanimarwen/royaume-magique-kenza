@@ -14,6 +14,7 @@ import '../../ui/widgets/face_view.dart';
 import '../activities.dart';
 import 'game_sprites.dart';
 import '../bridge.dart';
+import '../../ui/design/nav_icon.dart';
 
 const syllableColors = [Color(0xFFD6336C), Color(0xFF1C7ED6), Color(0xFF2B8A3E), Color(0xFFE8590C)];
 
@@ -248,7 +249,7 @@ class StimulusArea extends StatelessWidget {
               child: CircleAvatar(
                 radius: 30,
                 backgroundColor: t.primary,
-                child: const Icon(Icons.hearing_rounded, color: Colors.white, size: 32),
+                child: const NavIcon(Icons.hearing_rounded, color: Colors.white, size: 32),
               ),
             ),
           ),

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/themes.dart';
 import '../art/props.dart';
 import '../design/fairy.dart';
+import '../design/nav_icon.dart';
 
 /// Gros bouton rond à icône (dessinée) pour l'enfant : bouton bombé du
 /// design system (anneau d'or, socle qui s'enfonce).
@@ -35,7 +36,7 @@ class SpeakerIcon extends StatelessWidget {
   final Color color;
   const SpeakerIcon({super.key, this.size = 34, this.color = Colors.white});
   @override
-  Widget build(BuildContext context) => Icon(Icons.volume_up_rounded, size: size, color: color);
+  Widget build(BuildContext context) => NavIcon(Icons.volume_up_rounded, size: size, color: color);
 }
 
 /// Carte arrondie colorée pour les choix.

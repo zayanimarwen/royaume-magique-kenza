@@ -15,6 +15,8 @@ import '../../ui/art/luna.dart';
 import '../../ui/art/princess.dart';
 import '../../ui/art/props.dart';
 import '../../ui/art/scenery.dart';
+import '../../ui/design/theme_kit.dart';
+import '../../ui/graphics/asset_registry.dart';
 import '../../ui/graphics/graphic_image.dart';
 import 'widgets/child_kit.dart';
 
@@ -167,9 +169,18 @@ class _WardrobeScreenState extends ConsumerState<WardrobeScreen> {
                         lunaSay(app, wardrobeTabLabels[tab]);
                       },
                     );
-                    final grid = SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
-                      child: _content(app),
+                    // Panneau clair : le texte reste lisible sur tous les décors de thème.
+                    final grid = Container(
+                      margin: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.72),
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
+                        child: _content(app),
+                      ),
                     );
                     if (wide) {
                       return Row(
@@ -326,27 +337,55 @@ class _WardrobeScreenState extends ConsumerState<WardrobeScreen> {
 class _ThemeSwatch extends StatelessWidget {
   final KingdomTheme theme;
   const _ThemeSwatch({required this.theme});
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 120,
-    height: 70,
-    decoration: BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [...SceneryBackground.defaultSky(theme.scene), SceneryBackground.defaultGround(theme.scene)],
+
+  /// Aperçu du décor : kit illustré du thème, pré du château pour les
+  /// princesses, sinon le dégradé du décor dessiné.
+  Widget _decor() {
+    final kit = ThemeKit.of(theme.scene);
+    if (kit != null) return ThemeKitBackdrop(kit: kit, animate: false);
+    const princess = 'games/bulles/bulles_fond';
+    if (theme.scene == SceneKind.princess && AssetRegistry.instance.has(princess)) {
+      return GraphicImage(princess, fit: BoxFit.cover, fallback: (_) => const SizedBox());
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [...SceneryBackground.defaultSky(theme.scene), SceneryBackground.defaultGround(theme.scene)],
+        ),
       ),
-      borderRadius: BorderRadius.circular(14),
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (final c in [theme.primary, theme.secondary, theme.accent])
-          Padding(
-            padding: const EdgeInsets.all(3),
-            child: ColorDot(color: c, size: 26),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(14),
+    child: SizedBox(
+      width: 120,
+      height: 70,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          _decor(),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (final c in [theme.primary, theme.secondary, theme.accent])
+                    Padding(
+                      padding: const EdgeInsets.all(2),
+                      child: ColorDot(color: c, size: 16),
+                    ),
+                ],
+              ),
+            ),
           ),
-      ],
+        ],
+      ),
     ),
   );
 }

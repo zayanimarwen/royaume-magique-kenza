@@ -31,6 +31,7 @@ import '../ui/widgets/common.dart';
 import 'activities.dart';
 import 'bridge.dart';
 import 'mechanics/mechanics.dart';
+import '../ui/design/nav_icon.dart';
 
 class GameScreen extends ConsumerStatefulWidget {
   final String activityId;
@@ -569,7 +570,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
                   semanticLabel: 'Pause',
                   color: t.primary,
                   size: b,
-                  icon: Icon(Icons.pause_rounded, color: Colors.white, size: icon),
+                  icon: NavIcon(Icons.pause_rounded, color: Colors.white, size: icon),
                   onTap: finished ? null : _pause,
                 ),
                 SizedBox(width: gap),
@@ -578,7 +579,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
                   semanticLabel: 'Retour à la carte',
                   color: Fairy.lavande,
                   size: b,
-                  icon: Icon(Icons.home_rounded, color: Colors.white, size: icon),
+                  icon: NavIcon(Icons.home_rounded, color: Colors.white, size: icon),
                   onTap: () => context.go('/'),
                 ),
                 // L'icône du jeu : l'enfant voit où elle est sans lire.
@@ -599,10 +600,10 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
                   semanticLabel: soundOn ? 'Couper la musique' : 'Remettre la musique',
                   color: soundOn ? Fairy.turquoise : Colors.blueGrey.shade300,
                   size: b * 0.86,
-                  icon: Icon(
-                    soundOn ? Icons.music_note_rounded : Icons.music_off_rounded,
-                    color: Colors.white,
-                    size: icon * 0.9,
+                  icon: Opacity(
+                    // Musique coupée : la note pâlit (le haut-parleur reste réservé à « réécouter »).
+                    opacity: soundOn ? 1 : 0.45,
+                    child: NavIcon(Icons.music_note_rounded, color: Colors.white, size: icon * 0.9),
                   ),
                   onTap: () =>
                       app.updateAudio(app.audioSettings.copyWith(musicOn: !soundOn, sfxOn: !soundOn)).then((_) {
@@ -615,7 +616,11 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
                     semanticLabel: 'Parler',
                     color: _listening ? Fairy.rose : t.secondary,
                     size: b,
-                    icon: Icon(_listening ? Icons.hearing_rounded : Icons.mic_rounded, color: Colors.white, size: icon),
+                    icon: NavIcon(
+                      _listening ? Icons.hearing_rounded : Icons.mic_rounded,
+                      color: Colors.white,
+                      size: icon,
+                    ),
                     onTap: _listen,
                   ),
                 ],
@@ -862,7 +867,7 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
         semanticLabel: label,
         color: color,
         size: 84,
-        icon: Icon(icon, color: Colors.white, size: 46),
+        icon: NavIcon(icon, color: Colors.white, size: 46),
         onTap: onTap,
       ),
       const SizedBox(height: 4),

@@ -24,6 +24,7 @@ import '../activities.dart';
 import '../bridge.dart';
 import 'game_sprites.dart';
 import 'stimulus.dart';
+import '../../ui/design/nav_icon.dart';
 
 /// Graine stable (indépendante de la plateforme et de l'exécution) pour des
 /// mélanges reproductibles.
@@ -892,7 +893,7 @@ class _OrderMechanicState extends State<OrderMechanic> {
                     child: CircleAvatar(
                       radius: 24,
                       backgroundColor: t.primary,
-                      child: const Icon(Icons.volume_up_rounded, color: Colors.white, size: 26),
+                      child: const NavIcon(Icons.volume_up_rounded, color: Colors.white, size: 26),
                     ),
                   ),
                 ),

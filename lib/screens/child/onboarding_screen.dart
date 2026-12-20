@@ -15,6 +15,9 @@ import '../../ui/art/princess.dart';
 import '../../ui/art/scenery.dart';
 import '../../ui/widgets/common.dart';
 import 'widgets/child_kit.dart';
+import '../../ui/design/nav_icon.dart';
+import '../../ui/graphics/asset_registry.dart';
+import '../../ui/graphics/graphic_image.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -23,6 +26,7 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  static const _emblem = 'icons/identite/logo_embleme';
   int _step = 0;
   static const _steps = 5; // intro, peau, cheveux, robe, royaume
 
@@ -91,6 +95,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
+                  // Accueil : l'emblème du royaume à côté de Luna.
+                  if (_step == 0 && AssetRegistry.instance.has(_emblem))
+                    Flexible(
+                      child: FittedBox(
+                        child: GraphicImage(_emblem, size: figureH * 0.8, fallback: (_) => const SizedBox()),
+                      ),
+                    ),
                   if (_step > 0)
                     Flexible(
                       child: FittedBox(
@@ -121,7 +132,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   if (_step > 0) ...[
                     RoundIconButton(
                       key: const ValueKey('onb_back'),
-                      icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 36),
+                      icon: const NavIcon(Icons.arrow_back_rounded, color: Colors.white, size: 36),
                       onTap: _back,
                       color: t.secondary,
                       semanticLabel: 'Retour',
@@ -130,7 +141,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ],
                   RoundIconButton(
                     key: const ValueKey('onb_next'),
-                    icon: Icon(
+                    icon: NavIcon(
                       _step == _steps - 1 ? Icons.castle_rounded : Icons.arrow_forward_rounded,
                       color: Colors.white,
                       size: 44,

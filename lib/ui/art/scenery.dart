@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../design/theme_kit.dart';
 import '../graphics/asset_registry.dart';
 import '../graphics/graphic_image.dart';
 import 'art_common.dart';
@@ -57,8 +58,8 @@ class SceneryBackground extends StatefulWidget {
   final Widget? child;
 
   /// Décor illustré (identifiant du registre) utilisé avec le thème des
-  /// princesses, le seul pour lequel les illustrations existent ; les autres
-  /// thèmes gardent leur décor dessiné.
+  /// princesses ; les autres thèmes affichent leur kit (ThemeKit), ou leur
+  /// décor dessiné si le kit n'est pas embarqué.
   final String? illustration;
 
   static List<Color> defaultSky(SceneKind kind) => switch (kind) {
@@ -100,6 +101,9 @@ class _SceneryBackgroundState extends State<SceneryBackground> with SingleTicker
 
   @override
   Widget build(BuildContext context) {
+    // Thèmes autres que les princesses : kit illustré (ciel, premier plan, particules).
+    final kit = ThemeKit.of(widget.kind);
+    if (kit != null) return ThemeKitBackdrop(kit: kit, animate: widget.animate, child: widget.child);
     final ill = widget.illustration;
     if (ill != null && widget.kind == SceneKind.princess && AssetRegistry.instance.has(ill)) {
       return Stack(

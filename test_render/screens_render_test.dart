@@ -70,6 +70,7 @@ void main() {
     'carte_tour': '/',
     'pause_jeu': '/play/train_syllabes',
     'recompense_jeu': '/play/peche_lettres',
+    'themes': '/wardrobe',
   };
   // Touchers rejoués avant la capture (clés des widgets).
   const taps = <String, List<String>>{
@@ -77,6 +78,7 @@ void main() {
     'carte_catalogue': ['catalogue_toggle'],
     'carte_tour': ['place_tour_zakaria'],
     'pause_jeu': ['game_pause'],
+    'themes': ['tab_themes'],
   };
   final anomalies = StringBuffer();
 
@@ -88,6 +90,9 @@ void main() {
   for (final r in routes.entries) {
     if (only.isNotEmpty && !only.split(',').any(r.key.contains)) continue;
     for (final s in sizes.entries) {
+      // SIZES=tel,tablette : seulement ces formats.
+      const onlySizes = String.fromEnvironment('SIZES');
+      if (onlySizes.isNotEmpty && !onlySizes.split(',').contains(s.key)) continue;
       testWidgets('${r.key} ${s.key}', (tester) async {
         await tester.runAsync(_fonts);
         final reg = await tester.runAsync(() => AssetRegistry.load(rootBundle));
@@ -109,6 +114,12 @@ void main() {
         // Icônes des activités décodées d'avance, pour la même raison.
         await tester.runAsync(() => Future.wait(reg.ids.where((i) => i.startsWith('icons/')).map(reg.decode)));
         final AppController app = await makeApp();
+        // THEME=licornes… : thème du royaume (kit illustré du lot 15).
+        const theme = String.fromEnvironment('THEME');
+        if (theme.isNotEmpty) {
+          app.updateProfile(app.profile.copyWith(themeId: theme));
+          await tester.runAsync(() => Future.wait(reg.ids.where((i) => i.startsWith('themes/')).map(reg.decode)));
+        }
         // INTRO=n : profil plus avancé (n correspondances introduites), pour voir
         // les jeux encore fermés sur un profil neuf.
         const intro = int.fromEnvironment('INTRO');
@@ -251,6 +262,9 @@ void main() {
           for (var i = 0; i < 12; i++) {
             await tester.pump(const Duration(milliseconds: 150));
           }
+          // Images de la fenêtre des gains (pictogrammes, château) décodées hors horloge.
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+          await tester.pump(const Duration(milliseconds: 100));
         }
         final view = tester.binding.renderViews.first;
         final layer = view.debugLayer! as OffsetLayer;

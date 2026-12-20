@@ -14,6 +14,7 @@ import '../../../ui/art/luna.dart';
 import '../../../ui/art/props.dart';
 import '../../../ui/design/fairy.dart';
 import '../../../ui/widgets/common.dart';
+import '../../../ui/design/nav_icon.dart';
 
 /// Lance un appel audio sans jamais bloquer ni faire planter l'écran
 /// (audio absent, greffon indisponible…).
@@ -97,7 +98,7 @@ class ChildTopBar extends StatelessWidget {
       child: Row(
         children: [
           RoundIconButton(
-            icon: const Icon(Icons.home_rounded, color: Colors.white, size: 38),
+            icon: const NavIcon(Icons.home_rounded, color: Colors.white, size: 38),
             onTap: () => context.go('/'),
             color: t.primary,
             semanticLabel: 'Retour au royaume',
@@ -182,7 +183,7 @@ class PriceTag extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.add_shopping_cart_rounded, color: Colors.white, size: 20),
+              const NavIcon(Icons.add_shopping_cart_rounded, color: Colors.white, size: 20),
               const SizedBox(width: 4),
               Text('${item.cost}', style: kidText(18, Colors.white)),
               const SizedBox(width: 2),
@@ -266,7 +267,7 @@ class ItemTile extends StatelessWidget {
                         child: Container(
                           decoration: const BoxDecoration(gradient: Fairy.goldGradient, shape: BoxShape.circle),
                           padding: const EdgeInsets.all(2),
-                          child: const Icon(Icons.check_rounded, color: Colors.white, size: 22),
+                          child: const NavIcon(Icons.check_rounded, color: Colors.white, size: 22),
                         ),
                       ),
                   ],

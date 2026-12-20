@@ -27,6 +27,7 @@ import '../../ui/widgets/face_view.dart';
 import '../../ui/graphics/graphic_image.dart';
 import '../bridge.dart';
 import 'game_sprites.dart';
+import '../../ui/design/nav_icon.dart';
 
 /// Décor de chaque scène d'histoire.
 SceneKind storySceneKind(String scene) => switch (scene) {
@@ -230,7 +231,7 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
             semanticLabel: 'Page précédente',
             color: t.secondary,
             size: 72,
-            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 40),
+            icon: const NavIcon(Icons.arrow_back_rounded, color: Colors.white, size: 40),
             onTap: _page <= -1 ? null : () => _manualTurn(-1),
           ),
           const SizedBox(width: 18),
@@ -240,7 +241,7 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
               semanticLabel: _playing ? 'Pause' : 'Continuer',
               color: t.accent,
               size: 72,
-              icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded, color: Colors.white, size: 40),
+              icon: NavIcon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded, color: Colors.white, size: 40),
               onTap: _togglePlay,
             )
           else
@@ -249,7 +250,7 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
                 key: const ValueKey('story_listen'),
                 label: 'Écouter la page',
                 color: t.accent,
-                leading: const Icon(Icons.hearing_rounded, color: Colors.white, size: 30),
+                leading: const NavIcon(Icons.hearing_rounded, color: Colors.white, size: 30),
                 onTap: _listenPage,
               ),
             ),

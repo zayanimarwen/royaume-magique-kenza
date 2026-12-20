@@ -17,6 +17,7 @@ import '../../ui/widgets/face_view.dart';
 import '../bridge.dart';
 import 'game_sprites.dart';
 import 'stimulus.dart';
+import '../../ui/design/nav_icon.dart';
 
 class SortMechanic extends StatefulWidget {
   final GameBridge bridge;
@@ -352,7 +353,7 @@ class _SortMechanicState extends State<SortMechanic> {
                 child: CircleAvatar(
                   radius: s * 0.09,
                   backgroundColor: t.primary,
-                  child: Icon(Icons.volume_up_rounded, color: Colors.white, size: s * 0.11),
+                  child: NavIcon(Icons.volume_up_rounded, color: Colors.white, size: s * 0.11),
                 ),
               ),
           ],

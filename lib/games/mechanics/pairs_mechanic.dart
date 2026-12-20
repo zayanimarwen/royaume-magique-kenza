@@ -22,6 +22,7 @@ import '../bridge.dart';
 import 'game_sprites.dart';
 import 'order_mechanic.dart' show stableSeed;
 import 'stimulus.dart';
+import '../../ui/design/nav_icon.dart';
 
 class _Card {
   final int pair;
@@ -320,14 +321,14 @@ class _PairsMechanicState extends State<PairsMechanic> {
             alignment: Alignment.center,
             children: [
               if (soundOnly)
-                Icon(Icons.volume_up_rounded, size: w * 0.5, color: t.primary)
+                NavIcon(Icons.volume_up_rounded, size: w * 0.5, color: t.primary)
               else
                 FaceView(f, size: w * 0.72, textColor: t.ink),
               if (f.speak != null && !soundOnly && ex.mode != ReadingMode.autonomous && !_artSon)
                 Positioned(
                   right: w * 0.1,
                   bottom: h * 0.08,
-                  child: Icon(Icons.volume_up_rounded, size: w * 0.15, color: t.primary),
+                  child: NavIcon(Icons.volume_up_rounded, size: w * 0.15, color: t.primary),
                 ),
               if (_artSon && _flipped.isNotEmpty && _flipped.last == i)
                 Positioned(
@@ -373,14 +374,14 @@ class _PairsMechanicState extends State<PairsMechanic> {
           alignment: Alignment.center,
           children: [
             if (soundOnly)
-              Icon(Icons.volume_up_rounded, size: w * 0.5, color: t.primary)
+              NavIcon(Icons.volume_up_rounded, size: w * 0.5, color: t.primary)
             else
               FaceView(f, size: w * 0.8, textColor: t.ink),
             if (f.speak != null && !soundOnly && ex.mode != ReadingMode.autonomous)
               Positioned(
                 right: 6,
                 bottom: 6,
-                child: Icon(Icons.volume_up_rounded, size: w * 0.16, color: t.primary),
+                child: NavIcon(Icons.volume_up_rounded, size: w * 0.16, color: t.primary),
               ),
             if (_sparkle.contains(i))
               Positioned(

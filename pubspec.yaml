@@ -104,6 +104,13 @@ flutter:
     - assets/graphics/story/
     - assets/graphics/trophees/
     - assets/graphics/jardin/
+    - assets/graphics/themes/bonbons/
+    - assets/graphics/themes/neiges/
+    - assets/graphics/themes/sirenes/
+    - assets/graphics/themes/fees/
+    - assets/graphics/themes/licornes/
+    - assets/graphics/icons/identite/
+    - assets/graphics/icons/nav/
     - assets/graphics/worlds/fete/
     - assets/graphics/games/bulles/
     - assets/graphics/games/dragon_sons/

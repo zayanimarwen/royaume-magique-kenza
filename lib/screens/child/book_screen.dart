@@ -19,6 +19,7 @@ import '../../ui/graphics/graphic_image.dart';
 import '../../ui/graphics/zakaria/zakaria_tower.dart';
 import 'map/map_data.dart';
 import 'widgets/child_kit.dart';
+import '../../ui/design/nav_icon.dart';
 
 class BookChapter {
   const BookChapter({
@@ -378,7 +379,7 @@ class _ChapterCard extends StatelessWidget {
                         width: pic * 0.26,
                         height: pic * 0.26,
                         decoration: BoxDecoration(shape: BoxShape.circle, color: t.primary.withValues(alpha: 0.9)),
-                        child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: pic * 0.2),
+                        child: NavIcon(Icons.play_arrow_rounded, color: Colors.white, size: pic * 0.2),
                       ),
                     ),
                   ],

@@ -35,6 +35,7 @@ import '../../../ui/graphics/rig/rig_animator.dart';
 import '../../../ui/graphics/zakaria/crystal_bubble.dart';
 import '../map/map_data.dart';
 import '../widgets/child_kit.dart';
+import '../../../ui/design/nav_icon.dart';
 
 /// Scène à jouer quand la tour change d'étape.
 String? sceneForStage(TowerStage s) => switch (s) {
@@ -764,7 +765,7 @@ class _ScenePlayerScreenState extends ConsumerState<ScenePlayerScreen> {
             color: const Color(0xFFB49AEB),
             semanticLabel: 'Retour',
             onTap: _exit,
-            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 30),
+            icon: const NavIcon(Icons.arrow_back_rounded, color: Colors.white, size: 30),
           ),
           const Spacer(),
           if (tower)

@@ -10,6 +10,7 @@ import '../../ui/graphics/graphic_image.dart';
 import '../../ui/widgets/common.dart';
 import '../bridge.dart';
 import 'game_sprites.dart';
+import '../../ui/design/nav_icon.dart';
 
 const _feedbackSpeech = {
   'start_here': 'Commence sur le point vert.',
@@ -87,7 +88,7 @@ class _TraceMechanicState extends State<TraceMechanic> {
           child: PillButton(
             label: 'Revoir la baguette',
             color: t.primary,
-            leading: const Icon(Icons.auto_fix_high_rounded, color: Colors.white),
+            leading: const NavIcon(Icons.auto_fix_high_rounded, color: Colors.white),
             onTap: () => _board.currentState?.playDemo(),
           ),
         ),

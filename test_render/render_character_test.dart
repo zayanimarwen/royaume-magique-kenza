@@ -32,6 +32,8 @@ const scriptSrc = String.fromEnvironment('SCRIPT');
 const bg = int.fromEnvironment('BG', defaultValue: 0xFFFFF5E3);
 // Taille du rendu (côté du carré, px).
 const side = int.fromEnvironment('SIZE', defaultValue: 520);
+// Choix du profil « look.shoes=bottines;look.wings=fairy » (tenues).
+const choicesSrc = String.fromEnvironment('CHOICES');
 
 void main() {
   testWidgets('rendu', (tester) async {
@@ -84,6 +86,10 @@ void main() {
                       mouthLevel: level,
                       viseme: viseme,
                       tints: {if (tint != 0) 'look.dress': Color(tint)},
+                      choices: {
+                        for (final c in choicesSrc.split(';'))
+                          if (c.contains('=')) c.split('=')[0]: c.split('=')[1],
+                      },
                       fallback: (_) => const SizedBox(),
                     ),
                   ),

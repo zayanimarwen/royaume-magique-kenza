@@ -140,6 +140,32 @@ void main() {
           }
           await tester.runAsync(() => Future.wait(reg.ids.where((i) => i.startsWith('trophees/')).map(reg.decode)));
         }
+        if (r.key == 'jardin') {
+          // Un jardin garni : les 16 éléments illustrés, du fond vers l'avant.
+          const plan = [
+            ('tree', 0.12, 0.05),
+            ('flower_arch', 0.5, 0.0),
+            ('birdhouse', 0.86, 0.08),
+            ('sunflower', 0.3, 0.2),
+            ('garden_fountain', 0.68, 0.3),
+            ('rose_bush', 0.9, 0.38),
+            ('heart', 0.08, 0.45),
+            ('lantern', 0.45, 0.42),
+            ('bench', 0.24, 0.6),
+            ('pond', 0.62, 0.62),
+            ('butterfly', 0.86, 0.72),
+            ('bell', 0.4, 0.75),
+            ('mushroom', 0.12, 0.86),
+            ('pumpkin', 0.56, 0.92),
+            ('shell', 0.75, 0.97),
+            ('flower', 0.3, 1.0),
+          ];
+          for (final (p, x, y) in plan) {
+            app.rewards.garden.add(GardenItem(p, x, y));
+          }
+          app.rewards.earn(20);
+          await tester.runAsync(() => Future.wait(reg.ids.where((i) => i.startsWith('jardin/')).map(reg.decode)));
+        }
         if (const bool.fromEnvironment('AWAKE')) {
           app.rewards.story.gifted.addAll(storyWorlds.map((w) => w.id));
           app.refreshStory();

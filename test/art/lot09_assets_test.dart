@@ -37,11 +37,7 @@ void main() {
   });
 
   test('illustrations et décor opaques, calques transparents', () {
-    const opaque = {
-      'worlds/fete/fete_scene_bg',
-      'story/retrouvailles_illustration',
-      'story/livre_aventure_couverture',
-    };
+    const opaque = {'worlds/fete/fete_scene_bg', 'story/retrouvailles_illustration', 'story/livre_aventure_couverture'};
     for (final e in lot.entries) {
       expect(e.value['alpha'], !opaque.contains(e.key), reason: e.key);
     }

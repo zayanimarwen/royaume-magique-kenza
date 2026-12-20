@@ -12,7 +12,19 @@ import 'rig_def.dart';
 
 /// Humeurs communes à tous les personnages (mêmes valeurs que `LunaMood`,
 /// plus la danse et le salut).
-enum CharacterMood { idle, talking, listening, thinking, happy, celebrating, encouraging, sleeping, dancing, waving }
+enum CharacterMood {
+  idle,
+  talking,
+  listening,
+  thinking,
+  happy,
+  celebrating,
+  encouraging,
+  sleeping,
+  dancing,
+  waving,
+  walking,
+}
 
 /// Transformation d'une pièce. Rotations et translations s'additionnent,
 /// échelles et opacités se multiplient.
@@ -114,6 +126,7 @@ const Map<CharacterMood, String> _moodClip = {
   CharacterMood.encouraging: 'encouragement',
   CharacterMood.dancing: 'danse',
   CharacterMood.waving: 'salut',
+  CharacterMood.walking: 'marche',
   CharacterMood.idle: 'repos',
 };
 
@@ -128,6 +141,7 @@ const Map<CharacterMood, String> _moodExpression = {
   CharacterMood.sleeping: 'sommeil',
   CharacterMood.dancing: 'joie',
   CharacterMood.waving: 'sourire',
+  CharacterMood.walking: 'sourire',
 };
 
 /// Calcule les poses d'un rig.
@@ -248,7 +262,10 @@ class RigAnimator {
     final expr = rig.expressions[expression] ?? rig.expressions[_moodExpression[mood]] ?? rig.expressions['neutre'];
     if (expr != null) slots.addAll(expr);
     final active = _moodClip[mood] == null ? null : clip(_moodClip[mood]!);
-    if (active != null && !reduceMotion) slots.addAll(active.slots);
+    if (active != null && !reduceMotion) {
+      slots.addAll(active.slots);
+      active.sequences.forEach((id, seq) => slots[id] = RigClip.sequenceAt(seq, t));
+    }
 
     if (!sleeping && rig.slots.containsKey('yeux')) {
       final e = _blink(t);

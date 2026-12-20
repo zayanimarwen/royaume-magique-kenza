@@ -103,6 +103,7 @@ flutter:
     - assets/graphics/worlds/chateau/
     - assets/graphics/story/
     - assets/graphics/trophees/
+    - assets/graphics/jardin/
     - assets/graphics/worlds/fete/
     - assets/graphics/games/bulles/
     - assets/graphics/games/dragon_sons/

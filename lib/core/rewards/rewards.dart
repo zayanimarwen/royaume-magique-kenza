@@ -114,6 +114,15 @@ const shopItems = <ShopItem>[
   ShopItem('jar_coquillage', ItemCategory.jardin, 'Coquillage', 4, 'shell'),
   ShopItem('jar_coeur', ItemCategory.jardin, 'Cœur', 3, 'heart'),
   ShopItem('jar_cloche', ItemCategory.jardin, 'Clochette', 4, 'bell'),
+  // Lot 12 (jardin illustré) : éléments dessinés seulement en illustration.
+  ShopItem('jar_citrouille', ItemCategory.jardin, 'Citrouille', 3, 'pumpkin'),
+  ShopItem('jar_tournesol', ItemCategory.jardin, 'Tournesol', 4, 'sunflower'),
+  ShopItem('jar_rosier', ItemCategory.jardin, 'Rosier', 5, 'rose_bush'),
+  ShopItem('jar_nichoir', ItemCategory.jardin, 'Nichoir', 5, 'birdhouse'),
+  ShopItem('jar_banc', ItemCategory.jardin, 'Banc', 6, 'bench'),
+  ShopItem('jar_mare', ItemCategory.jardin, 'Petite mare', 7, 'pond'),
+  ShopItem('jar_fontaine', ItemCategory.jardin, 'Fontaine', 8, 'garden_fountain'),
+  ShopItem('jar_arche', ItemCategory.jardin, 'Arche fleurie', 8, 'flower_arch'),
 ];
 
 ShopItem? shopItem(String id) {

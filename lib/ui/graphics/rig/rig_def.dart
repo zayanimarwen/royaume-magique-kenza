@@ -376,6 +376,7 @@ class RigClip {
     required this.tracks,
     this.loop = true,
     this.slots = const {},
+    this.sequences = const {},
   });
   final String id;
   final double duration;
@@ -384,6 +385,17 @@ class RigClip {
 
   /// États d'emplacement imposés pendant le clip.
   final Map<String, String> slots;
+
+  /// Emplacements animés image par image (cycle de marche) : cadence en
+  /// images par seconde et états successifs, sans fondu entre deux images.
+  final Map<String, (double, List<String>)> sequences;
+
+  /// État d'une séquence à l'instant [t] (secondes), en boucle.
+  static String sequenceAt((double, List<String>) seq, double t) {
+    final (fps, states) = seq;
+    final i = (t * fps).floor() % states.length;
+    return states[i < 0 ? i + states.length : i];
+  }
 
   static RigClip? fromJson(Object? j) {
     if (j is! Map || j['id'] is! String) return null;
@@ -409,12 +421,26 @@ class RigClip {
         if (k is String && v is String) slots[k] = v;
       });
     }
+    final sequences = <String, (double, List<String>)>{};
+    final q = j['sequences'];
+    if (q is Map) {
+      q.forEach((k, v) {
+        if (k is! String || v is! Map || v['ips'] is! num || v['etats'] is! List) return;
+        final states = [
+          for (final e in v['etats'] as List)
+            if (e is String) e,
+        ];
+        final fps = (v['ips'] as num).toDouble();
+        if (states.isNotEmpty && fps > 0) sequences[k] = (fps, states);
+      });
+    }
     return RigClip(
       id: j['id'] as String,
       duration: dur <= 0 ? 1 : dur,
       loop: j['boucle'] != false,
       tracks: tracks,
       slots: slots,
+      sequences: sequences,
     );
   }
 }
@@ -599,6 +625,25 @@ final Map<String, RigClip> builtinClips = {
     _tr('avant_bras_g', RigProp.rotation, [(0, -1), (0.5, -2.5), (1, -1)]),
     _tr('avant_bras_d', RigProp.rotation, [(0, 1), (0.5, 2.5), (1, 1)]),
   ]),
+  // Marche (lot 13) : jambes illustrées en 6 phases à 8 images/s, sans
+  // fondu ; le corps et le jupon passent à leur version coupée sous
+  // l'ourlet (Kenza) ou à la cape refaite avec le devant de tunique par-dessus
+  // les cuisses (Zakaria). Le corps descend sur les appuis (phases 1 et 4) et
+  // remonte au passage ; les bras se balancent à l'opposé des jambes.
+  'marche': RigClip(
+    id: 'marche',
+    duration: 0.75,
+    slots: const {'corps': 'marche', 'robe': 'marche', 'chaussures': 'marche', 'tunique': 'marche'},
+    sequences: const {
+      'jambes': (8.0, ['1', '2', '3', '4', '5', '6']),
+    },
+    tracks: [
+      _tr('racine', RigProp.dy, [(0, 0.002), (0.25, -0.004), (0.5, 0.002), (0.75, -0.004), (1, 0.002)]),
+      _tr('bras_g', RigProp.rotation, [(0, -4), (0.5, 4), (1, -4)]),
+      _tr('bras_d', RigProp.rotation, [(0, -4), (0.5, 4), (1, -4)]),
+      _tr('tete', RigProp.rotation, [(0, -0.8), (0.5, 0.8), (1, -0.8)]),
+    ],
+  ),
   'repos': _clip('repos', 6.0, [
     _tr('oreille_g', RigProp.rotation, [(0, 0), (0.9, 0), (0.95, -6), (1, 0)]),
   ]),

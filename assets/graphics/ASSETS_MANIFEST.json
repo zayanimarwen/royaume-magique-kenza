@@ -8041,6 +8041,669 @@
    ],
    "lot": "lot_11",
    "sha1": "79d0790d744d5c811da678b4109b4c0622c939cc"
+  },
+  "jardin/jardin_kenza_fond": {
+   "path": "assets/graphics/jardin/jardin_kenza_fond.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "alpha": false,
+   "bytes": 253718,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_12",
+   "sha1": "a6e1597538eaf9e6773da6c738ce938d2602d715"
+  },
+  "jardin/jardin_papillon": {
+   "path": "assets/graphics/jardin/jardin_papillon.webp",
+   "size": [
+    301,
+    356
+   ],
+   "alpha": true,
+   "bytes": 22964,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "198e573521354b075981756375049d946406adde"
+  },
+  "jardin/jardin_papillon_ailes_fermees": {
+   "path": "assets/graphics/jardin/jardin_papillon_ailes_fermees.webp",
+   "size": [
+    301,
+    356
+   ],
+   "alpha": true,
+   "bytes": 18340,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "3f36abd31fbce905065b6372f582581b8f664d56"
+  },
+  "jardin/jardin_arbre": {
+   "path": "assets/graphics/jardin/jardin_arbre.webp",
+   "size": [
+    433,
+    431
+   ],
+   "alpha": true,
+   "bytes": 32244,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "e91c64e4a6a63408e83c813d09f0fa96d5595a93"
+  },
+  "jardin/jardin_arche_fleurs": {
+   "path": "assets/graphics/jardin/jardin_arche_fleurs.webp",
+   "size": [
+    419,
+    415
+   ],
+   "alpha": true,
+   "bytes": 37630,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "e5d23919571b396a38edda46f7604b981ed790a3"
+  },
+  "jardin/jardin_banc": {
+   "path": "assets/graphics/jardin/jardin_banc.webp",
+   "size": [
+    377,
+    298
+   ],
+   "alpha": true,
+   "bytes": 20856,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "11f036d03e5177fbaa8ca0676ad82894d2a37c56"
+  },
+  "jardin/jardin_champignon": {
+   "path": "assets/graphics/jardin/jardin_champignon.webp",
+   "size": [
+    301,
+    289
+   ],
+   "alpha": true,
+   "bytes": 16640,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "880ef1ff046bc0c5bcfa54e570c2c76c6b90339c"
+  },
+  "jardin/jardin_citrouille": {
+   "path": "assets/graphics/jardin/jardin_citrouille.webp",
+   "size": [
+    309,
+    253
+   ],
+   "alpha": true,
+   "bytes": 15556,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "02940de3626be032c752966bdc959326f44db4e0"
+  },
+  "jardin/jardin_clochette": {
+   "path": "assets/graphics/jardin/jardin_clochette.webp",
+   "size": [
+    352,
+    337
+   ],
+   "alpha": true,
+   "bytes": 30644,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "122835b08e7b24df93ba8cf3e9d3aaf8de6c45cc"
+  },
+  "jardin/jardin_coeur": {
+   "path": "assets/graphics/jardin/jardin_coeur.webp",
+   "size": [
+    382,
+    365
+   ],
+   "alpha": true,
+   "bytes": 28916,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "266fffe72f4d35f16bed522975af32023c399c03"
+  },
+  "jardin/jardin_coquillage": {
+   "path": "assets/graphics/jardin/jardin_coquillage.webp",
+   "size": [
+    303,
+    263
+   ],
+   "alpha": true,
+   "bytes": 14582,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "09d48cc19d32630028ebf082f4c3a785d22754a5"
+  },
+  "jardin/jardin_fleur": {
+   "path": "assets/graphics/jardin/jardin_fleur.webp",
+   "size": [
+    294,
+    312
+   ],
+   "alpha": true,
+   "bytes": 22876,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "89b90e2967d6ef45bc736ee55a0de854e9504ea2"
+  },
+  "jardin/jardin_fontaine": {
+   "path": "assets/graphics/jardin/jardin_fontaine.webp",
+   "size": [
+    339,
+    345
+   ],
+   "alpha": true,
+   "bytes": 19674,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "e3802df5312e822f0bdc268654bb8aeb011272de"
+  },
+  "jardin/jardin_lanterne": {
+   "path": "assets/graphics/jardin/jardin_lanterne.webp",
+   "size": [
+    276,
+    357
+   ],
+   "alpha": true,
+   "bytes": 23622,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "bb8f2f66bbe63d3747948baefbc2a7081b21f0a2"
+  },
+  "jardin/jardin_mare": {
+   "path": "assets/graphics/jardin/jardin_mare.webp",
+   "size": [
+    417,
+    259
+   ],
+   "alpha": true,
+   "bytes": 22546,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "7a768c74f5a55fcceb9321ed0082a8d5507790e3"
+  },
+  "jardin/jardin_motte": {
+   "path": "assets/graphics/jardin/jardin_motte.webp",
+   "size": [
+    201,
+    171
+   ],
+   "alpha": true,
+   "bytes": 8732,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "0015a681ba4bce3a4a2111d9b3c8c0db4cadeace"
+  },
+  "jardin/jardin_nichoir": {
+   "path": "assets/graphics/jardin/jardin_nichoir.webp",
+   "size": [
+    205,
+    386
+   ],
+   "alpha": true,
+   "bytes": 15720,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "07ad0b14cc7fceaf6cccf2878f2d2659e18a3c70"
+  },
+  "jardin/jardin_rosier": {
+   "path": "assets/graphics/jardin/jardin_rosier.webp",
+   "size": [
+    325,
+    301
+   ],
+   "alpha": true,
+   "bytes": 25110,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "0a7590cd1d9a9d60417b236e0c413b0977c160e8"
+  },
+  "jardin/jardin_tournesol": {
+   "path": "assets/graphics/jardin/jardin_tournesol.webp",
+   "size": [
+    343,
+    365
+   ],
+   "alpha": true,
+   "bytes": 30214,
+   "anchor": [
+    0.5,
+    1.0
+   ],
+   "lot": "lot_12",
+   "sha1": "0154c14955a1cd62ff44bd75f9c76551ec0757a9"
+  },
+  "characters/kenza/kenza_tq_corps_marche": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_corps_marche.webp",
+   "size": [
+    470,
+    612
+   ],
+   "alpha": true,
+   "bytes": 78132,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "b0fbd70f5676a03687c5224c4ce3283d3449d259",
+   "canvasRect": [
+    279,
+    600,
+    470,
+    612
+   ]
+  },
+  "characters/kenza/kenza_tq_robe_bas_marche": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_bas_marche.webp",
+   "size": [
+    456,
+    556
+   ],
+   "alpha": true,
+   "bytes": 75086,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "24b167f6ea76f1815d815ff8c5ce2a2ddce8ed63",
+   "canvasRect": [
+    287,
+    656,
+    456,
+    556
+   ]
+  },
+  "characters/kenza/kenza_tq_robe_bas_marche_gris": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_bas_marche_gris.webp",
+   "size": [
+    456,
+    556
+   ],
+   "alpha": true,
+   "bytes": 52834,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "d8b2591a44006ea20eea345c9a7f102a45350b96",
+   "canvasRect": [
+    287,
+    656,
+    456,
+    556
+   ]
+  },
+  "characters/kenza/kenza_tq_robe_bas_pieds_nus_gris": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_robe_bas_pieds_nus_gris.webp",
+   "size": [
+    460,
+    563
+   ],
+   "alpha": true,
+   "bytes": 50966,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "e8b87d17ae5d98160ed961ccb5047c50958a2c87",
+   "canvasRect": [
+    285,
+    654,
+    460,
+    563
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_1": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_1.webp",
+   "size": [
+    239,
+    166
+   ],
+   "alpha": true,
+   "bytes": 8698,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "6915377d581ac3bd48d37d427429f06e0b9d1f76",
+   "canvasRect": [
+    406,
+    1167,
+    239,
+    166
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_2": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_2.webp",
+   "size": [
+    163,
+    166
+   ],
+   "alpha": true,
+   "bytes": 7430,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "9da948042de3e52d1b5d2e5bb78f30c1a3945ca1",
+   "canvasRect": [
+    444,
+    1167,
+    163,
+    166
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_3": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_3.webp",
+   "size": [
+    238,
+    166
+   ],
+   "alpha": true,
+   "bytes": 8364,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "8ba15331bf3f00e1b89f32179297e2bf69ae7dc3",
+   "canvasRect": [
+    406,
+    1167,
+    238,
+    166
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_4": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_4.webp",
+   "size": [
+    239,
+    165
+   ],
+   "alpha": true,
+   "bytes": 8612,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "d1770cfca4caa9f575a669a3b2b7f41e70c53445",
+   "canvasRect": [
+    406,
+    1168,
+    239,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_5": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_5.webp",
+   "size": [
+    160,
+    166
+   ],
+   "alpha": true,
+   "bytes": 7502,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "2eb897b161f9e0362721015b312d78f04eea36aa",
+   "canvasRect": [
+    445,
+    1167,
+    160,
+    166
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_6": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_6.webp",
+   "size": [
+    220,
+    166
+   ],
+   "alpha": true,
+   "bytes": 6766,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "30b3a7d5a42d4e56731c97373afefe426d7680f5",
+   "canvasRect": [
+    415,
+    1167,
+    220,
+    166
+   ]
+  },
+  "characters/zakaria/zakaria_tq_corps_marche": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_corps_marche.webp",
+   "size": [
+    634,
+    922
+   ],
+   "alpha": true,
+   "bytes": 123494,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "6d2f8c209d414297a198e59e707b3bb609a6b3be",
+   "canvasRect": [
+    154,
+    337,
+    634,
+    922
+   ]
+  },
+  "characters/zakaria/zakaria_tq_tunique_avant": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_tunique_avant.webp",
+   "size": [
+    362,
+    81
+   ],
+   "alpha": true,
+   "bytes": 10080,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "334dc415663115753684b6e08856cfc1255a1006",
+   "canvasRect": [
+    374,
+    862,
+    362,
+    81
+   ]
+  },
+  "characters/zakaria/zakaria_tq_jambes_marche_1": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_jambes_marche_1.webp",
+   "size": [
+    437,
+    602
+   ],
+   "alpha": true,
+   "bytes": 33284,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "421d8fca215a0ff270f23ddde683ce61ca4a6c2c",
+   "canvasRect": [
+    307,
+    892,
+    437,
+    602
+   ]
+  },
+  "characters/zakaria/zakaria_tq_jambes_marche_2": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_jambes_marche_2.webp",
+   "size": [
+    330,
+    602
+   ],
+   "alpha": true,
+   "bytes": 32884,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "195c62e9118a87269e7aa4df37c4b62325f7ce67",
+   "canvasRect": [
+    360,
+    892,
+    330,
+    602
+   ]
+  },
+  "characters/zakaria/zakaria_tq_jambes_marche_3": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_jambes_marche_3.webp",
+   "size": [
+    326,
+    602
+   ],
+   "alpha": true,
+   "bytes": 33028,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "d22e81370f170019b115482071d77803444190fe",
+   "canvasRect": [
+    362,
+    892,
+    326,
+    602
+   ]
+  },
+  "characters/zakaria/zakaria_tq_jambes_marche_4": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_jambes_marche_4.webp",
+   "size": [
+    435,
+    602
+   ],
+   "alpha": true,
+   "bytes": 33412,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "0dd16ba7927dbf4debef190f03eb66c2b5c4fc1d",
+   "canvasRect": [
+    308,
+    892,
+    435,
+    602
+   ]
+  },
+  "characters/zakaria/zakaria_tq_jambes_marche_5": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_jambes_marche_5.webp",
+   "size": [
+    305,
+    602
+   ],
+   "alpha": true,
+   "bytes": 31926,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "296f1d1ccf21649bf57006e348189eb4629ba1bb",
+   "canvasRect": [
+    373,
+    892,
+    305,
+    602
+   ]
+  },
+  "characters/zakaria/zakaria_tq_jambes_marche_6": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_jambes_marche_6.webp",
+   "size": [
+    405,
+    602
+   ],
+   "alpha": true,
+   "bytes": 30590,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13",
+   "sha1": "ca96b4e28e386efb8fdf80990a377737365f1d2d",
+   "canvasRect": [
+    323,
+    892,
+    405,
+    602
+   ]
   }
  },
  "scenes": [

@@ -19,6 +19,8 @@ import '../../../ui/art/props.dart';
 import '../../../ui/design/fairy.dart';
 import '../../../ui/graphics/asset_registry.dart';
 import '../../../ui/graphics/graphic_image.dart';
+import '../../../ui/graphics/rig/character_view.dart';
+import '../../../ui/graphics/rig/rig_animator.dart';
 import '../../../ui/graphics/zakaria/zakaria_tower.dart';
 import 'map_art.dart';
 import 'map_data.dart';
@@ -432,10 +434,12 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
     final kh = 0.20 * mapH;
     final walking = _walk.isAnimating;
     final step = _walk.value * math.pi * 10; // une demi-période = un pas
-    final bob = walking ? (math.sin(step).abs() * 0.012 * mapH) : 0.0;
-    // En attendant un vrai cycle de marche illustré : Kenza se balance d'un
-    // pied sur l'autre, Luna trotte à contretemps.
-    final sway = walking ? math.sin(step) * 0.06 : 0.0;
+    // Kenza illustrée marche avec ses jambes en 6 phases (lot 13), le rebond
+    // est dans le clip ; le dessin vectoriel de secours se balance d'un pied
+    // sur l'autre. Luna trotte à contretemps.
+    final illustrated = CharacterView.available(kKenzaRig);
+    final bob = walking && !illustrated ? (math.sin(step).abs() * 0.012 * mapH) : 0.0;
+    final sway = walking && !illustrated ? math.sin(step) * 0.06 : 0.0;
     final trot = walking ? math.cos(step).abs() * 0.010 * mapH : 0.0;
     items.add((
       avatar.dy,
@@ -469,7 +473,12 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
                   child: Transform.rotate(
                     angle: sway,
                     alignment: Alignment.bottomCenter,
-                    child: PrincessAvatar(look: app.profile.avatarLook, size: kh, animate: !_reduce),
+                    child: PrincessAvatar(
+                      look: app.profile.avatarLook,
+                      size: kh,
+                      animate: !_reduce,
+                      mood: walking ? CharacterMood.walking : null,
+                    ),
                   ),
                 ),
               ],

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Icônes Android (adaptatives + anciennes) et web à partir des illustrations du lot 14.
 
-Sources : tools/icons/lot14/icone_app_premier_plan.png (1024², transparent) et
+Sources (lot 22, 21/12) : tools/icons/lot22/icone_app_premier_plan.png (1024², transparent) et
 icone_app_arriere_plan.png (1024², opaque). Remplace make_icons.py (dessin
 programmatique d'origine, gardé pour l'historique).
 
@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = Path(__file__).resolve().parent / "lot14"
+SRC = Path(__file__).resolve().parent / "lot22"  # lot14/ = ancienne icône, gardée
 RES = ROOT / "android" / "app" / "src" / "main" / "res"
 WEB = ROOT / "web"
 SAFE = 0.305  # rayon sûr / côté du calque (33 dp / 108 dp ≈ 0,3056)

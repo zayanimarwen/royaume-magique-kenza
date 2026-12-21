@@ -12,7 +12,7 @@
   "id": "w_lama",
   "text": "lama",
   "gpcs": "l.a/m.a",
-  "picture": "1F999",
+  "picture": "w_lama",
   "category": "animal",
   "level": "GS",
   "status": "auto"
@@ -21,7 +21,7 @@
   "id": "w_velo",
   "text": "vélo",
   "gpcs": "v.é/l.o",
-  "picture": "1F6B2",
+  "picture": "w_velo",
   "category": "transport",
   "level": "GS",
   "status": "auto"
@@ -30,7 +30,7 @@
   "id": "w_sofa",
   "text": "sofa",
   "gpcs": "s.o/f.a",
-  "picture": "1F6CB",
+  "picture": "w_sofa",
   "category": "maison",
   "level": "GS",
   "status": "auto"
@@ -57,7 +57,7 @@
   "id": "w_ours",
   "text": "ours",
   "gpcs": "ou.r.s",
-  "picture": "1F43B",
+  "picture": "w_ours",
   "category": "animal",
   "level": "GS",
   "status": "auto"
@@ -219,7 +219,7 @@
   "id": "w_cheval",
   "text": "cheval",
   "gpcs": "ch.e/v.a.l",
-  "picture": "1F40E",
+  "picture": "w_cheval",
   "category": "animal",
   "level": "GS",
   "status": "auto"
@@ -300,7 +300,7 @@
   "id": "w_fourmi",
   "text": "fourmi",
   "gpcs": "f.ou.r/m.i",
-  "picture": "1F41C",
+  "picture": "w_fourmi",
   "category": "animal",
   "level": "GS",
   "status": "auto"
@@ -336,7 +336,7 @@
   "id": "w_os",
   "text": "os",
   "gpcs": "o.s",
-  "picture": "1F9B4",
+  "picture": "w_os",
   "category": "corps",
   "level": "GS",
   "status": "auto"
@@ -345,7 +345,7 @@
   "id": "w_fil",
   "text": "fil",
   "gpcs": "f.i.l",
-  "picture": "1F9F5",
+  "picture": "w_fil",
   "category": "maison",
   "level": "GS",
   "status": "auto"
@@ -408,7 +408,7 @@
   "id": "w_journal",
   "text": "journal",
   "gpcs": "j.ou.r/n.a.l",
-  "picture": "1F4F0",
+  "picture": "w_journal",
   "category": "ecole",
   "level": "GS",
   "status": "auto"
@@ -1382,7 +1382,7 @@
   "id": "w_ananas",
   "text": "ananas",
   "gpcs": "a/n.a/n.a.s",
-  "picture": "1F34D",
+  "picture": "w_ananas",
   "category": "nourriture",
   "level": "GS",
   "status": "auto"
@@ -1508,7 +1508,7 @@
   "id": "w_mais",
   "text": "maïs",
   "gpcs": "m.a/ï.s",
-  "picture": "1F33D",
+  "picture": "w_mais",
   "category": "nourriture",
   "level": "GS",
   "status": "auto"
@@ -2177,7 +2177,7 @@
   "id": "w_bol",
   "text": "bol",
   "gpcs": "b.o.l",
-  "picture": "1F963",
+  "picture": "w_bol",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2240,7 +2240,7 @@
   "id": "w_parasol",
   "text": "parasol",
   "gpcs": "p.a/r.a/s.o.l",
-  "picture": "26F1",
+  "picture": "w_parasol",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2521,7 +2521,7 @@
   "id": "w_de",
   "text": "dé",
   "gpcs": "d.é",
-  "picture": "1F3B2",
+  "picture": "w_de",
   "category": "jouet",
   "level": "CP",
   "status": "auto"
@@ -2584,7 +2584,7 @@
   "id": "w_nounours",
   "text": "nounours",
   "gpcs": "n.ou/n.ou.r.s",
-  "picture": "1F9F8",
+  "picture": "w_nounours",
   "category": "jouet",
   "level": "GS",
   "status": "auto"
@@ -2620,7 +2620,7 @@
   "id": "w_piano",
   "text": "piano",
   "gpcs": "p.i/a/n.o",
-  "picture": "1F3B9",
+  "picture": "w_piano",
   "category": "jouet",
   "level": "CP",
   "status": "auto"
@@ -3697,7 +3697,7 @@
   "id": "w_bebe",
   "text": "bébé",
   "gpcs": "b.é/b.é",
-  "picture": "1F476",
+  "picture": "w_bebe",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -3940,7 +3940,7 @@
   "id": "w_bus",
   "text": "bus",
   "gpcs": "b.u.s",
-  "picture": "1F68C",
+  "picture": "w_bus",
   "category": "transport",
   "level": "CP",
   "status": "auto"
@@ -4012,7 +4012,7 @@
   "id": "w_metro",
   "text": "métro",
   "gpcs": "m.é/t.r.o",
-  "picture": "1F687",
+  "picture": "w_metro",
   "category": "transport",
   "level": "CP",
   "status": "auto"
@@ -4039,7 +4039,7 @@
   "id": "w_moto",
   "text": "moto",
   "gpcs": "m.o/t.o",
-  "picture": "1F3CD",
+  "picture": "w_moto",
   "category": "transport",
   "level": "CP",
   "status": "auto"

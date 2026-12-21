@@ -10261,6 +10261,336 @@
     392,
     290
    ]
+  },
+  "worlds/carte/carte_raccord_A": {
+   "path": "assets/graphics/worlds/carte/carte_raccord_A.webp",
+   "size": [
+    288,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 70066,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_20",
+   "sha1": "834f5e23fd03023563177cc8df5738fe3adff152"
+  },
+  "worlds/carte/carte_raccord_B": {
+   "path": "assets/graphics/worlds/carte/carte_raccord_B.webp",
+   "size": [
+    288,
+    1024
+   ],
+   "alpha": true,
+   "bytes": 49694,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_20",
+   "sha1": "7a746541a0d58f7063b7aae8f9701b07011c3d19"
+  },
+  "words/w_ananas": {
+   "path": "assets/graphics/words/w_ananas.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 15190,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "116bc245312c127043b35e23a3462d27ca201a89"
+  },
+  "words/w_bebe": {
+   "path": "assets/graphics/words/w_bebe.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 16556,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "b1b0826c0d3da44a9ae853b607b8852154649223"
+  },
+  "words/w_bol": {
+   "path": "assets/graphics/words/w_bol.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 12808,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "00b525782dae4e6fbb637ce136d3811a4bedc2cd"
+  },
+  "words/w_bus": {
+   "path": "assets/graphics/words/w_bus.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 16040,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "90390ba3012a4f1f2f3662848808528be44108b5"
+  },
+  "words/w_cheval": {
+   "path": "assets/graphics/words/w_cheval.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 15680,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "185afcdcb75721f7e3ea32346c026ce94a2b665c"
+  },
+  "words/w_de": {
+   "path": "assets/graphics/words/w_de.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 10750,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "9ff218e922338305add12662a2454c3a696c1275"
+  },
+  "words/w_fil": {
+   "path": "assets/graphics/words/w_fil.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 14838,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "c6b28dda9746c9a716c069bace7a7f7e8a0b18a6"
+  },
+  "words/w_fourmi": {
+   "path": "assets/graphics/words/w_fourmi.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 18960,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "9d46c9342b2b5463c280ff0ac44b85560e231171"
+  },
+  "words/w_journal": {
+   "path": "assets/graphics/words/w_journal.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 12300,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "cb7c14d4d855d58d1e80fad8995cc16100ced617"
+  },
+  "words/w_lama": {
+   "path": "assets/graphics/words/w_lama.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 12942,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "2df4948348f754a41e3448ba783d02330a7e49a3"
+  },
+  "words/w_mais": {
+   "path": "assets/graphics/words/w_mais.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 15588,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "d6c4f678e4e5efc1290d31840c5507568920646d"
+  },
+  "words/w_metro": {
+   "path": "assets/graphics/words/w_metro.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 15444,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "f073ab8f15fecc25fc5dd401beb2131ed21eb798"
+  },
+  "words/w_moto": {
+   "path": "assets/graphics/words/w_moto.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 17364,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "011ba62b3ff83ba60c07f47208f8391bad12e7cd"
+  },
+  "words/w_nounours": {
+   "path": "assets/graphics/words/w_nounours.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 17146,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "a55462123500623cf29b887a097153932f70b950"
+  },
+  "words/w_os": {
+   "path": "assets/graphics/words/w_os.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 8482,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "28dfe8ce66845dee1894403eb233e7b335a81081"
+  },
+  "words/w_ours": {
+   "path": "assets/graphics/words/w_ours.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 15544,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "15280013b01b212a2ea26cfd90609d3949162512"
+  },
+  "words/w_parasol": {
+   "path": "assets/graphics/words/w_parasol.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 15144,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "000ab5276f6d1bb3765767525eb60ab4669c68a8"
+  },
+  "words/w_piano": {
+   "path": "assets/graphics/words/w_piano.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 15380,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "f654061c115754b170c3efeb56be0033de6a0fdf"
+  },
+  "words/w_sofa": {
+   "path": "assets/graphics/words/w_sofa.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 10476,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "f9b8a0955a20483ed0ef8fbba970f9c9521fe020"
+  },
+  "words/w_velo": {
+   "path": "assets/graphics/words/w_velo.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 20408,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_19",
+   "sha1": "d32af27386acf81824b045d34769040a1438eec7"
   }
  },
  "scenes": [

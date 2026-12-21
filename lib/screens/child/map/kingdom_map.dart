@@ -314,6 +314,23 @@ class KingdomMapState extends State<KingdomMap> with TickerProviderStateMixin {
                       child: tile(i),
                     ),
             ),
+          // Raccords peints du lot 20 posés sur les deux jointures (bande de
+          // 288 px sur 1024, bords en fondu) : chemin et rails continus.
+          for (final (id, x) in kSeamPatches)
+            if (AssetRegistry.instance.has(id))
+              Positioned(
+                left: mapH * x,
+                top: 0,
+                width: mapH * kSeamPatchWidth,
+                height: mapH,
+                child: GraphicImage(
+                  id,
+                  width: mapH * kSeamPatchWidth,
+                  height: mapH,
+                  fit: BoxFit.fill,
+                  fallback: (_) => const SizedBox.shrink(),
+                ),
+              ),
         ],
       );
     }

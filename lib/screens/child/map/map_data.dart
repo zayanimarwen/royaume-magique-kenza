@@ -17,6 +17,15 @@ import '../../../ui/art/props.dart';
 /// dégradé : les bords des tuiles du lot 02 ne se raccordent pas au pixel.
 const double kTileOverlap = 120 / 1024;
 
+/// Bandes de raccord (lot 20) : identifiant et bord gauche, en hauteurs de
+/// carte. Chacune couvre x 576 à 863 d'une fenêtre de 1536 px centrée sur la
+/// jointure (centres 1476 et 2892 sur 1024 de haut).
+const double kSeamPatchWidth = 288 / 1024;
+const List<(String, double)> kSeamPatches = [
+  ('worlds/carte/carte_raccord_A', (1476 - 768 + 576) / 1024),
+  ('worlds/carte/carte_raccord_B', (2892 - 768 + 576) / 1024),
+];
+
 /// Largeur totale : trois tuiles de 1,5 moins deux recouvrements.
 const double kMapAspect = 4.5 - 2 * kTileOverlap;
 

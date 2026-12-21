@@ -39,6 +39,10 @@ ChoiceExercise _sound(String skill, String label, List<(String, bool)> pictures)
   ],
 );
 
+/// Identifiants de mots à montrer sur la planche (séparés par des virgules) ; vide = tous.
+const _only = String.fromEnvironment('ONLY');
+const _tag = String.fromEnvironment('TAG', defaultValue: 'l18');
+
 void main() {
   for (final size in [const Size(390, 844), const Size(1180, 820)]) {
     final tag = size.width < 600 ? 'tel' : 'tab';
@@ -60,7 +64,7 @@ void main() {
           img.dispose();
           return d!.buffer.asUint8List();
         });
-        File('/tmp/l18_${tag}_$name.png').writeAsBytesSync(bytes!);
+        File('/tmp/${_tag}_${tag}_$name.png').writeAsBytesSync(bytes!);
       }
 
       Future<void> wait(int ms) async {
@@ -74,6 +78,7 @@ void main() {
         final words = (jsonDecode(File('assets/content/words.json').readAsStringSync()) as List)
             .cast<Map>()
             .where((w) => (w['picture'] as String?)?.startsWith('w_') ?? false)
+            .where((w) => _only.isEmpty || _only.split(',').contains(w['id']))
             .toList();
         await pumpMechanic(
           tester,

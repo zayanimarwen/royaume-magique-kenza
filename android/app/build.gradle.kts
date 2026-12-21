@@ -51,6 +51,18 @@ android {
     }
 
     signingConfigs {
+        // Clé de debug FIXE, versionnée (dépôt privé, usage familial) : sans elle,
+        // chaque machine de build GitHub crée sa propre clé de debug, et Android
+        // refuse de mettre à jour l'application (« Application non installée »).
+        getByName("debug") {
+            val familyKey = file("famille-debug.keystore")
+            if (familyKey.exists()) {
+                storeFile = familyKey
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
         if (hasReleaseKey) {
             create("release") {
                 storeFile = rootProject.file(releaseStoreFile!!)

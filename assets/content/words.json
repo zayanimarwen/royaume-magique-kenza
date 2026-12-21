@@ -634,7 +634,7 @@
   "id": "w_chien",
   "text": "chien",
   "gpcs": "ch.i.en=in",
-  "picture": "1F415",
+  "picture": "w_chien",
   "category": "animal",
   "level": "CE1",
   "status": "auto"
@@ -688,7 +688,7 @@
   "id": "w_tigre",
   "text": "tigre",
   "gpcs": "t.i/g.r.e#",
-  "picture": "1F405",
+  "picture": "w_tigre",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -697,7 +697,7 @@
   "id": "w_zebre",
   "text": "zèbre",
   "gpcs": "z.è/b.r.e#",
-  "picture": "1F993",
+  "picture": "w_zebre",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -706,7 +706,7 @@
   "id": "w_girafe",
   "text": "girafe",
   "gpcs": "g=j.i/r.a/f.e#",
-  "picture": "1F992",
+  "picture": "w_girafe",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -715,7 +715,7 @@
   "id": "w_elephant",
   "text": "éléphant",
   "gpcs": "é/l.é/ph.an.t#",
-  "picture": "1F418",
+  "picture": "w_elephant",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -724,7 +724,7 @@
   "id": "w_singe",
   "text": "singe",
   "gpcs": "s.in/g=j.e#",
-  "picture": "1F412",
+  "picture": "w_singe",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -742,7 +742,7 @@
   "id": "w_cochon",
   "text": "cochon",
   "gpcs": "c.o/ch.on",
-  "picture": "1F416",
+  "picture": "w_cochon",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -787,7 +787,7 @@
   "id": "w_coq",
   "text": "coq",
   "gpcs": "c.o.q",
-  "picture": "1F413",
+  "picture": "w_coq",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -814,7 +814,7 @@
   "id": "w_cygne",
   "text": "cygne",
   "gpcs": "c=s.y.gn.e#",
-  "picture": "1F9A2",
+  "picture": "w_cygne",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -841,7 +841,7 @@
   "id": "w_oiseau",
   "text": "oiseau",
   "gpcs": "oi/s=z.eau",
-  "picture": "1F426",
+  "picture": "w_oiseau",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -850,7 +850,7 @@
   "id": "w_hibou",
   "text": "hibou",
   "gpcs": "h.i/b.ou",
-  "picture": "1F989",
+  "picture": "w_hibou",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -868,7 +868,7 @@
   "id": "w_aigle",
   "text": "aigle",
   "gpcs": "ai/g.l.e#",
-  "picture": "1F985",
+  "picture": "w_aigle",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -877,7 +877,7 @@
   "id": "w_perroquet",
   "text": "perroquet",
   "gpcs": "p.e=è.r/r.o/qu.et#",
-  "picture": "1F99C",
+  "picture": "w_perroquet",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -886,7 +886,7 @@
   "id": "w_pingouin",
   "text": "pingouin",
   "gpcs": "p.in/g.ou.in",
-  "picture": "1F427",
+  "picture": "w_pingouin",
   "category": "animal",
   "level": "CP",
   "status": "auto",
@@ -905,7 +905,7 @@
   "id": "w_pigeon",
   "text": "pigeon",
   "gpcs": "p.i/ge=j.on",
-  "picture": "E009",
+  "picture": "w_pigeon",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -923,7 +923,7 @@
   "id": "w_baleine",
   "text": "baleine",
   "gpcs": "b.a/l.ei/n.e#",
-  "picture": "1F40B",
+  "picture": "w_baleine",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -932,7 +932,7 @@
   "id": "w_dauphin",
   "text": "dauphin",
   "gpcs": "d.au/ph.in",
-  "picture": "1F42C",
+  "picture": "w_dauphin",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -941,7 +941,7 @@
   "id": "w_phoque",
   "text": "phoque",
   "gpcs": "ph.o/qu.e#",
-  "picture": "1F9AD",
+  "picture": "w_phoque",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -959,7 +959,7 @@
   "id": "w_crabe",
   "text": "crabe",
   "gpcs": "c.r.a/b.e#",
-  "picture": "1F980",
+  "picture": "w_crabe",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -968,7 +968,7 @@
   "id": "w_crevette",
   "text": "crevette",
   "gpcs": "c.r.e/v.e=è.t/t.e#",
-  "picture": "1F990",
+  "picture": "w_crevette",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -977,7 +977,7 @@
   "id": "w_meduse",
   "text": "méduse",
   "gpcs": "m.é/d.u/s=z.e#",
-  "picture": "1FABC",
+  "picture": "w_meduse",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -995,7 +995,7 @@
   "id": "w_grenouille",
   "text": "grenouille",
   "gpcs": "g.r.e/n.ou.ill.e#",
-  "picture": "1F438",
+  "picture": "w_grenouille",
   "category": "animal",
   "level": "CE1",
   "status": "auto"
@@ -1004,7 +1004,7 @@
   "id": "w_crocodile",
   "text": "crocodile",
   "gpcs": "c.r.o/c.o/d.i/l.e#",
-  "picture": "1F40A",
+  "picture": "w_crocodile",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1013,7 +1013,7 @@
   "id": "w_lezard",
   "text": "lézard",
   "gpcs": "l.é/z.a.r.d#",
-  "picture": "1F98E",
+  "picture": "w_lezard",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1022,7 +1022,7 @@
   "id": "w_escargot",
   "text": "escargot",
   "gpcs": "e=è.s/c.a.r/g.o.t#",
-  "picture": "1F40C",
+  "picture": "w_escargot",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1031,7 +1031,7 @@
   "id": "w_papillon",
   "text": "papillon",
   "gpcs": "p.a/p.ill.on",
-  "picture": "1F98B",
+  "picture": "w_papillon",
   "category": "animal",
   "level": "CE1",
   "status": "auto"
@@ -1040,7 +1040,7 @@
   "id": "w_abeille",
   "text": "abeille",
   "gpcs": "a/b.e=è.ill.e#",
-  "picture": "1F41D",
+  "picture": "w_abeille",
   "category": "animal",
   "level": "CE1",
   "status": "auto"
@@ -1049,7 +1049,7 @@
   "id": "w_coccinelle",
   "text": "coccinelle",
   "gpcs": "c.o.c/c=s.i/n.e=è.l/l.e#",
-  "picture": "1F41E",
+  "picture": "w_coccinelle",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1067,7 +1067,7 @@
   "id": "w_chenille",
   "text": "chenille",
   "gpcs": "ch.e/n.ill.e#",
-  "picture": "1F41B",
+  "picture": "w_chenille",
   "category": "animal",
   "level": "CE1",
   "status": "auto"
@@ -1085,7 +1085,7 @@
   "id": "w_herisson",
   "text": "hérisson",
   "gpcs": "h.é/r.i.s/s.on",
-  "picture": "1F994",
+  "picture": "w_herisson",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1112,7 +1112,7 @@
   "id": "w_kangourou",
   "text": "kangourou",
   "gpcs": "k.an/g.ou/r.ou",
-  "picture": "1F998",
+  "picture": "w_kangourou",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1121,7 +1121,7 @@
   "id": "w_koala",
   "text": "koala",
   "gpcs": "k.o/a/l.a",
-  "picture": "1F428",
+  "picture": "w_koala",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1139,7 +1139,7 @@
   "id": "w_gorille",
   "text": "gorille",
   "gpcs": "g.o/r.ill.e#",
-  "picture": "1F98D",
+  "picture": "w_gorille",
   "category": "animal",
   "level": "CE1",
   "status": "auto"
@@ -1148,7 +1148,7 @@
   "id": "w_hippopotame",
   "text": "hippopotame",
   "gpcs": "h.i.p/p.o/p.o/t.a/m.e#",
-  "picture": "1F99B",
+  "picture": "w_hippopotame",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1157,7 +1157,7 @@
   "id": "w_chameau",
   "text": "chameau",
   "gpcs": "ch.a/m.eau",
-  "picture": "1F42A",
+  "picture": "w_chameau",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1166,7 +1166,7 @@
   "id": "w_dinosaure",
   "text": "dinosaure",
   "gpcs": "d.i/n.o/s=z.au/r.e#",
-  "picture": "1F995",
+  "picture": "w_dinosaure",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1193,7 +1193,7 @@
   "id": "w_castor",
   "text": "castor",
   "gpcs": "c.a.s/t.o.r",
-  "picture": "1F9AB",
+  "picture": "w_castor",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1202,7 +1202,7 @@
   "id": "w_hamster",
   "text": "hamster",
   "gpcs": "h.a.m/s.t.e=è.r",
-  "picture": "1F439",
+  "picture": "w_hamster",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1292,7 +1292,7 @@
   "id": "w_bison",
   "text": "bison",
   "gpcs": "b.i/s=z.on",
-  "picture": "1F9AC",
+  "picture": "w_bison",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1328,7 +1328,7 @@
   "id": "w_fraise",
   "text": "fraise",
   "gpcs": "f.r.ai/s=z.e#",
-  "picture": "1F353",
+  "picture": "w_fraise",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1337,7 +1337,7 @@
   "id": "w_cerise",
   "text": "cerise",
   "gpcs": "c=s.e/r.i/s=z.e#",
-  "picture": "1F352",
+  "picture": "w_cerise",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1346,7 +1346,7 @@
   "id": "w_raisin",
   "text": "raisin",
   "gpcs": "r.ai/s=z.in",
-  "picture": "1F347",
+  "picture": "w_raisin",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1355,7 +1355,7 @@
   "id": "w_citron",
   "text": "citron",
   "gpcs": "c=s.i/t.r.on",
-  "picture": "1F34B",
+  "picture": "w_citron",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1364,7 +1364,7 @@
   "id": "w_orange",
   "text": "orange",
   "gpcs": "o/r.an/g=j.e#",
-  "picture": "E0C0",
+  "picture": "w_orange",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1373,7 +1373,7 @@
   "id": "w_mandarine",
   "text": "mandarine",
   "gpcs": "m.an/d.a/r.i/n.e#",
-  "picture": "w_mandarine",
+  "picture": "1F34A",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1409,7 +1409,7 @@
   "id": "w_pasteque",
   "text": "pastèque",
   "gpcs": "p.a.s/t.è/qu.e#",
-  "picture": "1F349",
+  "picture": "w_pasteque",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1418,7 +1418,7 @@
   "id": "w_kiwi",
   "text": "kiwi",
   "gpcs": "k.i/w.i",
-  "picture": "1F95D",
+  "picture": "w_kiwi",
   "category": "nourriture",
   "level": "CE1",
   "status": "auto"
@@ -1436,7 +1436,7 @@
   "id": "w_myrtille",
   "text": "myrtille",
   "gpcs": "m.y.r/t.ill.e#",
-  "picture": "1FAD0",
+  "picture": "w_myrtille",
   "category": "nourriture",
   "level": "CE1",
   "status": "auto"
@@ -1499,7 +1499,7 @@
   "id": "w_champignon",
   "text": "champignon",
   "gpcs": "ch.am/p.i/gn.on",
-  "picture": "1F344",
+  "picture": "w_champignon",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1535,7 +1535,7 @@
   "id": "w_concombre",
   "text": "concombre",
   "gpcs": "c.on/c.om/b.r.e#",
-  "picture": "1F952",
+  "picture": "w_concombre",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1544,7 +1544,7 @@
   "id": "w_ail",
   "text": "ail",
   "gpcs": "a.il",
-  "picture": "1F9C4",
+  "picture": "w_ail",
   "category": "nourriture",
   "level": "CE1",
   "status": "auto"
@@ -1553,7 +1553,7 @@
   "id": "w_haricot",
   "text": "haricot",
   "gpcs": "h.a/r.i/c.o.t#",
-  "picture": "1FAD8",
+  "picture": "w_haricot",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1571,7 +1571,7 @@
   "id": "w_pain",
   "text": "pain",
   "gpcs": "p.ain",
-  "picture": "1F35E",
+  "picture": "w_pain",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1580,7 +1580,7 @@
   "id": "w_baguette",
   "text": "baguette",
   "gpcs": "b.a/gu.e=è.t/t.e#",
-  "picture": "1F956",
+  "picture": "w_baguette",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1589,7 +1589,7 @@
   "id": "w_croissant",
   "text": "croissant",
   "gpcs": "c.r.oi.s/s.an.t#",
-  "picture": "1F950",
+  "picture": "w_croissant",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1598,7 +1598,7 @@
   "id": "w_gateau",
   "text": "gâteau",
   "gpcs": "g.â/t.eau",
-  "picture": "1F370",
+  "picture": "w_gateau",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1607,7 +1607,7 @@
   "id": "w_crepe",
   "text": "crêpe",
   "gpcs": "c.r.ê/p.e#",
-  "picture": "1F95E",
+  "picture": "w_crepe",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1616,7 +1616,7 @@
   "id": "w_gaufre",
   "text": "gaufre",
   "gpcs": "g.au/f.r.e#",
-  "picture": "1F9C7",
+  "picture": "w_gaufre",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1643,7 +1643,7 @@
   "id": "w_sucette",
   "text": "sucette",
   "gpcs": "s.u/c=s.e=è.t/t.e#",
-  "picture": "1F36D",
+  "picture": "w_sucette",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1652,7 +1652,7 @@
   "id": "w_chocolat",
   "text": "chocolat",
   "gpcs": "ch.o/c.o/l.a.t#",
-  "picture": "1F36B",
+  "picture": "w_chocolat",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1661,7 +1661,7 @@
   "id": "w_glace",
   "text": "glace",
   "gpcs": "g.l.a/c=s.e#",
-  "picture": "1F368",
+  "picture": "w_glace",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1688,7 +1688,7 @@
   "id": "w_lait",
   "text": "lait",
   "gpcs": "l.ai.t#",
-  "picture": "1F95B",
+  "picture": "w_lait",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1760,7 +1760,7 @@
   "id": "w_fromage",
   "text": "fromage",
   "gpcs": "f.r.o/m.a/g=j.e#",
-  "picture": "1F9C0",
+  "picture": "w_fromage",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1878,7 +1878,7 @@
   "id": "w_the",
   "text": "thé",
   "gpcs": "t.h.é",
-  "picture": "1F375",
+  "picture": "w_the",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1933,7 +1933,7 @@
   "id": "w_chaise",
   "text": "chaise",
   "gpcs": "ch.ai/s=z.e#",
-  "picture": "1FA91",
+  "picture": "w_chaise",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -1942,7 +1942,7 @@
   "id": "w_fauteuil",
   "text": "fauteuil",
   "gpcs": "f.au/t.eu.il",
-  "picture": "E141",
+  "picture": "w_fauteuil",
   "category": "maison",
   "level": "CE1",
   "status": "auto"
@@ -1997,7 +1997,7 @@
   "id": "w_maison",
   "text": "maison",
   "gpcs": "m.ai/s=z.on",
-  "picture": "1F3E0",
+  "picture": "w_maison",
   "category": "lieu",
   "level": "CP",
   "status": "auto"
@@ -2006,7 +2006,7 @@
   "id": "w_cle",
   "text": "clé",
   "gpcs": "c.l.é",
-  "picture": "1F511",
+  "picture": "w_cle",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2033,7 +2033,7 @@
   "id": "w_baignoire",
   "text": "baignoire",
   "gpcs": "b.ai/gn.oi/r.e#",
-  "picture": "1F6C1",
+  "picture": "w_baignoire",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2060,7 +2060,7 @@
   "id": "w_eponge",
   "text": "éponge",
   "gpcs": "é/p.on/g=j.e#",
-  "picture": "1F9FD",
+  "picture": "w_eponge",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2069,7 +2069,7 @@
   "id": "w_balai",
   "text": "balai",
   "gpcs": "b.a/l.ai",
-  "picture": "1F9F9",
+  "picture": "w_balai",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2078,7 +2078,7 @@
   "id": "w_panier",
   "text": "panier",
   "gpcs": "p.a/n.i.er",
-  "picture": "1F9FA",
+  "picture": "w_panier",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2087,7 +2087,7 @@
   "id": "w_seau",
   "text": "seau",
   "gpcs": "s.eau",
-  "picture": "1FAA3",
+  "picture": "w_seau",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2096,7 +2096,7 @@
   "id": "w_bougie",
   "text": "bougie",
   "gpcs": "b.ou/g=j.i.e#",
-  "picture": "1F56F",
+  "picture": "w_bougie",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2105,7 +2105,7 @@
   "id": "w_horloge",
   "text": "horloge",
   "gpcs": "h.o.r/l.o/g=j.e#",
-  "picture": "1F570",
+  "picture": "w_horloge",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2114,7 +2114,7 @@
   "id": "w_reveil",
   "text": "réveil",
   "gpcs": "r.é/v.e=è.il",
-  "picture": "23F0",
+  "picture": "w_reveil",
   "category": "maison",
   "level": "CE1",
   "status": "auto"
@@ -2123,7 +2123,7 @@
   "id": "w_telephone",
   "text": "téléphone",
   "gpcs": "t.é/l.é/ph.o/n.e#",
-  "picture": "260E",
+  "picture": "w_telephone",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -2141,7 +2141,7 @@
   "id": "w_cadeau",
   "text": "cadeau",
   "gpcs": "c.a/d.eau",
-  "picture": "1F381",
+  "picture": "w_cadeau",
   "category": "jouet",
   "level": "CP",
   "status": "auto"
@@ -2168,7 +2168,7 @@
   "id": "w_bouteille",
   "text": "bouteille",
   "gpcs": "b.ou/t.e=è.ill.e#",
-  "picture": "E0CB",
+  "picture": "w_bouteille",
   "category": "maison",
   "level": "CE1",
   "status": "auto"
@@ -2259,7 +2259,7 @@
   "id": "w_ciseaux",
   "text": "ciseaux",
   "gpcs": "c=s.i/s=z.eau.x#",
-  "picture": "2702",
+  "picture": "w_ciseaux",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2268,7 +2268,7 @@
   "id": "w_stylo",
   "text": "stylo",
   "gpcs": "s.t.y/l.o",
-  "picture": "1F58A",
+  "picture": "w_stylo",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2277,7 +2277,7 @@
   "id": "w_cahier",
   "text": "cahier",
   "gpcs": "c.a/h.i.er",
-  "picture": "1F4D3",
+  "picture": "w_cahier",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2286,7 +2286,7 @@
   "id": "w_cartable",
   "text": "cartable",
   "gpcs": "c.a.r/t.a/b.l.e#",
-  "picture": "1F392",
+  "picture": "w_cartable",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2295,7 +2295,7 @@
   "id": "w_regle",
   "text": "règle",
   "gpcs": "r.è/g.l.e#",
-  "picture": "1F4CF",
+  "picture": "w_regle",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2313,7 +2313,7 @@
   "id": "w_pinceau",
   "text": "pinceau",
   "gpcs": "p.in/c=s.eau",
-  "picture": "1F58C",
+  "picture": "w_pinceau",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2322,7 +2322,7 @@
   "id": "w_peinture",
   "text": "peinture",
   "gpcs": "p.ein/t.u/r.e#",
-  "picture": "1F3A8",
+  "picture": "w_peinture",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2341,7 +2341,7 @@
   "id": "w_image",
   "text": "image",
   "gpcs": "i/m.a/g=j.e#",
-  "picture": "1F5BC",
+  "picture": "w_image",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2368,7 +2368,7 @@
   "id": "w_ecole",
   "text": "école",
   "gpcs": "é/c.o/l.e#",
-  "picture": "1F3EB",
+  "picture": "w_ecole",
   "category": "lieu",
   "level": "CP",
   "status": "auto"
@@ -2386,7 +2386,7 @@
   "id": "w_maitre",
   "text": "maître",
   "gpcs": "m.aî/t.r.e#",
-  "picture": "1F468-200D-1F3EB",
+  "picture": "w_maitre",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -2395,7 +2395,7 @@
   "id": "w_maitresse",
   "text": "maîtresse",
   "gpcs": "m.aî/t.r.e=è.s/s.e#",
-  "picture": "1F469-200D-1F3EB",
+  "picture": "w_maitresse",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -2431,7 +2431,7 @@
   "id": "w_page",
   "text": "page",
   "gpcs": "p.a/g=j.e#",
-  "picture": "1F4C4",
+  "picture": "w_page",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2512,7 +2512,7 @@
   "id": "w_yoyo",
   "text": "yoyo",
   "gpcs": "y=j.o/y=j.o",
-  "picture": "1FA80",
+  "picture": "w_yoyo",
   "category": "jouet",
   "level": "CE1",
   "status": "auto"
@@ -2539,7 +2539,7 @@
   "id": "w_quille",
   "text": "quille",
   "gpcs": "qu.ill.e#",
-  "picture": "1F3B3",
+  "picture": "w_quille",
   "category": "jouet",
   "level": "CE1",
   "status": "auto"
@@ -2548,7 +2548,7 @@
   "id": "w_luge",
   "text": "luge",
   "gpcs": "l.u/g=j.e#",
-  "picture": "1F6F7",
+  "picture": "w_luge",
   "category": "jouet",
   "level": "CP",
   "status": "auto"
@@ -2611,7 +2611,7 @@
   "id": "w_guitare",
   "text": "guitare",
   "gpcs": "gu.i/t.a/r.e#",
-  "picture": "1F3B8",
+  "picture": "w_guitare",
   "category": "jouet",
   "level": "CP",
   "status": "auto"
@@ -2656,7 +2656,7 @@
   "id": "w_harpe",
   "text": "harpe",
   "gpcs": "h.a.r/p.e#",
-  "picture": "1FA89",
+  "picture": "w_harpe",
   "category": "jouet",
   "level": "CP",
   "status": "auto"
@@ -2665,7 +2665,7 @@
   "id": "w_saxophone",
   "text": "saxophone",
   "gpcs": "s.a/x.o/ph.o/n.e#",
-  "picture": "1F3B7",
+  "picture": "w_saxophone",
   "category": "jouet",
   "level": "CP",
   "status": "auto"
@@ -2710,7 +2710,7 @@
   "id": "w_chateau",
   "text": "château",
   "gpcs": "ch.â/t.eau",
-  "picture": "1F3F0",
+  "picture": "w_chateau",
   "category": "conte",
   "level": "CP",
   "status": "auto"
@@ -2719,7 +2719,7 @@
   "id": "w_couronne",
   "text": "couronne",
   "gpcs": "c.ou/r.o.n/n.e#",
-  "picture": "1F451",
+  "picture": "w_couronne",
   "category": "conte",
   "level": "CP",
   "status": "auto"
@@ -2764,7 +2764,7 @@
   "id": "w_prince",
   "text": "prince",
   "gpcs": "p.r.in/c=s.e#",
-  "picture": "1F934",
+  "picture": "w_prince",
   "category": "conte",
   "level": "CP",
   "status": "auto"
@@ -2773,7 +2773,7 @@
   "id": "w_princesse",
   "text": "princesse",
   "gpcs": "p.r.in/c=s.e=è.s/s.e#",
-  "picture": "1F478",
+  "picture": "w_princesse",
   "category": "conte",
   "level": "CP",
   "status": "auto"
@@ -2800,7 +2800,7 @@
   "id": "w_dragon",
   "text": "dragon",
   "gpcs": "d.r.a/g.on",
-  "picture": "1F409",
+  "picture": "w_dragon",
   "category": "conte",
   "level": "CP",
   "status": "auto"
@@ -2809,7 +2809,7 @@
   "id": "w_licorne",
   "text": "licorne",
   "gpcs": "l.i/c.o.r/n.e#",
-  "picture": "1F984",
+  "picture": "w_licorne",
   "category": "conte",
   "level": "CP",
   "status": "auto"
@@ -2818,7 +2818,7 @@
   "id": "w_magicien",
   "text": "magicien",
   "gpcs": "m.a/g=j.i/c=s.i.en=in",
-  "picture": "1F9D9",
+  "picture": "w_magicien",
   "category": "conte",
   "level": "CE1",
   "status": "auto"
@@ -2836,7 +2836,7 @@
   "id": "w_tresor",
   "text": "trésor",
   "gpcs": "t.r.é/s=z.o.r",
-  "picture": "1FA8E",
+  "picture": "w_tresor",
   "category": "conte",
   "level": "CP",
   "status": "auto"
@@ -2854,7 +2854,7 @@
   "id": "w_calin",
   "text": "câlin",
   "gpcs": "c.â/l.in",
-  "picture": "1FAC2",
+  "picture": "w_calin",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -2890,7 +2890,7 @@
   "id": "w_soleil",
   "text": "soleil",
   "gpcs": "s.o/l.e=è.il",
-  "picture": "2600",
+  "picture": "w_soleil",
   "category": "nature",
   "level": "CE1",
   "status": "auto"
@@ -2899,7 +2899,7 @@
   "id": "w_nuage",
   "text": "nuage",
   "gpcs": "n.u/a/g=j.e#",
-  "picture": "2601",
+  "picture": "w_nuage",
   "category": "nature",
   "level": "CP",
   "status": "auto"
@@ -2918,7 +2918,7 @@
   "id": "w_neige",
   "text": "neige",
   "gpcs": "n.ei/g=j.e#",
-  "picture": "1F328",
+  "picture": "w_neige",
   "category": "nature",
   "level": "CP",
   "status": "auto"
@@ -2927,7 +2927,7 @@
   "id": "w_flocon",
   "text": "flocon",
   "gpcs": "f.l.o/c.on",
-  "picture": "2744",
+  "picture": "w_flocon",
   "category": "nature",
   "level": "CP",
   "status": "auto"
@@ -2936,7 +2936,7 @@
   "id": "w_vent",
   "text": "vent",
   "gpcs": "v.en.t#",
-  "picture": "1F32C",
+  "picture": "w_vent",
   "category": "nature",
   "level": "CP",
   "status": "auto"
@@ -2945,7 +2945,7 @@
   "id": "w_arc_en_ciel",
   "text": "arc-en-ciel",
   "gpcs": "a.r.c/en/c=s.i.e=è.l",
-  "picture": "1F308",
+  "picture": "w_arc_en_ciel",
   "category": "nature",
   "level": "CP",
   "status": "auto"
@@ -2963,7 +2963,7 @@
   "id": "w_rose",
   "text": "rose",
   "gpcs": "r.o/s=z.e#",
-  "picture": "1F339",
+  "picture": "w_rose",
   "category": "nature",
   "level": "CP",
   "status": "auto",
@@ -3000,7 +3000,7 @@
   "id": "w_palmier",
   "text": "palmier",
   "gpcs": "p.a.l/m.i.er",
-  "picture": "1F334",
+  "picture": "w_palmier",
   "category": "nature",
   "level": "CP",
   "status": "auto"
@@ -3009,7 +3009,7 @@
   "id": "w_feuille",
   "text": "feuille",
   "gpcs": "f.eu.ill.e#",
-  "picture": "1F343",
+  "picture": "w_feuille",
   "category": "nature",
   "level": "CE1",
   "status": "auto"
@@ -3045,7 +3045,7 @@
   "id": "w_montagne",
   "text": "montagne",
   "gpcs": "m.on/t.a/gn.e#",
-  "picture": "26F0",
+  "picture": "w_montagne",
   "category": "nature",
   "level": "CP",
   "status": "auto"
@@ -3054,7 +3054,7 @@
   "id": "w_volcan",
   "text": "volcan",
   "gpcs": "v.o.l/c.an",
-  "picture": "1F30B",
+  "picture": "w_volcan",
   "category": "nature",
   "level": "CP",
   "status": "auto"
@@ -3072,7 +3072,7 @@
   "id": "w_plage",
   "text": "plage",
   "gpcs": "p.l.a/g=j.e#",
-  "picture": "1F3D6",
+  "picture": "w_plage",
   "category": "lieu",
   "level": "CP",
   "status": "auto"
@@ -3144,7 +3144,7 @@
   "id": "w_coquillage",
   "text": "coquillage",
   "gpcs": "c.o/qu.ill.a/g=j.e#",
-  "picture": "1F41A",
+  "picture": "w_coquillage",
   "category": "nature",
   "level": "CE1",
   "status": "auto"
@@ -3181,7 +3181,7 @@
   "id": "w_goutte",
   "text": "goutte",
   "gpcs": "g.ou.t/t.e#",
-  "picture": "1F4A7",
+  "picture": "w_goutte",
   "category": "nature",
   "level": "CP",
   "status": "auto"
@@ -3435,7 +3435,7 @@
   "id": "w_anniversaire",
   "text": "anniversaire",
   "gpcs": "a.n/n.i/v.e=è.r/s.ai/r.e#",
-  "picture": "1F382",
+  "picture": "w_anniversaire",
   "category": "temps",
   "level": "CP",
   "status": "auto"
@@ -3462,7 +3462,7 @@
   "id": "w_nez",
   "text": "nez",
   "gpcs": "n.ez",
-  "picture": "1F443",
+  "picture": "w_nez",
   "category": "corps",
   "level": "CP",
   "status": "auto"
@@ -3480,7 +3480,7 @@
   "id": "w_yeux",
   "text": "yeux",
   "gpcs": "y=j.eu.x#",
-  "picture": "1F440",
+  "picture": "w_yeux",
   "category": "corps",
   "level": "CE1",
   "status": "auto"
@@ -3489,7 +3489,7 @@
   "id": "w_oreille",
   "text": "oreille",
   "gpcs": "o/r.e=è.ill.e#",
-  "picture": "1F442",
+  "picture": "w_oreille",
   "category": "corps",
   "level": "CE1",
   "status": "auto"
@@ -3498,7 +3498,7 @@
   "id": "w_dent",
   "text": "dent",
   "gpcs": "d.en.t#",
-  "picture": "1F9B7",
+  "picture": "w_dent",
   "category": "corps",
   "level": "CP",
   "status": "auto"
@@ -3516,7 +3516,7 @@
   "id": "w_main",
   "text": "main",
   "gpcs": "m.ain",
-  "picture": "270B",
+  "picture": "w_main",
   "category": "corps",
   "level": "CP",
   "status": "auto"
@@ -3525,7 +3525,7 @@
   "id": "w_pied",
   "text": "pied",
   "gpcs": "p.i.ed#",
-  "picture": "1F9B6",
+  "picture": "w_pied",
   "category": "corps",
   "level": "CP",
   "status": "auto"
@@ -3616,7 +3616,7 @@
   "id": "w_coeur",
   "text": "cœur",
   "gpcs": "c.œu.r",
-  "picture": "2764",
+  "picture": "w_coeur",
   "category": "corps",
   "level": "CP",
   "status": "auto"
@@ -3760,7 +3760,7 @@
   "id": "w_fille",
   "text": "fille",
   "gpcs": "f.ill.e#",
-  "picture": "1F467",
+  "picture": "w_fille",
   "category": "personne",
   "level": "CE1",
   "status": "auto"
@@ -3769,7 +3769,7 @@
   "id": "w_garcon",
   "text": "garçon",
   "gpcs": "g.a.r/ç.on",
-  "picture": "1F466",
+  "picture": "w_garcon",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -3787,7 +3787,7 @@
   "id": "w_homme",
   "text": "homme",
   "gpcs": "h.o.m/m.e#",
-  "picture": "1F468",
+  "picture": "w_homme",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -3850,7 +3850,7 @@
   "id": "w_pompier",
   "text": "pompier",
   "gpcs": "p.om/p.i.er",
-  "picture": "1F9D1-200D-1F692",
+  "picture": "w_pompier",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -3877,7 +3877,7 @@
   "id": "w_fermier",
   "text": "fermier",
   "gpcs": "f.e=è.r/m.i.er",
-  "picture": "1F9D1-200D-1F33E",
+  "picture": "w_fermier",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -3895,7 +3895,7 @@
   "id": "w_danseuse",
   "text": "danseuse",
   "gpcs": "d.an/s.eu/s=z.e#",
-  "picture": "1F483",
+  "picture": "w_danseuse",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -3958,7 +3958,7 @@
   "id": "w_tracteur",
   "text": "tracteur",
   "gpcs": "t.r.a.c/t.eu.r",
-  "picture": "1F69C",
+  "picture": "w_tracteur",
   "category": "transport",
   "level": "CP",
   "status": "auto"
@@ -3976,7 +3976,7 @@
   "id": "w_fusee",
   "text": "fusée",
   "gpcs": "f.u/s=z.é.e#",
-  "picture": "1F680",
+  "picture": "w_fusee",
   "category": "transport",
   "level": "CP",
   "status": "auto"
@@ -3985,7 +3985,7 @@
   "id": "w_helicoptere",
   "text": "hélicoptère",
   "gpcs": "h.é/l.i/c.o.p/t.è/r.e#",
-  "picture": "1F681",
+  "picture": "w_helicoptere",
   "category": "transport",
   "level": "CP",
   "status": "auto"
@@ -3994,7 +3994,7 @@
   "id": "w_bateau",
   "text": "bateau",
   "gpcs": "b.a/t.eau",
-  "picture": "1F6A2",
+  "picture": "w_bateau",
   "category": "transport",
   "level": "CP",
   "status": "auto"
@@ -4003,7 +4003,7 @@
   "id": "w_voilier",
   "text": "voilier",
   "gpcs": "v.oi/l.i.er",
-  "picture": "26F5",
+  "picture": "w_voilier",
   "category": "transport",
   "level": "CP",
   "status": "auto"
@@ -4021,7 +4021,7 @@
   "id": "w_train",
   "text": "train",
   "gpcs": "t.r.ain",
-  "picture": "1F686",
+  "picture": "w_train",
   "category": "transport",
   "level": "CP",
   "status": "auto"
@@ -4030,7 +4030,7 @@
   "id": "w_taxi",
   "text": "taxi",
   "gpcs": "t.a/x.i",
-  "picture": "1F695",
+  "picture": "w_taxi",
   "category": "transport",
   "level": "CP",
   "status": "auto"
@@ -4057,7 +4057,7 @@
   "id": "w_ambulance",
   "text": "ambulance",
   "gpcs": "am/b.u/l.an/c=s.e#",
-  "picture": "1F691",
+  "picture": "w_ambulance",
   "category": "transport",
   "level": "CP",
   "status": "auto"
@@ -4084,7 +4084,7 @@
   "id": "w_gare",
   "text": "gare",
   "gpcs": "g.a/r.e#",
-  "picture": "1F689",
+  "picture": "w_gare",
   "category": "lieu",
   "level": "CP",
   "status": "auto"
@@ -4138,7 +4138,7 @@
   "id": "w_cirque",
   "text": "cirque",
   "gpcs": "c=s.i.r/qu.e#",
-  "picture": "1F3AA",
+  "picture": "w_cirque",
   "category": "lieu",
   "level": "CP",
   "status": "auto"
@@ -4165,7 +4165,7 @@
   "id": "w_tente",
   "text": "tente",
   "gpcs": "t.en/t.e#",
-  "picture": "26FA",
+  "picture": "w_tente",
   "category": "lieu",
   "level": "CP",
   "status": "auto"
@@ -4192,7 +4192,7 @@
   "id": "w_fontaine",
   "text": "fontaine",
   "gpcs": "f.on/t.ai/n.e#",
-  "picture": "26F2",
+  "picture": "w_fontaine",
   "category": "lieu",
   "level": "CP",
   "status": "auto"
@@ -4201,7 +4201,7 @@
   "id": "w_manege",
   "text": "manège",
   "gpcs": "m.a/n.è/g=j.e#",
-  "picture": "1F3A0",
+  "picture": "w_manege",
   "category": "lieu",
   "level": "CP",
   "status": "auto"
@@ -4246,7 +4246,7 @@
   "id": "w_chaussette",
   "text": "chaussette",
   "gpcs": "ch.au.s/s.e=è.t/t.e#",
-  "picture": "1F9E6",
+  "picture": "w_chaussette",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -4255,7 +4255,7 @@
   "id": "w_chaussure",
   "text": "chaussure",
   "gpcs": "ch.au.s/s.u/r.e#",
-  "picture": "1F45F",
+  "picture": "w_chaussure",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -4282,7 +4282,7 @@
   "id": "w_chapeau",
   "text": "chapeau",
   "gpcs": "ch.a/p.eau",
-  "picture": "1F452",
+  "picture": "w_chapeau",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -4318,7 +4318,7 @@
   "id": "w_manteau",
   "text": "manteau",
   "gpcs": "m.an/t.eau",
-  "picture": "1F9E5",
+  "picture": "w_manteau",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -4345,7 +4345,7 @@
   "id": "w_maillot",
   "text": "maillot",
   "gpcs": "m.a.ill.o.t#",
-  "picture": "1FA71",
+  "picture": "w_maillot",
   "category": "vetement",
   "level": "CE1",
   "status": "auto"
@@ -4363,7 +4363,7 @@
   "id": "w_cravate",
   "text": "cravate",
   "gpcs": "c.r.a/v.a/t.e#",
-  "picture": "1F454",
+  "picture": "w_cravate",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -4372,7 +4372,7 @@
   "id": "w_bague",
   "text": "bague",
   "gpcs": "b.a/gu.e#",
-  "picture": "1F48D",
+  "picture": "w_bague",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -4390,7 +4390,7 @@
   "id": "w_sac",
   "text": "sac",
   "gpcs": "s.a.c",
-  "picture": "1F45C",
+  "picture": "w_sac",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -4399,7 +4399,7 @@
   "id": "w_casquette",
   "text": "casquette",
   "gpcs": "c.a.s/qu.e=è.t/t.e#",
-  "picture": "1F9E2",
+  "picture": "w_casquette",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -4408,7 +4408,7 @@
   "id": "w_kimono",
   "text": "kimono",
   "gpcs": "k.i/m.o/n.o",
-  "picture": "1F458",
+  "picture": "w_kimono",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -4453,7 +4453,7 @@
   "id": "w_rouge",
   "text": "rouge",
   "gpcs": "r.ou/g=j.e#",
-  "picture": "1F534",
+  "picture": "w_rouge",
   "category": "couleur",
   "level": "CP",
   "status": "auto"
@@ -4480,7 +4480,7 @@
   "id": "w_jaune",
   "text": "jaune",
   "gpcs": "j.au/n.e#",
-  "picture": "1F7E1",
+  "picture": "w_jaune",
   "category": "couleur",
   "level": "CP",
   "status": "auto"
@@ -4543,7 +4543,7 @@
   "id": "w_un",
   "text": "un",
   "gpcs": "un",
-  "picture": "0031-FE0F-20E3",
+  "picture": "w_un",
   "category": "nombre",
   "level": "CP",
   "status": "auto",
@@ -4571,7 +4571,7 @@
   "id": "w_quatre",
   "text": "quatre",
   "gpcs": "qu.a/t.r.e#",
-  "picture": "0034-FE0F-20E3",
+  "picture": "w_quatre",
   "category": "nombre",
   "level": "CP",
   "status": "auto"
@@ -4580,7 +4580,7 @@
   "id": "w_cinq",
   "text": "cinq",
   "gpcs": "c=s.in.q",
-  "picture": "0035-FE0F-20E3",
+  "picture": "w_cinq",
   "category": "nombre",
   "level": "CP",
   "status": "auto"
@@ -4599,7 +4599,7 @@
   "id": "w_huit",
   "text": "huit",
   "gpcs": "h.u.i.t",
-  "picture": "0038-FE0F-20E3",
+  "picture": "w_huit",
   "category": "nombre",
   "level": "CP",
   "status": "auto",
@@ -4619,7 +4619,7 @@
   "id": "w_zero",
   "text": "zéro",
   "gpcs": "z.é/r.o",
-  "picture": "0030-FE0F-20E3",
+  "picture": "w_zero",
   "category": "nombre",
   "level": "CP",
   "status": "auto"
@@ -6659,7 +6659,7 @@
   "id": "w_boxe",
   "text": "boxe",
   "gpcs": "b.o.x.e#",
-  "picture": "1F94A",
+  "picture": "w_boxe",
   "category": "action",
   "level": "CP",
   "status": "auto"
@@ -6677,7 +6677,7 @@
   "id": "w_rugby",
   "text": "rugby",
   "gpcs": "r.u.g/b.y",
-  "picture": "1F3C9",
+  "picture": "w_rugby",
   "category": "action",
   "level": "CP",
   "status": "auto"
@@ -6704,7 +6704,7 @@
   "id": "w_bain",
   "text": "bain",
   "gpcs": "b.ain",
-  "picture": "1F6C0",
+  "picture": "w_bain",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -6731,7 +6731,7 @@
   "id": "w_eventail",
   "text": "éventail",
   "gpcs": "é/v.en/t.a.il",
-  "picture": "1FAAD",
+  "picture": "w_eventail",
   "category": "maison",
   "level": "CE1",
   "status": "auto"

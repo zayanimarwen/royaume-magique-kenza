@@ -264,7 +264,14 @@ class RigAnimator {
     final active = _moodClip[mood] == null ? null : clip(_moodClip[mood]!);
     if (active != null && !reduceMotion) {
       slots.addAll(active.slots);
-      active.sequences.forEach((id, seq) => slots[id] = RigClip.sequenceAt(seq, t));
+      active.sequences.forEach((id, seq) {
+        // Variante liée au profil (jambes de marche par chaussures,
+        // « bottines_3 ») si le rig la connaît, sinon l'état de base.
+        final st = RigClip.sequenceAt(seq, t);
+        final slot = rig.slots[id];
+        final v = slot?.link == null ? null : choices[slot!.link];
+        slots[id] = v != null && slot!.hasState('${v}_$st') ? '${v}_$st' : st;
+      });
     }
 
     if (!sleeping && rig.slots.containsKey('yeux')) {

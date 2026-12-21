@@ -600,10 +600,11 @@ class _GameScreenState extends ConsumerState<GameScreen> implements GameBridge {
                   semanticLabel: soundOn ? 'Couper la musique' : 'Remettre la musique',
                   color: soundOn ? Fairy.turquoise : Colors.blueGrey.shade300,
                   size: b * 0.86,
-                  icon: Opacity(
-                    // Musique coupée : la note pâlit (le haut-parleur reste réservé à « réécouter »).
-                    opacity: soundOn ? 1 : 0.45,
-                    child: NavIcon(Icons.music_note_rounded, color: Colors.white, size: icon * 0.9),
+                  // Musique coupée : note barrée (le haut-parleur reste réservé à « réécouter »).
+                  icon: NavIcon(
+                    soundOn ? Icons.music_note_rounded : Icons.music_off_rounded,
+                    color: Colors.white,
+                    size: icon * 0.9,
                   ),
                   onTap: () =>
                       app.updateAudio(app.audioSettings.copyWith(musicOn: !soundOn, sfxOn: !soundOn)).then((_) {

@@ -345,6 +345,7 @@
   },
   "jambes": {
    "defaut": "aucune",
+   "lien": "look.shoes",
    "images": {
     "aucune": "",
     "1": "characters/kenza/kenza_tq_jambes_marche_1",
@@ -352,7 +353,25 @@
     "3": "characters/kenza/kenza_tq_jambes_marche_3",
     "4": "characters/kenza/kenza_tq_jambes_marche_4",
     "5": "characters/kenza/kenza_tq_jambes_marche_5",
-    "6": "characters/kenza/kenza_tq_jambes_marche_6"
+    "6": "characters/kenza/kenza_tq_jambes_marche_6",
+    "ballerines_1": "characters/kenza/kenza_tq_jambes_marche_ballerines_or_1",
+    "ballerines_2": "characters/kenza/kenza_tq_jambes_marche_ballerines_or_2",
+    "ballerines_3": "characters/kenza/kenza_tq_jambes_marche_ballerines_or_3",
+    "ballerines_4": "characters/kenza/kenza_tq_jambes_marche_ballerines_or_4",
+    "ballerines_5": "characters/kenza/kenza_tq_jambes_marche_ballerines_or_5",
+    "ballerines_6": "characters/kenza/kenza_tq_jambes_marche_ballerines_or_6",
+    "bottines_1": "characters/kenza/kenza_tq_jambes_marche_bottines_1",
+    "bottines_2": "characters/kenza/kenza_tq_jambes_marche_bottines_2",
+    "bottines_3": "characters/kenza/kenza_tq_jambes_marche_bottines_3",
+    "bottines_4": "characters/kenza/kenza_tq_jambes_marche_bottines_4",
+    "bottines_5": "characters/kenza/kenza_tq_jambes_marche_bottines_5",
+    "bottines_6": "characters/kenza/kenza_tq_jambes_marche_bottines_6",
+    "cristal_1": "characters/kenza/kenza_tq_jambes_marche_cristal_1",
+    "cristal_2": "characters/kenza/kenza_tq_jambes_marche_cristal_2",
+    "cristal_3": "characters/kenza/kenza_tq_jambes_marche_cristal_3",
+    "cristal_4": "characters/kenza/kenza_tq_jambes_marche_cristal_4",
+    "cristal_5": "characters/kenza/kenza_tq_jambes_marche_cristal_5",
+    "cristal_6": "characters/kenza/kenza_tq_jambes_marche_cristal_6"
    }
   }
  },

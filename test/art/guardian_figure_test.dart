@@ -9,6 +9,8 @@ import 'package:royaume_kenza/core/story/story.dart';
 import 'package:royaume_kenza/ui/graphics/asset_registry.dart';
 import 'package:royaume_kenza/ui/graphics/gardiens/guardian_figure.dart';
 import 'package:royaume_kenza/ui/graphics/rig/character_view.dart';
+import 'package:royaume_kenza/ui/graphics/rig/rig_animator.dart';
+import 'package:royaume_kenza/ui/graphics/rig/rig_def.dart';
 
 void main() {
   tearDown(() => AssetRegistry.current.value = AssetRegistry.empty);
@@ -36,6 +38,24 @@ void main() {
       final canvas = reg.rig('${g}_tq')!.canvas;
       final r = reg.find(id)!.canvasRect!;
       expect((Offset.zero & canvas).intersect(r), r, reason: id);
+    }
+  });
+
+  testWidgets('salut : la main alterne deux phases, image par image (lot 07B D)', (tester) async {
+    final reg = await tester.runAsync(() => AssetRegistry.load(rootBundle));
+    for (final w in storyWorlds) {
+      final g = guardianArt[w.id]!.rig;
+      final rig = reg!.rig(g)!;
+      expect(rig.slots['salut']!.images.keys, containsAll(['1', '2']), reason: g);
+      expect(reg.has(rig.slots['salut']!.images['2']!), isTrue, reason: g);
+      final anim = RigAnimator(rig, builtinClips);
+      final seen = <String>{};
+      for (var f = 0; f < 12; f++) {
+        final p = anim.poseAt(f / 6 + 0.01, mood: CharacterMood.waving);
+        expect(p.fades, isEmpty);
+        seen.add(p.slots['salut']!);
+      }
+      expect(seen, {'1', '2'}, reason: g);
     }
   });
 

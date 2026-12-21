@@ -17,13 +17,20 @@
   0.9238
  ],
  "retournable": true,
- "note": "Lot 07 (18/12) : gardien de monde. Corps = pose ChatGPT ; bouche ouverte = zone modifiée de la retouche « parle », bord adouci ; « salut » = retouche entière affichée à la place du corps, sans fondu.",
+ "note": "Lot 07 (18/12) : gardien de monde. Corps = pose ChatGPT ; bouche ouverte = zone modifiée de la retouche « parle », bord adouci ; « salut » = retouche entière affichée à la place du corps, sans fondu. Lot 07B D (21/12) : le salut alterne deux phases de la main (emplacement « salut »), sans fondu.",
  "emplacements": {
   "bouche": {
    "defaut": "fermee",
    "images": {
     "fermee": "",
     "ouverte": "characters/gardiens/pomme_tq_bouche_ouverte"
+   }
+  },
+  "salut": {
+   "defaut": "1",
+   "images": {
+    "1": "characters/gardiens/pomme_tq_corps_salut",
+    "2": "characters/gardiens/pomme_tq_corps_salut2"
    }
   }
  },
@@ -67,14 +74,14 @@
   },
   {
    "id": "corps_salut",
-   "img": "characters/gardiens/pomme_tq_corps_salut",
    "parent": "corps",
    "pivot": [
     0.4995,
     0.9199
    ],
    "z": 1.1,
-   "cache": true
+   "cache": true,
+   "emplacement": "salut"
   },
   {
    "id": "bouche",

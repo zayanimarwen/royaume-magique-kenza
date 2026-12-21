@@ -9664,6 +9664,603 @@
    ],
    "lot": "lot_18",
    "sha1": "ccdbac80d99f657577a7a02f69a9f767d4f3b848"
+  },
+  "icons/nav/nav_fleche_suivant": {
+   "path": "assets/graphics/icons/nav/nav_fleche_suivant.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 6508,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_17",
+   "sha1": "9ae13f65a0cd46473cff1a79e3518578d731f7da"
+  },
+  "icons/nav/nav_musique_coupee": {
+   "path": "assets/graphics/icons/nav/nav_musique_coupee.webp",
+   "size": [
+    256,
+    256
+   ],
+   "alpha": true,
+   "bytes": 8920,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_17",
+   "sha1": "8497668ec3614cc33c9c512ad85b90351aab0d09"
+  },
+  "characters/kenza/kenza_tq_jambes_marche_ballerines_or_1": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_ballerines_or_1.webp",
+   "size": [
+    238,
+    165
+   ],
+   "alpha": true,
+   "bytes": 8134,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "c495240d063c6b30fe99e0487a9f17799eb0f1e3",
+   "canvasRect": [
+    406,
+    1167,
+    238,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_ballerines_or_2": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_ballerines_or_2.webp",
+   "size": [
+    161,
+    165
+   ],
+   "alpha": true,
+   "bytes": 7034,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "78103cf842bfb2bc84fa931de0eef3bfb3fcbf20",
+   "canvasRect": [
+    444,
+    1167,
+    161,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_ballerines_or_3": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_ballerines_or_3.webp",
+   "size": [
+    238,
+    165
+   ],
+   "alpha": true,
+   "bytes": 7862,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "ba82bb44cd709afdd1bbc3c95782ea12ad7cd4e8",
+   "canvasRect": [
+    406,
+    1167,
+    238,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_ballerines_or_4": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_ballerines_or_4.webp",
+   "size": [
+    238,
+    165
+   ],
+   "alpha": true,
+   "bytes": 8084,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "5a0e53f5c3572ea6a7a2c60eecc7351785fe88a7",
+   "canvasRect": [
+    407,
+    1168,
+    238,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_ballerines_or_5": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_ballerines_or_5.webp",
+   "size": [
+    158,
+    166
+   ],
+   "alpha": true,
+   "bytes": 7080,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "1b02fe70ff0c186bb9d37fcfd866fa22d2e8a4b6",
+   "canvasRect": [
+    445,
+    1167,
+    158,
+    166
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_ballerines_or_6": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_ballerines_or_6.webp",
+   "size": [
+    219,
+    166
+   ],
+   "alpha": true,
+   "bytes": 6522,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "9234b6c44ace689f7eb8b4a8e93fdaea7c5ff204",
+   "canvasRect": [
+    415,
+    1167,
+    219,
+    166
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_bottines_1": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_bottines_1.webp",
+   "size": [
+    238,
+    165
+   ],
+   "alpha": true,
+   "bytes": 8184,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "805e761c52b090f49c83db0a64c10ff725d43d3a",
+   "canvasRect": [
+    406,
+    1167,
+    238,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_bottines_2": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_bottines_2.webp",
+   "size": [
+    161,
+    165
+   ],
+   "alpha": true,
+   "bytes": 7602,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "c1044ab33792f5d4eb5729b72b9dcfaa15145d46",
+   "canvasRect": [
+    444,
+    1167,
+    161,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_bottines_3": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_bottines_3.webp",
+   "size": [
+    238,
+    165
+   ],
+   "alpha": true,
+   "bytes": 8324,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "8b5de1f950fd1bd030cd52b67124e630cb73144a",
+   "canvasRect": [
+    406,
+    1167,
+    238,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_bottines_4": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_bottines_4.webp",
+   "size": [
+    237,
+    165
+   ],
+   "alpha": true,
+   "bytes": 8220,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "2ce4a1ffa939dbcee02188af4ade2948fa0ac381",
+   "canvasRect": [
+    407,
+    1168,
+    237,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_bottines_5": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_bottines_5.webp",
+   "size": [
+    158,
+    166
+   ],
+   "alpha": true,
+   "bytes": 7464,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "3139beea5ae27f4d848475a9940b190ca752fc6b",
+   "canvasRect": [
+    445,
+    1167,
+    158,
+    166
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_bottines_6": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_bottines_6.webp",
+   "size": [
+    218,
+    166
+   ],
+   "alpha": true,
+   "bytes": 6412,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "29f5ef1194b640fab55df7de3243e919e3327bcc",
+   "canvasRect": [
+    416,
+    1167,
+    218,
+    166
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_cristal_1": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_cristal_1.webp",
+   "size": [
+    238,
+    165
+   ],
+   "alpha": true,
+   "bytes": 8508,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "fff87d8e5b992e142c8342a584b952b157742d97",
+   "canvasRect": [
+    406,
+    1167,
+    238,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_cristal_2": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_cristal_2.webp",
+   "size": [
+    162,
+    165
+   ],
+   "alpha": true,
+   "bytes": 7490,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "e7120b2e7f3f4219e8fde91bd9caf622fa89324d",
+   "canvasRect": [
+    444,
+    1167,
+    162,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_cristal_3": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_cristal_3.webp",
+   "size": [
+    238,
+    165
+   ],
+   "alpha": true,
+   "bytes": 8344,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "f538163a7025815c8e613e33961218969cc74926",
+   "canvasRect": [
+    406,
+    1167,
+    238,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_cristal_4": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_cristal_4.webp",
+   "size": [
+    237,
+    165
+   ],
+   "alpha": true,
+   "bytes": 8394,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "603591b59ba7c4519d27a89d4bc4ffe38836d69c",
+   "canvasRect": [
+    407,
+    1168,
+    237,
+    165
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_cristal_5": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_cristal_5.webp",
+   "size": [
+    159,
+    166
+   ],
+   "alpha": true,
+   "bytes": 7412,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "58a2d53cf10f1674b956b3e7162039d58f14211d",
+   "canvasRect": [
+    445,
+    1167,
+    159,
+    166
+   ]
+  },
+  "characters/kenza/kenza_tq_jambes_marche_cristal_6": {
+   "path": "assets/graphics/characters/kenza/kenza_tq_jambes_marche_cristal_6.webp",
+   "size": [
+    219,
+    166
+   ],
+   "alpha": true,
+   "bytes": 6640,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_13b",
+   "sha1": "cbaaaa64f85d70dcf8898757a2d5031816afd5e1",
+   "canvasRect": [
+    415,
+    1167,
+    219,
+    166
+   ]
+  },
+  "characters/gardiens/lumi_tq_corps_salut2": {
+   "path": "assets/graphics/characters/gardiens/lumi_tq_corps_salut2.webp",
+   "size": [
+    283,
+    415
+   ],
+   "alpha": true,
+   "bytes": 28788,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07b2",
+   "sha1": "8bb3bc8dc7bb51a27dd710ad8fc0683400de768a",
+   "canvasRect": [
+    370,
+    530,
+    283,
+    415
+   ]
+  },
+  "characters/gardiens/pincon_tq_corps_salut2": {
+   "path": "assets/graphics/characters/gardiens/pincon_tq_corps_salut2.webp",
+   "size": [
+    387,
+    415
+   ],
+   "alpha": true,
+   "bytes": 32960,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07b2",
+   "sha1": "d40629f53e62db2e54d3dfa36a9f2f1e66096068",
+   "canvasRect": [
+    315,
+    530,
+    387,
+    415
+   ]
+  },
+  "characters/gardiens/pistache_tq_corps_salut2": {
+   "path": "assets/graphics/characters/gardiens/pistache_tq_corps_salut2.webp",
+   "size": [
+    385,
+    670
+   ],
+   "alpha": true,
+   "bytes": 40298,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07b2",
+   "sha1": "88e0819545a5426270a29db908309fd028735e24",
+   "canvasRect": [
+    319,
+    274,
+    385,
+    670
+   ]
+  },
+  "characters/gardiens/plume_tq_corps_salut2": {
+   "path": "assets/graphics/characters/gardiens/plume_tq_corps_salut2.webp",
+   "size": [
+    509,
+    670
+   ],
+   "alpha": true,
+   "bytes": 54404,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07b2",
+   "sha1": "3b27eae9182d6223219fb9fa5c0fc8e4f9739da3",
+   "canvasRect": [
+    211,
+    275,
+    509,
+    670
+   ]
+  },
+  "characters/gardiens/pomme_tq_corps_salut2": {
+   "path": "assets/graphics/characters/gardiens/pomme_tq_corps_salut2.webp",
+   "size": [
+    558,
+    927
+   ],
+   "alpha": true,
+   "bytes": 107032,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07b2",
+   "sha1": "87d099f22fbc16120828f9ec84b390b835c838e7",
+   "canvasRect": [
+    233,
+    490,
+    558,
+    927
+   ]
+  },
+  "characters/gardiens/radis_tq_corps_salut2": {
+   "path": "assets/graphics/characters/gardiens/radis_tq_corps_salut2.webp",
+   "size": [
+    438,
+    568
+   ],
+   "alpha": true,
+   "bytes": 47338,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07b2",
+   "sha1": "42242a364ceda9f7b1c34467f613d6c0a3659f8f",
+   "canvasRect": [
+    293,
+    377,
+    438,
+    568
+   ]
+  },
+  "characters/gardiens/tchoutchou_tq_corps_salut2": {
+   "path": "assets/graphics/characters/gardiens/tchoutchou_tq_corps_salut2.webp",
+   "size": [
+    531,
+    927
+   ],
+   "alpha": true,
+   "bytes": 85852,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07b2",
+   "sha1": "4eb7dc03795bff07a56bae853c324323814f26fe",
+   "canvasRect": [
+    225,
+    489,
+    531,
+    927
+   ]
+  },
+  "characters/gardiens/virgule_tq_corps_salut2": {
+   "path": "assets/graphics/characters/gardiens/virgule_tq_corps_salut2.webp",
+   "size": [
+    537,
+    925
+   ],
+   "alpha": true,
+   "bytes": 97880,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_07b2",
+   "sha1": "26e8caec7b166740000a98a9204dc931d8c9b6d5",
+   "canvasRect": [
+    243,
+    491,
+    537,
+    925
+   ]
+  },
+  "characters/zakaria/zakaria_tq_mains_mi_hauteur": {
+   "path": "assets/graphics/characters/zakaria/zakaria_tq_mains_mi_hauteur.webp",
+   "size": [
+    392,
+    290
+   ],
+   "alpha": true,
+   "bytes": 29768,
+   "anchor": [
+    0.5,
+    0.968
+   ],
+   "lot": "lot_03e",
+   "sha1": "f7e46da4604d444a92e7303f4d68948deb3c8032",
+   "canvasRect": [
+    346,
+    417,
+    392,
+    290
+   ]
   }
  },
  "scenes": [

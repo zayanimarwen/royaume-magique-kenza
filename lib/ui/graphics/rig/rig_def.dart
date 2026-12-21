@@ -461,6 +461,15 @@ final List<RigTrack> _builtinCelebration = [
 RigClip _clip(String id, double d, List<RigTrack> t) => RigClip(id: id, duration: d, tracks: t);
 RigTrack _tr(String p, RigProp prop, List<(double, double)> k) => RigTrack(p, prop, k);
 
+/// Bascules franches : chaque (instant, valeur) tient jusqu'au suivant, et
+/// la valeur change en 0,001 (aucun fondu visible entre deux images).
+List<(double, double)> _steps(List<(double, double)> k) => [
+  for (var i = 0; i < k.length; i++) ...[
+    if (i > 0) (k[i].$1 + 0.001, k[i].$2) else k[i],
+    (i + 1 < k.length ? k[i + 1].$1 : 1.0, k[i].$2),
+  ],
+];
+
 /// Clips de départ, repris des réglages de `luna.dart`. Un fichier
 /// `characters/clips_communs.json` peut remplacer n'importe lequel.
 final Map<String, RigClip> builtinClips = {
@@ -569,32 +578,16 @@ final Map<String, RigClip> builtinClips = {
     _tr('avant_bras_d', RigProp.opacity, [(0, 0), (1, 0)]),
     _tr('manche_g', RigProp.opacity, [(0, 0), (1, 0)]),
     _tr('manche_d', RigProp.opacity, [(0, 0), (1, 0)]),
-    // Deux claps par cycle : mains écartées → jointes → écartées → jointes.
-    // Bascule franche (écart de 0,001) : jamais deux paires de mains à l'écran.
-    _tr('mains_ecartees', RigProp.show, [
-      (0, 1),
-      (0.1, 1),
-      (0.101, 0),
-      (0.3, 0),
-      (0.301, 1),
-      (0.6, 1),
-      (0.601, 0),
-      (0.8, 0),
-      (0.801, 1),
-      (1, 1),
-    ]),
-    _tr('mains_jointes', RigProp.show, [
-      (0, 0),
-      (0.1, 0),
-      (0.101, 1),
-      (0.3, 1),
-      (0.301, 0),
-      (0.6, 0),
-      (0.601, 1),
-      (0.8, 1),
-      (0.801, 0),
-      (1, 0),
-    ]),
+    // Deux claps par cycle : écartées → mi-hauteur → jointes → mi-hauteur →
+    // écartées (lot 03E), deux fois. Bascule franche (écart de 0,001) :
+    // jamais deux paires de mains à l'écran.
+    _tr('mains_ecartees', RigProp.show, _steps([(0, 1), (0.1, 0), (0.37, 1), (0.6, 0), (0.87, 1)])),
+    _tr(
+      'mains_mi_hauteur',
+      RigProp.show,
+      _steps([(0, 0), (0.1, 1), (0.17, 0), (0.3, 1), (0.37, 0), (0.6, 1), (0.67, 0), (0.8, 1), (0.87, 0)]),
+    ),
+    _tr('mains_jointes', RigProp.show, _steps([(0, 0), (0.17, 1), (0.3, 0), (0.67, 1), (0.8, 0)])),
     _tr('mains_jointes', RigProp.scaleY, [(0, 1), (0.1, 0.97), (0.2, 1), (0.6, 0.97), (0.7, 1), (1, 1)]),
     _tr('tete', RigProp.rotation, [(0, 0), (0.5, 1.5), (1, 0)]),
   ]),
@@ -608,11 +601,20 @@ final Map<String, RigClip> builtinClips = {
   ]),
   // Gardiens des mondes (lot 07) : la retouche « salut » entière remplace
   // la pose sans fondu (jamais deux bras visibles) ; petit rebond du corps.
-  'salut_gardien': _clip('salut_gardien', 1.0, [
-    _tr('corps', RigProp.opacity, [(0, 0), (1, 0)]),
-    _tr('corps_salut', RigProp.show, [(0, 1), (1, 1)]),
-    _tr('racine', RigProp.dy, [(0, 0), (0.5, -0.012), (1, 0)]),
-  ]),
+  // Lot 07B D : la main alterne deux phases (emplacement « salut »), image
+  // par image, ce qui fait un vrai geste de la main.
+  'salut_gardien': RigClip(
+    id: 'salut_gardien',
+    duration: 1.0,
+    sequences: const {
+      'salut': (3.0, ['1', '2']),
+    },
+    tracks: [
+      _tr('corps', RigProp.opacity, [(0, 0), (1, 0)]),
+      _tr('corps_salut', RigProp.show, [(0, 1), (1, 1)]),
+      _tr('racine', RigProp.dy, [(0, 0), (0.5, -0.012), (1, 0)]),
+    ],
+  ),
   // Joué en continu, sous toutes les humeurs : queue, crinière et bras
   // bougent doucement pour que le personnage ne soit jamais figé.
   'secondaire': _clip('secondaire', 3.6, [

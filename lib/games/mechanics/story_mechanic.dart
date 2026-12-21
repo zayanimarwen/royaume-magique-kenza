@@ -260,7 +260,7 @@ class _StoryMechanicState extends ConsumerState<StoryMechanic> {
             semanticLabel: 'Page suivante',
             color: t.primary,
             size: 72,
-            icon: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 40),
+            icon: const NavIcon(Icons.arrow_forward_rounded, color: Colors.white, size: 40),
             onTap: () => _manualTurn(1),
           ),
         ],

@@ -50,23 +50,24 @@ void main() {
     expect(props, containsAll(['mains_jointes.show', 'bras_g.opacity', 'bras_d.opacity', 'manche_g.opacity']));
   });
 
-  test('Zakaria : mains écartées et jointes alternent, jamais ensemble ni absentes', () {
+  test('Zakaria : mains écartées, mi-hauteur et jointes alternent, jamais ensemble ni absentes', () {
     final rig = reg.rig('zakaria_tq')!;
-    expect(rig.pieces.firstWhere((p) => p.id == 'mains_ecartees').hidden, isTrue);
-    final clip = builtinClips[rig.clipOverrides['celebration']!]!;
-    final ec = clip.tracks.firstWhere((t) => t.piece == 'mains_ecartees' && t.prop == RigProp.show);
-    final jo = clip.tracks.firstWhere((t) => t.piece == 'mains_jointes' && t.prop == RigProp.show);
-    var switches = 0;
-    var last = ec.valueAt(0) > 0.5;
-    for (var i = 0; i <= 600; i++) {
-      final u = i / 600;
-      final a = ec.valueAt(u), b = jo.valueAt(u);
-      expect((a + b - 1).abs(), lessThan(1e-6), reason: 'u=$u');
-      final now = a > 0.5;
-      if (now != last) switches++;
-      last = now;
+    for (final id in ['mains_ecartees', 'mains_mi_hauteur', 'mains_jointes']) {
+      expect(rig.pieces.firstWhere((p) => p.id == id).hidden, isTrue, reason: id);
     }
-    expect(switches, 4, reason: 'deux claps par cycle');
+    final clip = builtinClips[rig.clipOverrides['celebration']!]!;
+    RigTrack show(String id) => clip.tracks.firstWhere((t) => t.piece == id && t.prop == RigProp.show);
+    final tracks = [show('mains_ecartees'), show('mains_mi_hauteur'), show('mains_jointes')];
+    final seq = <int>[];
+    for (var i = 0; i <= 900; i++) {
+      final u = i / 900;
+      final v = [for (final t in tracks) t.valueAt(u)];
+      expect((v.reduce((a, b) => a + b) - 1).abs(), lessThan(1e-6), reason: 'u=$u');
+      final k = v.indexWhere((x) => x > 0.5);
+      if (k >= 0 && (seq.isEmpty || seq.last != k)) seq.add(k);
+    }
+    // Deux claps par cycle, en passant chaque fois par la mi-hauteur.
+    expect(seq, [0, 1, 2, 1, 0, 1, 2, 1, 0]);
   });
 
   test('Zakaria : salut et pouce (lot 09) remplacent le bras gauche sans fondu', () {

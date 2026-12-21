@@ -67,6 +67,28 @@ void main() {
     });
   }
 
+  // Lot 13B : jambes de marche propres à chaque paire de chaussures.
+  test('Kenza marche avec les chaussures choisies (lot 13B)', () {
+    final rig = reg.rig('kenza_tq')!;
+    final anim = RigAnimator(rig, builtinClips);
+    for (final (shoes, file) in [('ballerines', 'ballerines_or'), ('bottines', 'bottines'), ('cristal', 'cristal')]) {
+      for (var i = 1; i <= 6; i++) {
+        expect(rig.slots['jambes']!.images['${shoes}_$i'], 'characters/kenza/kenza_tq_jambes_marche_${file}_$i');
+        expect(reg.has('characters/kenza/kenza_tq_jambes_marche_${file}_$i'), isTrue);
+      }
+      final seen = [
+        for (var f = 0; f < 6; f++)
+          anim.poseAt(f / 8 + 0.01, mood: CharacterMood.walking, choices: {'look.shoes': shoes}).slots['jambes'],
+      ];
+      expect(seen, [for (var i = 1; i <= 6; i++) '${shoes}_$i']);
+      // Au repos, aucune jambe de marche, même avec ces chaussures.
+      final idle = anim.poseAt(0.3, choices: {'look.shoes': shoes});
+      expect(rig.slots['jambes']!.imageFor(idle.slots['jambes']), isNull);
+    }
+    // Souliers assortis (classiques) : les jambes du lot 13.
+    expect(anim.poseAt(0.01, mood: CharacterMood.walking, choices: {'look.shoes': 'classic'}).slots['jambes'], '1');
+  });
+
   test('Zakaria marche : devant de tunique, cape refaite', () {
     final p = RigAnimator(reg.rig('zakaria_tq')!, builtinClips).poseAt(0.2, mood: CharacterMood.walking);
     expect(p.slots['tunique'], 'marche');

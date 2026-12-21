@@ -579,7 +579,7 @@
   "id": "w_menu",
   "text": "menu",
   "gpcs": "m.e/n.u",
-  "picture": null,
+  "picture": "w_menu",
   "category": "nourriture",
   "level": "GS",
   "status": "auto"
@@ -1076,7 +1076,7 @@
   "id": "w_araignee",
   "text": "araignée",
   "gpcs": "a/r.ai/gn.é.e#",
-  "picture": null,
+  "picture": "w_araignee",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1175,7 +1175,7 @@
   "id": "w_wapiti",
   "text": "wapiti",
   "gpcs": "w.a/p.i/t.i",
-  "picture": null,
+  "picture": "w_wapiti",
   "category": "animal",
   "level": "CE1",
   "status": "auto"
@@ -1229,7 +1229,7 @@
   "id": "w_lynx",
   "text": "lynx",
   "gpcs": "l.yn.x",
-  "picture": null,
+  "picture": "w_lynx",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1238,7 +1238,7 @@
   "id": "w_taupe",
   "text": "taupe",
   "gpcs": "t.au/p.e#",
-  "picture": null,
+  "picture": "w_taupe",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1274,7 +1274,7 @@
   "id": "w_agneau",
   "text": "agneau",
   "gpcs": "a/gn.eau",
-  "picture": null,
+  "picture": "w_agneau",
   "category": "animal",
   "level": "CP",
   "status": "auto"
@@ -1697,7 +1697,7 @@
   "id": "w_jus",
   "text": "jus",
   "gpcs": "j.u.s#",
-  "picture": null,
+  "picture": "w_jus",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -1905,7 +1905,7 @@
   "id": "w_figue",
   "text": "figue",
   "gpcs": "f.i/gu.e#",
-  "picture": null,
+  "picture": "w_figue",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -2350,7 +2350,7 @@
   "id": "w_photo",
   "text": "photo",
   "gpcs": "ph.o/t.o",
-  "picture": null,
+  "picture": "w_photo",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2422,7 +2422,7 @@
   "id": "w_alphabet",
   "text": "alphabet",
   "gpcs": "a.l/ph.a/b.et#",
-  "picture": null,
+  "picture": "w_alphabet",
   "category": "ecole",
   "level": "CP",
   "status": "auto"
@@ -2674,7 +2674,7 @@
   "id": "w_xylophone",
   "text": "xylophone",
   "gpcs": "x.y/l.o/ph.o/n.e#",
-  "picture": null,
+  "picture": "w_xylophone",
   "category": "jouet",
   "level": "CP",
   "status": "auto"
@@ -2755,7 +2755,7 @@
   "id": "w_reine",
   "text": "reine",
   "gpcs": "r.ei/n.e#",
-  "picture": null,
+  "picture": "w_reine",
   "category": "conte",
   "level": "CP",
   "status": "auto"
@@ -3235,7 +3235,7 @@
   "id": "w_jardin",
   "text": "jardin",
   "gpcs": "j.a.r/d.in",
-  "picture": null,
+  "picture": "w_jardin",
   "category": "lieu",
   "level": "CP",
   "status": "auto"
@@ -3579,7 +3579,7 @@
   "id": "w_genou",
   "text": "genou",
   "gpcs": "g=j.e/n.ou",
-  "picture": null,
+  "picture": "w_genou",
   "category": "corps",
   "level": "CP",
   "status": "auto"
@@ -3588,7 +3588,7 @@
   "id": "w_cheveu",
   "text": "cheveu",
   "gpcs": "ch.e/v.eu",
-  "picture": null,
+  "picture": "w_cheveu",
   "category": "corps",
   "level": "CP",
   "status": "auto"
@@ -3597,7 +3597,7 @@
   "id": "w_joue",
   "text": "joue",
   "gpcs": "j.ou.e#",
-  "picture": null,
+  "picture": "w_joue",
   "category": "corps",
   "level": "CP",
   "status": "auto",
@@ -3607,7 +3607,7 @@
   "id": "w_epaule",
   "text": "épaule",
   "gpcs": "é/p.au/l.e#",
-  "picture": null,
+  "picture": "w_epaule",
   "category": "corps",
   "level": "CP",
   "status": "auto"
@@ -3904,7 +3904,7 @@
   "id": "w_musicien",
   "text": "musicien",
   "gpcs": "m.u/s=z.i/c=s.i.en=in",
-  "picture": null,
+  "picture": "w_musicien",
   "category": "personne",
   "level": "CE1",
   "status": "auto"
@@ -4183,7 +4183,7 @@
   "id": "w_chemin",
   "text": "chemin",
   "gpcs": "ch.e/m.in",
-  "picture": null,
+  "picture": "w_chemin",
   "category": "lieu",
   "level": "CP",
   "status": "auto"
@@ -4219,7 +4219,7 @@
   "id": "w_jupe",
   "text": "jupe",
   "gpcs": "j.u/p.e#",
-  "picture": null,
+  "picture": "w_jupe",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -4354,7 +4354,7 @@
   "id": "w_pyjama",
   "text": "pyjama",
   "gpcs": "p.y/j.a/m.a",
-  "picture": null,
+  "picture": "w_pyjama",
   "category": "vetement",
   "level": "CP",
   "status": "auto"
@@ -6560,7 +6560,7 @@
   "id": "w_parfum",
   "text": "parfum",
   "gpcs": "p.a.r/f.um",
-  "picture": null,
+  "picture": "w_parfum",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -6596,7 +6596,7 @@
   "id": "w_foin",
   "text": "foin",
   "gpcs": "f.oin",
-  "picture": null,
+  "picture": "w_foin",
   "category": "nature",
   "level": "CE1",
   "status": "auto"
@@ -6614,7 +6614,7 @@
   "id": "w_poing",
   "text": "poing",
   "gpcs": "p.oin.g#",
-  "picture": null,
+  "picture": "w_poing",
   "category": "corps",
   "level": "CE1",
   "status": "auto"
@@ -6632,7 +6632,7 @@
   "id": "w_wok",
   "text": "wok",
   "gpcs": "w.o.k",
-  "picture": null,
+  "picture": "w_wok",
   "category": "maison",
   "level": "CE1",
   "status": "auto"
@@ -6641,7 +6641,7 @@
   "id": "w_peigne",
   "text": "peigne",
   "gpcs": "p.ei/gn.e#",
-  "picture": null,
+  "picture": "w_peigne",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -6668,7 +6668,7 @@
   "id": "w_index",
   "text": "index",
   "gpcs": "in/d.e=è.x",
-  "picture": null,
+  "picture": "w_index",
   "category": "corps",
   "level": "CP",
   "status": "auto"
@@ -6686,7 +6686,7 @@
   "id": "w_gazon",
   "text": "gazon",
   "gpcs": "g.a/z.on",
-  "picture": null,
+  "picture": "w_gazon",
   "category": "nature",
   "level": "CP",
   "status": "auto"
@@ -6713,7 +6713,7 @@
   "id": "w_guirlande",
   "text": "guirlande",
   "gpcs": "gu.i.r/l.an/d.e#",
-  "picture": null,
+  "picture": "w_guirlande",
   "category": "maison",
   "level": "CP",
   "status": "auto"
@@ -6884,7 +6884,7 @@
   "id": "w_donjon",
   "text": "donjon",
   "gpcs": "d.on/j.on",
-  "picture": null,
+  "picture": "w_donjon",
   "category": "conte",
   "level": "CP",
   "status": "auto"
@@ -7309,7 +7309,7 @@
   "id": "w_jardinier",
   "text": "jardinier",
   "gpcs": "j.a.r/d.i/n.i.er",
-  "picture": null,
+  "picture": "w_jardinier",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -7427,7 +7427,7 @@
   "id": "w_chevalier",
   "text": "chevalier",
   "gpcs": "ch.e/v.a/l.i.er",
-  "picture": null,
+  "picture": "w_chevalier",
   "category": "conte",
   "level": "CP",
   "status": "auto"
@@ -7436,7 +7436,7 @@
   "id": "w_cheminee",
   "text": "cheminée",
   "gpcs": "ch.e/m.i/n.é.e#",
-  "picture": null,
+  "picture": "w_cheminee",
   "category": "maison",
   "level": "CP",
   "status": "auto"

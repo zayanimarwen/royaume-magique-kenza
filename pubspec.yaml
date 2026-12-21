@@ -104,6 +104,7 @@ flutter:
     - assets/graphics/story/
     - assets/graphics/trophees/
     - assets/graphics/jardin/
+    - assets/graphics/words/
     - assets/graphics/themes/bonbons/
     - assets/graphics/themes/neiges/
     - assets/graphics/themes/sirenes/

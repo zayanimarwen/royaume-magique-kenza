@@ -9169,6 +9169,501 @@
    ],
    "lot": "lot_14",
    "sha1": "f31af69a0556f088354666d666c8ee629e0f7e8e"
+  },
+  "words/w_agneau": {
+   "path": "assets/graphics/words/w_agneau.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 14252,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "f95c274f60dbf8cce98c7725c666ef617c2e9114"
+  },
+  "words/w_alphabet": {
+   "path": "assets/graphics/words/w_alphabet.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 15510,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "1c0e99ac1ff2e9ce1797e773f8c4ecf3f7ea2503"
+  },
+  "words/w_araignee": {
+   "path": "assets/graphics/words/w_araignee.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 13658,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "878a41b8a9fc35e4bdac90626cc5d810da81fb4c"
+  },
+  "words/w_chemin": {
+   "path": "assets/graphics/words/w_chemin.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 19134,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "4d1bf3ac84327e721b99bc7d1afda8e8b133f70c"
+  },
+  "words/w_cheminee": {
+   "path": "assets/graphics/words/w_cheminee.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 17372,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "ec56dc320e9575120d1d502f553439471c067b4a"
+  },
+  "words/w_chevalier": {
+   "path": "assets/graphics/words/w_chevalier.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 20948,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "c439636a21426c5d0f32caad0cb7c2c64ed37630"
+  },
+  "words/w_cheveu": {
+   "path": "assets/graphics/words/w_cheveu.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 8642,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "9d46c0b46907babaa4f0f2d8b24bdf21b1d2ff1d"
+  },
+  "words/w_donjon": {
+   "path": "assets/graphics/words/w_donjon.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 16548,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "e7e8efb5f09490f724ee27d67a16a7966a1872db"
+  },
+  "words/w_epaule": {
+   "path": "assets/graphics/words/w_epaule.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 15836,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "d0a303b64bd94377bd7468ef8fe7ce79913dcabb"
+  },
+  "words/w_figue": {
+   "path": "assets/graphics/words/w_figue.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 16884,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "a92d5b0a6ca8816f0c3ee46fdfe05abff781dc31"
+  },
+  "words/w_foin": {
+   "path": "assets/graphics/words/w_foin.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 17690,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "d05bdbc0ed6cdd33c9154af99241369f8394f62d"
+  },
+  "words/w_gazon": {
+   "path": "assets/graphics/words/w_gazon.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 14776,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "18ee969529bbf3c3cb6cbe79f4092c3707841829"
+  },
+  "words/w_genou": {
+   "path": "assets/graphics/words/w_genou.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 12510,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "80a673cbc390aa956296a4063ade2f7beae05f5a"
+  },
+  "words/w_guirlande": {
+   "path": "assets/graphics/words/w_guirlande.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 11376,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "7b539837d03eb805cba6ba88021594f8f02db9ae"
+  },
+  "words/w_index": {
+   "path": "assets/graphics/words/w_index.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 10030,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "abd61b73213b39e423a533116ae4a2f598a2bfd3"
+  },
+  "words/w_jardin": {
+   "path": "assets/graphics/words/w_jardin.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 16658,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "3baa4fc1025ffac6ed209db56985e745e2350d75"
+  },
+  "words/w_jardinier": {
+   "path": "assets/graphics/words/w_jardinier.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 18298,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "1dc005827744c72d403b0abf6b796f7f840343ed"
+  },
+  "words/w_joue": {
+   "path": "assets/graphics/words/w_joue.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 16160,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "f253e0dde4b0144c7043070f4bb92f9b1f49bca1"
+  },
+  "words/w_jupe": {
+   "path": "assets/graphics/words/w_jupe.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 11494,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "c6a4ab60d2f3b571308550f522cdc8d3580ad5cd"
+  },
+  "words/w_jus": {
+   "path": "assets/graphics/words/w_jus.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 13826,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "a5e8804dc3393d9817c1af8643adf91eb3ebf520"
+  },
+  "words/w_lynx": {
+   "path": "assets/graphics/words/w_lynx.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 17064,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "5305c169df75b5d6056b43d8c37ab28faf7ad05c"
+  },
+  "words/w_menu": {
+   "path": "assets/graphics/words/w_menu.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 19184,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "14d4d244efec0418901d7b20c27c7fd798fba5cb"
+  },
+  "words/w_musicien": {
+   "path": "assets/graphics/words/w_musicien.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 20290,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "023892b62dadad26d7e1e086787e57409bc1a036"
+  },
+  "words/w_parfum": {
+   "path": "assets/graphics/words/w_parfum.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 17516,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "bc8fa9efa49f8d3d449e479a1e127aefce123c3d"
+  },
+  "words/w_peigne": {
+   "path": "assets/graphics/words/w_peigne.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 16168,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "31a224820de7087d9cfb59d3fe362b7ff0125c54"
+  },
+  "words/w_photo": {
+   "path": "assets/graphics/words/w_photo.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 16276,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "b9c09db740fe307f48664245a25174dcc496d81e"
+  },
+  "words/w_poing": {
+   "path": "assets/graphics/words/w_poing.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 10400,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "5245a3e7c1e03ac7b7a833f171e6131ef1828136"
+  },
+  "words/w_pyjama": {
+   "path": "assets/graphics/words/w_pyjama.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 18042,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "283a037eb1d2c8fed20117eb0f9e7906dd37217b"
+  },
+  "words/w_reine": {
+   "path": "assets/graphics/words/w_reine.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 18608,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "208572cbae285b17bcedddda284f2700d7c1681d"
+  },
+  "words/w_taupe": {
+   "path": "assets/graphics/words/w_taupe.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 15916,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "2c7b471c41ba86c0d95d3df3efeb647870c2c60b"
+  },
+  "words/w_wapiti": {
+   "path": "assets/graphics/words/w_wapiti.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 22832,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "6ca5dfe422bc5ae1e55569c526f4f4fccd99adbc"
+  },
+  "words/w_wok": {
+   "path": "assets/graphics/words/w_wok.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 22474,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "d293ec6e0eb2c660f0ce29ea6fa3c3b0391170b0"
+  },
+  "words/w_xylophone": {
+   "path": "assets/graphics/words/w_xylophone.webp",
+   "size": [
+    384,
+    384
+   ],
+   "alpha": true,
+   "bytes": 17760,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "lot": "lot_18",
+   "sha1": "ccdbac80d99f657577a7a02f69a9f767d4f3b848"
   }
  },
  "scenes": [

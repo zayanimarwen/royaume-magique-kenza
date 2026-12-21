@@ -1373,7 +1373,7 @@
   "id": "w_mandarine",
   "text": "mandarine",
   "gpcs": "m.an/d.a/r.i/n.e#",
-  "picture": "1F34A",
+  "picture": "w_mandarine",
   "category": "nourriture",
   "level": "CP",
   "status": "auto"
@@ -3507,7 +3507,7 @@
   "id": "w_langue",
   "text": "langue",
   "gpcs": "l.an/gu.e#",
-  "picture": "1F445",
+  "picture": "w_langue",
   "category": "corps",
   "level": "CP",
   "status": "auto"
@@ -3778,7 +3778,7 @@
   "id": "w_enfant",
   "text": "enfant",
   "gpcs": "en/f.an.t#",
-  "picture": "1F9D2",
+  "picture": "w_enfant",
   "category": "personne",
   "level": "CP",
   "status": "auto"
@@ -4309,7 +4309,7 @@
   "id": "w_gant",
   "text": "gant",
   "gpcs": "g.an.t#",
-  "picture": "1F9E4",
+  "picture": "w_gant",
   "category": "vetement",
   "level": "CP",
   "status": "auto"

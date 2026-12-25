@@ -43,7 +43,7 @@ class AudioSettings {
     this.musicVolume = 0.35,
     this.sfxVolume = 0.7,
     this.speechRate = 1.0,
-    this.voiceId = 'siwis',
+    this.voiceId = 'luna',
     this.systemVoiceName,
     this.microphoneOn = false,
     this.allowCloudSpeech = false,
@@ -96,6 +96,7 @@ class AudioSettings {
     'sv': sfxVolume,
     'rate': speechRate,
     'vid': voiceId,
+    'vmig': 1, // 25/12 : Siwis (ancienne voix par défaut) remplacée par Luna
     if (systemVoiceName != null) 'svn': systemVoiceName,
     'mic': microphoneOn,
     'cloud': allowCloudSpeech,
@@ -116,7 +117,8 @@ class AudioSettings {
       musicVolume: n('muv', d.musicVolume),
       sfxVolume: n('sv', d.sfxVolume),
       speechRate: n('rate', d.speechRate),
-      voiceId: (j['vid'] ?? d.voiceId) as String,
+      // Siwis était la voix par défaut avant le 25/12 : Marwen a choisi Luna (Supertonic).
+      voiceId: j['vmig'] == null && (j['vid'] == null || j['vid'] == 'siwis') ? d.voiceId : j['vid'] as String,
       systemVoiceName: j['svn'] as String?,
       microphoneOn: (j['mic'] ?? d.microphoneOn) as bool,
       allowCloudSpeech: (j['cloud'] ?? d.allowCloudSpeech) as bool,

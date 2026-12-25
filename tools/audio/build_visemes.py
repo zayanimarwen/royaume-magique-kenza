@@ -62,6 +62,8 @@ ALIGNER = {
     "gilles": ("vits-piper-fr_FR-gilles-low/fr_FR-gilles-low.onnx", None),
     "tom": ("vits-piper-fr_FR-tom-medium/fr_FR-tom-medium.onnx", None),
     "css10": ("vits-piper-fr_FR-upmc-medium/fr_FR-upmc-medium.onnx", 1),
+    # Luna (Supertonic, sans durées internes) : alignée sur Siwis, voix féminine proche.
+    "luna": ("vits-piper-fr_FR-siwis-medium/fr_FR-siwis-medium.onnx", None),
 }
 
 VIS = {}
@@ -137,7 +139,9 @@ def reference(entry: dict, ls: float):
         if entry.get("example"):
             parts.append(_synth_ids([p for s in _V.phonemize("comme dans " + entry["example"]) for p in s], ls))
     else:
-        for sent in _V.phonemize(entry["text"]):
+        # Texte tel que la voix l'a lu (Supertonic : nombres et symboles en lettres).
+        text = RT.supertonic_text(entry["text"]) if _SUPERTONIC else entry["text"]
+        for sent in _V.phonemize(text):
             parts.append(_synth_ids(sent, ls))
     audio, segs, t = [], [], 0.0
     gap = np.zeros(int(0.25 * SR))
@@ -270,7 +274,16 @@ def _job(args):
         return key, None if os.environ.get("QUIET") else f"!{type(e).__name__}: {e}"
 
 
-def run_voice(voice: str, jobs: int, only: set[str] | None):
+_SUPERTONIC = False
+
+
+def _init_voice(model, spk, supertonic):
+    global _SUPERTONIC
+    _SUPERTONIC = supertonic
+    _init(model, spk)
+
+
+def run_voice(voice: str, jobs: int, only: set[str] | None, missing: bool = False):
     d = TTS / voice
     man = json.loads((d / "manifest.json").read_text())["entries"]
     vcfg = RT.VOICES[voice]
@@ -285,9 +298,18 @@ def run_voice(voice: str, jobs: int, only: set[str] | None):
             ls = 1.1 if e["kind"] in RT.SLOW_KINDS else 1.0
         work.append((k, e, str(d / e["file"]), ls))
     out_path = d / "visemes.json"
-    old = json.loads(out_path.read_text())["v"] if out_path.exists() and only else {}
+    old = json.loads(out_path.read_text())["v"] if out_path.exists() and (only or missing) else {}
+    if missing:  # reprise : seulement les répliques sans piste (Luna : ~13 000 clips)
+        work = [w for w in work if w[0] not in old]
     res, fails = dict(old), []
-    with ProcessPoolExecutor(jobs, initializer=_init, initargs=(model, spk)) as ex:
+
+    def save():
+        res2 = {k: v for k, v in res.items() if k in man}
+        out_path.write_text(json.dumps({"version": 1, "codes": "XMFAEIOUCS", "v": dict(sorted(res2.items()))},
+                                       ensure_ascii=False, separators=(",", ":")))
+
+    supertonic = vcfg.get("engine") == "supertonic"
+    with ProcessPoolExecutor(jobs, initializer=_init_voice, initargs=(model, spk, supertonic)) as ex:
         for n, (k, s) in enumerate(ex.map(_job, work, chunksize=8)):
             if s is None or s.startswith("!"):
                 fails.append((k, s))
@@ -295,8 +317,9 @@ def run_voice(voice: str, jobs: int, only: set[str] | None):
                 res[k] = s
             if n % 500 == 0:
                 print(f"  {voice} {n}/{len(work)}", flush=True)
-    out_path.write_text(json.dumps({"version": 1, "codes": "XMFAEIOUCS", "v": dict(sorted(res.items()))},
-                                   ensure_ascii=False, separators=(",", ":")))
+                if missing and n:
+                    save()
+    save()
     print(f"{voice} : {len(res)} répliques, {len(fails)} échecs, {out_path.stat().st_size // 1024} Ko", flush=True)
     for k, s in fails[:5]:
         print("   échec", k, s)
@@ -307,11 +330,12 @@ def main():
     ap.add_argument("--voices", default="")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--keys", default="")
+    ap.add_argument("--missing", action="store_true", help="seulement les clips sans piste (reprise)")
     a = ap.parse_args()
     voices = a.voices.split(",") if a.voices else list(ALIGNER)
     only = set(a.keys.split(",")) if a.keys else None
     for v in voices:
-        run_voice(v, a.jobs, only)
+        run_voice(v, a.jobs, only, a.missing)
 
 
 if __name__ == "__main__":

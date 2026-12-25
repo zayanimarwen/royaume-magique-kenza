@@ -150,6 +150,11 @@ class _DataSectionState extends ConsumerState<DataSection> {
                 Text('• Pictogrammes des mots : OpenMoji (openmoji.org), licence CC BY-SA 4.0.'),
                 Text('• Polices : Andika (SIL International) et Playwrite France Moderne, licence SIL Open Font 1.1.'),
                 Text(
+                  '• Voix de Luna et des gardiens : Supertonic 3 (Supertone, modèle OpenRAIL-M). '
+                  'Narrateur et Kenza : Chatterbox Multilingual (Resemble AI, MIT), voix de référence '
+                  'du corpus CML-TTS (CC BY 4.0).',
+                ),
+                Text(
                   '• Voix de synthèse Piper. Données : SIWIS (CC BY 4.0), UPMC Pierre et Jessica (CC BY-SA 4.0), '
                   'Gilles (CC0), Tom (AGPLv3), CSS10.',
                 ),

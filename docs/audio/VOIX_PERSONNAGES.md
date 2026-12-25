@@ -7,6 +7,33 @@
 - `candidats_individuels.zip` : chaque proposition dans son propre fichier MP3.
 - `parametres_transformation.json` : les réglages exacts de chaque proposition, pour pouvoir la refaire.
 
+## 0. Voix retenues (décision de Marwen, 25/12/2026)
+
+| Personnage | Voix | Où | Comment la refaire |
+|---|---|---|---|
+| Luna | Supertonic 3, style F5 (voix par défaut de l'app) | assets/audio/tts/luna/ | `HF_HUB_DISABLE_XET=1 ~/pvenv/bin/python tools/audio/render_tts.py --voices luna` |
+| Narrateur | Narrateur 4 : Chatterbox Multilingual, référence CML-TTS 9834 | assets/audio/cast/narrateur/ | WAV hors dépôt puis `tools/audio/build_cast.py narrateur <dossier> --aligner pierre` |
+| Kenza | Kenza 1 : Chatterbox, référence CML-TTS 10179 rendue enfantine (Praat) | assets/audio/cast/kenza/ | idem, `--aligner siwis` |
+| Gardiens | Supertonic : M2 Radis, M3 Pistache, M5 Tchou-Tchou, F2 Virgule, F4 Plume, F3 Pomme, F1 Lumi, M4 Pinçon | assets/audio/cast/gardien/ | idem |
+| Zakaria | voix de garçon, choix en cours (G1 à G4) | — | — |
+
+Les jeux fabriquent leurs consignes à la volée. Pour que Luna les dise avec sa
+voix et non avec celle du téléphone :
+1. `test_render/speech_inventory_test.dart` énumère tout ce que les jeux peuvent
+   dire (chaque jeu × chaque compétence qu'il peut recevoir, début et fin de
+   parcours, 40 tirages) et écrit `tools/audio/generated_speech.json` ;
+2. render_tts enregistre ces phrases (kinds generated, piece, number) pour Luna ;
+3. à l'exécution, une phrase absente est assemblée par
+   `AudioManager.composeAssets` : texte fixe et nombres dans la voix de Luna,
+   syllabes et mots entre guillemets dans la voix de Luna ou de référence
+   (`lib/core/audio/speech_pieces.dart`, même découpage que l'inventaire) ;
+4. s'il manque un morceau, la phrase entière passe par la voix du téléphone.
+   Cas connu : syllabes de mots (« bal », « chan ») absentes des syllabes CV de
+   la voix de référence.
+
+Les sons isolés, syllabes et pseudo-mots restent dans la voix de référence
+(Siwis), seule à être prononcée à partir de l'API phonétique.
+
 ## 1. Le constat, sans détour
 
 1. **Aucune voix d'enfant française libre n'existe.** J'ai vérifié toutes les voix françaises utilisables hors ligne auxquelles j'ai accès : il y a 2 voix de femme (Siwis, Jessica) et 6 voix d'homme adulte (Tom, Pierre, Gilles, CSS10, Miro, MMS). Aucune voix d'enfant, aucune voix de garçon.

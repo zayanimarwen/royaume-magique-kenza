@@ -12,6 +12,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'lipsync.dart';
+import 'speech_pieces.dart';
 
 import 'package:flutter_tts/flutter_tts.dart';
 
@@ -386,6 +387,38 @@ class AudioManager {
     return find(textKey(speakForm(seg)));
   }
 
+  /// Phrase fabriquée par un jeu et absente des enregistrements (« Combien
+  /// font 12 + 7 ? », « « la » et « lo » sont différents. ») : suite de clips
+  /// enregistrés (texte fixe et nombres dans la voix choisie, syllabes et mots
+  /// entre guillemets dans la voix choisie ou la voix de référence, syllabes
+  /// détachées et lettres épelées dans la voix de référence), ou null
+  /// s'il manque un morceau (la voix du téléphone prend alors la phrase entière).
+  List<String>? composeAssets(String text) {
+    final voice = _settings.voiceId;
+    final own = _manifests[voice];
+    if (voice == 'system' || own == null) return null;
+    final pieces = splitSpeech(speakForm(text));
+    if (pieces.isEmpty) return null;
+    final out = <String>[];
+    for (final p in pieces) {
+      final key = textKey(p.text);
+      String? a;
+      if (p.kind != PieceKind.spelled && own.contains(key)) {
+        a = 'audio/tts/$voice/$key.mp3';
+      } else if (p.kind == PieceKind.quoted || p.kind == PieceKind.spelled) {
+        for (final v in voices.where((v) => v.reference)) {
+          if (_manifests[v.id]?.contains(key) ?? false) {
+            a = 'audio/tts/${v.id}/$key.mp3';
+            break;
+          }
+        }
+      }
+      if (a == null) return null;
+      out.add(a);
+    }
+    return out;
+  }
+
   /// Parle une suite de segments, en interrompant toute parole en cours.
   /// [instruction] : mémorisée pour « réécouter ».
   Future<void> say(List<String> segments, {bool instruction = false}) async {
@@ -438,6 +471,22 @@ class AudioManager {
         track: track,
       );
       return;
+    }
+    if (!seg.startsWith('§') && _settings.voiceId != 'system') {
+      final parts = composeAssets(seg);
+      if (parts != null) {
+        for (final a in parts) {
+          if (gen != _generation) return;
+          final track = await _visemesFor(a);
+          await _playAndWait(
+            AssetSource(a),
+            gen,
+            envelope: track == null ? await _envelopeFor(a) : null,
+            track: track,
+          );
+        }
+        return;
+      }
     }
     final text = speakForm(_fallbackText(seg));
     if (text.isEmpty || !_ttsReady) return;

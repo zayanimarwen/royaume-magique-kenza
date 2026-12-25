@@ -70,12 +70,16 @@ flutter:
     - assets/content/
     - assets/story/
     - assets/audio/cast/
+    - assets/audio/cast/gardien/
+    - assets/audio/cast/kenza/
+    - assets/audio/cast/narrateur/
     - assets/audio/music/
     - assets/audio/sfx/
     - assets/audio/tts/
     - assets/audio/tts/css10/
     - assets/audio/tts/gilles/
     - assets/audio/tts/jessica/
+    - assets/audio/tts/luna/
     - assets/audio/tts/pierre/
     - assets/audio/tts/siwis/
     - assets/audio/tts/tom/

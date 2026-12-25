@@ -112,18 +112,27 @@ BITRATE = "32k"
 PAD_S = 0.08
 PEAK_DB = -3.0
 SLOW_KINDS = {"word", "syllable", "pseudo", "phoneme"}
-REFERENCE_ONLY_KINDS = {"phoneme", "pseudo", "syllable"}  # rendered by the reference voice only
+REFERENCE_ONLY_KINDS = {"phoneme", "pseudo", "syllable", "spelled"}  # rendered by the reference voice only
 RENDER_VERSION = 2  # bump when the audio processing changes -> everything re-renders
 REFERENCE_VOICE = "siwis"
 # kinds owned by another script (render_emphasis.py, "sons étirés"): their entries of the
 # old manifest are carried over unchanged, so neither the manifest rewrite nor the
 # pruner below ever drops them or deletes their files.
 PRESERVED_KINDS = {"emphasis"}
+# Phrases fabriquées par les jeux, inventoriées par test_render/speech_inventory_test.dart :
+# rendues seulement par les voix marquées "generated" (Luna).
+GENERATED_KINDS = {"generated", "piece", "number"}
+GENERATED_FILE = ROOT / "tools/audio/generated_speech.json"
 
 # Order = order of voices.json. `rate` multiplies length_scale (>1 = slower) to even out
 # the natural speaking speed of each model (measured on story pages, see docs/AUDIO.md);
 # `word_rate` additionally multiplies it for isolated words.
 VOICES: dict[str, dict] = {
+    # Luna (choix de Marwen, 25/12) : Supertonic 3, style F5. Elle dit aussi les phrases
+    # fabriquées par les jeux (kinds de GENERATED_KINDS, tools/audio/generated_speech.json).
+    "luna": {"engine": "supertonic", "style": "F5", "rate": 1.0, "generated": True,
+             "name": "supertonic-3#F5", "label": "Luna (voix féerique)", "gender": "f",
+             "license": "Modèle OpenRAIL-M (Supertone, Supertonic 3) ; code MIT"},
     "siwis": {"engine": "piper", "model": "vits-piper-fr_FR-siwis-medium/fr_FR-siwis-medium.onnx",
               "speaker": None, "rate": 1.0, "name": "fr_FR-siwis-medium",
               "label": "Siwis (voix féminine)", "gender": "f",
@@ -371,6 +380,18 @@ def collect(content: Path, name: str):
     if d is not None:
         for _, s in walk_strings(d):
             add_text(s, "extra")
+    # phrases fabriquées par les jeux (Luna seulement, voir GENERATED_KINDS)
+    d = load(GENERATED_FILE)
+    if d is not None:
+        for s in d.get("texts") or []:
+            add_text(s, "generated")
+        for s in d.get("pieces") or []:
+            add_text(s, "piece")
+        for n in d.get("numbers") or []:
+            add_text(str(n), "number")
+        # syllabes détachées / lettres épelées : voix de référence seulement
+        for s in d.get("spelled") or []:
+            add_text(s, "spelled")
     # syllables (spelling key, IPA rendering)
     for spell, ipa in syllables():
         k = text_key(spell)
@@ -492,15 +513,22 @@ def split_sentences(s: str) -> list[str]:
 
 _VOICE = None     # PiperVoice (piper engine)
 _SHERPA = None    # sherpa_onnx.OfflineTts (sherpa-vits engine)
+_ST = None        # (supertonic.TTS, style) (supertonic engine)
 _VCFG: dict = {}  # VOICES[voice_id] + "id"
 
 
 def _init_worker(voice_id: str):
-    global _VOICE, _SHERPA, _VCFG
+    global _VOICE, _SHERPA, _VCFG, _ST
     import warnings
     warnings.filterwarnings("ignore")
     _VCFG = dict(VOICES[voice_id], id=voice_id)
-    _VOICE = _SHERPA = None
+    _VOICE = _SHERPA = _ST = None
+    if _VCFG["engine"] == "supertonic":
+        # HF_HUB_DISABLE_XET=1 au premier téléchargement (le proxy refuse xethub).
+        from supertonic import TTS
+        tts = TTS(intra_op_num_threads=1, inter_op_num_threads=1)
+        _ST = (tts, tts.get_voice_style(voice_name=_VCFG["style"]))
+        return
     model = str(PIPER_DIR / _VCFG["model"])
     if _VCFG["engine"] == "sherpa-vits":
         import sherpa_onnx
@@ -536,7 +564,30 @@ def _init_worker(voice_id: str):
 
 
 def _sample_rate() -> int:
+    if _ST is not None:
+        return int(getattr(_ST[0], "sample_rate", 44100))
     return _SHERPA.sample_rate if _SHERPA is not None else _VOICE.config.sample_rate
+
+
+def supertonic_text(s: str) -> str:
+    """Supertonic lit mal les chiffres seuls (« 37 » -> « Tromsae ») et les symboles
+    (« 4 + 1 ») : tout en toutes lettres, comme lib/core/audio/speech_pieces.dart."""
+    s = unicodedata.normalize("NFC", s)
+    for a, b in ((" + ", " plus "), (" − ", " moins "), (" - ", " moins "), (" = ", " égale "), (" × ", " fois "),
+                 ("«", " "), ("»", " "), ("…", "."), ("—", ","), ("–", ",")):
+        s = s.replace(a, b)
+    s = re.sub(r"\d+", lambda m: " " + fr_number(int(m.group())).replace("-", " ") + " "
+               if len(m.group()) < 7 else " ".join(_UNITS[int(c)] for c in m.group()), s)
+    s = _WS.sub(" ", s)
+    s = re.sub(r"\s+([,.!?])", r"\1", s).strip(" ,")
+    return s if s[-1:] in ".!?" else s + "."
+
+
+def _synth_supertonic(item) -> np.ndarray:
+    tts, style = _ST
+    wav, _ = tts.synthesize(supertonic_text(item["text"]), voice_style=style, lang="fr",
+                            speed=1.05 / item["ls"])
+    return np.asarray(wav, dtype=np.float64).reshape(-1)
 
 
 def _phase_vocoder(x: np.ndarray, factor: float, sr: int, n: int = 1024, hop: int = 256):
@@ -596,6 +647,8 @@ def _synth_sherpa(item) -> np.ndarray:
 
 
 def _synth(item) -> np.ndarray:
+    if _ST is not None:
+        return _synth_supertonic(item)
     if _SHERPA is not None:
         return _synth_sherpa(item)
     from piper_tts import SynthesisConfig
@@ -756,6 +809,8 @@ def render_voice(voice_id: str, all_items: dict, args) -> dict:
     else:  # pronunciation-critical clips: reference voice only (app falls back to siwis)
         items = {k: dict(it) for k, it in all_items.items()
                  if it["kind"] not in REFERENCE_ONLY_KINDS}
+    if not vcfg.get("generated"):
+        items = {k: it for k, it in items.items() if it["kind"] not in GENERATED_KINDS}
     for it in items.values():
         it["ls"] = round((1.1 if it["kind"] in SLOW_KINDS else 1.0) * vcfg["rate"]
                          * (vcfg.get("word_rate", 1.0) if it["kind"] == "word" else 1.0), 3)
@@ -777,6 +832,21 @@ def render_voice(voice_id: str, all_items: dict, args) -> dict:
 
     results, rms_of = {}, {}
     t0 = time.time()
+
+    def checkpoint():
+        # Rendu long (Luna : ~13 000 clips) : le manifeste est réécrit en cours de route pour
+        # qu'une interruption ne fasse pas tout recommencer.
+        ent = dict(old)
+        for k, d in results.items():
+            it = items[k]
+            ent[k] = {"file": f"{k}.mp3", "text": it["text"], "kind": it["kind"], "dur": d,
+                      "src": it["src"]}
+        tmp = man_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"version": 1, "voice": voice_id, "model": vcfg["name"],
+                                   "fallback": REFERENCE_VOICE, "entries": ent},
+                                  ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, man_path)
+
     if todo:
         jobs = [(k, items[k], str(out_dir), args.bitrate) for k in todo]
         with ProcessPoolExecutor(args.jobs, initializer=_init_worker, initargs=(voice_id,)) as ex:
@@ -785,6 +855,8 @@ def render_voice(voice_id: str, all_items: dict, args) -> dict:
                 rms_of[k] = rms
                 if i % 250 == 0 or i == len(jobs):
                     print(f"  [{voice_id}] {i}/{len(jobs)}  ({time.time() - t0:.0f}s)", flush=True)
+                if i % 500 == 0 and voice_id != REFERENCE_VOICE:
+                    checkpoint()
     if voice_id != REFERENCE_VOICE:
         durs = {k: results.get(k, old.get(k, {}).get("dur", 0.0)) for k in items}
         _retry_outliers(voice_id, items, durs, rms_of, out_dir, args)
@@ -868,7 +940,7 @@ def _retry_outliers(voice_id, items, results, rms_of, out_dir, args, tries: int 
 
 def write_voices_json(out_dir: Path):
     voices = [{"id": vid, "label": v["label"], "gender": v["gender"], "license": v["license"],
-               "engine": "piper" if v["engine"] == "piper" else "sherpa-onnx",
+               "engine": {"piper": "piper", "sherpa-vits": "sherpa-onnx"}.get(v["engine"], v["engine"]),
                "reference": vid == REFERENCE_VOICE}
               for vid, v in VOICES.items() if (out_dir / vid / "manifest.json").exists()]
     (out_dir / "voices.json").write_text(json.dumps(voices, ensure_ascii=False, indent=1) + "\n",

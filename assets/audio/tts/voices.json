@@ -1,5 +1,13 @@
 [
  {
+  "id": "luna",
+  "label": "Luna (voix féerique)",
+  "gender": "f",
+  "license": "Modèle OpenRAIL-M (Supertone, Supertonic 3) ; code MIT",
+  "engine": "supertonic",
+  "reference": false
+ },
+ {
   "id": "siwis",
   "label": "Siwis (voix féminine)",
   "gender": "f",

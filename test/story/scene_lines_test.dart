@@ -53,14 +53,14 @@ void main() {
     }
   });
 
-  test('Luna parle dans les 6 voix, le narrateur dans la sienne (jamais celle de Luna)', () {
+  test('Luna parle dans les 7 voix, le narrateur dans la sienne (jamais celle de Luna)', () {
     final d = jsonDecode(File('assets/content/scene_lines.json').readAsStringSync())['repliques'] as Map;
     String spoken(String t) => t.replaceAllMapped(RegExp(r'\bKenza\b'), (_) => 'Kénza');
     Set<String> keys(String v) =>
         ((jsonDecode(File('assets/audio/tts/$v/manifest.json').readAsStringSync())['entries']) as Map).keys
             .cast<String>()
             .toSet();
-    final voices = ['siwis', 'jessica', 'css10', 'pierre', 'gilles', 'tom'];
+    final voices = ['luna', 'siwis', 'jessica', 'css10', 'pierre', 'gilles', 'tom'];
     for (final v in voices) {
       final k = keys(v);
       for (final l in (d['luna'] as List).cast<String>()) {
